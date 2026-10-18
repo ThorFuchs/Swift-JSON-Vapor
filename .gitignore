@@ -15,3 +15,5 @@ Tools/Benchmarks/Fixtures/citm_catalog.json
 Tools/Benchmarks/Fixtures/canada.json
 Tools/Benchmarks/Fixtures/VERIFIED.json
 Tools/Benchmarks/results*.jsonl
+.qualification/
+Swift-JSON-Vapor-V0-Return-*.zip
