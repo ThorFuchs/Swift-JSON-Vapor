@@ -1,0 +1,183 @@
+{
+  "status": "passed",
+  "workload": "local original-twitter projection, not established historical reproduction",
+  "model_source": "Sources/BenchmarkCore/Models.swift",
+  "model_sha256": "32cb76d29e825a523cfb6f543cc3220ee664f1df8b4ac384d0155c890adbb5b7",
+  "fixture": {
+    "file": "twitter.json",
+    "path": "data/twitter.json",
+    "size_bytes": 631514,
+    "git_blob_sha1": "137fb516252d6941523cdbd0d8acf81e5d286bab",
+    "sha256": "a08b769f32b95f426cbc3abafcec65c1a19d3eb544d4ddf320eae142c99efc5d"
+  },
+  "declared_models": {
+    "BenchRecord": {
+      "id": "Int64",
+      "title": "String",
+      "active": "Bool"
+    },
+    "BenchEnvelope": {
+      "records": "[BenchRecord]"
+    },
+    "TwitterResponse": {
+      "statuses": "[TwitterStatus]",
+      "search_metadata": "TwitterSearch"
+    },
+    "TwitterStatus": {
+      "metadata": "TwitterMetadata",
+      "created_at": "String",
+      "id": "Int64",
+      "id_str": "String",
+      "text": "String",
+      "source": "String",
+      "truncated": "Bool",
+      "in_reply_to_status_id": "Int64?",
+      "in_reply_to_status_id_str": "String?",
+      "in_reply_to_user_id": "Int64?",
+      "in_reply_to_user_id_str": "String?",
+      "in_reply_to_screen_name": "String?",
+      "user": "TwitterUser",
+      "retweet_count": "Int64",
+      "favorite_count": "Int64",
+      "entities": "TwitterEntities",
+      "favorited": "Bool",
+      "retweeted": "Bool",
+      "possibly_sensitive": "Bool?",
+      "lang": "String"
+    },
+    "TwitterMetadata": {
+      "result_type": "String",
+      "iso_language_code": "String"
+    },
+    "TwitterUser": {
+      "id": "Int64",
+      "id_str": "String",
+      "name": "String",
+      "screen_name": "String",
+      "location": "String",
+      "description": "String",
+      "url": "String?",
+      "protected": "Bool",
+      "followers_count": "Int64",
+      "friends_count": "Int64",
+      "listed_count": "Int64",
+      "created_at": "String",
+      "favourites_count": "Int64",
+      "utc_offset": "Int64?",
+      "time_zone": "String?",
+      "geo_enabled": "Bool",
+      "verified": "Bool",
+      "statuses_count": "Int64",
+      "lang": "String",
+      "contributors_enabled": "Bool",
+      "is_translator": "Bool",
+      "is_translation_enabled": "Bool"
+    },
+    "TwitterEntities": {
+      "hashtags": "[TwitterHashtag]",
+      "symbols": "[TwitterSymbol]",
+      "urls": "[TwitterURL]",
+      "user_mentions": "[TwitterMention]"
+    },
+    "TwitterHashtag": {
+      "text": "String",
+      "indices": "[Int]"
+    },
+    "TwitterSymbol": {
+      "text": "String",
+      "indices": "[Int]"
+    },
+    "TwitterURL": {
+      "url": "String",
+      "expanded_url": "String",
+      "display_url": "String",
+      "indices": "[Int]"
+    },
+    "TwitterMention": {
+      "screen_name": "String",
+      "name": "String",
+      "id": "Int64",
+      "id_str": "String",
+      "indices": "[Int]"
+    },
+    "TwitterSearch": {
+      "completed_in": "Double",
+      "max_id": "Int64",
+      "max_id_str": "String",
+      "next_results": "String",
+      "query": "String",
+      "refresh_url": "String",
+      "count": "Int64",
+      "since_id": "Int64",
+      "since_id_str": "String"
+    }
+  },
+  "observed_object_counts": {
+    "TwitterResponse": 1,
+    "TwitterStatus": 100,
+    "TwitterMetadata": 100,
+    "TwitterUser": 100,
+    "TwitterEntities": 100,
+    "TwitterMention": 87,
+    "TwitterHashtag": 8,
+    "TwitterURL": 13,
+    "TwitterSearch": 1
+  },
+  "decoded_field_visits": 5314,
+  "ignored_observed_fields": {
+    "TwitterResponse": {},
+    "TwitterStatus": {
+      "geo": 100,
+      "coordinates": 100,
+      "place": 100,
+      "contributors": 100,
+      "retweeted_status": 73
+    },
+    "TwitterMetadata": {},
+    "TwitterUser": {
+      "entities": 100,
+      "profile_background_color": 100,
+      "profile_background_image_url": 100,
+      "profile_background_image_url_https": 100,
+      "profile_background_tile": 100,
+      "profile_image_url": 100,
+      "profile_image_url_https": 100,
+      "profile_banner_url": 86,
+      "profile_link_color": 100,
+      "profile_sidebar_border_color": 100,
+      "profile_sidebar_fill_color": 100,
+      "profile_text_color": 100,
+      "profile_use_background_image": 100,
+      "default_profile": 100,
+      "default_profile_image": 100,
+      "following": 100,
+      "follow_request_sent": 100,
+      "notifications": 100
+    },
+    "TwitterEntities": {
+      "media": 6
+    },
+    "TwitterMention": {},
+    "TwitterHashtag": {},
+    "TwitterURL": {},
+    "TwitterSearch": {}
+  },
+  "optional_nil_visits": {
+    "TwitterStatus.in_reply_to_status_id": 94,
+    "TwitterStatus.in_reply_to_status_id_str": 94,
+    "TwitterUser.url": 89,
+    "TwitterUser.utc_offset": 81,
+    "TwitterUser.time_zone": 81,
+    "TwitterStatus.possibly_sensitive": 85,
+    "TwitterStatus.in_reply_to_user_id": 91,
+    "TwitterStatus.in_reply_to_user_id_str": 91,
+    "TwitterStatus.in_reply_to_screen_name": 91
+  },
+  "policies": {
+    "unknown_fields": "ignored only at modeled object boundaries; entire unknown subtrees omitted from DTO, every peer gets identical full source bytes",
+    "optional": "absent/null -> nil; common synthesized model encoding omits nil",
+    "strings": "preserve decoded UTF8 in consumption; timestamps/URLs stay String",
+    "numbers": "IDs/counts Int64, indices Int on native ARM64, completed_in finite Double projection",
+    "coverage": "All declared model properties audited; not complete original JSON field coverage or byte coverage"
+  }
+}

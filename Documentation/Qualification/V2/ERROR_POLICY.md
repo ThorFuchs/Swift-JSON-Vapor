@@ -1,0 +1,7 @@
+# Error policy and carry-forward
+
+Shipping HTTP/status/log/cancellation/resource/schema behavior is unchanged. V1's accepted 60 TCP witnesses remain historical; no V2 HTTP request was executed. Exact JSON and typed Codable paths remain distinct; schema continues through public Swift-JSON interfaces. V2 adds no fallback catch that maps operational failures to client syntax status.
+
+Benchmark entry verifies source/lock/model/options/binary and all original fixtures before decoding/output creation. Missing or changed bytes/provenance are input errors (65), usage is 64, unavailable environment is 69 and correctness/operational failure is 1. Errors are machine-readable; JSONFailure retains category/code and public resource domain/metric/limit/attempted usage. Unexpected types are retained, never silently called unsupported. Known peer syntax/typed projection rejection is classified at its actual stage. Canada default resource exhaustion remains resource/limitExceeded; it is not a syntax error.
+
+Six actual adverse runs under OS network denial produced input exit 65 and no result file or peer-decode work. All source-owned benchmark inputs are rechecked at completion. Full result validation happens outside any prospective timed constructor interval; failure rows retain elapsed-to-failure or completed-constructor duration and error metadata, never trimmed to successful samples. No timing failure row was produced in this wave because measurement never started.

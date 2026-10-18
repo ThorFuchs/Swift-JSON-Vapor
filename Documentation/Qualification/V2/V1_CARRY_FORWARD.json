@@ -1,0 +1,69 @@
+{
+  "status": "carried-forward-unchanged",
+  "accepted_v1": "bd3434734590616fe59af78b8fca0389fd17418e",
+  "accepted_v1_archive_sha256": "14c1ce37da0b87a93113075f124d724267eb04d03a2617328158219d8f4d7310",
+  "rows": [
+    {
+      "lane": "Mac normal Debug/Release",
+      "status": "accepted V1: 28 functions / 36 invocations each",
+      "scope": "historical; shipping source/tests unchanged"
+    },
+    {
+      "lane": "Mac demo TCP",
+      "status": "accepted V1: 60 witnesses",
+      "scope": "historical; no V2 HTTP run"
+    },
+    {
+      "lane": "Adapter diagnostics",
+      "status": "accepted V1: five-file scoped typecheck",
+      "scope": "not full graph/sanitizer"
+    },
+    {
+      "lane": "ASan full suite",
+      "status": "capacity-blocked twice",
+      "scope": "zero tests/runtime; no repeat in V2"
+    },
+    {
+      "lane": "ASan HTTP",
+      "status": "not-run",
+      "scope": "no instrumented demo/TCP"
+    },
+    {
+      "lane": "TSan full suite",
+      "status": "compiler/dependency-blocked",
+      "scope": "zero tests/race checks; no repeat in V2"
+    },
+    {
+      "lane": "TSan diagnostics",
+      "status": "original lifetime isolated; distinct LLVM bitcast preserved",
+      "scope": "local report unsubmitted"
+    },
+    {
+      "lane": "Native Linux x86_64",
+      "status": "host unavailable; workloads not-run",
+      "scope": "no recurring host search"
+    },
+    {
+      "lane": "Native Linux ARM64",
+      "status": "host unavailable; workloads not-run",
+      "scope": "no emulation substitution"
+    },
+    {
+      "lane": "CI",
+      "status": "disabled/unexecuted",
+      "scope": "no enablement or dispatch"
+    },
+    {
+      "lane": "Lower Apple deployment",
+      "status": "unqualified",
+      "scope": "macOS 27 preserved"
+    },
+    {
+      "lane": "Release",
+      "status": "unapproved",
+      "scope": "no publication"
+    }
+  ],
+  "new_V1_native_executions": 0,
+  "no_benchmark_to_safety_platform_release_inference": true
+}

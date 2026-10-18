@@ -12,10 +12,11 @@ let package = Package(
         .package(url: "https://github.com/mattt/swift-yyjson.git", exact: "0.6.0"),
     ],
     targets: [
-        .executableTarget(name: "JSONVaporBench", dependencies: [
+        .target(name: "BenchmarkCore", dependencies: [
             .product(name: "JSON", package: "Swift-JSON"),
             .product(name: "YYJSON", package: "swift-yyjson"),
         ]),
+        .executableTarget(name: "JSONVaporBench", dependencies: ["BenchmarkCore", .product(name: "JSON", package: "Swift-JSON")]),
     ],
     swiftLanguageModes: [.v6]
 )

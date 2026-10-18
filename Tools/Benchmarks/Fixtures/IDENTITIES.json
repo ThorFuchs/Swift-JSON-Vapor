@@ -1,0 +1,27 @@
+{
+  "source": "https://github.com/miloyip/nativejson-benchmark",
+  "commit": "478d5727c2a4048e835a29c65adecc7d795360d5",
+  "fixtures": [
+    {
+      "file": "twitter.json",
+      "path": "data/twitter.json",
+      "size_bytes": 631514,
+      "git_blob_sha1": "137fb516252d6941523cdbd0d8acf81e5d286bab",
+      "sha256": "a08b769f32b95f426cbc3abafcec65c1a19d3eb544d4ddf320eae142c99efc5d"
+    },
+    {
+      "file": "citm_catalog.json",
+      "path": "data/citm_catalog.json",
+      "size_bytes": 1727204,
+      "git_blob_sha1": "245fdbbedf478e0094ce25ad8f771c2b9031320c",
+      "sha256": "a73e7a883f6ea8de113dff59702975e60119b4b58d451d518a929f31c92e2059"
+    },
+    {
+      "file": "canada.json",
+      "path": "data/canada.json",
+      "size_bytes": 2251051,
+      "git_blob_sha1": "04f63b405b2ad0826a19b6e7290b19227e7c772d",
+      "sha256": "f83b3b354030d5dd58740c68ac4fecef64cb730a0d12a90362a7f23077f50d78"
+    }
+  ]
+}

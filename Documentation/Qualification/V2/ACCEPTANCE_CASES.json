@@ -1,0 +1,200 @@
+{
+  "wave": "V2",
+  "date": "2026-10-18",
+  "execution_status": "proposed-not-executed",
+  "scope": "Independent benchmark qualification; V1 platform/safety/CI gates remain open",
+  "cases": [
+    {
+      "id": "V2-01",
+      "gate": "G0",
+      "name": "Baseline",
+      "pass_condition": "V1 source/ref identities frozen; shipping source/tests/manifests/locks/pins/macOS floor and maintainer work preserved.",
+      "status": "not-run",
+      "evidence": []
+    },
+    {
+      "id": "V2-02",
+      "gate": "G0",
+      "name": "Capacity and independent graph",
+      "pass_condition": "Actual available disk/load measured; bounded benchmark-only build plan with active guard, no full Vapor rebuild or unrelated/shared cleanup.",
+      "status": "not-run",
+      "evidence": []
+    },
+    {
+      "id": "V2-03",
+      "gate": "G1",
+      "name": "Real peer APIs",
+      "pass_condition": "Pinned Swift-JSON/Foundation/YYJSON public APIs compile and execute native witnesses; no invented symbols or dependency advancement.",
+      "status": "not-run",
+      "evidence": []
+    },
+    {
+      "id": "V2-04",
+      "gate": "G1",
+      "name": "Benchmark lock",
+      "pass_condition": "Genuine separate benchmark lock and clean checkout heads verify Swift-JSON 1.5.1 and swift-yyjson 0.6.0 revisions; shipping graph unchanged.",
+      "status": "not-run",
+      "evidence": []
+    },
+    {
+      "id": "V2-05",
+      "gate": "G1",
+      "name": "Fixture acquisition",
+      "pass_condition": "Explicit immutable-commit source preparation verifies every size/Git blob/SHA-256 with attribution and no unverified substitution.",
+      "status": "not-run",
+      "evidence": []
+    },
+    {
+      "id": "V2-06",
+      "gate": "G1",
+      "name": "Offline run entry",
+      "pass_condition": "Correctness/measurement entry revalidates exact input identities; missing/truncated/tampered fixture fails clearly without fetching; adverse checks executed.",
+      "status": "not-run",
+      "evidence": []
+    },
+    {
+      "id": "V2-07",
+      "gate": "G2",
+      "name": "DOM work boundary",
+      "pass_condition": "Same bytes admitted by B1 peers; parser-plus-value costs named; complete semantic gate outside timing; eligibility explicit per fixture.",
+      "status": "not-run",
+      "evidence": []
+    },
+    {
+      "id": "V2-08",
+      "gate": "G2",
+      "name": "Synthetic typed control",
+      "pass_condition": "Deterministic synthetic bytes/model hashes and full equal DTO results across all typed peers; clearly synthetic workload.",
+      "status": "not-run",
+      "evidence": []
+    },
+    {
+      "id": "V2-09",
+      "gate": "G2",
+      "name": "Real twitter model",
+      "pass_condition": "Same documented Swift DTO/types/options and original twitter bytes used across typed peers; model field coverage/ignored fields declared, equality and consumed checksums verified.",
+      "status": "not-run",
+      "evidence": []
+    },
+    {
+      "id": "V2-10",
+      "gate": "G2",
+      "name": "Historical reproduction eligibility",
+      "pass_condition": "Actual historical DTO/options/work provenance pinned if available; otherwise explicitly local workload and reproduction not established; no historical timing reuse.",
+      "status": "not-run",
+      "evidence": []
+    },
+    {
+      "id": "V2-11",
+      "gate": "G2",
+      "name": "Exact-domain controls",
+      "pass_condition": "Deterministic large integer/decimal/exponent/zero/null/Unicode and scalar-distinct versus duplicate-key controls exercise declared exact/projection behavior.",
+      "status": "not-run",
+      "evidence": []
+    },
+    {
+      "id": "V2-12",
+      "gate": "G2",
+      "name": "Compatibility classifications",
+      "pass_condition": "Round-trip representation/serializer differences classified precisely; incompatible/unsupported/failed/not-run rows retained with no invalid ratios.",
+      "status": "not-run",
+      "evidence": []
+    },
+    {
+      "id": "V2-13",
+      "gate": "G2",
+      "name": "Observable consumption",
+      "pass_condition": "Complete DOM/model output consumed into observable checked digest outside declared interval; work-elimination strategy reviewed beyond lifetime extension alone.",
+      "status": "not-run",
+      "evidence": []
+    },
+    {
+      "id": "V2-14",
+      "gate": "G2",
+      "name": "Scalar-exact oracle",
+      "pass_condition": "Oracle/digest preserves scalar-key identity and distinguishes adversarial values; Swift String dictionary equality does not erase a difference first.",
+      "status": "not-run",
+      "evidence": []
+    },
+    {
+      "id": "V2-15",
+      "gate": "G3",
+      "name": "Frozen Release inputs",
+      "pass_condition": "Optimized uninstrumented binary, source/model/options/fixture/peer identities fixed for whole run; mutation invalidates affected measurements.",
+      "status": "not-run",
+      "evidence": []
+    },
+    {
+      "id": "V2-16",
+      "gate": "G3",
+      "name": "Host measurement admission",
+      "pass_condition": "Same native host/toolchain, capacity, CPU/OS/SDK, power/thermal/load and clock recorded; unsuitable host yields not-run measurements.",
+      "status": "not-run",
+      "evidence": []
+    },
+    {
+      "id": "V2-17",
+      "gate": "G3",
+      "name": "Balanced rounds",
+      "pass_condition": "Bounded warmups/multiple rounds and deterministic balanced/rotated engine order executed; settings/deviations disclosed.",
+      "status": "not-run",
+      "evidence": []
+    },
+    {
+      "id": "V2-18",
+      "gate": "G3",
+      "name": "Raw records",
+      "pass_condition": "Every warmup/sample retains run/round/order/work duration/checksum and fixture/model/peer identity; failures not silently removed.",
+      "status": "not-run",
+      "evidence": []
+    },
+    {
+      "id": "V2-19",
+      "gate": "G3",
+      "name": "Declared summaries",
+      "pass_condition": "Raw samples reproduce medians/quantiles/spread under explicit units/rule; no best-case-only presentation or concealed host contention.",
+      "status": "not-run",
+      "evidence": []
+    },
+    {
+      "id": "V2-20",
+      "gate": "G4",
+      "name": "Metric scope",
+      "pass_condition": "No allocations/CPU/instructions/schema/HTTP-throughput/NewCodable claims inferred from wall-clock DOM or typed rows.",
+      "status": "not-run",
+      "evidence": []
+    },
+    {
+      "id": "V2-21",
+      "gate": "G4",
+      "name": "Graph and scope isolation",
+      "pass_condition": "Benchmark peers stay outside shipping reachability; no EngineBench/Collections/streaming/loader/upstream/pin/deployment/toolchain expansion.",
+      "status": "not-run",
+      "evidence": []
+    },
+    {
+      "id": "V2-22",
+      "gate": "G4",
+      "name": "V1 carry-forward",
+      "pass_condition": "ASan capacity, TSan compiler, Linux host and disabled CI gates stay accurate; no unchanged retries or benchmark-to-safety inference.",
+      "status": "not-run",
+      "evidence": []
+    },
+    {
+      "id": "V2-23",
+      "gate": "G4",
+      "name": "Interpretation and disposition",
+      "pass_condition": "Only eligible matched consumed Release data support local comparisons; correctness-only or busy/capacity-blocked outcome returns honest CONDITIONAL/HOLD with no numbers.",
+      "status": "not-run",
+      "evidence": []
+    },
+    {
+      "id": "V2-24",
+      "gate": "G5",
+      "name": "Return reproducibility",
+      "pass_condition": "Fresh archive source/bundle/patch/locks/fixtures-model-peer identities and correctness/raw artifacts verify; large omitted fixture bytes have exact acquisition recipe; no remote publication.",
+      "status": "not-run",
+      "evidence": []
+    }
+  ]
+}
