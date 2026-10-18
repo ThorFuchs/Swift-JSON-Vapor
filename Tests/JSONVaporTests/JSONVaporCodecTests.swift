@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
 import Foundation
+import HTTPTypes
 import JSON
 import Testing
 import Vapor
@@ -16,7 +17,8 @@ struct JSONVaporCodecTests {
         let codec = JSONVaporCodec()
         let raw = Data(#"{"n":9007199254740993,"label":"ok"}"#.utf8)
         let value = try codec.parse(raw)
-        let text = try #require(value.objectValue?["n"]?.numberValue?.numericText())
+        let numericText = try value.objectValue?["n"]?.numberValue?.numericText()
+        let text = try #require(numericText)
         #expect(text == "9007199254740993")
         let reread = try codec.parse(codec.serialize(value))
         #expect(value == reread)

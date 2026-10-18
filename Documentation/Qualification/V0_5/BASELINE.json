@@ -1,0 +1,14 @@
+{
+  "v0_commit": "130e145ca7d1bf784f86059d192f00a12e4e8cea",
+  "v0_tree": "977cb83b3892f96f161007fea15ec90904d6379f",
+  "preserved_main": "27d1b689ee3dab95c64eefb0faa32d29c5441c58",
+  "branch": "codex/v0-5-graph-native-qualification",
+  "packet_sha256": "ded0bf34ac108bd5b75a1835c1588bf120a3ed60ae83be1f727ac9799de5db03",
+  "packet_verification": {
+    "manifest_entries": 22,
+    "proposed_cases": 32,
+    "result": "passed"
+  },
+  "native_tests_before_wave": 0,
+  "root_lock_before_wave": null
+}
