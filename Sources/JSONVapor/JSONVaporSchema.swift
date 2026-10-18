@@ -16,6 +16,9 @@ public struct JSONVaporSchema: Sendable {
         self.options = options
     }
 
+    /// Parses and admits the source under the engine's default balanced profiles.
+    /// `options` controls compilation and evaluation, each with its own meter.
+    /// For explicit admission limits, prepare a JSONSchemaDocument separately.
     public init(source: String, options: JSONSchemaOptions = .init()) throws {
         let raw = try JSONParser().parse(source)
         try self.init(document: JSONSchemaDocument(raw), options: options)

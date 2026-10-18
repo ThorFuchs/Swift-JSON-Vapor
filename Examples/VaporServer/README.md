@@ -1,24 +1,19 @@
-# Vapor 5 reference server
+# Vapor 5 qualification demo
 
-A minimal working example **pending first native Swift 6.4 / Vapor 5 build**.
+This separate SwiftPM executable compiled and ran on macOS 27 ARM64 with Swift 6.4 and the pinned Vapor 5.0.0-beta.4 / Swift-JSON 1.5.1 graph. Its own normally generated `Package.resolved` and checkout verification are retained. V0.5's successful TCP run started the binary in a temporary directory outside this repository and recorded 60 witnesses. This is an engineering demo, with synthetic failure and cancellation routes, not a production deployment configuration.
 
-Run from the repository root on a qualified Swift 6.4 host:
-
-```sh
-swift run -c release --package-path Examples/VaporServer VaporJSONExample
-```
-
-Requests (assuming a locally configured server at port 8080):
+From the repository root, with the installed tools selected in `Documentation/Qualification/V0_5/TOOLCHAIN_PROFILE.json`:
 
 ```sh
-curl -is http://127.0.0.1:8080/health
-curl -is http://127.0.0.1:8080/exact
-curl -is -X POST http://127.0.0.1:8080/echo -H 'Content-Type: application/json' \
-  --data-binary '{"n":9007199254740993,"x":0.1}'
-curl -is -X POST http://127.0.0.1:8080/validated -H 'Content-Type: application/json' \
-  --data-binary '{"name":"Book","price":0.1}'
+python3 Scripts/qualify.py --label demo-resolve --lane example --package Examples/VaporServer -- swift package resolve
+python3 Scripts/qualify.py --label demo-build --lane example --package Examples/VaporServer --timeout 1200 -- swift build -c debug -j 4 --force-resolved-versions
+python3 Scripts/qualify.py --label demo-http --lane example --package Examples/VaporServer --timeout 180 -- python3 Scripts/http_witness.py
 ```
 
-`/exact` and `/echo` preserve JSON number semantics and decoded-scalar object key identity; the writer normalizes numeric spelling by default. `POST /validated` compiles one offline schema before starting HTTP and returns a generic 422 on ordinary invalidity. The example maps strict JSON syntax failures to 400 and its own quota failures to 413. Other operational errors propagate to the host.
+Use fresh labels. The harness starts and stops only its owned process group on an ephemeral localhost port, verifies JSON values, body framing and safe errors/logs, and leaves command, binary-hash, HTTP and server-log receipts in `.qualification/V0_5`. It sends actual POST bodies and known-length/chunked overlimits, starts 16 echo requests plus an independent failure together, and checks per-call userInfo through public encoding. It tests cancellation before entry and after 512 completed native encoding calls, then independent healthy requests.
 
-The example intentionally does **not** demonstrate storage, Fluent, HTTP streaming, automatic body-size controls beyond Vapor's own route and the JSON quotas, caching, authentication or live hot reload. This is **not** a production server configuration. No credentials or live endpoints are included.
+For manual inspection, run the built binary from any directory with optional `JSONVAPOR_PORT=8080`. `/health`, `/exact`, `POST /echo` and `POST /validated` are the useful happy paths. The product schema requires a string `name` and nonnegative number `price`, with no extra properties. `/exact` and `/echo` retain exact mathematical numbers and decoded Unicode scalar key identity. Number spelling, including the sign of mathematical zero, can normalize.
+
+The demo sets Vapor's body collection limit to 16 KiB. Its host middleware deliberately logs fixed categories and never error descriptions or rejected bodies/secret headers. It maps syntax to 400, client body/parser-input budget to 413, completed schema invalidity to 422, and schema/model/configuration/output failures to server errors. The underlying library continues throwing original typed errors. See the qualification [error policy](../../Documentation/Qualification/V0_5/ERROR_POLICY.md).
+
+The pinned HTTP/1.1 transport can replace an already-cancelled handler's 503 with an empty 500 and `Connection: close`; that exact terminal shape was observed and checked. Truncated transport input closed without a response and produced a distinct `transport` host category. Neither is a successful JSON publication. No HTTP/2, HTTP/3, client-disconnect-to-work-cancellation equivalence, Linux, sanitizer or throughput claim follows from this TCP run.

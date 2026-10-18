@@ -64,8 +64,10 @@ def swift_processes():
     return result
 
 
-def save_sources():
+def save_sources(package=ROOT):
     hashes = source_hashes()
+    if not package.is_relative_to(ROOT):
+        hashes.update({'@package/' + key:value for key,value in source_hashes(package).items()})
     encoded = json.dumps(hashes, sort_keys=True, separators=(',', ':')).encode()
     identity = hashlib.sha256(encoded).hexdigest()
     name = 'sources-' + identity + '.json'
@@ -143,7 +145,7 @@ def main():
                   'toolchain':tool_name,'environment':{k:env.get(k) for k in [*selected,'PATH','CLANG_MODULE_CACHE_PATH','SWIFTPM_MODULECACHE_OVERRIDE','PYTHONPYCACHEPREFIX']},
                   'lane_paths':{k:str(v) for k,v in paths.items()},'lane_paths_existed_before':prior_paths,
                   'cache_seeding':'none by recorder; see explicit cache-provenance receipts if present',
-                  'source_before':save_sources(),'locks_before':locks(args.package.absolute()),
+                  'source_before':save_sources(args.package.absolute()),'locks_before':locks(args.package.absolute()),
                   'git_before':capture(['git','status','--short','--branch']),
                   'disk_before':shutil.disk_usage(ROOT)._asdict(),
                   'observed_processes_before':swift_processes(),
@@ -168,7 +170,7 @@ def main():
             except OSError as error: log.write((str(error)+'\n').encode())
         record.update(exit_status=code,timed_out=timed_out,termination_signals=signals,
                       ended_utc=datetime.datetime.now(datetime.timezone.utc).isoformat(),elapsed_seconds=round(time.monotonic()-started,3),
-                      output=output.name,output_sha256=sha(output),source_after=save_sources(),locks_after=locks(args.package.absolute()),
+                      output=output.name,output_sha256=sha(output),source_after=save_sources(args.package.absolute()),locks_after=locks(args.package.absolute()),
                       disk_after=shutil.disk_usage(ROOT)._asdict(),git_after=capture(['git','status','--short','--branch']),
                       observed_processes_after=swift_processes())
         receipt.write_text(json.dumps(record,indent=2)+'\n')

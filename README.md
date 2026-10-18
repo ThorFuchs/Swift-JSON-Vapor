@@ -4,9 +4,9 @@
 
 An independently versioned SwiftPM companion to [Swift-JSON](https://github.com/ThorFuchs/Swift-JSON) and [Vapor](https://github.com/vapor/vapor). Use it when exact JSON values, scalar-distinct keys, reusable Draft 2020-12 validation, and explicit resource policies matter. The integration is **opt-in**: it never changes Vapor's default decoder without application configuration.
 
-> **Status: bootstrap / prequalification.** This archive contains a source implementation, tests, reference server, benchmark harness and execution briefs. It has NOT yet been compiled against the real Swift 6.4 + Vapor 5 graph in this environment. Codex G0-G3 must provide native evidence before any release claim. No release is accepted. The qualification agent performed no remote write; externally observed Git ref changes are recorded in the return dossier.
+> **Status: V0.5 native engineering qualification on macOS 27 ARM64; release not approved.** The genuine 31-package root graph resolves with the recorded Swift 6.4 release-install PM / Xcode 27.2 compiler, SDK and manifest-library profile. Debug and Release each pass 28 test functions (36 parameterized case invocations), retaining all nine starter tests. An independent public consumer and separate Vapor demo compile and run outside the repository. Live TCP receipts cover 60 cases, including 16 simultaneous successes plus independent failure, confidentiality, resource classification and cancellation. See the [V0.5 return](Documentation/Qualification/V0_5/RETURN.md) for disposition and exact evidence.
 
-The 2026-10-18 native qualification attempt is **HOLD at G0**: the installed Xcode 27.2 / Swift 6.4 compiler and requested release identities were verified, but the Vapor dependency graph did not resolve within the recorded bounds. The JSON-only reproducer resolved. See the [return dossier](Documentation/Qualification/Return-2026-10-18/RETURN.md) and [minimal reproducers](Reproducers/GraphResolution/README.md). No integration, HTTP, sanitizer or performance pass is claimed.
+The [audited V0 HOLD](Documentation/Qualification/Return-2026-10-18/RETURN.md) remains historical evidence: it had zero executed adapter tests and no root lock. V0.5 recovered the graph without changing either upstream pin or deployment. Linux, sanitizers, CI, benchmarks and release qualification remain [separate obligations](Documentation/Qualification/V0_5/PLATFORM_MATRIX.md). No remote writes were performed.
 
 ## Product and pinned baseline
 
@@ -17,7 +17,7 @@ The 2026-10-18 native qualification attempt is **HOLD at G0**: the installed Xco
 | Swift tools | `6.4+`, strict Swift 6 mode |
 | Apple deployment | macOS `27.0`, inherited from pinned Swift-JSON; **not** a proven intrinsic minimum |
 | Server targets | macOS and Linux must be individually qualified; WASI is a JSON-core research target, **not** qualified as a Vapor server |
-| Runtime package products | One, `JSONVapor`; no C/yyjson/NewCodable dependency |
+| Runtime package products | One, `JSONVapor`; YYJSON and NewCodable absent from shipping reachability. Vapor's transitive graph includes C support targets; native Swift describes the JSON engine and adapter |
 | License | Apache-2.0 original work; upstream dependencies remain under their own licenses |
 
 ## Four focused APIs
@@ -79,15 +79,17 @@ Swift-JSON-Vapor/
 └── CODEX_KICKOFF.md                  # Gated implementation and return contract
 ```
 
-## Native first run
+## Native reproduction
 
 ```sh
-swift --version                     # Must be 6.4 or later
-swift package resolve
-swift test -c debug
-swift test -c release
-swift run -c release --package-path Examples/VaporServer VaporJSONExample
+python3 Scripts/qualify.py --label local-resolve -- swift package resolve
+python3 Scripts/qualify.py --label local-debug --timeout 1200 -- swift test -c debug -j 4 --force-resolved-versions
+python3 Scripts/qualify.py --label local-release --timeout 1200 -- swift test -c release -j 4 --force-resolved-versions
 ```
+
+The recorder selects the four absolute roles in [TOOLCHAIN_PROFILE.json](Documentation/Qualification/V0_5/TOOLCHAIN_PROFILE.json), including `SWIFT_EXEC` and `SWIFTPM_CUSTOM_LIBS_DIR`, and preserves per-command evidence. Adapt that explicit profile to installed tools on another host; do not substitute a sibling lock or silently switch versions. Use fresh labels. Commands serialize within this wave; caches and host load are recorded, so this is no clean-cache performance claim. See the [demo instructions](Examples/VaporServer/README.md) and [public consumer](Examples/PublicConsumer/README.md).
+
+Host middleware owns public status and logging policy. The demo returns bounded syntax 400, client input/body 413, semantic schema 422 and distinct operational errors. Cancellation is terminal: the tested HTTP/1.1 server emitted its empty 500/connection-close fallback after cancellation, while in-memory policy can return 503. No successful JSON payload was published. See [ERROR_POLICY.md](Documentation/Qualification/V0_5/ERROR_POLICY.md).
 
 The separate benchmark is described in [Tools/Benchmarks/README.md](Tools/Benchmarks/README.md). It prepares the original `twitter`, `citm_catalog`, and `canada` inputs from a pinned upstream commit. **No performance results have yet been produced by this bootstrap.** NewCodable is a separately qualified future lane, never assigned the Vapor maintainer's historical timings.
 
