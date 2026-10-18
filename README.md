@@ -4,7 +4,9 @@
 
 An independently versioned SwiftPM companion to [Swift-JSON](https://github.com/ThorFuchs/Swift-JSON) and [Vapor](https://github.com/vapor/vapor). Use it when exact JSON values, scalar-distinct keys, reusable Draft 2020-12 validation, and explicit resource policies matter. The integration is **opt-in**: it never changes Vapor's default decoder without application configuration.
 
-> **Status: bootstrap / prequalification.** This archive contains a source implementation, tests, reference server, benchmark harness and execution briefs. It has NOT yet been compiled against the real Swift 6.4 + Vapor 5 graph in this environment. Codex G0-G3 must provide native evidence before any release claim. It has not been pushed to GitHub.
+> **Status: bootstrap / prequalification.** This archive contains a source implementation, tests, reference server, benchmark harness and execution briefs. It has NOT yet been compiled against the real Swift 6.4 + Vapor 5 graph in this environment. Codex G0-G3 must provide native evidence before any release claim. No release is accepted. The qualification agent performed no remote write; externally observed Git ref changes are recorded in the return dossier.
+
+The 2026-10-18 native qualification attempt is **HOLD at G0**: the installed Xcode 27.2 / Swift 6.4 compiler and requested release identities were verified, but the Vapor dependency graph did not resolve within the recorded bounds. The JSON-only reproducer resolved. See the [return dossier](Documentation/Qualification/Return-2026-10-18/RETURN.md) and [minimal reproducers](Reproducers/GraphResolution/README.md). No integration, HTTP, sanitizer or performance pass is claimed.
 
 ## Product and pinned baseline
 

@@ -3,6 +3,7 @@
 from __future__ import annotations
 import hashlib
 import json
+import os
 from pathlib import Path
 
 ROOT=Path(__file__).resolve().parents[1]
@@ -31,4 +32,8 @@ assert len(fixture['fixtures'])==3
 for f in fixture['fixtures']:
     assert len(f['git_blob_sha1'])==40 and f['size_bytes']>100_000
 print('STATIC BOOTSTRAP CHECK: PASS (no compile/runtime evidence)')
-print('Source .swift files:',len(list(ROOT.rglob('*.swift'))))
+source_count = 0
+for directory, names, files in os.walk(ROOT):
+    names[:] = [n for n in names if n not in {'.git', '.build', '.swiftpm', '.qualification', '__pycache__'}]
+    source_count += sum(name.endswith('.swift') for name in files)
+print('Repository .swift files (excluding dependencies/builds):', source_count)

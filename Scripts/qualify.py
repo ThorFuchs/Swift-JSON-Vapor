@@ -12,6 +12,7 @@ import hashlib
 import json
 import os
 from pathlib import Path
+import platform
 import signal
 import subprocess
 import sys
@@ -50,6 +51,10 @@ def main() -> int:
         command = command[1:]
     if not command or '/' in args.label or args.timeout <= 0:
         parser.error('supply a safe label, positive timeout, and command after --')
+    if (Path(command[0]).name == 'swift' and len(command) > 1
+            and command[1] in {'package', 'build', 'test', 'run'}
+            and '--version' not in command and '--cache-path' not in command):
+        parser.error('SwiftPM commands must explicitly select the isolated --cache-path (including help probes)')
     EVIDENCE.mkdir(parents=True, exist_ok=True)
     receipt = EVIDENCE / (args.label + '.json')
     if receipt.exists():
@@ -59,20 +64,23 @@ def main() -> int:
     identity = hashlib.sha256(encoded).hexdigest()
     (EVIDENCE / ('sources-' + identity + '.json')).write_bytes(encoded + b'\n')
     environment = os.environ.copy()
-    developer = '/Applications/Xcode-beta.app/Contents/Developer'
-    environment['DEVELOPER_DIR'] = developer
-    environment['SDKROOT'] = developer + '/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk'
-    environment['PATH'] = developer + '/Toolchains/XcodeDefault.xctoolchain/usr/bin:' + environment['PATH']
+    if platform.system() == 'Darwin':
+        developer = environment.get('DEVELOPER_DIR', '/Applications/Xcode-beta.app/Contents/Developer')
+        environment['DEVELOPER_DIR'] = developer
+        environment['SDKROOT'] = developer + '/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk'
+        environment['PATH'] = developer + '/Toolchains/XcodeDefault.xctoolchain/usr/bin:' + environment['PATH']
     environment['CLANG_MODULE_CACHE_PATH'] = str(EVIDENCE / 'cache' / 'clang')
     environment['SWIFTPM_MODULECACHE_OVERRIDE'] = str(EVIDENCE / 'cache' / 'modules')
+    environment['PYTHONPYCACHEPREFIX'] = str(EVIDENCE / 'cache' / 'python')
     started = datetime.datetime.now(datetime.timezone.utc).isoformat()
     begin = time.monotonic()
     record = {
         'command': command, 'cwd': str(args.cwd.resolve()), 'started_utc': started,
         'timeout_seconds': args.timeout, 'source_identity_sha256': identity,
         'source_hashes': 'sources-' + identity + '.json',
-        'environment': {k: environment[k] for k in [
-            'DEVELOPER_DIR', 'SDKROOT', 'PATH', 'CLANG_MODULE_CACHE_PATH', 'SWIFTPM_MODULECACHE_OVERRIDE'
+        'environment': {k: environment.get(k) for k in [
+            'DEVELOPER_DIR', 'SDKROOT', 'PATH', 'CLANG_MODULE_CACHE_PATH', 'SWIFTPM_MODULECACHE_OVERRIDE',
+            'PYTHONPYCACHEPREFIX'
         ]},
         'lock_sha256': hashlib.sha256((ROOT / 'Package.resolved').read_bytes()).hexdigest()
             if (ROOT / 'Package.resolved').is_file() else None,
