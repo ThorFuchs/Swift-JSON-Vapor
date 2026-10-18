@@ -1,0 +1,187 @@
+{
+  "started_utc": "2026-10-18T18:41:41.440192+00:00",
+  "ended_utc": "2026-10-18T18:42:02.301577+00:00",
+  "argv": [
+    "/Library/Developer/CommandLineTools/usr/bin/python3",
+    "Scripts/probe_ci_resources.py",
+    "--output",
+    ".qualification/V1/CI_RESOURCES",
+    "--image-digest",
+    "sha256:31d14d727f4451f25e29bac9c42563a098c39ac66415e8bad970f48038e38aca"
+  ],
+  "cwd": "/Users/thorfuchs/Projects/Swift-JSON-Vapor",
+  "script_sha256": "62bdf2d2e2f2ece4a6a3bf39fb1def09a59a9c6ea0e4f6c4a0bf27cec76fb5c4",
+  "verified": {
+    "checkout": {
+      "requested_revision": "d23441a48e516b6c34aea4fa41551a30e30af803",
+      "commit_sha_matches": true,
+      "action_definition_fetched": true,
+      "executed": false
+    },
+    "upload-artifact": {
+      "requested_revision": "b7c566a772e6b6bfb58ed0dc250532a479d7789f",
+      "commit_sha_matches": true,
+      "action_definition_fetched": true,
+      "executed": false
+    },
+    "runner_labels": {
+      "ubuntu-24.04": true,
+      "ubuntu-24.04-arm": true,
+      "xcode-27": true
+    },
+    "image": {
+      "requested_digest": "sha256:31d14d727f4451f25e29bac9c42563a098c39ac66415e8bad970f48038e38aca",
+      "index_hash_matches": true,
+      "official_6_4_0_noble_tag_same_index": true,
+      "children": [
+        {
+          "platform": {
+            "architecture": "amd64",
+            "os": "linux"
+          },
+          "digest": "sha256:c0f537a11191da89cd12dcde5f3900d2375304c3446dad5773034d4a073d2066",
+          "config_digest": "sha256:c3abdfafd6324f8d1434d9c52d39cdd7bcf7c1d30e46998fa83bb31cab4220de",
+          "config_architecture": "amd64",
+          "config_os": "linux",
+          "distribution_environment": [
+            "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+            "SWIFT_SIGNING_KEY=52BB7E3DE28A71BE22EC05FFEF80A866B47A981F",
+            "SWIFT_PLATFORM=ubuntu24.04",
+            "SWIFT_BRANCH=swift-6.4.0-release",
+            "SWIFT_VERSION=swift-6.4.0-RELEASE",
+            "SWIFT_WEBROOT=https://download.swift.org"
+          ],
+          "config_hash_verified": true
+        },
+        {
+          "platform": {
+            "architecture": "arm64",
+            "os": "linux",
+            "variant": "v8"
+          },
+          "digest": "sha256:bb1a868d97504e5a3e1c4eea3917e7cba2bf8bbba4b099fcb1c20c032d91f6dc",
+          "config_digest": "sha256:02e9c2677c1eeffdaaac66fd2cf88981dba09f3701816238835c32680bcafab7",
+          "config_architecture": "arm64",
+          "config_os": "linux",
+          "distribution_environment": [
+            "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+            "SWIFT_SIGNING_KEY=52BB7E3DE28A71BE22EC05FFEF80A866B47A981F",
+            "SWIFT_PLATFORM=ubuntu24.04",
+            "SWIFT_BRANCH=swift-6.4.0-release",
+            "SWIFT_VERSION=swift-6.4.0-RELEASE",
+            "SWIFT_WEBROOT=https://download.swift.org"
+          ],
+          "config_hash_verified": true
+        }
+      ],
+      "layers_downloaded": false,
+      "tool_executed": false
+    }
+  },
+  "requests": [
+    {
+      "name": "checkout-commit.json",
+      "url": "https://api.github.com/repos/actions/checkout/git/commits/d23441a48e516b6c34aea4fa41551a30e30af803",
+      "status": 200,
+      "sha256": "eb774dab6ae9a6c5b1025d627f265c63508098b1866f79e1d57ee436ab4c77be",
+      "bytes": 2221,
+      "docker_content_digest": null
+    },
+    {
+      "name": "checkout-action.yml",
+      "url": "https://raw.githubusercontent.com/actions/checkout/d23441a48e516b6c34aea4fa41551a30e30af803/action.yml",
+      "status": 200,
+      "sha256": "d59219cb79590abdb877deaa14e3b65a00c05318bf5a6f3b989b9162b5d08c35",
+      "bytes": 5144,
+      "docker_content_digest": null
+    },
+    {
+      "name": "upload-artifact-commit.json",
+      "url": "https://api.github.com/repos/actions/upload-artifact/git/commits/b7c566a772e6b6bfb58ed0dc250532a479d7789f",
+      "status": 200,
+      "sha256": "90ba0f7a2bfeea358b695f0549d143673664639fcc0a4bfc4566b3c46e82e360",
+      "bytes": 2690,
+      "docker_content_digest": null
+    },
+    {
+      "name": "upload-artifact-action.yml",
+      "url": "https://raw.githubusercontent.com/actions/upload-artifact/b7c566a772e6b6bfb58ed0dc250532a479d7789f/action.yml",
+      "status": 200,
+      "sha256": "3760874f860e631be3d785d0589ade7cecb541eeac6f581989a814a2c99fc94f",
+      "bytes": 3159,
+      "docker_content_digest": null
+    },
+    {
+      "name": "hosted-runners.html",
+      "url": "https://docs.github.com/en/actions/reference/runners/github-hosted-runners",
+      "status": 200,
+      "sha256": "0b096d8bc7844425cc8bf858e01e5d929a17fb0685e86edf77aaeb855fe41b72",
+      "bytes": 435476,
+      "docker_content_digest": null
+    },
+    {
+      "name": "swift-official-install.html",
+      "url": "https://www.swift.org/install/linux/ubuntu/24_04/",
+      "status": 200,
+      "sha256": "d7fe56ab59a50a2ed45ff2608b169297ed27441806d1aa021de75ee4415de082",
+      "bytes": 82206,
+      "docker_content_digest": null
+    },
+    {
+      "name": "registry-anonymous-authorization",
+      "url": "https://auth.docker.io/token?service=registry.docker.io&scope=repository:library/swift:pull",
+      "status": 200,
+      "body": "Ephemeral anonymous pull token omitted"
+    },
+    {
+      "name": "swift-pinned-index.json",
+      "url": "https://registry-1.docker.io/v2/library/swift/manifests/sha256:31d14d727f4451f25e29bac9c42563a098c39ac66415e8bad970f48038e38aca",
+      "status": 200,
+      "sha256": "31d14d727f4451f25e29bac9c42563a098c39ac66415e8bad970f48038e38aca",
+      "bytes": 2629,
+      "docker_content_digest": null
+    },
+    {
+      "name": "swift-6.4.0-noble-index.json",
+      "url": "https://registry-1.docker.io/v2/library/swift/manifests/6.4.0-noble",
+      "status": 200,
+      "sha256": "31d14d727f4451f25e29bac9c42563a098c39ac66415e8bad970f48038e38aca",
+      "bytes": 2629,
+      "docker_content_digest": null
+    },
+    {
+      "name": "swift-amd64-manifest.json",
+      "url": "https://registry-1.docker.io/v2/library/swift/manifests/sha256:c0f537a11191da89cd12dcde5f3900d2375304c3446dad5773034d4a073d2066",
+      "status": 200,
+      "sha256": "c0f537a11191da89cd12dcde5f3900d2375304c3446dad5773034d4a073d2066",
+      "bytes": 1732,
+      "docker_content_digest": null
+    },
+    {
+      "name": "swift-amd64-config.json",
+      "url": "https://registry-1.docker.io/v2/library/swift/blobs/sha256:c3abdfafd6324f8d1434d9c52d39cdd7bcf7c1d30e46998fa83bb31cab4220de",
+      "status": 200,
+      "sha256": "c3abdfafd6324f8d1434d9c52d39cdd7bcf7c1d30e46998fa83bb31cab4220de",
+      "bytes": 5640,
+      "docker_content_digest": null
+    },
+    {
+      "name": "swift-arm64-manifest.json",
+      "url": "https://registry-1.docker.io/v2/library/swift/manifests/sha256:bb1a868d97504e5a3e1c4eea3917e7cba2bf8bbba4b099fcb1c20c032d91f6dc",
+      "status": 200,
+      "sha256": "bb1a868d97504e5a3e1c4eea3917e7cba2bf8bbba4b099fcb1c20c032d91f6dc",
+      "bytes": 1734,
+      "docker_content_digest": null
+    },
+    {
+      "name": "swift-arm64-config.json",
+      "url": "https://registry-1.docker.io/v2/library/swift/blobs/sha256:02e9c2677c1eeffdaaac66fd2cf88981dba09f3701816238835c32680bcafab7",
+      "status": 200,
+      "sha256": "02e9c2677c1eeffdaaac66fd2cf88981dba09f3701816238835c32680bcafab7",
+      "bytes": 5653,
+      "docker_content_digest": null
+    }
+  ],
+  "remote_write_actions": [],
+  "scope": "Resource metadata verification only; no container/CI/native Linux execution; unqualified recipes remain disabled"
+}

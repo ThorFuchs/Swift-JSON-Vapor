@@ -1,0 +1,418 @@
+{
+  "wave": "V1",
+  "date": "2026-10-18",
+  "execution_status": "executed-source-ledger; archive verification pending",
+  "scope": "Portability, safety and reproducibility engineering; no release approval",
+  "cases": [
+    {
+      "id": "V1-01",
+      "gate": "G0",
+      "name": "Baseline",
+      "pass_condition": "Current source/HEAD/locks identified relative to accepted V0.5; maintainer refs/work preserved.",
+      "status": "passed",
+      "evidence": [
+        "LOGS/BASELINE.json",
+        "LOGS/PRESERVATION.json",
+        "LOGS/git-ref-state.log"
+      ],
+      "note": "Accepted HEAD/tree, genuine root lock and clean work observed; dedicated local V1 branch created. Final refs preserved in outer state."
+    },
+    {
+      "id": "V1-02",
+      "gate": "G0",
+      "name": "Capacity inventory",
+      "pass_condition": "Current free space, owned lane/artifact sizes and viable per-lane reserve recorded before heavy builds.",
+      "status": "passed",
+      "evidence": [
+        "LOGS/BASELINE.json",
+        "LOGS/SAFETY_CAPACITY_PLAN.json",
+        "LOGS/ASAN_ALTERNATIVE_DECISION.json"
+      ],
+      "note": "Actual inventory/reserves and parallelism recorded; host capacity fluctuated and later blocked full ASan qualification, not disguised as a pass."
+    },
+    {
+      "id": "V1-03",
+      "gate": "G0",
+      "name": "Owned cleanup",
+      "pass_condition": "Any removed reproducible products have exact owned paths, preserved prior evidence/identities and before/after capacity; no shared or unrelated data removed.",
+      "status": "passed",
+      "evidence": [
+        "LOGS/PRESERVATION.json",
+        "LOGS/CLEANUP.json",
+        "LOGS/cleanup-obsolete-v0.json",
+        "LOGS/cleanup-mac-debug.json",
+        "LOGS/cleanup-mac-release.json",
+        "LOGS/cleanup-mac-demo.json",
+        "LOGS/cleanup-mac-asan-capacity.json",
+        "LOGS/cleanup-mac-tsan-compiler.json",
+        "LOGS/cleanup-completed-module-caches.json",
+        "LOGS/cleanup-mac-asan-alternative-capacity.json"
+      ],
+      "note": "Exact owned paths and removed hashes; accepted evidence and genuine locks preserved first; shared/system/other-project caches untouched."
+    },
+    {
+      "id": "V1-04",
+      "gate": "G1",
+      "name": "Platform profiles",
+      "pass_condition": "Mac four-role profile preserved; real native Linux profile accepted without Apple path placeholders or inherited Apple overrides.",
+      "status": "blocked",
+      "evidence": [
+        "LOGS/g1-tooling-final.json",
+        "LOGS/g1-tooling-final.log",
+        "LOGS/LINUX_AVAILABILITY.json",
+        "LOGS/g5-tooling-final.json",
+        "LOGS/g5-tooling-final.log"
+      ],
+      "note": "Mac four-role profile executed. Synthetic Linux OS/architecture/schema rejection and Apple-env cleanup passed locally; real native Linux profile execution unavailable. Final review also rejects equals-form overrides of recorder-owned output paths before spawning SwiftPM."
+    },
+    {
+      "id": "V1-05",
+      "gate": "G1",
+      "name": "Recorder isolation",
+      "pass_condition": "Explicit wave/package/source/lock/tool and output identities, serial execution and separate writable native/instrumented outputs validated.",
+      "status": "passed",
+      "evidence": [
+        "LOGS/g1-tooling-final.json",
+        "LOGS/g1-tooling-final.log",
+        "LOGS/g1-mac-debug.json",
+        "LOGS/g1-mac-release.json",
+        "LOGS/g2-mac-asan.json",
+        "LOGS/g2-mac-tsan.json",
+        "LOGS/g5-tooling-final.json",
+        "LOGS/g5-tooling-final.log"
+      ],
+      "note": "Immutable receipts, explicit roots, wave lock and distinct configuration/instrumentation outputs exercised; capacity abort tested independently. Final review also rejects equals-form overrides of recorder-owned output paths before spawning SwiftPM."
+    },
+    {
+      "id": "V1-06",
+      "gate": "G1",
+      "name": "Executable discovery",
+      "pass_condition": "HTTP binary discovered from actual build/configuration and supplied explicitly with output dir; hash and outside-repo execution recorded.",
+      "status": "passed",
+      "evidence": [
+        "LOGS/g1-mac-demo-build.json",
+        "LOGS/g1-mac-demo-bin-path.json",
+        "LOGS/demo-binary.json",
+        "LOGS/artifact-mac-demo.json",
+        "LOGS/HTTP-MAC/HTTP_RECEIPTS.json"
+      ],
+      "note": "Actual SwiftPM output query bound to successful build/source/locks; explicit executable hash, outside-repository ephemeral TCP process."
+    },
+    {
+      "id": "V1-07",
+      "gate": "G1",
+      "name": "Mac regression",
+      "pass_condition": "Full Debug/Release semantics retain at least the 28 V0.5 functions and vector coverage; actual counts and final inputs retained.",
+      "status": "passed",
+      "evidence": [
+        "LOGS/g1-mac-debug.json",
+        "LOGS/g1-mac-debug.log",
+        "LOGS/g1-mac-release.json",
+        "LOGS/g1-mac-release.log",
+        "LOGS/artifact-mac-debug.json",
+        "LOGS/artifact-mac-release.json",
+        "LOGS/native-evidence-audit.json"
+      ],
+      "note": "Each configuration: 28 functions, six suites, 36 invocations, including nine starter intents. Final actual input hashes verified in both phases."
+    },
+    {
+      "id": "V1-08",
+      "gate": "G1",
+      "name": "Mac TCP regression",
+      "pass_condition": "Portable harness preserves 60 semantic witnesses, exact cancellation/transport classification, secrecy and 16-concurrent-plus-failure behavior.",
+      "status": "passed",
+      "evidence": [
+        "LOGS/g1-mac-tcp.json",
+        "LOGS/HTTP-MAC/HTTP_RECEIPTS.json"
+      ],
+      "note": "All 60 witnesses; 16 concurrent successes plus independent failure; precise empty-500/zero-length/close cancellation fallback, 512 checkpoint, transport EOF and log secrecy."
+    },
+    {
+      "id": "V1-09",
+      "gate": "G2",
+      "name": "AddressSanitizer suite",
+      "pass_condition": "Actual full-package address-instrumented suite passes; compiler/runtime flags, output, test counts and source/lock identity retained.",
+      "status": "blocked",
+      "evidence": [
+        "LOGS/g2-mac-asan.json",
+        "LOGS/g2-mac-asan.log",
+        "LOGS/g2-mac-asan-no-index.json",
+        "LOGS/g2-mac-asan-no-index.log",
+        "LOGS/ASAN_BLOCKER.json"
+      ],
+      "note": "Two actual full-graph compilation attempts ended status 125 at measured 500MB floor. Alternative disables optional index store and reduces compiler fanout. Zero tests/runtime executed; not a sanitizer finding/pass."
+    },
+    {
+      "id": "V1-10",
+      "gate": "G2",
+      "name": "AddressSanitizer HTTP",
+      "pass_condition": "If supported and provisioned, instrumented demo executes TCP cases; otherwise explicitly not-run without borrowing unit-only ASan scope.",
+      "status": "not-run",
+      "evidence": [
+        "LOGS/ASAN_BLOCKER.json"
+      ],
+      "note": "No provisioned storage for a separate instrumented demo/TCP lane; ordinary HTTP results do not close ASan HTTP."
+    },
+    {
+      "id": "V1-11",
+      "gate": "G2",
+      "name": "ThreadSanitizer",
+      "pass_condition": "Full dependency graph thread-instrumented; relevant shared codec/schema/userInfo/concurrency/HTTP/cancellation tests execute; included/omitted scopes listed.",
+      "status": "blocked",
+      "evidence": [
+        "LOGS/g2-mac-tsan.json",
+        "LOGS/g2-mac-tsan.log",
+        "LOGS/TSAN_MODULE_REPRO/RESULT.json"
+      ],
+      "note": "Full pinned graph attempted; compiler rejects Swift Collections RigidArray lifetime before tests. No capacity abort, tests or runtime race check."
+    },
+    {
+      "id": "V1-12",
+      "gate": "G2",
+      "name": "Compiler diagnostics",
+      "pass_condition": "Supported warnings/strict-memory flags and scoped diagnostics executed; unavailable flags and dependency exclusions explicit without invented pass.",
+      "status": "passed",
+      "evidence": [
+        "LOGS/g2-compiler-help.json",
+        "LOGS/g2-adapter-diagnostics.json",
+        "LOGS/DIAGNOSTICS/RESULT.json",
+        "LOGS/DIAGNOSTICS/adapter.log",
+        "LOGS/diagnostic-dependency-provenance.json"
+      ],
+      "note": "Supported warnings-as-errors and strict-memory-safety executed on all five adapter Swift sources only. Upstream/C implementations explicitly excluded; identified ordinary imports used."
+    },
+    {
+      "id": "V1-13",
+      "gate": "G2",
+      "name": "Instrument failure isolation",
+      "pass_condition": "Any sanitizer/compiler failure has exact ordinary control, minimal reproducer and ownership classification; no broad suppressions or upstream edits.",
+      "status": "passed",
+      "evidence": [
+        "LOGS/g2-collections-control.json",
+        "LOGS/g2-collections-control.log",
+        "LOGS/g2-collections-thread.json",
+        "LOGS/g2-collections-thread.log",
+        "LOGS/g2-collections-module-replay.json",
+        "LOGS/TSAN_MODULE_REPRO/RESULT.json",
+        "LOGS/TSAN_SOURCE/PROVENANCE.json",
+        "LOGS/ASAN_BLOCKER.json",
+        "SRC/Swift-JSON-Vapor/Reproducers/TSanCollections/UPSTREAM_REPORT.md"
+      ],
+      "note": "One-dependency ordinary build passes; TSan build has distinct LLVM bitcast failure. Original emit-module command precisely isolates lifetime diagnostic (ordinary 0/thread 1). ASan infrastructure stops retained separately; no upstream edit/report submission."
+    },
+    {
+      "id": "V1-14",
+      "gate": "G3",
+      "name": "Native Linux x86_64 host",
+      "pass_condition": "Real host/VM/container architecture, official Swift 6.4 provenance, distro/runtime and image/child digest identified; translation not called native.",
+      "status": "blocked",
+      "evidence": [
+        "LOGS/LINUX_AVAILABILITY.json",
+        "LOGS/HOST_AVAILABILITY_VERIFIED.json"
+      ],
+      "note": "Maintainer confirmed no existing native x86_64 Linux host. No runtime or image execution, translation or paid provisioning."
+    },
+    {
+      "id": "V1-15",
+      "gate": "G3",
+      "name": "Native Linux ARM64 host",
+      "pass_condition": "Independently recorded real ARM64 Linux environment and official Swift 6.4 provenance; no inference from Mac or x86_64.",
+      "status": "blocked",
+      "evidence": [
+        "LOGS/LINUX_AVAILABILITY.json",
+        "LOGS/HOST_AVAILABILITY_VERIFIED.json"
+      ],
+      "note": "Maintainer independently confirms no native ARM64 Linux host; Mac ARM64 does not qualify Linux."
+    },
+    {
+      "id": "V1-16",
+      "gate": "G3",
+      "name": "Linux x86_64 suites",
+      "pass_condition": "Full Debug/Release native tests pass with genuine identified lock/checkout states and retained exact numeric/key/error/vector assertions.",
+      "status": "not-run",
+      "evidence": [
+        "LOGS/LINUX_AVAILABILITY.json"
+      ],
+      "note": "Native Linux x86_64 unavailable; Debug/Release not executed."
+    },
+    {
+      "id": "V1-17",
+      "gate": "G3",
+      "name": "Linux ARM64 suites",
+      "pass_condition": "Full Debug/Release native tests independently pass with genuine lock/checkout and exact semantic assertions.",
+      "status": "not-run",
+      "evidence": [
+        "LOGS/LINUX_AVAILABILITY.json"
+      ],
+      "note": "Native Linux ARM64 unavailable; Debug/Release not executed."
+    },
+    {
+      "id": "V1-18",
+      "gate": "G3",
+      "name": "Linux x86_64 public consumer",
+      "pass_condition": "Outside-root public consumer and separate demo compile/run, no @testable; all graph revisions verified.",
+      "status": "not-run",
+      "evidence": [
+        "LOGS/LINUX_AVAILABILITY.json"
+      ],
+      "note": "Native Linux x86_64 consumer/demo unavailable; preserved Mac V0.5 consumer is historical."
+    },
+    {
+      "id": "V1-19",
+      "gate": "G3",
+      "name": "Linux ARM64 public consumer",
+      "pass_condition": "Independent outside-root public consumer and demo compile/run with graph and binary/source identities.",
+      "status": "not-run",
+      "evidence": [
+        "LOGS/LINUX_AVAILABILITY.json"
+      ],
+      "note": "Native Linux ARM64 consumer/demo unavailable."
+    },
+    {
+      "id": "V1-20",
+      "gate": "G3",
+      "name": "Linux x86_64 TCP",
+      "pass_condition": "Actual localhost body/framing/status/exactness/log/resource/cancellation and concurrent witnesses execute with portable binary selection.",
+      "status": "not-run",
+      "evidence": [
+        "LOGS/LINUX_AVAILABILITY.json"
+      ],
+      "note": "Native Linux x86_64 TCP witnesses not executed."
+    },
+    {
+      "id": "V1-21",
+      "gate": "G3",
+      "name": "Linux ARM64 TCP",
+      "pass_condition": "Actual native ARM64 Linux TCP witnesses execute independently; platform differences evidenced precisely.",
+      "status": "not-run",
+      "evidence": [
+        "LOGS/LINUX_AVAILABILITY.json"
+      ],
+      "note": "Native Linux ARM64 TCP witnesses not executed."
+    },
+    {
+      "id": "V1-22",
+      "gate": "G3",
+      "name": "Graph consistency",
+      "pass_condition": "Accepted direct pins unchanged; root/example/consumer lock states and every checkout verified per platform; transitive differences reviewed rather than overwritten.",
+      "status": "blocked",
+      "evidence": [
+        "LOGS/g5-final-graphs.json",
+        "LOGS/FINAL_GRAPHS/RESULT.json",
+        "LOGS/LINUX_AVAILABILITY.json"
+      ],
+      "note": "Mac root/demo/safety graphs each 31 clean locked heads; isolated controls each one genuine locked dependency. Root/example locks unchanged; accepted consumer lock preserved. Per-Linux graph checks unavailable."
+    },
+    {
+      "id": "V1-23",
+      "gate": "G4",
+      "name": "CI resource provenance",
+      "pass_condition": "Runner/tool/image/action availability and identities checked, or job explicitly disabled/unqualified with prerequisites; YAML presence not execution.",
+      "status": "passed",
+      "evidence": [
+        "LOGS/CI_RESOURCES/PROVENANCE.json",
+        "SRC/Swift-JSON-Vapor/Documentation/Qualification/V1/CI_PREPARATION.md"
+      ],
+      "note": "Official current hosted labels, pinned action commits, unchanged Swift image index/tag and both child/config hashes verified read-only. No layers/CI execution; both jobs constant-disabled."
+    },
+    {
+      "id": "V1-24",
+      "gate": "G4",
+      "name": "CI trust",
+      "pass_condition": "Read-only permissions, pinned actions, no persisted credentials, no secret/publish steps or fork code on persistent self-hosted runners.",
+      "status": "passed",
+      "evidence": [
+        "LOGS/g4-ci-validation.json",
+        "LOGS/CI_VALIDATION_RECORDED/RESULT.json",
+        "SRC/Swift-JSON-Vapor/.github/workflows/native.yml",
+        "SRC/Swift-JSON-Vapor/.github/workflows/linux.yml"
+      ],
+      "note": "Local trust/configuration validation: readonly contents, no persisted credentials, pinned actions, bounded hosted manual-only disabled jobs, no secrets/publish/self-hosted fork execution."
+    },
+    {
+      "id": "V1-25",
+      "gate": "G4",
+      "name": "CI evidence",
+      "pass_condition": "Workflow invokes portable qualification and uploads actual always-on-failure logs/locks/source maps/test/HTTP reports; excludes caches/credentials/build outputs.",
+      "status": "passed",
+      "evidence": [
+        "LOGS/g4-ci-validation.json",
+        "LOGS/CI_VALIDATION_RECORDED/RESULT.json",
+        "LOGS/g4-ci-export-check.json",
+        "LOGS/CI_EXPORT_CHECK/RESULT.json",
+        "LOGS/CI_EXPORT_CHECK/EXPORT.json"
+      ],
+      "note": "Local 15-command recipe plans and genuine failed-command/lock export with directory/symlink exclusions passed. Actual CI job/upload/clean-runner execution not-run."
+    },
+    {
+      "id": "V1-26",
+      "gate": "G4",
+      "name": "Support documentation",
+      "pass_condition": "Mac/Linux/sanitizer/CI statuses independent and source-bound; no WASI HTTP/Android/lower-Apple or production-release inference.",
+      "status": "passed",
+      "evidence": [
+        "PLATFORM_MATRIX.md",
+        "RETURN.md",
+        "ERROR_POLICY.md",
+        "API_DIFF.md"
+      ],
+      "note": "Independent normal/sanitizer/Linux/CI statuses and limitations; no lower-Apple/WASI/Android/release inference."
+    },
+    {
+      "id": "V1-27",
+      "gate": "G5",
+      "name": "Return integrity",
+      "pass_condition": "Fresh return verifies source/bundle/patches/locks/receipts and preserves failures/cleanup; all native claims tied to actual binary/test inputs.",
+      "status": "not-run",
+      "evidence": [
+        "LOGS/native-evidence-audit.json"
+      ],
+      "note": "Source ledger is pre-packaging. Outer ledger is finalized only after actual complete source/bundle/three-patch and fresh archive extraction verification."
+    },
+    {
+      "id": "V1-28",
+      "gate": "G5",
+      "name": "Scope and next wave",
+      "pass_condition": "No remote writes, new paid infrastructure, upstream/pin/deployment/API expansion; V2 benchmark obligations retained with no timing claims.",
+      "status": "passed",
+      "evidence": [
+        "SRC/Swift-JSON-Vapor/Documentation/Qualification/V1/V2_BENCHMARK_ROADMAP.md",
+        "API_DIFF.md",
+        "REPO_STATE.json"
+      ],
+      "note": "No remote writes, new paid infrastructure, upstream/pin/deployment/API expansion. V2 benchmarks and NewCodable not-run; zero timings/historical issue numbers reported as local."
+    }
+  ],
+  "disposition": "CONDITIONAL",
+  "source_scope": {
+    "shipping_inputs": "Unchanged accepted V0.5 1f6bd787680e843e853cf44283dafdbf640ff74a",
+    "final_source_commit": "Outer REPO_STATE.json after local freeze",
+    "root_lock_sha256": "39c1d6ce9303f163552975b79685861f0a95e165967e4413ba6c555e98faa1d6"
+  },
+  "gates": {
+    "G0": "passed",
+    "G1": "conditional; Mac passed, Linux profile native execution unavailable",
+    "G2": "blocked; ASan capacity and TSan compiler; scoped diagnostics passed",
+    "G3": "blocked; both native hosts unavailable",
+    "G4": "passed for local preparation only; jobs disabled, no CI execution",
+    "G5": "not-run; finalized by actual archive verifier"
+  },
+  "executed_counts": {
+    "mac_debug": {
+      "functions": 28,
+      "suites": 6,
+      "invocations": 36
+    },
+    "mac_release": {
+      "functions": 28,
+      "suites": 6,
+      "invocations": 36
+    },
+    "mac_tcp": 60,
+    "portable_tooling_checks": 5,
+    "sanitized_adapter_tests": 0,
+    "native_linux_tests": 0,
+    "native_ci_runs": 0,
+    "benchmark_timing_receipts": 0
+  }
+}

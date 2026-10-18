@@ -1,18 +1,30 @@
 #!/usr/bin/env python3
 """Real localhost TCP witnesses for the independently built demo; no SwiftPM/fetch."""
-import concurrent.futures, datetime, decimal, hashlib, http.client, json, os
+import argparse, concurrent.futures, datetime, decimal, hashlib, http.client, json, os, platform
 from pathlib import Path
 import signal, socket, subprocess, tempfile, threading, time
 
-ROOT=Path(__file__).absolute().parents[1]
-OUT=ROOT/'.qualification/V0_5'
-BINARY=OUT/'lanes/example/scratch/out/Products/Debug/VaporJSONExample'
 SENTINELS=[b'BODY-SENTINEL',b'HEADER-SENTINEL',b'SCHEMA-SENTINEL',b'USERINFO-SENTINEL']
 
 def sha(data): return hashlib.sha256(data).hexdigest()
 def exact(data): return json.loads(data.decode('utf-8'),parse_float=decimal.Decimal)
 
 def main():
+    global ROOT, OUT, BINARY
+    ap=argparse.ArgumentParser(description=__doc__)
+    ap.add_argument('--binary',type=Path,required=True)
+    ap.add_argument('--output',type=Path,required=True)
+    ap.add_argument('--source-root',type=Path,required=True)
+    ap.add_argument('--discovery-receipt',type=Path,required=True)
+    args=ap.parse_args()
+    if not all(p.is_absolute() for p in [args.binary,args.output,args.source_root,args.discovery_receipt]):
+        ap.error('Supply explicit absolute paths')
+    ROOT=args.source_root; OUT=args.output; BINARY=args.binary
+    if not BINARY.is_file() or not os.access(BINARY,os.X_OK): ap.error('Discovered binary is not executable')
+    discovery=json.loads(args.discovery_receipt.read_text())
+    if discovery['status']!='passed' or discovery['binary']!=str(BINARY) or discovery['binary_sha256']!=sha(BINARY.read_bytes()):
+        ap.error('Binary does not match its actual build/bin-path discovery receipt')
+    OUT.mkdir(parents=True,exist_ok=True)
     records=[]; guard=threading.Lock(); journal=OUT/('http-'+str(os.getpid())+'.jsonl')
     probe=socket.socket(); probe.bind(('127.0.0.1',0)); port=probe.getsockname()[1]; probe.close()
     def request(label,method,path,body=None,expected=200,chunked=False,context=None):
@@ -134,6 +146,10 @@ def main():
         assert logs.count(b'category=transport ') == 1,'Collection failure lost transport classification'
         report={'status':'passed','started_utc':started,'ended_utc':datetime.datetime.now(datetime.timezone.utc).isoformat(),
                 'server_argv':[str(BINARY)],'server_cwd':cwd,'outside_repository':not Path(cwd).is_relative_to(ROOT),
+                'source_root':str(ROOT),'host_system':platform.system(),'host_machine':platform.machine(),
+                'discovery_receipt':str(args.discovery_receipt),'discovery_sha256':sha(args.discovery_receipt.read_bytes()),
+                'instrumentation':discovery['lane_context']['instrumentation'],
+                'runtime_environment':{k:env.get(k) for k in ['ASAN_OPTIONS','TSAN_OPTIONS','DYLD_PRINT_LIBRARIES','LD_DEBUG']},
                 'binary_sha256':sha(BINARY.read_bytes()),'port':port,'server_exit_status':process.returncode,
                 'server_log':log_path.name,'journal':journal.name,'server_log_sha256':sha(logs),'server_logs_confidential':True,
                 'transport_failure_category_verified':True,'cancellation_categories_verified':2,

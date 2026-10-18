@@ -1,0 +1,23 @@
+{
+  "recorded_utc": "2026-10-18T18:28:41.451219+00:00",
+  "accepted_v0_5": "1f6bd787680e843e853cf44283dafdbf640ff74a",
+  "head": "1f6bd787680e843e853cf44283dafdbf640ff74a",
+  "tree": "b845c19a726ce420c7457e3638ff0b5471ef9cd2",
+  "branch": "codex/v0-5-graph-native-qualification",
+  "status_porcelain": "",
+  "refs": "b845c19a726ce420c7457e3638ff0b5471ef9cd2 refs/codex/turn-diffs/captures/1792348040753/a0a1bdc2-0fda-4309-a980-9df025a704d8/base\nb845c19a726ce420c7457e3638ff0b5471ef9cd2 refs/codex/turn-diffs/checkpoints/aeb122f9329d9dd3ec100b6f0003215c/990191d0afde6e47879101e889806cfd/1792334843279/0bec387c-a3c8-48c6-928a-b8b511d64f8c\n1f6bd787680e843e853cf44283dafdbf640ff74a refs/heads/codex/v0-5-graph-native-qualification\n130e145ca7d1bf784f86059d192f00a12e4e8cea refs/heads/codex/v0-native-qualification-return\n27d1b689ee3dab95c64eefb0faa32d29c5441c58 refs/heads/main\n27d1b689ee3dab95c64eefb0faa32d29c5441c58 refs/remotes/origin/main\n",
+  "root_lock_sha256": "39c1d6ce9303f163552975b79685861f0a95e165967e4413ba6c555e98faa1d6",
+  "packet_sha256": "6f6a55dceea44b793a98078a05336bdcbaecfff22faac46847f3114b754f7f25",
+  "packet_verification": {
+    "status": "passed",
+    "manifest_entries": 12,
+    "json_files": 2,
+    "proposed_v1_cases": 28,
+    "native_execution": false
+  },
+  "disk": {
+    "total": 994662584320,
+    "used": 992041144320,
+    "free": 2621440000
+  }
+}
