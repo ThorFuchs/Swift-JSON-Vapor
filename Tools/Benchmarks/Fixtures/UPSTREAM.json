@@ -1,0 +1,10 @@
+{
+  "upstream_repository": "https://github.com/miloyip/nativejson-benchmark",
+  "upstream_commit": "478d5727c2a4048e835a29c65adecc7d795360d5",
+  "license_check": "Review upstream dataset attribution/redistribution terms before publication; do not silently redistribute fixtures",
+  "fixtures": [
+    {"file":"twitter.json", "path":"data/twitter.json", "size_bytes":631514, "git_blob_sha1":"137fb516252d6941523cdbd0d8acf81e5d286bab"},
+    {"file":"citm_catalog.json", "path":"data/citm_catalog.json", "size_bytes":1727204, "git_blob_sha1":"245fdbbedf478e0094ce25ad8f771c2b9031320c"},
+    {"file":"canada.json", "path":"data/canada.json", "size_bytes":2251051, "git_blob_sha1":"04f63b405b2ad0826a19b6e7290b19227e7c772d"}
+  ]
+}

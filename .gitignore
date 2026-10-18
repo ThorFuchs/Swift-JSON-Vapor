@@ -1,0 +1,17 @@
+.DS_Store
+.swiftpm/
+.build/
+**/.build/
+**/.swiftpm/
+Package.resolved.backup
+*.xcworkspace/xcuserdata/
+DerivedData/
+*.profraw
+*.profdata
+*.dSYM/
+.tmp/
+Tools/Benchmarks/Fixtures/twitter.json
+Tools/Benchmarks/Fixtures/citm_catalog.json
+Tools/Benchmarks/Fixtures/canada.json
+Tools/Benchmarks/Fixtures/VERIFIED.json
+Tools/Benchmarks/results*.jsonl

@@ -1,0 +1,39 @@
+name: Linux package candidate
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: jsonvapor-linux-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  build-and-test:
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - arch: x86_64
+            runner: ubuntu-24.04
+          - arch: arm64
+            runner: ubuntu-24.04-arm
+    container:
+      # Same official Swift 6.4 Linux multiarch index as Swift-JSON upstream's pinned lane.
+      image: swift@sha256:31d14d727f4451f25e29bac9c42563a098c39ac66415e8bad970f48038e38aca
+    steps:
+      - run: |
+          apt-get update && apt-get install -y --no-install-recommends python3
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - run: |
+          swift --version
+          python3 Scripts/check_bootstrap.py
+          swift package resolve
+          swift test -c debug
+          swift test -c release
+          swift build -c release --package-path Examples/VaporServer
