@@ -12,7 +12,9 @@ def main():
  # rather than assuming SwiftPM produces a merged executable object.
  out=binary.parents[2]
  objects=sorted(out.glob('**/JSONVaporBench-*.build/Objects-normal/*/*.o'))
- assert {p.name for p in objects}=={'main.o','Gates.o','Input.o'},objects
+ source_map=json.loads((args.discovery.parent/d['source_identity']['map']).read_text())
+ expected={Path(name).stem+'.o' for name in source_map if name.startswith('Tools/Benchmarks/Sources/JSONVaporBench/') and name.endswith('.swift')}
+ assert {p.name for p in objects}==expected,objects
  raw=subprocess.run(['nm','-u',*[str(p) for p in objects]],capture_output=True,text=True,check=True)
  demangle=subprocess.run(['xcrun','swift-demangle'],input=raw.stdout,capture_output=True,text=True,check=True)
  imported=[line for line in demangle.stdout.splitlines() if 'BenchmarkCore.' in line]

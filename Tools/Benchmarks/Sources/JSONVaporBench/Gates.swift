@@ -20,7 +20,7 @@ func peerError(_ error: Error) -> [String: Any] {
     let ns = error as NSError
     return ["error_type": String(reflecting: type(of: error)), "domain": ns.domain, "code": ns.code]
 }
-func domGate(name: String, data: Data, fixtureHash: String, modelHash: String, output: FileHandle, controls: Bool = false) throws -> [Work] {
+func domGate(name: String, data: Data, fixtureHash: String, modelHash: String, output: FileHandle, controls: Bool = false, binding: [String: Any] = [:]) throws -> [Work] {
     let baseline = try parseBenchmarkJSON(data), expected = try consumeExact(baseline)
     var jobs: [Work] = []
     for peer in Peer.allCases {
@@ -34,6 +34,11 @@ func domGate(name: String, data: Data, fixtureHash: String, modelHash: String, o
             row["observed"] = consumptionFields(consumed); row["expected"] = consumptionFields(expected)
             if baseline != canonical || consumed != expected {
                 row["status"] = "incompatible"; row["classification"] = "peer representation/serializer roundtrip differs; parser attribution not established"
+                if !controls {
+                    var witness = try mismatchWitness(name: name, fixtureHash: fixtureHash, peer: peer, baseline: baseline, canonical: canonical)
+                    witness["identity"] = binding
+                    try emit(witness, to: output)
+                }
             } else {
                 row["status"] = "eligible"
                 jobs.append(Work(lane: "B1", fixture: name, fixtureHash: fixtureHash, modelHash: modelHash, peer: peer, expected: expected,

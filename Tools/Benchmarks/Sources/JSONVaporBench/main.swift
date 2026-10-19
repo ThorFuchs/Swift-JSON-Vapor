@@ -17,7 +17,7 @@ import BenchmarkCore
         guard arguments.count % 2 == 0 else { throw BenchError.usage("Use --mode correctness|schedule|measure --root PATH --fixtures PATH --identity PATH --output PATH [--admission PATH]") }
         var args: [String: String] = [:]
         for i in stride(from: 0, to: arguments.count, by: 2) {
-            guard ["--mode","--root","--fixtures","--identity","--output","--admission","--warmups","--samples","--rounds"].contains(arguments[i]), args[arguments[i]] == nil else { throw BenchError.usage("Unknown or repeated option") }
+            guard ["--mode","--root","--fixtures","--identity","--output","--admission","--sampling-ready","--sampling-admission","--warmups","--samples","--rounds"].contains(arguments[i]), args[arguments[i]] == nil else { throw BenchError.usage("Unknown or repeated option") }
             args[arguments[i]] = arguments[i + 1]
         }
         guard let mode = args["--mode"], ["correctness","schedule","measure"].contains(mode),
@@ -36,6 +36,7 @@ import BenchmarkCore
         let runID = UUID().uuidString
         try emit(["kind": "run", "run_id": runID, "mode": mode, "identity_sha256": identityHash, "binary_sha256": identity.binary_sha256, "model_sha256": identity.model_sha256, "options_sha256": identity.options_sha256, "clock": "DispatchTime.uptimeNanoseconds; elapsed wall time", "warmups_per_peer_per_round": warmups, "samples_per_peer_per_round": samples, "rounds": rounds, "historical_reproduction": "not-established; local Twitter DTO", "measurement_executed": mode == "measure"], to: output)
         try domainControls(output)
+        try mismatchOracleControl(output)
         if let canada = fixtures["canada.json"] {
             do {
                 _ = try JSONParser().parse(canada)
@@ -48,7 +49,8 @@ import BenchmarkCore
         var works: [Work] = []
         for spec in fixtureSpecs {
             guard let data = fixtures[spec.file] else { throw BenchError.input("Verified input not retained") }
-            works += try domGate(name: spec.file, data: data, fixtureHash: spec.sha256, modelHash: "none; complete DOM", output: output)
+            works += try domGate(name: spec.file, data: data, fixtureHash: spec.sha256, modelHash: "none; complete DOM", output: output,
+                                binding: ["binary_sha256":identity.binary_sha256, "options_sha256":identity.options_sha256, "source_identity_sha256":identityHash, "peer_identities":identity.peers])
         }
         let synthetic = syntheticFixture()
         works += try typedGate(type: BenchEnvelope.self, lane: "B2-S", name: "synthetic-1024", data: synthetic, reference: syntheticExpected(), fixtureHash: sha256(synthetic), modelHash: identity.model_sha256, output: output,
@@ -60,6 +62,16 @@ import BenchmarkCore
             wrap: { .twitter($0) }, unwrap: { if case .twitter(let value) = $0 { return value }; return nil })
         try emit(["kind": "exclusions", "NewCodable": "not-run; independent pinned compiled adapter absent", "schema": "not-run", "HTTP": "not-run", "CPU_allocations_instructions": "not-measured", "V1_safety_Linux_CI": "unchanged open gates"], to: output)
         var sequence = 0
+        if mode == "measure" {
+            guard let ready = args["--sampling-ready"], let sampling = args["--sampling-admission"], ready.hasPrefix("/"), sampling.hasPrefix("/") else { throw BenchError.usage("Measurement requires explicit sampling handshake paths") }
+            let readyData = try jsonData(["run_id":runID, "binary_sha256":identity.binary_sha256, "identity_sha256":identityHash, "unix_time":Date().timeIntervalSince1970])
+            try readyData.write(to: URL(fileURLWithPath: ready), options: .withoutOverwriting)
+            let deadline = Date().addingTimeInterval(20)
+            while !FileManager.default.fileExists(atPath: sampling) && Date() < deadline { Thread.sleep(forTimeInterval: 0.05) }
+            try admitMeasurement(sampling, runID: runID, binaryHash: identity.binary_sha256)
+            let approvalHash = try sha256(Data(contentsOf: URL(fileURLWithPath: sampling)))
+            try emit(["kind":"sampling-start", "run_id":runID, "admission_sha256":approvalHash, "unix_time":Date().timeIntervalSince1970],to:output)
+        }
         if mode != "correctness" {
             let groupNames = Array(Set(works.map { $0.lane + ":" + $0.fixture })).sorted()
             for round in 0..<rounds {
@@ -94,16 +106,19 @@ import BenchmarkCore
         }
         try verifyIdentity(identity, root: root)
         _ = try verifiedInputs(fixtureDirectory)
-        try emit(["kind": "completion", "status": "passed", "eligible_work_peer_pairs": works.count, "correctness_executed": true, "scheduled_or_raw_rows": sequence, "measurement_executed": mode == "measure", "frozen_inputs_verified_after": true], to: output)
+        try emit(["kind": "completion", "status": "passed", "run_id":runID, "identity_sha256":identityHash, "binary_sha256":identity.binary_sha256, "model_sha256":identity.model_sha256, "options_sha256":identity.options_sha256, "eligible_work_peer_pairs": works.count, "correctness_executed": true, "scheduled_or_raw_rows": sequence, "measurement_executed": mode == "measure", "frozen_inputs_verified_after": true], to: output)
         try output.synchronize()
         print("BENCHMARK \(mode) PASS: \(works.count) eligible work/peer pairs; \(sequence) \(mode == "measure" ? "raw" : "planned") rows")
     }
-    static func admitMeasurement(_ path: String?) throws {
+    static func admitMeasurement(_ path: String?, runID: String? = nil, binaryHash: String? = nil) throws {
         guard let path, path.hasPrefix("/") else { throw BenchError.environment("Measurement requires a fresh external host admission receipt") }
         let object = try JSONSerialization.jsonObject(with: Data(contentsOf: URL(fileURLWithPath: path)))
         guard let row = object as? [String: Any], row["status"] as? String == "admitted", let time = row["unix_time"] as? Double,
               Date().timeIntervalSince1970 - time >= 0, Date().timeIntervalSince1970 - time < 60,
               row["logical_cpus"] as? Int == ProcessInfo.processInfo.processorCount,
               row["native_architecture"] as? String == "arm64" else { throw BenchError.environment("Host admission absent/stale/unsupported; no timing executed") }
+        if let runID, let binaryHash {
+            guard row["run_id"] as? String == runID, row["binary_sha256"] as? String == binaryHash else { throw BenchError.environment("Sampling approval belongs to another run/binary") }
+        }
     }
 }

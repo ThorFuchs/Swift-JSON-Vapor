@@ -1,0 +1,274 @@
+{
+  "wave": "V3",
+  "date": "2026-10-19",
+  "execution_status": "executed; archive verification pending",
+  "scope": "Benchmark evidence closure and conditional measurement; no release approval",
+  "cases": [
+    {
+      "id": "V3-01",
+      "gate": "G0",
+      "name": "Baseline",
+      "pass_condition": "V2 HEAD/tree/ref/source/lock and finite benchmark policy preserved; shipping sources/tests/examples/CI unchanged.",
+      "status": "passed",
+      "evidence": [
+        "LOGS/BASELINE.json",
+        "LOGS/native-evidence-audit.json"
+      ],
+      "note": "Accepted V2 HEAD/tree and maintainer refs frozen; all protected shipping/lock/model/policy inputs unchanged."
+    },
+    {
+      "id": "V3-02",
+      "gate": "G0",
+      "name": "Bounded capacity",
+      "pass_condition": "Current independent benchmark build capacity recorded; active floor/runtime bounds; no full Vapor rebuild or unrelated/shared cleanup.",
+      "status": "passed",
+      "evidence": [
+        "LOGS/HOST_INITIAL.json",
+        "CLEANUP.md",
+        "LOGS/g3-release-build.json"
+      ],
+      "note": "Fresh isolated independent graph only, unchanged start/active guards and bounded commands. No V3 cleanup."
+    },
+    {
+      "id": "V3-03",
+      "gate": "G1",
+      "name": "Foundation Twitter witness",
+      "pass_condition": "Bounded deterministic scalar-exact path/value witness reproduces the excluded public pipeline; source fixture/peer/options/binary identities retained.",
+      "status": "passed",
+      "evidence": [
+        "BENCHMARK/MISMATCHES.json",
+        "LOGS/CORRECTNESS.jsonl"
+      ],
+      "note": "Native original Twitter completed_in and reduced 0.087 reproduce Foundation public pipeline difference; exact path/scalar/value identities retained."
+    },
+    {
+      "id": "V3-04",
+      "gate": "G1",
+      "name": "YYJSON Canada witness",
+      "pass_condition": "Equivalent concrete witness for YYJSON/Canada; reduced input called reproducer only after same pipeline reproduces it.",
+      "status": "passed",
+      "evidence": [
+        "BENCHMARK/MISMATCHES.json",
+        "LOGS/CORRECTNESS.jsonl"
+      ],
+      "note": "Native first Canada longitude and its reduced scalar reproduce YYJSON public pipeline difference."
+    },
+    {
+      "id": "V3-05",
+      "gate": "G1",
+      "name": "Attribution and oracle",
+      "pass_condition": "Member identity and value comparison preserve scalars; no invented byte spans, parser fault or forced peer eligibility.",
+      "status": "passed",
+      "evidence": [
+        "BENCHMARK/MISMATCHES.json",
+        "BENCHMARK_REPORT.md"
+      ],
+      "note": "UTF8-sorted scalar-exact JSONKey walk and adversarial decomposed/composed control; no parser fault/source span invented, both exclusions preserved."
+    },
+    {
+      "id": "V3-06",
+      "gate": "G2",
+      "name": "Immutable qualification",
+      "pass_condition": "Summary requires successful immutable run qualification bound to host evidence, execution/completion, input identities and raw SHA-256.",
+      "status": "passed",
+      "evidence": [
+        "LOGS/TEST_ONLY/validation-complete/RESULT.json",
+        "SRC/Swift-JSON-Vapor/Tools/Benchmarks/Scripts/evidence.py"
+      ],
+      "note": "Separate immutable content-addressed successful qualification binds raw/plan/host/execution before summary. Implemented and synthetic valid/rejection cases executed; native qualification not-run."
+    },
+    {
+      "id": "V3-07",
+      "gate": "G2",
+      "name": "Whole matrix",
+      "pass_condition": "Expected eligible pairs and all planned round/phase/sample/order/sequence tuples validated; no missing whole group or duplicate-plus-missing acceptance.",
+      "status": "passed",
+      "evidence": [
+        "BENCHMARK/FROZEN/PLAN.json",
+        "LOGS/TEST_ONLY/validation-complete/RESULT.json"
+      ],
+      "note": "All 15 matrix outcomes, 13 eligible groups and exact 897 tuples derived from actual frozen correctness/schedule; missing/duplicate/group tests reject."
+    },
+    {
+      "id": "V3-08",
+      "gate": "G2",
+      "name": "Identity consistency",
+      "pass_condition": "Header/rows/completion/qualification bind one run/source/binary/model/options/fixture/peer set; mixed or changed identities rejected.",
+      "status": "passed",
+      "evidence": [
+        "BENCHMARK/FROZEN/PLAN.json",
+        "LOGS/TEST_ONLY/validation-complete/RESULT.json"
+      ],
+      "note": "Header/row/completion/qualification/source/binary/model/options/fixture/peer identities and host consistency checked; mixed cases reject."
+    },
+    {
+      "id": "V3-09",
+      "gate": "G2",
+      "name": "Consumed outputs",
+      "pass_condition": "Every raw observation agrees with expected complete Consumption values from frozen correctness; stable nonempty checksum alone insufficient.",
+      "status": "passed",
+      "evidence": [
+        "LOGS/TEST_ONLY/validation-complete/RESULT.json",
+        "BENCHMARK/FROZEN/PLAN.json"
+      ],
+      "note": "Every observed full Consumption count and checksum must equal the frozen correctness expectation; wrong-count case rejects."
+    },
+    {
+      "id": "V3-10",
+      "gate": "G2",
+      "name": "Strict malformed data",
+      "pass_condition": "Truncated/invalid JSON, nonfinite or wrongly typed duration, failed row, absent completion, wrong counts and altered raw hash rejected.",
+      "status": "passed",
+      "evidence": [
+        "LOGS/TEST_ONLY/validation-complete/RESULT.json"
+      ],
+      "note": "Truncated/duplicate-member/nonfinite/wrong-type/negative durations, altered raw, failed/incomplete records reject; zero test integer duration accepted."
+    },
+    {
+      "id": "V3-11",
+      "gate": "G2",
+      "name": "No invalid summaries",
+      "pass_condition": "Not-run/failed/invalidated host or native run produces no publishable summary/ratio; final measured status only after validation/summary success.",
+      "status": "passed",
+      "evidence": [
+        "LOGS/TEST_ONLY/validation-complete/RESULT.json",
+        "BENCHMARK/MEASUREMENT/STATUS.json"
+      ],
+      "note": "Synthetic not-run/invalidated/failed host/execution/qualification paths produce no summary; actual native refusal also produced none."
+    },
+    {
+      "id": "V3-12",
+      "gate": "G2",
+      "name": "Adverse validation suite",
+      "pass_condition": "Meaningful clearly test-only cases cover missing group, duplicate tuple, mixed identities, invalid qualification/hash/completion/consumption/duration and valid quantile case; not counted as benchmark timings.",
+      "status": "passed",
+      "evidence": [
+        "LOGS/g2-validation-complete.json",
+        "LOGS/TEST_ONLY/validation-complete/RESULT.json"
+      ],
+      "note": "41 final test-only cases pass, including valid independently expected quantiles; initial 38-case pass and later dispatch failure preserved. Zero test performance measurements."
+    },
+    {
+      "id": "V3-13",
+      "gate": "G3",
+      "name": "Fresh native identity",
+      "pass_condition": "Changed small Release package rebuilt; actual binary/discovery/source/model/options/lock/fixtures re-bound; old identity not reused.",
+      "status": "passed",
+      "evidence": [
+        "LOGS/g3-release-build.json",
+        "LOGS/final-binary.json",
+        "BENCHMARK/RUN_INPUTS.json"
+      ],
+      "note": "Final uninstrumented Release binary rebuilt and actual discovery/source/script/lock/model/options identities refreshed; all actual input hashes verified in both build phases."
+    },
+    {
+      "id": "V3-14",
+      "gate": "G3",
+      "name": "Correctness regression",
+      "pass_condition": "Full B1/B2/domain/default-Canada finite-policy and six offline-input checks pass; baseline 13 eligible/two exclusions or explicit changed-outcome evidence.",
+      "status": "passed",
+      "evidence": [
+        "LOGS/CORRECTNESS.jsonl",
+        "LOGS/ADVERSE/RESULT.json",
+        "LOGS/OPTIMIZED_CALLS.json"
+      ],
+      "note": "Full correctness/domain/default Canada/scalar controls, both mismatch witnesses, six offline cases and optimized sink calls passed; eligibility remains 13/15."
+    },
+    {
+      "id": "V3-15",
+      "gate": "G3",
+      "name": "New schedule",
+      "pass_condition": "Regenerated expected schedule agrees with frozen correctness/settings and deterministic rotation; planned rows have no fabricated durations.",
+      "status": "passed",
+      "evidence": [
+        "LOGS/SCHEDULE.jsonl",
+        "BENCHMARK/FROZEN/PLAN.json",
+        "LOGS/g3-frozen-plan.json"
+      ],
+      "note": "New actual schedule-only output matches every tuple/settings/identity in immutable plan: 117 planned warmups + 780 planned samples; no durations."
+    },
+    {
+      "id": "V3-16",
+      "gate": "G4",
+      "name": "Admission at sampling",
+      "pass_condition": "One bounded fresh check, current thresholds, admission still valid at actual timing start after gates; unsuitable host yields not-run.",
+      "status": "passed",
+      "evidence": [
+        "LOGS/g4-single-measurement-attempt.json",
+        "BENCHMARK/MEASUREMENT/admission-before.json",
+        "BENCHMARK/MEASUREMENT/STATUS.json"
+      ],
+      "note": "Exactly one bounded before-admission attempt refused for actual load/contention. Measured process never launched; native sampling-boundary admission not-run."
+    },
+    {
+      "id": "V3-17",
+      "gate": "G4",
+      "name": "Run-wide conditions",
+      "pass_condition": "During/after host observations, competing work distinguished from owned process, active capacity/runtime bounds; contamination invalidates whole run and preserves output.",
+      "status": "not-run",
+      "evidence": [
+        "BENCHMARK/MEASUREMENT/STATUS.json",
+        "PLATFORM_MATRIX.md"
+      ],
+      "note": "Native sampling/during/after monitoring not executed because pre-admission refused. Implementation and synthetic integrity cases do not substitute for host/runtime evidence."
+    },
+    {
+      "id": "V3-18",
+      "gate": "G4",
+      "name": "Actual collection",
+      "pass_condition": "If admitted, default 117 warmup/780 measured rows execute with full checked outputs and validated exact schedule; otherwise honest zero-timing conditional return.",
+      "status": "not-run",
+      "evidence": [
+        "BENCHMARK/STATUS.json",
+        "BENCHMARK/MEASUREMENT/STATUS.json"
+      ],
+      "note": "No native timing collection: zero warmup/sample durations. All 897 rows are planned only."
+    },
+    {
+      "id": "V3-19",
+      "gate": "G4",
+      "name": "Recomputed summaries",
+      "pass_condition": "Accepted raw data alone yields declared nearest-rank statistics/counts/units with raw+qualification identities and no outlier removal.",
+      "status": "not-run",
+      "evidence": [
+        "BENCHMARK/STATUS.json",
+        "BENCHMARK_REPORT.md"
+      ],
+      "note": "Native raw-to-summary chain not-run; no native statistics/ratios. Test-only quantile fixture is clearly separate."
+    },
+    {
+      "id": "V3-20",
+      "gate": "G5",
+      "name": "Evidence return",
+      "pass_condition": "Fresh source/bundle/patch/lock/native-input, mismatch, validation, correctness, schedule, host/raw/summary or not-run chain verifies.",
+      "status": "pending",
+      "evidence": [
+        "REPO_STATE.json",
+        "SRC/source-sha256.json"
+      ],
+      "note": "Pending full source/bundle/cumulative+V3 patches, lock/input/receipt and fresh-extraction verification; completed status recorded in outer matrix."
+    },
+    {
+      "id": "V3-21",
+      "gate": "G5",
+      "name": "Continuing scope",
+      "pass_condition": "ASan/TSan/Linux/CI/release and historical/NewCodable gates unchanged; no repeated blocked native work, remote/upstream/pin/toolchain/deployment change or publication.",
+      "status": "passed",
+      "evidence": [
+        "V1_CARRY_FORWARD.json",
+        "API_DIFF.md",
+        "PLATFORM_MATRIX.md"
+      ],
+      "note": "V1 ASan/TSan/Linux/CI/release ledger unchanged, no blocked retries or shipping/upstream/pin/toolchain/deployment/remote/publication change."
+    }
+  ],
+  "disposition": "CONDITIONAL",
+  "gates": {
+    "G0": "passed",
+    "G1": "passed",
+    "G2": "passed; test-only validation evidence",
+    "G3": "passed",
+    "G4": "not-run measurement; one actual admission refusal",
+    "G5": "pending archive verification"
+  }
+}
