@@ -1,0 +1,107 @@
+{
+  "date": "2026-10-28",
+  "baseline": "cf5a641b9b7beb28c070a0c5b2577f2334cc84ae",
+  "tree": "048953af152a138ac2101b8e41b13706bade7d28",
+  "scope": "Fresh static/source/archive audit only; no Swift build/test, sanitizer, HTTP, CI, measurement admission or upstream security audit",
+  "checks": [
+    {
+      "name": "Python source syntax",
+      "status": "passed",
+      "files": 40,
+      "scope": "AST parse, no execution"
+    },
+    {
+      "name": "V3 protected shipping/policy files",
+      "status": "passed",
+      "files": 33
+    },
+    {
+      "name": "Retained V3 archive CRC and outer hashes",
+      "status": "passed",
+      "entries": 1998,
+      "sha256": "64dd2802e3f2a23bbda0a094b533122ec0ba838331e395fc755cd296c2ca50e5"
+    },
+    {
+      "name": "Working tracked source matches archived V3 source",
+      "status": "passed",
+      "files": 188
+    },
+    {
+      "name": "V3 compiled benchmark/script input identities",
+      "status": "passed",
+      "files": 22,
+      "scope": "Current bytes match historical tested inputs; no new native execution"
+    },
+    {
+      "name": "Selective synthetic fixture extraction",
+      "status": "passed",
+      "files": 15,
+      "bytes": 1466768,
+      "scope": "TEST_ONLY; no native measurement"
+    },
+    {
+      "name": "Static bootstrap",
+      "status": "passed",
+      "stdout": "STATIC BOOTSTRAP CHECK: PASS (no compile/runtime evidence)\nRepository .swift files (excluding dependencies/builds): 29\n"
+    }
+  ],
+  "disk": {
+    "total": 994662584320,
+    "used": 992692408320,
+    "free": 1970176000
+  },
+  "local_native_cache": "Historical .qualification tree absent before this audit; retained V3 ZIP is the receipt source",
+  "source_manifest": {
+    "status": "passed",
+    "entries": 187,
+    "tracked_files": 188
+  },
+  "static_test_declarations": 28,
+  "validator_probe": {
+    "status": "reproduced",
+    "test_only": true,
+    "native_performance_measurements": 0,
+    "input_exit_status": false,
+    "observed": "Test-only qualification accepted Boolean false as integer exit_status 0",
+    "source": "Tools/Benchmarks/Scripts/evidence.py:verify_qualification",
+    "evidence_namespace": ".qualification/RC1-Audit-2026-10-28/TEST_ONLY/boolean-exit-status",
+    "probe_summary_saved": false,
+    "seed_fixture_contains_original_test_only_summary": true
+  },
+  "http_oracle_probe": {
+    "status": "reproduced",
+    "scope": "Synthetic comparison only; no HTTP request or native execution; not evidence of a wrong historical server response",
+    "source": "Scripts/http_witness.py:exact",
+    "cases": [
+      {
+        "case": "duplicate decoded member overwritten",
+        "expected": "{\"n\":1}",
+        "observed": "{\"n\":0,\"n\":1}",
+        "accepted_as_equal": true
+      },
+      {
+        "case": "Boolean false conflated with numeric zero",
+        "expected": "{\"n\":0}",
+        "observed": "{\"n\":false}",
+        "accepted_as_equal": true
+      }
+    ]
+  },
+  "owner_confirmed_scope": {
+    "required_platforms": [
+      "macOS 27 ARM64",
+      "native Linux x86_64 (initial Ubuntu 24.04 / Swift 6.4)"
+    ],
+    "deferred_platforms": [
+      "native Linux ARM64"
+    ],
+    "controlled_peer_timings": "separate evidence track; no performance claims without actual measurement"
+  },
+  "planning_state": {
+    "branch": "codex/rc1-audit-roadmap",
+    "committed_at_audit_capture": false,
+    "shipping_changes": false,
+    "authoritative_spec_rewritten": false,
+    "remote_actions": []
+  }
+}
