@@ -10,6 +10,9 @@ DerivedData/
 *.profdata
 *.dSYM/
 .tmp/
+__pycache__/
+*.py[cod]
+*.doccarchive/
 Tools/Benchmarks/Fixtures/twitter.json
 Tools/Benchmarks/Fixtures/citm_catalog.json
 Tools/Benchmarks/Fixtures/canada.json

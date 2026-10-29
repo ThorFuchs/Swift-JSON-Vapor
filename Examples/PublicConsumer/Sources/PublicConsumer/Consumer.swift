@@ -24,6 +24,8 @@ struct PublicConsumer {
         guard response.status == .ok, response.headers.contentType == .json,
               let bytes, try codec.parse(bytes) == value else { throw ConsumerFailure.response }
         print("PUBLIC CONSUMER PASS: exact codec, native Codable, registration, schema, public Request/Response")
+        try await DocumentationExamples.run()
+        print("PUBLIC DOCUMENTATION PASS: all extracted executable README/DocC examples and lifecycle cleanup")
     }
     enum ConsumerFailure: Error { case exactness, model, response }
 }

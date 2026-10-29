@@ -1,0 +1,2293 @@
+diff --git a/.github/PULL_REQUEST_TEMPLATE.md b/.github/PULL_REQUEST_TEMPLATE.md
+new file mode 100644
+index 0000000..9b10518
+--- /dev/null
++++ b/.github/PULL_REQUEST_TEMPLATE.md
+@@ -0,0 +1,13 @@
++## Problem and resulting behavior
++
++Describe the concrete trigger, expected/observed result and the exact/typed/schema/HTTP boundary affected. Use generated reproductions without secrets.
++
++## Validation
++
++List actual commands, source/lock/tool identities, outcomes and material exclusions. Separate ordinary tests, diagnostics, sanitizers, consumer, TCP, documentation and benchmark evidence. Mark unexecuted work explicitly.
++
++## Contract and scope
++
++Explain any API, resource, error, platform, dependency or documentation change. Link the relevant contract and owner decision when required. Include licensing/provenance for adapted material.
++
++Follow [CONTRIBUTING.md](../CONTRIBUTING.md). Report sensitive security issues through [SECURITY.md](../SECURITY.md), not in this review.
+diff --git a/Documentation/DocumentationTooling.md b/Documentation/DocumentationTooling.md
+new file mode 100644
+index 0000000..4574758
+--- /dev/null
++++ b/Documentation/DocumentationTooling.md
+@@ -0,0 +1,44 @@
++# Documentation tooling and qualification
++
++Source comments and `Sources/JSONVapor/Documentation.docc` are the API documentation authority. The [native documentation wave](Release/RC1/NativeDocumentation-2026-10-29/README.md) records a real outside-root public consumer, all seven executable README/DocC examples, 30 authored public symbols, warning-free native DocC and a local static/browser preview on the approved Mac ARM64 profile. Public Pages deployment, published-release metadata and clean CI remain open.
++
++## Source and checker controls
++
++Run from the repository root:
++
++```sh
++python3 -B Scripts/check_public_docs.py
++python3 -B Scripts/documentation_examples.py
++python3 -B Scripts/test_documentation.py
++```
++
++The first command checks an explicit public-document allowlist, case-correct local file links, article references, fences and selected hygiene rules. It does not fetch external URLs or qualify compiler symbols. The second binds every README/DocC Swift fence to either a real consumer-manifest comparison or a reviewed runtime exercise. `--write` regenerates the consumer source/inventory; review the diff before compiling. The third uses clearly synthetic test-only fixtures to reject broken coverage, routes, indexes, archive inventories, unsafe URLs, private path markers and linked payload files. None of these commands alone proves native execution.
++
++The seven executable fences have separate scopes, ordinary public imports and observable assertions. Exercises invoke function-definition examples, inspect exact route responses, check schema rejection/model roundtrip and own application shutdown on both success and failure. The route exercise uses an in-memory public responder; it is separate from the demo's real TCP evidence. Two manifest fragments are compared with `Examples/PublicConsumer/Package.swift`.
++
++## Native consumer prerequisite
++
++Copy `Examples/PublicConsumer` to a fresh directory outside this repository, excluding `.build`, `.swiftpm` and any lock. Change only its root `.package(path:)` locator. Resolve normally, verify its own genuine lock/checkouts, build Debug, discover the executable and run it from that outside directory. [The consumer guide](../Examples/PublicConsumer/README.md) and [demo discovery recipe](../Examples/VaporServer/README.md) describe the recorder/discovery shape. Use one explicit actual-host profile and serial SwiftPM commands, fresh receipt labels, a timeout, capacity admission and an active floor. Never reuse another machine's capacity admission as evidence.
++
++The executed wave used a 6,000,000,000-byte start reserve for the full consumer build and a 2,000,000,000-byte active floor; three admission samples were above 8.5 GB. An incremental source freeze/discovery/run preceded DocC. The approved tool roles remain the release Swift 6.4 PM, Xcode 27.2 Swift 6.4.2 compiler/SDK and Xcode manifest/plugin libraries. Source-only cache seeding is disclosed; compiled products and locks were not seeded. These are ordinary Debug evidence, not Release, clean-cache, sanitizer or Linux results.
++
++## Native archive and static preview
++
++With fresh successful consumer discovery/build/run receipts, invoke the builders under `Scripts/qualify.py` with the same profile and guarded fresh labels. Replace the following receipt/output paths with your actual new wave:
++
++```sh
++python3 -B Scripts/build_documentation.py --profile Documentation/Release/RC1/MACOS_PROFILE.json --discovery .qualification/YOUR-WAVE/consumer-binary.json --consumer-receipt .qualification/YOUR-WAVE/consumer-run.json --output .qualification/YOUR-WAVE/DocC
++python3 -B Scripts/build_documentation_site.py --profile Documentation/Release/RC1/MACOS_PROFILE.json --docc-result .qualification/YOUR-WAVE/DocC/RESULT.json --output .qualification/YOUR-WAVE/Site --base-path /Swift-JSON-Vapor
++```
++
++The first builder verifies matching ordinary consumer execution, log/build/binary hashes, every expected completion and current compiled shipping inputs. It runs the selected compiler's real `swift-symbolgraph-extract`, including public extensions. Coverage checks all authored public declarations across all five source files, summaries and named parameter/return/throw contracts; compiler synthesis is excluded. Native `docc convert` fails on warnings, retaining diagnostics and original graph/command identities. The resulting catalog has a file manifest and a verified deterministic tar/gzip preserving native filenames.
++
++The second validates the exact archive inventory, tool and current source identities, then runs native static-hosting conversion. It derives guides from actual render data, checks every render route and navigator entry, local HTML links/assets and payload privacy/link rules, and packages the preview with hashes. The observed DocC template-root shell retained `/js`, `/css` and favicon URLs after transformation; the builder replaces only that unused channel-root shell with a project-correct reference entry. Native deep routes/data/indexes are preserved. The original failed check is retained.
++
++Default output is an explicitly local `development/` preview. `--channel candidate --version 0.1.0-rc.1` prepares a local candidate route under `releases/<version>/`; this does not establish a tag or publication. No released channel, real-release metadata observer or deployment is implemented by these scripts. The source descriptor distinguishes the parent commit from dirty source-content hashes and carries `published_release_metadata: null`.
++
++## HTTP and browser acceptance
++
++Serve only the generated `site/` payload beneath the actual project base, never the repository or raw receipts. In the recorded run a separate local preview directory contained a single base-path alias; the packaged payload itself has no links. Check HTTP bytes against its file manifest, expected 404s, direct guide loading, guide → sidebar symbol → guide return, quick-navigation results/selection, mobile navigation, keyboard skip focus, contrast/readability and code overflow. Retain screenshots, observations and console messages against the exact payload hash. Static counts are not browser evidence; scoped browser checks are not a complete accessibility certification.
++
++The [public-readiness contract](Release/RC1/PUBLIC_READINESS.md) and [Pages preparation](Release/RC1/PAGES_DEPLOYMENT.md) govern the remaining publication work. Preserve the qualified archive when adding real adapter prerelease metadata, requalify affected site bytes and review the concrete disabled workflow/destination. Deployment requires the separate public-operation instruction. No DocC plugin or new dependency enters the shipping manifest.
+diff --git a/Documentation/GettingStarted.md b/Documentation/GettingStarted.md
+new file mode 100644
+index 0000000..109159e
+--- /dev/null
++++ b/Documentation/GettingStarted.md
+@@ -0,0 +1,37 @@
++# Getting started
++
++Use this guide with the baseline in [README.md](../README.md). The adapter is an unapproved RC1 preview. Local-checkout installation is supported as a qualification route; no public adapter version is advertised as released.
++
++## Choose a path
++
++Use `JSONVaporCodec.parse` / `serialize`, `Request.parseExactJSON(using:)` and `JSONVaporResponse` for exact JSON values. Use `JSONVaporContentCoder` only when the application deliberately requests a Codable model. Add a reusable `JSONVaporSchema` when the host needs offline schema admission. The [API source catalog](../Sources/JSONVapor/Documentation.docc/JSONVapor.md) explains these boundaries.
++
++The [public-consumer manifest](../Examples/PublicConsumer/Package.swift) shows all direct product imports and exact upstream pins. Its sibling-path locator must point to your actual checkout. Resolve independently; copying a root lock into another package is not public-consumer qualification.
++
++## Ordinary Mac reproduction
++
++Run from the repository root with a profile matching the installed tools. The [approved Mac profile](Release/RC1/MACOS_PROFILE.json) is a host-specific tool-role record, not a portable assumption. For another host, record a truthful profile; native Linux uses explicit native tools with Apple overrides removed. Linux qualification remains unavailable here.
++
++The following commands select a fresh wave and separate configuration lanes. Use new labels/wave names for subsequent runs because receipts are immutable. Preserve adequate start reserve as well as the active floor; these thresholds are guards, not a guarantee that a changing host can complete the build.
++
++```sh
++python3 Scripts/qualify.py --wave RC1-Local --profile Documentation/Release/RC1/MACOS_PROFILE.json --label resolve --lane debug --configuration debug --min-free-bytes 3000000000 --disk-floor-bytes 1500000000 -- swift package resolve
++python3 Scripts/qualify.py --wave RC1-Local --profile Documentation/Release/RC1/MACOS_PROFILE.json --label debug-tests --lane debug --configuration debug --timeout 1800 --min-free-bytes 3000000000 --disk-floor-bytes 1500000000 -- swift test -c debug -j 2 -Xswiftc -j2 -Xswiftc -gnone -Xcc -g0 --disable-index-store --force-resolved-versions
++python3 Scripts/qualify.py --wave RC1-Local --profile Documentation/Release/RC1/MACOS_PROFILE.json --label release-tests --lane release --configuration release --timeout 1800 --min-free-bytes 3000000000 --disk-floor-bytes 1500000000 -- swift test -c release -j 2 -Xswiftc -j2 -Xswiftc -gnone -Xcc -g0 --disable-index-store --force-resolved-versions
++```
++
++These commands match the ordinary compilation policy used in the recorded Mac rebaseline: reduced debug-symbol/index storage, ordinary configuration optimization and exact reference resolution. They are not sanitizer or performance commands. Do not run SwiftPM lanes concurrently. Capacity/timeout failure receipts must remain retained before any justified cleanup/retry.
++
++## Public adoption and live HTTP
++
++Follow the [independent consumer](../Examples/PublicConsumer/README.md) for outside-root resolution/build/run, and the [demo](../Examples/VaporServer/README.md) for executable discovery and real TCP. The later native documentation wave passed the outside-root Debug consumer and all seven executable documentation examples after improved capacity; earlier capacity refusals remain in historical receipts.
++
++The demo is an engineering host with generated failure routes and a 16 KiB transport limit. Its exact routes are `/exact`, `POST /echo` and `POST /validated`; `/health` returns plain `ok`. A product admitted by `/validated` needs string `name`, nonnegative numeric `price` and no additional properties. Host middleware redacts failures and keeps syntax, schema, resource and transport categories distinct.
++
++## Documentation checks
++
++```sh
++python3 Scripts/check_public_docs.py
++```
++
++This is an offline source/navigation check only. [Documentation tooling](DocumentationTooling.md) explains the passed native DocC/example/local-site lanes and reproduction. Public deployment, release metadata and the other RC1 platform/safety gates remain separate.
+diff --git a/Documentation/README.md b/Documentation/README.md
+new file mode 100644
+index 0000000..8b7f045
+--- /dev/null
++++ b/Documentation/README.md
+@@ -0,0 +1,26 @@
++# Documentation
++
++This is the source documentation for the RC1 engineering preview. Native DocC, seven executable public examples and a local static preview passed their scoped checks on macOS ARM64; see [the evidence](Release/RC1/NativeDocumentation-2026-10-29/README.md). GitHub Pages deployment is required for RC1 and has not been performed.
++
++## Start here
++
++| Need | Guide |
++|---|---|
++| Select the product, baseline and supported scope | [Package README](../README.md) |
++| Install locally and reproduce native checks | [Getting started](GettingStarted.md) |
++| Understand the API | [JSONVapor DocC source](../Sources/JSONVapor/Documentation.docc/JSONVapor.md) |
++| Keep exact HTTP values separate from models | [Exact JSON and HTTP](../Sources/JSONVapor/Documentation.docc/ExactJSONAndHTTP.md) |
++| Configure Codable and per-call context | [Typed content and context](../Sources/JSONVapor/Documentation.docc/TypedContentAndContext.md) |
++| Compile schemas and classify failures | [Offline schemas and failures](../Sources/JSONVapor/Documentation.docc/OfflineSchemaAndFailures.md) |
++| Understand limits, cancellation and host policy | [Resources and cancellation](../Sources/JSONVapor/Documentation.docc/ResourcesAndCancellation.md) |
++| Build and qualify the documentation | [Documentation tooling](DocumentationTooling.md) |
++
++The [demo](../Examples/VaporServer/README.md) is a separate executable host. The [public consumer](../Examples/PublicConsumer/README.md) uses ordinary imports and its own graph. Neither a guide nor a planned command substitutes for executed results.
++
++## Contracts and evidence
++
++The [RC1 decision log](Release/RC1/DECISIONS.md), [specification](Release/RC1/SPEC_DRAFT.md) and [current handshake](Release/RC1/SWIFT_JSON_HANDSHAKE.md) identify the accepted baseline and remaining gates. [Public readiness](Release/RC1/PUBLIC_READINESS.md) covers the documentation/repository quality bar; [the approval workflow](Release/RC1/RELEASE_APPROVAL_WORKFLOW.md) separates candidate review from publication.
++
++[Exactness](Architecture/EXACTNESS_AND_CODABLE.md), [HTTP/schema/security boundaries](Architecture/HTTP_AND_SCHEMA_SECURITY.md), [architecture](Architecture/OVERVIEW.md) and [platforms](Architecture/PLATFORMS.md) explain the underlying contracts. The [pinned host error policy](Qualification/V0_5/ERROR_POLICY.md) is historical policy/evidence; use the current handshake for the graph under which behavior was most recently executed.
++
++V0–V3 qualification packets retain their original dates, dependencies and dispositions. They are engineering history, not an alternative current installation guide. Benchmark correctness and timings stay in the separate [Tools package](../Tools/Benchmarks/README.md). No performance claim follows from test or build durations.
+diff --git a/Documentation/Release/RC1/Documentation-2026-10-29/INDEX.json b/Documentation/Release/RC1/Documentation-2026-10-29/INDEX.json
+new file mode 100644
+index 0000000..784b194
+--- /dev/null
++++ b/Documentation/Release/RC1/Documentation-2026-10-29/INDEX.json
+@@ -0,0 +1,8 @@
++{
++  "scope": "Local documentation preparation receipts only; not native/site/hosted success",
++  "files": {
++    "PREPARATION.json": "73e81b40d9590c7bbc11fdc1a99be0b5b94ac13a342678848bd384239a8f2fd3",
++    "PUBLIC_SOURCE_CHECK.json": "f55ad1842dd4241c5e9eb5951ee324d9e008511a000ec0199a30bfa3d8c4a34e",
++    "STATIC_NEGATIVE_CONTROLS.json": "3d26800bdd31c8ef52651067f3382cba77a450bd3d4e7edccb0046352bf97e0c"
++  }
++}
+diff --git a/Documentation/Release/RC1/Documentation-2026-10-29/PREPARATION.json b/Documentation/Release/RC1/Documentation-2026-10-29/PREPARATION.json
+new file mode 100644
+index 0000000..8e22825
+--- /dev/null
++++ b/Documentation/Release/RC1/Documentation-2026-10-29/PREPARATION.json
+@@ -0,0 +1,78 @@
++{
++  "date": "2026-10-29T12:12:24.956562+00:00",
++  "status": "local-source-preparation-only",
++  "decisions": [
++    "RC1-D13",
++    "RC1-D14"
++  ],
++  "source_head": "a5d6c3ea8aa8e8cadd9d8611e513c3c1b0ab7e3f",
++  "scope": "Public source drafts and offline hygiene checks; no new native build, DocC compilation, example execution, site, browser, CI or deployment qualification",
++  "static_commands": [
++    {
++      "argv": [
++        "python3",
++        "Scripts/check_bootstrap.py"
++      ],
++      "exit_status": 0,
++      "stdout": "STATIC BOOTSTRAP CHECK: PASS (no compile/runtime evidence)\nRepository .swift files (excluding dependencies/builds): 34\n",
++      "stderr": ""
++    },
++    {
++      "argv": [
++        "git",
++        "diff",
++        "--check"
++      ],
++      "exit_status": 0,
++      "stdout": "",
++      "stderr": ""
++    }
++  ],
++  "protected_inputs_unchanged_from_head": {
++    ".github/workflows/linux.yml": "c1f5bb6e89454e52780964ab8217859e7a3ea2be4e61a71b414d6d486afb0ccc",
++    ".github/workflows/native.yml": "34167e78adfcef6239f6a6b36d71337496b3fde733bae3014fbd2f6197e6adb7",
++    "Examples/PublicConsumer/Package.swift": "fb06fecbc7deb7215f39097c39641fcaeb11902da1335f4a8a4fddee3315d33a",
++    "Examples/VaporServer/Package.resolved": "1fca224f2b1758475adcc09011a6a5242c9984f2e70bec5e660fd20296a2fdd0",
++    "Examples/VaporServer/Package.swift": "ba226204d2f0d3e123b8d69de5179032502652478b4641fea548d23124c8083a",
++    "Package.resolved": "9f502d37661b9baeec99123e3804cd0a5683ecd71dd550a58008379d2db285cd",
++    "Package.swift": "fdf3612c16cc33fbb9971bd2bea6ff9f50464284d879955d09a711c8830333f6",
++    "Sources/JSONVapor/JSONVaporCodec.swift": "cdbaeea76604b99736da439ba060b6f348f60f28a4a21e35e2d0ebf765aba21e",
++    "Sources/JSONVapor/JSONVaporContentCoder.swift": "24b5e94dcb23be15f376bca820656617e9b80924947f17add91f7faeb5c5c69e",
++    "Sources/JSONVapor/JSONVaporResponse.swift": "e4fc1268a558a0ac4c0840bbb3c5e047c1709a10d94eb57d34472b315cb58946",
++    "Sources/JSONVapor/JSONVaporSchema.swift": "4300f810c8cab1edfc561f37f19464a697f8ded61cfdaa361dacb687fd2f8d46",
++    "Sources/JSONVapor/Request+ExactJSON.swift": "c82edcd3e5eaa732e765b77c1a4fa1528d60c280da5d5058cab9b675a128776c",
++    "Tests/JSONVaporTests/JSONVaporAcceptanceTests.swift": "54c6240eab8877d80868c1d0740ce991616cdbb469fe109a6d7cd1690363de3b",
++    "Tests/JSONVaporTests/JSONVaporCodecTests.swift": "2fd06192f6a2c0fc32ff354f3990daa7ff7b0efd5302bff3bab2b8b07d10c112",
++    "Tests/JSONVaporTests/JSONVaporHTTPTests.swift": "21c478b6d06b1151e6530865ed6329ddb5539a395cb37fd5bf30b98f794fa0b9",
++    "Tests/JSONVaporTests/JSONVaporHTTPWitnessTests.swift": "1237d594844defba3b658420c0f8a1eadeeee8fa4ad89ca2c12a632388874e28",
++    "Tests/JSONVaporTests/JSONVaporRegistrationTests.swift": "4ba79f52fd5f1ba30480caaeaf242eb81aae0f7bea796f13d06cb4d4d8aaa258",
++    "Tests/JSONVaporTests/JSONVaporSchemaTests.swift": "363848c5fa3144701f0feec797783686aa6e072b6b67a544b8d2934505181c22",
++    "Tools/Benchmarks/Package.resolved": "e24e481ca6905550fb53aa76a7a965c7165c775026d1685cb8a7dc0bc15d766c",
++    "Tools/Benchmarks/Package.swift": "67f45b224727ccd77612331448b16e92ab72321f198a8fb9aad65cc4302af8de"
++  },
++  "sibling_reference": {
++    "release": "1.7.0",
++    "commit": "8557badef562cf2f059e964c113d4a7f60ecbe6c",
++    "reviewed_sources": {
++      "Documentation/DocumentationTooling.md": "dfd5c59c1af370673b42660c4850b41a699b1ce5c97d7692c63ac78c8e805252",
++      ".github/workflows/native.yml": "146dc21603e75e3d361616b4baf08ce9ad6b2f6778e4ab78981ce19252956bb8",
++      "Sources/JSON/Documentation.docc/JSON.md": "e5b8666baa5b97bb1922d75857bc7867e0a392396352b00d1ee1e24d3c17d894"
++    },
++    "automatic_main_deployment_not_adopted": true
++  },
++  "official_references": [
++    "https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages",
++    "https://docs.github.com/en/communities/setting-up-your-project-for-healthy-contributions/setting-guidelines-for-repository-contributors"
++  ],
++  "open_gates": [
++    "native API comment/symbol coverage",
++    "new public example compile/run",
++    "native DocC and static-site generation",
++    "browser/navigation/accessibility",
++    "Pages workflow review and explicit deployment",
++    "documentation version/routing policy",
++    "public support destination"
++  ],
++  "pages_and_public_operations_authorized": false,
++  "contributor_entry": "CONTRIBUTING.md"
++}
+diff --git a/Documentation/Release/RC1/Documentation-2026-10-29/PUBLIC_SOURCE_CHECK.json b/Documentation/Release/RC1/Documentation-2026-10-29/PUBLIC_SOURCE_CHECK.json
+new file mode 100644
+index 0000000..00e562f
+--- /dev/null
++++ b/Documentation/Release/RC1/Documentation-2026-10-29/PUBLIC_SOURCE_CHECK.json
+@@ -0,0 +1,101 @@
++{
++  "status": "passed",
++  "scope": "Offline allowlisted source/file-link/fence checks only; fragments not compiled, compiler symbols/anchors/external URLs not resolved",
++  "date": "2026-10-29T12:10:34.223010+00:00",
++  "checker_sha256": "a9ecce35c9b03ae16c99c8f28b9ebd54daf67a227b03c4adc743bcb961fc2405",
++  "files": {
++    "README.md": "84217757a3ba03960658084a01753533250235dfc8505613b874d7b87db77204",
++    "CONTRIBUTING.md": "3dba3b7815f279d3036c3ab38587b4d8b4fae8107ac61183139cdf8a64f84a88",
++    "INDEX.md": "fd7159b5a45e70b0d6b88f29848a9559014cb693c134115edf217b8e8a1d28cf",
++    "SUPPORT.md": "18d949e53a9eec1af1dc0b8359854b708c0ff31866bd12f6bdbbded20cfae151",
++    "SECURITY.md": "8ca722f8d779d70d37fae82ffc1eeefe7c69262a289de52cd9923250c8c33397",
++    "THIRD_PARTY_NOTICES.md": "7f6a5b5ef0a6645e52593dae6a7f989e319e3ca86c0250042f65b679925c72b9",
++    "CHANGELOG.md": "1c377e9298e11896a8b800474d67239d893c86ccabe3ed1a2789d3bc22bdc571",
++    ".github/PULL_REQUEST_TEMPLATE.md": "3280c1ec9001450c7605bc8bbe96de49224eb91f7d50872ba56c67b26a6c3120",
++    "Documentation/README.md": "fbe8a65e936f16f94d99a9035997d428fb99bfe4ac45d0ae5f65729eb4bb3a89",
++    "Documentation/GettingStarted.md": "27f55707d76941852783aa86362173aea1174fef08c68384f1dafe4d3481eaaf",
++    "Documentation/DocumentationTooling.md": "9c98c189fafda301fb9812c3bccbcb5661c7d4f6fcbcf411c0a3e64936342c2b",
++    "Documentation/Release/RC1/PUBLIC_READINESS.md": "9477bf85288f34ebecdd11f4670c09f204e687c93ed9ac802db03b7571841bdc",
++    "Documentation/Release/RC1/PAGES_DEPLOYMENT.md": "94e8fff0832fa8ed0cef2f18c9de1be20e9157a4a410e7af82b3f22140d08381",
++    "Examples/VaporServer/README.md": "20e853992a09a0620566de5ba33b01effa1557baa78fa2f203a7f884d5c7297a",
++    "Examples/PublicConsumer/README.md": "81d005ef9f498c4dae7652e52c91cc6f58d0d86bbce9f732efd9d9be5babfa1b",
++    "Sources/JSONVapor/Documentation.docc/JSONVapor.md": "15cf1228a2ac3863e4f77dab43c17bc2f762fc5312bc62833c9f43b7e7d0ee6f",
++    "Sources/JSONVapor/Documentation.docc/ExactJSONAndHTTP.md": "16c2a23516f05b7848c89b7f6ffc17aa092f292a5a38255304f9c830815004a0",
++    "Sources/JSONVapor/Documentation.docc/TypedContentAndContext.md": "2e5a94764d9fca602dc852c27f29840d8369f030711e06625de6bcd47c69b5b9",
++    "Sources/JSONVapor/Documentation.docc/OfflineSchemaAndFailures.md": "ce40a8e14432f427188d3f1efa65ba17e5357546e96aa7ccd54735bf0a6d5f62",
++    "Sources/JSONVapor/Documentation.docc/ResourcesAndCancellation.md": "ff6747130eda65fb04eba9bb1c76f813333565fcfc3225c532527678dab417e3"
++  },
++  "local_file_links_checked": 101,
++  "docc_article_links_checked": 8,
++  "external_links_not_fetched": 10,
++  "swift_fences": [
++    {
++      "file": "README.md",
++      "line": 41,
++      "kind": "manifest-fragment",
++      "sha256": "e37c635a4b5042028dc2e3ebb59da417ac8e55bf6f61ed355bc181487b4ff8fb",
++      "native_validation": "not-run"
++    },
++    {
++      "file": "README.md",
++      "line": 49,
++      "kind": "manifest-fragment",
++      "sha256": "b03714de613f11f031fada74f6c4f9ab775b94e069c395d54d94e0a204e8dfb8",
++      "native_validation": "not-run"
++    },
++    {
++      "file": "README.md",
++      "line": 59,
++      "kind": "executable-example",
++      "sha256": "ba33ecaf7a094253a44825cce0fccfdf157a39e49a5d916f65c910586ccbf36e",
++      "native_validation": "not-run"
++    },
++    {
++      "file": "README.md",
++      "line": 78,
++      "kind": "executable-example",
++      "sha256": "5c241561d58e879c8200b619f686452f17e9eb6cd114a59c46268b07bffce03d",
++      "native_validation": "not-run"
++    },
++    {
++      "file": "Sources/JSONVapor/Documentation.docc/ExactJSONAndHTTP.md",
++      "line": 7,
++      "kind": "executable-example",
++      "sha256": "35a6370a6954d168a5faa53fb46f723ccadd01ecdae22d83b19e1b56da4d8f9b",
++      "native_validation": "not-run"
++    },
++    {
++      "file": "Sources/JSONVapor/Documentation.docc/ExactJSONAndHTTP.md",
++      "line": 24,
++      "kind": "executable-example",
++      "sha256": "5f7bc01a947524ae8c0e78e54b21bdb4da2aa68242cbef010df71d854c8df6f9",
++      "native_validation": "not-run"
++    },
++    {
++      "file": "Sources/JSONVapor/Documentation.docc/TypedContentAndContext.md",
++      "line": 7,
++      "kind": "executable-example",
++      "sha256": "e8cb4884710ec9f8c6e8ff3b26351072fede49a00a6de5dd1b9efadc2e2e3bf7",
++      "native_validation": "not-run"
++    },
++    {
++      "file": "Sources/JSONVapor/Documentation.docc/TypedContentAndContext.md",
++      "line": 22,
++      "kind": "executable-example",
++      "sha256": "9de84f0bcb89a34ad0b86dab2e82710ef31df3dfebfe79c76da39a73822156fc",
++      "native_validation": "not-run"
++    },
++    {
++      "file": "Sources/JSONVapor/Documentation.docc/OfflineSchemaAndFailures.md",
++      "line": 5,
++      "kind": "executable-example",
++      "sha256": "c1220a60e57bd8a54f962e7d3bd6ded8162281509dece0418eba8a36db44283d",
++      "native_validation": "not-run"
++    }
++  ],
++  "native_docc": "not-run",
++  "public_example_execution": "not-run",
++  "static_site_build": "not-run",
++  "browser_acceptance": "not-run",
++  "pages_deployment": "not-run"
++}
+diff --git a/Documentation/Release/RC1/Documentation-2026-10-29/STATIC_NEGATIVE_CONTROLS.json b/Documentation/Release/RC1/Documentation-2026-10-29/STATIC_NEGATIVE_CONTROLS.json
+new file mode 100644
+index 0000000..d85b0bd
+--- /dev/null
++++ b/Documentation/Release/RC1/Documentation-2026-10-29/STATIC_NEGATIVE_CONTROLS.json
+@@ -0,0 +1,42 @@
++{
++  "status": "passed",
++  "test_only": true,
++  "scope": "Synthetic static documentation-checker controls; no Swift/native/site/browser execution",
++  "date": "2026-10-29T12:10:34.095517+00:00",
++  "checker_sha256": "a9ecce35c9b03ae16c99c8f28b9ebd54daf67a227b03c4adc743bcb961fc2405",
++  "cases": [
++    {
++      "case": "unclosed",
++      "status": "passed",
++      "expected": "rejected"
++    },
++    {
++      "case": "wrong-closing-fence",
++      "status": "passed",
++      "expected": "rejected"
++    },
++    {
++      "case": "code-fence-links-not-treated-as-prose",
++      "status": "passed"
++    },
++    {
++      "case": "wrong-case",
++      "status": "passed",
++      "expected": "rejected"
++    },
++    {
++      "case": "missing-target",
++      "status": "passed",
++      "expected": "rejected"
++    },
++    {
++      "case": "escape-root",
++      "status": "passed",
++      "expected": "rejected"
++    },
++    {
++      "case": "external-url-is-not-fetched",
++      "status": "passed"
++    }
++  ]
++}
+diff --git a/Documentation/Release/RC1/PAGES_DEPLOYMENT.md b/Documentation/Release/RC1/PAGES_DEPLOYMENT.md
+new file mode 100644
+index 0000000..a25d913
+--- /dev/null
++++ b/Documentation/Release/RC1/PAGES_DEPLOYMENT.md
+@@ -0,0 +1,60 @@
++# GitHub Pages deployment preparation
++
++29 October 2026 · Design/review plan · No Pages job enabled or deployment performed
++
++Use native DocC for the single JSONVapor reference and a small public landing/navigation layer. Keep compilation/qualification separate from deploying a reviewed static artifact. The [public-readiness contract](PUBLIC_READINESS.md) defines acceptance; the [two-step approval workflow](RELEASE_APPROVAL_WORKFLOW.md) governs actual operations.
++
++## Artifact and identity
++
++The approved candidate must identify its compiled documentation archive, Pages payload, file manifest, exact source commit, tool/lock identities and version/routing policy. Store their hashes in the approval record. An approval names the actual repository/environment/destination, not a guessed site URL.
++
++Allowlist only generated public HTML, CSS, JavaScript, fonts/images, DocC data/index assets and a small public source/version descriptor. Generate a payload manifest and reject symlinks, hard links, private machine paths, credentials and source/evidence directories. Do not upload the repository root or qualification logs as the website.
++
++The source-matched static artifact must be built and verified before the second approval. The deployment stage promotes those reviewed bytes; rebuilding different content during deployment needs renewed qualification and approval of its new identity.
++
++## Approved documentation channels — D15
++
++| Channel | Route model below the reviewed project base | Publication contract |
++|---|---|---|
++| Current-release landing | Project landing page | Link to the selected verified published release and its frozen reference; label a prerelease explicitly |
++| Versioned release | `releases/<tag>/` | Exact approved source/tag, qualified DocC/static payload and retained manifests; preserve published payload identities |
++| Development | `development/` | Separate, clearly labelled source-commit reference; publication still needs its own qualified payload and authorization |
++
++These are relative route conventions, not live URLs. Confirm the actual repository/project base during artifact review, and derive internal reference/guide paths from the real DocC conversion. Do not assume the upstream's guide URL shape or copy its routing workaround without testing it. A correction to a frozen reference needs a reviewed successor; changing the current landing must not silently replace published versioned bytes.
++
++## Public Swift-JSON reference and adaptation
++
++Read-only inspection of public main at **`3f73fa98c7134957f64720a3fd421ef97a2c8068`** verified these source-level patterns:
++
++- The [Native workflow](https://github.com/ThorFuchs/Swift-JSON/blob/3f73fa98c7134957f64720a3fd421ef97a2c8068/.github/workflows/native.yml) runs native/safety/docs/archive qualification, uploads the docs lane's generated Pages artifact and uses a separate protected deployment job with narrowly scoped Pages/OIDC permissions. Its automatic main trigger remains outside our explicitly initiated RC1 policy.
++- [Documentation tooling](https://github.com/ThorFuchs/Swift-JSON/blob/3f73fa98c7134957f64720a3fd421ef97a2c8068/Documentation/DocumentationTooling.md) describes real symbol graphs, comment coverage, compiled examples, DocC diagnostics, manifests and direct-guide/sidebar acceptance.
++- The [site builder](https://github.com/ThorFuchs/Swift-JSON/blob/3f73fa98c7134957f64720a3fd421ef97a2c8068/Scripts/build_documentation_site.py) separates checked-out source identity from latest stable metadata. Its references track main; frozen tagged documentation is linked separately. We add versioned Pages references under D15 rather than claiming the sibling already has them.
++- The [metadata observer](https://github.com/ThorFuchs/Swift-JSON/blob/3f73fa98c7134957f64720a3fd421ef97a2c8068/Scripts/documentation_release.py) validates a retained GitHub release snapshot and advertises compiled DocC only when an actual uploaded asset exists. Its stable-only schema excludes prereleases.
++
++[The retained public source snapshot](PublicationPolicy-2026-10-29/SWIFT_JSON_PUBLICATION_REFERENCE.json) records the observed commit, file blob identities/content hashes and reviewed text. This is source inspection, not a fresh browser/deployment or CI pass for either repository.
++
++Our adapter has an independently versioned prerelease and one catalog. Use its own candidate/version input and exact source commit rather than the sibling's CLI version declaration, product inventory or dependency release number. Capture metadata from this adapter's actual published tag/release, with strict draft/prerelease and repository/asset identity checks. `0.1.0-rc.1` must remain a prerelease; an absence of any stable adapter release is a valid explicit state, not a reason to reuse an upstream version or stale label. An advertised download must actually exist.
++
++Observe and retain release metadata during preparation/build, not through live API calls from a reader's browser. Configured invalid/stale identity must fail validation. A local offline preview may use explicit candidate/development identity without claiming a published release. Newly observed metadata becomes a hashed build input, and any resulting payload change needs a newly reviewed artifact identity.
++
++For first publication, package and Pages operations may need separately scoped instructions: publish the approved package, observe its real release record, then review and explicitly authorize the resulting Pages payload. These remain D11's public-operation approvals, not permission to mutate a previously approved artifact. Preserve the already qualified native DocC archive when only landing metadata changes, and rerun affected site checks before deployment.
++
++## Reviewed workflow requirements
++
++| Stage | Required boundary |
++|---|---|
++| Native build/check | Approved Swift/SDK/DocC roles, fresh compiler symbol graphs, authored API comment coverage, compiled public examples, warnings-as-errors and exact source/lock receipts; active capacity/runtime guards |
++| Static conversion/check | Actual base-path transform, landing/guide/reference routes, linked assets and navigator/search integrity, browser acceptance and payload/archive manifests |
++| Artifact transfer | Package native archives without filename rewriting; verify downloaded artifacts and manifest hashes; retain failed receipts; Pages tar payload without symlinks/hard links |
++| Deployment | Explicitly initiated after second approval; depends on the qualified artifact; no compilation; protected `github-pages` environment and reviewed source/ref restrictions; narrowly scoped Pages/OIDC write permissions |
++| Postdeployment | Public source/version identity, route and asset checks, direct guide/sidebar/search/browser acceptance, actual URL/receipt and comparison with approved artifact hashes |
++
++Pin every action to a reviewed full commit from its official repository and retain tag/commit provenance at implementation time. Reverify hosted runner/tool availability; old sibling pins and runner labels are not evidence of a new adapter workflow run. PR/untrusted checks receive read-only permissions and no deployment authority. Keep publishing credentials out of native/example checks.
++
++These requirements follow [GitHub's custom Pages workflow documentation](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages), which describes the Pages artifact, linked build/deploy jobs, protected environment and deployment permissions. No new YAML is placed under active workflows until the concrete build/verification path is ready for review; existing disabled CI recipes remain unchanged.
++
++## Decisions and open work
++
++D15 confirms versioned release references, the current-release landing and separate development documentation. D12 keeps RC1 publication explicitly initiated. The destination, actual artifact/base-path correctness, concrete workflow resources and execution evidence still require review; no remote configuration changed.
++
++Implement and qualify the native documentation/example and static-site lanes first. Then review the exact disabled/manual workflow and its resources, approve a concrete deployment only after candidate readiness, and retain the actual public verification. A file in this plan, a placeholder URL or a successful static source check is not deployed documentation.
+diff --git a/Documentation/Release/RC1/PUBLIC_READINESS.md b/Documentation/Release/RC1/PUBLIC_READINESS.md
+new file mode 100644
+index 0000000..117c3cc
+--- /dev/null
++++ b/Documentation/Release/RC1/PUBLIC_READINESS.md
+@@ -0,0 +1,56 @@
++# RC1 public documentation and repository readiness
++
++29 October 2026 · Owner-required D14 gate · **OPEN**
++
++This contract makes the requested quality bar measurable. Source drafts exist; no native DocC, new documentation-example execution, static-site build, browser acceptance or Pages deployment is claimed by their presence. Required engineering safety/platform gates remain separate.
++
++## Public entry points and repository hygiene
++
++| Surface | Acceptance evidence |
++|---|---|
++| README.md | Clear product/value proposition, truthful maturity/support status, exact baseline, local or actually released installation, useful examples, limits, support and license links; no broken badges or nonexistent release/site presented as available |
++| CONTRIBUTING.md | One canonical guide; reproducible reports, scoped changes, explicit native/tool/docs checks, privacy, review and release authority |
++| INDEX.md / documentation hub | Task-oriented navigation to public guides and current evidence; historical packets identified as historical, not the adopter's primary introduction |
++| API reference | Compiler-derived public symbols for JSONVapor including extension members; useful authored summaries, parameters, returns/throws and boundary semantics; no placeholder coverage credit |
++| Usage guides | Exact HTTP versus typed Codable, registration/lifecycle/context, Date/Data and model limits, offline schema admission/evaluation, independent resources, error/redaction/cancellation behavior |
++| Public examples | Every Swift fence inventoried and classified as manifest fragment or independently scoped executable example; fragments checked against real manifests and every executable snippet compiled/exercised with ordinary imports |
++| Support/security | Maintainer-approved real channels before public links are advertised; private vulnerability route preserved; no invented SLA or production-safety guarantee |
++| Licensing/changelog | Current exact direct pins, reviewed release-graph notices and fixture attribution; accurate candidate/version/source history |
++| Review and Git hygiene | Focused review template, retained refs/history, exact locks/source hashes, generated build/site/cache output ignored and excluded from source staging; immutable historical receipt bytes preserved |
++| Public artifact boundaries | Website payload allowlisted; no source checkout, raw qualification logs, machine paths, private maintainer records, credentials or rejected user/schema bodies accidentally served |
++
++`CONTRIBUTING.md` is the GitHub-discoverable contributor entry. [GitHub's contributor-guideline documentation](https://docs.github.com/en/communities/setting-up-your-project-for-healthy-contributions/setting-guidelines-for-repository-contributors) supports that convention. No second conflicting policy is maintained.
++
++## Documentation build and site qualification
++
++1. Record the exact source/commit, locks, approved package-manager/compiler/SDK/DocC roles, command/exit/diagnostics and capacity policy. Keep documentation build evidence separate from runtime suites.
++2. Inventory authored public symbols from actual compiler graphs and check comment coverage. Review semantic usefulness; a count alone is insufficient. Build the JSONVapor catalog with unresolved links and warnings treated as failures.
++3. Compile/run the public examples as an independent consumer with its own genuine lock. Exercise examples that would otherwise only compile a function definition; lifecycle-owning Application examples need a controlled cleanup policy. A Markdown/source-fence comparison alone is insufficient.
++4. Produce the compiled DocC archive and static site from those qualified inputs. Record archive and file-manifest hashes, source version/commit, actual base path and required routes. Preserve native archive filenames in a transport archive rather than rewriting them for an uploader.
++5. Check routes, local links, assets, navigator/search indexes, direct guide deep links and missing-route behavior. Serve under the actual project base path. Verify readable mobile/desktop layouts, keyboard navigation, focus, contrast and code overflow in a real browser. Include direct guide load → sidebar symbol → guide return; a single landing-page screenshot is insufficient.
++6. Review the exact site payload and Pages job/environment/trust boundary. After the separate public-operation approval, deploy the reviewed bytes and verify the public URL's source/version, routes/assets and interactive navigation. Preserve deployment/browser/HTTP receipts and compare the payload to its approved manifest.
++
++The [deployment preparation](PAGES_DEPLOYMENT.md) follows the official GitHub Pages build/deploy separation. Deployment is explicitly initiated for RC1 under D12; no workflow is enabled or dispatched by this contract. D15 confirms versioned release documentation, a current-release landing and clearly separate development references. Prerelease labels and observed release metadata must match this adapter's actual publication state.
++
++## Sibling alignment and source authority
++
++The design reference is Swift-JSON's source DocC catalogs, `Documentation/DocumentationTooling.md`, compiled consumer examples, native diagnostics and separate static-site/deployment pipeline. The released reference checkout is **1.7.0 at `8557badef562cf2f059e964c113d4a7f60ecbe6c`**. A separate local development checkout at `15aa7e432cbb7173aa94b91e32badd1ab2695068` contains older release labels; its layout is a design reference, not publication authority. No sibling source was modified or copied as an unreviewed build framework.
++
++The adapter has one shipping library and one initial DocC catalog. It does not inherit the sibling's thirteen-catalog inventory, automatic main deployment, platform results, features or API scope.
++
++A fresh public-source review at `3f73fa98c7134957f64720a3fd421ef97a2c8068` is retained in [the publication reference](PublicationPolicy-2026-10-29/SWIFT_JSON_PUBLICATION_REFERENCE.json). It adds the sibling's captured release-metadata strategy to the design reference. Its current main-source references differ from our owner-approved versioned release route policy; its stable-only release schema requires an explicit prerelease adaptation.
++
++## Current ledger and next implementation
++
++| Gate | Current state |
++|---|---|
++| Public entry points and five-file DocC source catalog | Prepared with scoped semantic review; final candidate-wide review remains open |
++| Offline navigation/source hygiene | `Scripts/check_public_docs.py` provides a limited static check; retain its actual output |
++| Native symbol/comment coverage and DocC | Passed on Mac ARM64: 30 authored public symbols across five files; real DocC with warnings as errors, zero diagnostics |
++| New public documentation examples | Passed: seven executable fences in an outside-root Debug consumer; two real manifest-fragment comparisons; own verified 31-pin lock |
++| Static site, route/index/asset integrity and browser acceptance | Local preview passed: 38 native routes/index entries, 130 HTTP byte identities, direct guides/sidebar/search, desktop/mobile/keyboard checks; no public deployment |
++| GitHub Pages configuration, workflow and deployment | Not enabled, not dispatched, not deployed; concrete reviewed job and authorization still required |
++| Version policy | Confirmed D15; actual local development preview qualified; candidate route prepared, real published metadata/current-release integration remains open |
++| Public support destination | GitHub Issues confirmed by D16 for ordinary bugs/support once public; actual repository URL/availability still to verify before advertising a live link; security remains private |
++
++The [native documentation wave](NativeDocumentation-2026-10-29/README.md) followed a material capacity change: three samples above 8.5 GB, a 6 GB full-build reserve and 2 GB active floor. It retains original failures and the real command/source/tool/lock chain. Shipping Swift changes are comments only. This closes scoped local documentation checks; it does not qualify Linux, safety, CI, release metadata or deployed Pages. Published completeness requires D13 and this documentation gate; current disposition remains CONDITIONAL.
+diff --git a/Documentation/Release/RC1/PublicationPolicy-2026-10-29/INDEX.json b/Documentation/Release/RC1/PublicationPolicy-2026-10-29/INDEX.json
+new file mode 100644
+index 0000000..89e7962
+--- /dev/null
++++ b/Documentation/Release/RC1/PublicationPolicy-2026-10-29/INDEX.json
+@@ -0,0 +1,9 @@
++{
++  "scope": "Public source comparison, policy and offline navigation only. No native DocC, example, site, browser, CI or deployment execution.",
++  "files": {
++    "SWIFT_JSON_PUBLICATION_REFERENCE.json": "c21cc2428537592b48aa74b31036c56fcc5f8698e13aef24fe84c86c57392061",
++    "PUBLIC_SOURCE_CHECK.json": "73e4c33166f69ccc2bf4ce80365ce5bce1f923b544954710a4d02febac23c7aa",
++    "INITIAL_VERIFICATION_NOTE.json": "5a690f369434858910585a70cfa8f354d0cb4dc936d42901ed68e71cd4626bde",
++    "VERIFICATION.json": "743bc45d70070f85e82fb2088380ce21d3a5fa08763b37ce7f6f8799960a100f"
++  }
++}
+diff --git a/Documentation/Release/RC1/PublicationPolicy-2026-10-29/INITIAL_VERIFICATION_NOTE.json b/Documentation/Release/RC1/PublicationPolicy-2026-10-29/INITIAL_VERIFICATION_NOTE.json
+new file mode 100644
+index 0000000..864a892
+--- /dev/null
++++ b/Documentation/Release/RC1/PublicationPolicy-2026-10-29/INITIAL_VERIFICATION_NOTE.json
+@@ -0,0 +1,16 @@
++{
++  "scope": "Local review-script attempts; neither is a native/product failure",
++  "status": "reviewer-assertions-corrected",
++  "attempts": [
++    {
++      "error": "AssertionError: ('AUDIT_2026-10-28.md', '../../../.github/workflows/')",
++      "reason": "Historical audit links a valid directory; changed historical-link review to existence rather than file-only."
++    },
++    {
++      "error": "AssertionError: Documentation/DocumentationTooling.md",
++      "reason": "This existing manifested draft is still untracked. git diff omitted it from the review script edited-path set; replaced that set with explicit policy-edit paths."
++    }
++  ],
++  "public_source_checker": "passed unchanged",
++  "native_or_remote_execution": false
++}
+diff --git a/Documentation/Release/RC1/PublicationPolicy-2026-10-29/PUBLIC_SOURCE_CHECK.json b/Documentation/Release/RC1/PublicationPolicy-2026-10-29/PUBLIC_SOURCE_CHECK.json
+new file mode 100644
+index 0000000..3af49c5
+--- /dev/null
++++ b/Documentation/Release/RC1/PublicationPolicy-2026-10-29/PUBLIC_SOURCE_CHECK.json
+@@ -0,0 +1,101 @@
++{
++  "status": "passed",
++  "scope": "Offline allowlisted source/file-link/fence checks only; fragments not compiled, compiler symbols/anchors/external URLs not resolved",
++  "date": "2026-10-29T15:06:45.464884+00:00",
++  "checker_sha256": "a9ecce35c9b03ae16c99c8f28b9ebd54daf67a227b03c4adc743bcb961fc2405",
++  "files": {
++    "README.md": "84217757a3ba03960658084a01753533250235dfc8505613b874d7b87db77204",
++    "CONTRIBUTING.md": "3dba3b7815f279d3036c3ab38587b4d8b4fae8107ac61183139cdf8a64f84a88",
++    "INDEX.md": "fd7159b5a45e70b0d6b88f29848a9559014cb693c134115edf217b8e8a1d28cf",
++    "SUPPORT.md": "18d949e53a9eec1af1dc0b8359854b708c0ff31866bd12f6bdbbded20cfae151",
++    "SECURITY.md": "8ca722f8d779d70d37fae82ffc1eeefe7c69262a289de52cd9923250c8c33397",
++    "THIRD_PARTY_NOTICES.md": "7f6a5b5ef0a6645e52593dae6a7f989e319e3ca86c0250042f65b679925c72b9",
++    "CHANGELOG.md": "1c377e9298e11896a8b800474d67239d893c86ccabe3ed1a2789d3bc22bdc571",
++    ".github/PULL_REQUEST_TEMPLATE.md": "3280c1ec9001450c7605bc8bbe96de49224eb91f7d50872ba56c67b26a6c3120",
++    "Documentation/README.md": "fbe8a65e936f16f94d99a9035997d428fb99bfe4ac45d0ae5f65729eb4bb3a89",
++    "Documentation/GettingStarted.md": "27f55707d76941852783aa86362173aea1174fef08c68384f1dafe4d3481eaaf",
++    "Documentation/DocumentationTooling.md": "96b1e647ab85157ee2159faa60b3bc211f83443886f44ed6108a9f3774dcb4c7",
++    "Documentation/Release/RC1/PUBLIC_READINESS.md": "852d1a0aabefe8a7a5e0265af96f33228182173dd4fa7a5bffc929f7a43920a9",
++    "Documentation/Release/RC1/PAGES_DEPLOYMENT.md": "a731754b7902e171a139781d6561e3ab4a4466231af11c6cd7c8e0471abc1c96",
++    "Examples/VaporServer/README.md": "20e853992a09a0620566de5ba33b01effa1557baa78fa2f203a7f884d5c7297a",
++    "Examples/PublicConsumer/README.md": "81d005ef9f498c4dae7652e52c91cc6f58d0d86bbce9f732efd9d9be5babfa1b",
++    "Sources/JSONVapor/Documentation.docc/JSONVapor.md": "15cf1228a2ac3863e4f77dab43c17bc2f762fc5312bc62833c9f43b7e7d0ee6f",
++    "Sources/JSONVapor/Documentation.docc/ExactJSONAndHTTP.md": "16c2a23516f05b7848c89b7f6ffc17aa092f292a5a38255304f9c830815004a0",
++    "Sources/JSONVapor/Documentation.docc/TypedContentAndContext.md": "2e5a94764d9fca602dc852c27f29840d8369f030711e06625de6bcd47c69b5b9",
++    "Sources/JSONVapor/Documentation.docc/OfflineSchemaAndFailures.md": "ce40a8e14432f427188d3f1efa65ba17e5357546e96aa7ccd54735bf0a6d5f62",
++    "Sources/JSONVapor/Documentation.docc/ResourcesAndCancellation.md": "ff6747130eda65fb04eba9bb1c76f813333565fcfc3225c532527678dab417e3"
++  },
++  "local_file_links_checked": 104,
++  "docc_article_links_checked": 8,
++  "external_links_not_fetched": 14,
++  "swift_fences": [
++    {
++      "file": "README.md",
++      "line": 41,
++      "kind": "manifest-fragment",
++      "sha256": "e37c635a4b5042028dc2e3ebb59da417ac8e55bf6f61ed355bc181487b4ff8fb",
++      "native_validation": "not-run"
++    },
++    {
++      "file": "README.md",
++      "line": 49,
++      "kind": "manifest-fragment",
++      "sha256": "b03714de613f11f031fada74f6c4f9ab775b94e069c395d54d94e0a204e8dfb8",
++      "native_validation": "not-run"
++    },
++    {
++      "file": "README.md",
++      "line": 59,
++      "kind": "executable-example",
++      "sha256": "ba33ecaf7a094253a44825cce0fccfdf157a39e49a5d916f65c910586ccbf36e",
++      "native_validation": "not-run"
++    },
++    {
++      "file": "README.md",
++      "line": 78,
++      "kind": "executable-example",
++      "sha256": "5c241561d58e879c8200b619f686452f17e9eb6cd114a59c46268b07bffce03d",
++      "native_validation": "not-run"
++    },
++    {
++      "file": "Sources/JSONVapor/Documentation.docc/ExactJSONAndHTTP.md",
++      "line": 7,
++      "kind": "executable-example",
++      "sha256": "35a6370a6954d168a5faa53fb46f723ccadd01ecdae22d83b19e1b56da4d8f9b",
++      "native_validation": "not-run"
++    },
++    {
++      "file": "Sources/JSONVapor/Documentation.docc/ExactJSONAndHTTP.md",
++      "line": 24,
++      "kind": "executable-example",
++      "sha256": "5f7bc01a947524ae8c0e78e54b21bdb4da2aa68242cbef010df71d854c8df6f9",
++      "native_validation": "not-run"
++    },
++    {
++      "file": "Sources/JSONVapor/Documentation.docc/TypedContentAndContext.md",
++      "line": 7,
++      "kind": "executable-example",
++      "sha256": "e8cb4884710ec9f8c6e8ff3b26351072fede49a00a6de5dd1b9efadc2e2e3bf7",
++      "native_validation": "not-run"
++    },
++    {
++      "file": "Sources/JSONVapor/Documentation.docc/TypedContentAndContext.md",
++      "line": 22,
++      "kind": "executable-example",
++      "sha256": "9de84f0bcb89a34ad0b86dab2e82710ef31df3dfebfe79c76da39a73822156fc",
++      "native_validation": "not-run"
++    },
++    {
++      "file": "Sources/JSONVapor/Documentation.docc/OfflineSchemaAndFailures.md",
++      "line": 5,
++      "kind": "executable-example",
++      "sha256": "c1220a60e57bd8a54f962e7d3bd6ded8162281509dece0418eba8a36db44283d",
++      "native_validation": "not-run"
++    }
++  ],
++  "native_docc": "not-run",
++  "public_example_execution": "not-run",
++  "static_site_build": "not-run",
++  "browser_acceptance": "not-run",
++  "pages_deployment": "not-run"
++}
+diff --git a/Documentation/Release/RC1/PublicationPolicy-2026-10-29/SWIFT_JSON_PUBLICATION_REFERENCE.json b/Documentation/Release/RC1/PublicationPolicy-2026-10-29/SWIFT_JSON_PUBLICATION_REFERENCE.json
+new file mode 100644
+index 0000000..d483fd4
+--- /dev/null
++++ b/Documentation/Release/RC1/PublicationPolicy-2026-10-29/SWIFT_JSON_PUBLICATION_REFERENCE.json
+@@ -0,0 +1,48 @@
++{
++  "observed_date": "2026-10-29",
++  "timezone": "Europe/Berlin",
++  "scope": "Read-only public GitHub source inspection; no site/CI execution or deployment verification",
++  "repository": "ThorFuchs/Swift-JSON",
++  "commit": "3f73fa98c7134957f64720a3fd421ef97a2c8068",
++  "tree": "28769dbf5e6364f67d8b29d7cb3e4eb336d10d25",
++  "commit_url": "https://github.com/ThorFuchs/Swift-JSON/commit/3f73fa98c7134957f64720a3fd421ef97a2c8068",
++  "method": "GitHub connector GET; paths pinned to observed public main commit",
++  "files": [
++    {
++      "path": ".github/workflows/native.yml",
++      "content": "name: Native CI\non:\n  push:\n    branches: [main, 'release/1.6']\n  pull_request:\n  workflow_dispatch:\npermissions:\n  contents: read\nconcurrency:\n  group: native-${{ github.workflow }}-${{ github.ref }}\n  cancel-in-progress: true\njobs:\n  qualification:\n    name: Native / ${{ matrix.lane }}\n    runs-on: xcode-27\n    timeout-minutes: 60\n    strategy:\n      fail-fast: false\n      matrix:\n        lane: [native, safety, docs, archive]\n    env:\n      DEVELOPER_DIR: /Applications/Xcode_27.2.app/Contents/Developer\n      PYTHONDONTWRITEBYTECODE: '1'\n    steps:\n      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6\n        with:\n          persist-credentials: false\n          fetch-depth: 0\n      - name: Observe latest stable release for documentation\n        if: matrix.lane == 'docs'\n        env:\n          GITHUB_TOKEN: ${{ github.token }}\n        run: python3 -B Scripts/documentation_release.py --output .build/handoff/pages/latest-release.json\n      - run: python3 -B Scripts/ci.py --lane '${{ matrix.lane }}'\n        env:\n          SWIFT_JSON_RELEASE_METADATA: ${{ github.workspace }}/.build/handoff/pages/latest-release.json\n      - name: Public composition and reference imports\n        if: matrix.lane == 'native'\n        run: python3 -B Scripts/ci.py --lane composition\n      - name: Preserve native receipts\n        if: always()\n        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6\n        with:\n          name: native-${{ matrix.lane }}\n          if-no-files-found: error\n          retention-days: 30\n          path: |\n            .build/ci/\n            .build/handoff/docc/receipt.json\n            .build/handoff/docc/coverage.json\n            .build/handoff/docc/symbols/\n            .build/handoff/docc/compiled-catalogs.tar.gz\n            .build/handoff/docc/compiled-catalogs.MANIFEST.sha256\n            .build/handoff/docc/*-diagnostics.json\n            .build/handoff/docc/*.log\n            .build/handoff/pages/receipt.json\n            .build/handoff/pages/latest-release.json\n            .build/handoff/pages/site.MANIFEST.sha256\n            .build/handoff/pages/*.log\n      - name: Package qualified documentation site\n        if: matrix.lane == 'docs'\n        uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5\n        with:\n          path: .build/handoff/pages/site\n          include-hidden-files: true # Preserve the verified .nojekyll file; only the generated site is uploaded.\n  publish:\n    name: Documentation / publish\n    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'\n    needs: qualification\n    # Native compilation and all qualification happened in the jobs above.\n    # This job only publishes their exact static artifact.\n    runs-on: ubuntu-latest\n    timeout-minutes: 10\n    permissions:\n      contents: read\n      pages: write\n      id-token: write\n    concurrency:\n      group: github-pages\n      cancel-in-progress: false\n    environment:\n      name: github-pages\n      url: ${{ steps.deployment.outputs.page_url }}\n    steps:\n      - name: Configure Pages\n        uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6\n      - name: Publish qualified documentation\n        id: deployment\n        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1\n",
++      "encoding": "utf-8",
++      "sha": "2f1e707081c75d87fe5acad108cfacfaf0eae445",
++      "display_url": "https://github.com/ThorFuchs/Swift-JSON/blob/3f73fa98c7134957f64720a3fd421ef97a2c8068/.github/workflows/native.yml",
++      "display_title": "native.yml",
++      "sha256": "d838c3fd3cd1b79d0e81f78968fbeb92f9c9ffb83036116873e4d120e2e75b7d"
++    },
++    {
++      "path": "Documentation/DocumentationTooling.md",
++      "content": "# Building and maintaining the DocC catalogs\n\nSwift source comments are the API documentation authority. Native compiler symbol\ngraphs supply declarations and links for thirteen development DocC catalogs:\ntwelve library references plus the shared non-product JSONDSLCore reference.\nProduct catalogs combine the reference with curated Topics and usage guides.\nStable 1.6.1 assets retain their separate eight-catalog scope. See the\n[Swift DocC documentation](https://www.swift.org/documentation/docc/).\n\n## Build locally\n\nUse macOS/SDK 27+, Swift compiler/tools 6.4+ and Swift language mode 6. Select the\nsupported Xcode through `DEVELOPER_DIR` if it is not the system default. If the\nstandalone compiler defaults to a different SDK than SwiftPM, set `SDKROOT` to\nthe supported path reported by `xcrun --sdk macosx --show-sdk-path`; keep the\nselected SDK consistent across compilation and probes. DocC comes\nwith that toolchain; the Python scripts use only their standard library. No extra\ndocumentation engine or root-package dependency is required.\n\n```sh\npython3 Scripts/ci.py --lane docs\n```\n\nThe lane records native preflight, extracts fresh public symbol graphs, requires\nsummaries and named-parameter documentation on every authored public declaration,\nchecks README Swift fences against their executable consumer source, runs that\nconsumer, and compiles all thirteen catalogs with warnings as errors. Missing\nsymbols/comments, stale examples or a failed catalog fail the lane.\n\nThe lane also executes the standalone schema-examples consumer (15 preserved cases and two\nexpected compiler rejections), plus every Swift block in all five JSONSchemaExamples\nguides (ten independently scoped snippets, executed in two processes). Every successful consumer value, including the\noffline-reference case, receives an independent native verdict and strict\nroundtrip check. Remaining work is derived from public limits and cumulative\nstatistics; the consumer imports no private meters.\n\n| Output | Purpose |\n| --- | --- |\n| `.build/handoff/docc/JSON.doccarchive` | JSON API and exact values/native coding guide |\n| `.build/handoff/docc/JSONSchema.doccarchive` | Schema API and offline validation guide |\n| `.build/handoff/docc/JSONSchemaExamples.doccarchive` | Certified candidates, conservative construction, deterministic provenance and finite lifecycle |\n| `.build/handoff/docc/JSONStreaming.doccarchive` | Streaming API and completion/backpressure guide |\n| `.build/handoff/docc/JSONHTML.doccarchive` | Exact formatted HTML API and rendering guide |\n| `.build/handoff/docc/JSONPatch.doccarchive` | Patch API and choosing/applying patches guide |\n| `.build/handoff/docc/JSONBridges.doccarchive` | Opt-in native numeric conversion and fidelity guide |\n| `.build/handoff/docc/JSONNavigation.doccarchive` | Opt-in exact structural traversal and coverage |\n| `.build/handoff/docc/JSONInspection.doccarchive` | Observed array evidence and row coverage |\n| `.build/handoff/docc/JSONTransform.doccarchive` | Exact compiled plans, guarded pull scopes, finite reports and typed failures |\n| `.build/handoff/docc/JSONValueDSL.doccarchive` | Trusted value authoring API and guide |\n| `.build/handoff/docc/JSONSchemaDSL.doccarchive` | Trusted schema authoring API and guide |\n| `.build/handoff/docc/JSONDSLCore.doccarchive` | Shared structural reference; no standalone product |\n| `.build/handoff/docc/symbols/` | Public compiler symbol graphs grouped by module |\n| `.build/handoff/docc/coverage.json` | Counts and documentation-coverage failures |\n| `.build/handoff/docc/receipt.json` | Commands, toolchain, counts, exits and diagnostics |\n| `.build/handoff/docc/compiled-catalogs.tar.gz` | All thirteen catalogs with exact native filenames |\n| `.build/handoff/docc/compiled-catalogs.MANIFEST.sha256` | Hashes for every archived catalog file |\n| `.build/handoff/pages/site/` | Static site, product landing page and all thirteen references |\n| `.build/handoff/pages/receipt.json` | Transformations, input/output hashes and route/asset verification |\n\nOpen a `.doccarchive` in Xcode for the compiled reference. To preview a source\ncatalog in a local browser after the lane has produced its symbol graphs:\n\n```sh\nxcrun docc preview Sources/JSON/Documentation.docc \\\n  --additional-symbol-graph-dir .build/handoff/docc/symbols/JSON \\\n  --fallback-bundle-identifier org.swift-json.JSON \\\n  --port 8770\n```\n\nUse the URL printed by DocC. Substitute another product's catalog, graph directory\nand bundle identifier to preview it. Generated output is ignored and uploaded as\nNative CI artifacts, with 30-day hosted retention. Source catalogs and build scripts\nare versioned. [GitHub Pages](https://thorfuchs.github.io/Swift-JSON/) serves the\nsame qualified references from `main`.\n\nCI transports the compiled catalogs in a tar archive because native DocC filenames\ncan contain colons, which GitHub's artifact uploader rejects as individual files.\nOn the supported Mac, extract `compiled-catalogs.tar.gz` into an empty directory\nwith `tar -xzf compiled-catalogs.tar.gz`, then open the desired `.doccarchive` in Xcode.\nThe manifest and receipt preserve file-level and archive-level digests.\n\n## Publish and preview the website\n\nEach Native CI documentation build reads GitHub's\n[latest published release endpoint](https://docs.github.com/en/rest/releases/releases#get-the-latest-release)\nonce, using its existing read-only repository token. Drafts and prereleases are\nrejected. The exact response is retained as\n`.build/handoff/pages/latest-release.json`; its SHA-256, release ID, tag and\npublication time are recorded in the Pages receipt and public `build-info.json`.\nThe landing page derives its stable version, tagged source link and any available\ncompiled DocC download from that snapshot. A failed request or invalid configured\nsnapshot fails the CI build instead of reusing a stale release label. This lookup\nadds no network behavior to the libraries or the rendered website.\n\nThe references continue to track the checked-out source, independently of the\nlatest stable release. The source version comes from the existing CLI release\nversion declaration; the landing heading has no manually maintained version.\nRelease metadata refreshes whenever the documentation lane runs. For a local\nbuild with the same observed release input, fetch or reuse a retained snapshot:\n\n```sh\npython3 -B Scripts/documentation_release.py --output .build/handoff/pages/latest-release.json\nSWIFT_JSON_RELEASE_METADATA=.build/handoff/pages/latest-release.json python3 -B Scripts/ci.py --lane docs\n```\n\nAn unconfigured local preview remains offline and uses a version-neutral latest\nrelease link. An explicitly configured missing or malformed snapshot is an error.\nNo release tag or frozen documentation archive is changed by this metadata step.\n\nThe docs lane uses native `docc process-archive transform-for-static-hosting` to\nprepare each qualified archive under `/Swift-JSON/<product>`. A shared landing\npage links all twelve product references and guides. The supporting DSL reference\nis also deployed at `/Swift-JSON/JSONDSLCore/documentation/jsondslcore/`, without\na product card. The build verifies product/guide and supporting-reference routes,\nlocal HTML links and assets, rejects private-path/credential markers and symlinks,\nand records a file manifest. Only the generated site is packaged for Pages;\nsource graphs, command logs and private maintainer records are not website content.\n\nAuthored guide URLs retain `/documentation/documentation/<guide>/`. The native\nDocC client requests `index/documentation/index.json` on those pages, while its\nstatic export supplies `index/index.json`. The site builder copies each catalog's\nnative index byte for byte to that additional path. It preserves existing guide,\nsymbol and asset URLs and does not modify DocC's JavaScript. Qualification rejects\nmissing, stale or foreign-catalog indexes, missing indexed routes and guides absent\nfrom the index. The Pages receipt records both index paths, their shared digest and\nthe covered guides for each product. Focused regression fixtures run inside the\nnative docs lane; run them separately with `python3 -B Scripts/test_documentation_site.py`.\n\nBrowser acceptance must also open a guide directly, confirm the sidebar has links\nwithout a fetching error, follow a sidebar symbol link and return to a guide.\nRepeat direct guide navigation for all ten candidate catalogs and the five schema-example\nguides. A successful article render or static HTML-link check alone does not prove\nthat the client fetched its navigator index.\n\nThe Native CI workflow uploads the exact static artifact. Its separate deployment\njob runs only on `main`, after all native, safety and docs matrix jobs succeed.\nOnly that job receives `pages: write` and `id-token: write`. The `github-pages`\nenvironment restricts deployments to `main`; action versions are pinned by commit.\nPRs build and check the site but cannot deploy it. The deployment job performs no\nSwift compilation or native qualification. See\n[GitHub's custom Pages workflow documentation](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages).\n\nFor a browser preview, preserve the project base path with a local alias:\n\n```sh\nmkdir -p .build/handoff/pages/preview\nln -sfn ../site .build/handoff/pages/preview/Swift-JSON\npython3 -m http.server 8771 --directory .build/handoff/pages/preview\n```\n\nOpen `http://localhost:8771/Swift-JSON/`. The preview alias is local only and is\nnot included in the deployment artifact. `build-info.json` identifies the source\ncommit, native compiler/SDK and CI run; the site tracks the current `main`, without\nclaiming a tagged package release. Generated files remain ignored by Git.\n\n## Write useful API comments\n\nUse native Swift `///` comments: a concrete summary, semantics that affect callers,\nnamed parameters, return meaning and relevant throws behavior. Explain admission,\nlimits, exactness, missing/null distinctions, provisional completion and ownership\nat the API where they matter. Do not copy a function name into a placeholder summary.\nUse checked DocC symbol links for related API and curate guides under Topics.\nDocument protocol conveniences honestly when they are unmetered.\n\nCoverage includes authored public types, members, enum cases and methods added to\nexternal types. Compiler-synthesized members and extension container nodes are\nexcluded: they have no independent authored declaration to document. Complete\ncoverage establishes presence and parameter coverage; semantic review and native\nexamples are still required for accuracy. The private regex target is excluded.\n\n## Keep examples and evidence reproducible\n\nREADME installation snippets are manifest fragments. The following Swift fences\nare compiled in `Examples/Consumer/Sources/Consumer/READMEExamples.swift`, in order.\nThe array helper is also exercised with the consumer's one-byte chunk source. After\nediting a fence, regenerate that source with `documentation_catalog.readme_examples`\nand review the change; the docs lane rejects drift.\n\nRun native and safety lanes when code changes; required branch checks also run on\npublic documentation PRs. Preserve published source/evidence identities and create\na distinct successor archive when source content changes. Performance evidence is\nreused only when its measured implementation and workload remain applicable.\n\n### Keep schema example guides executable\n\nEvery Swift fence in `Sources/JSONSchemaExamples/Documentation.docc/*.md` is counted,\nhashed and synchronized with the separate public consumer. The current contract is\nten snippets across five guides, covering exact values/keys, offline definition\nselection, deterministic replay, format/default policy, remaining work and explicit\nsearch failure. The docs/native consumer qualifiers require both process completions\nand preserve all original 15 consumer cases and two compiler negatives.\n\n```sh\npython3 -B Scripts/schema_example_documentation.py --write\npython3 -B Scripts/verify_schema_example_documentation.py\nswift run --package-path Examples/SchemaExamplesConsumer SchemaExamplesConsumer --documentation\n```\n\nReview the generated DocumentationExamples.swift diff after editing a guide. Missing,\nextra, empty or foreign-import snippets and source drift fail qualification. The\n`#sourceLocation` directives map compiler errors to the authored guide. The root\nREADME has fifteen executable Swift fences in its separate eight-library consumer;\ninstallation fragments remain manifest examples, checked by real package manifests.\nNative DocC checks symbol links and the site verifies the new limits-guide route.\n",
++      "encoding": "utf-8",
++      "sha": "a6a987bb1de5c2c312f055541146ef434cbbdb07",
++      "display_url": "https://github.com/ThorFuchs/Swift-JSON/blob/3f73fa98c7134957f64720a3fd421ef97a2c8068/Documentation/DocumentationTooling.md",
++      "display_title": "DocumentationTooling.md",
++      "sha256": "1884f3379c956e45a151d36b89e61057492be0a6de92d16136aab8c0ef10bd31"
++    },
++    {
++      "path": "Scripts/build_documentation_site.py",
++      "content": "#!/usr/bin/env python3\n# SPDX-License-Identifier: Apache-2.0\n\"\"\"Prepare and verify a static GitHub Pages site from the qualified native DocC archives.\"\"\"\nimport hashlib\nimport html\nfrom html.parser import HTMLParser\nimport json\nimport os\nimport pathlib\nimport re\nimport shutil\nimport subprocess\nimport sys\nimport urllib.parse\n\nfrom documentation_catalog import PRODUCTS, CATALOGS\nfrom documentation_release import REPOSITORY, load_metadata\nfrom preflight import collect\n\nROOT = pathlib.Path(__file__).resolve().parents[1]\nBASE_PATH = '/Swift-JSON'\nSITE_URL = 'https://thorfuchs.github.io' + BASE_PATH + '/'\nGUIDES = {'JSON': ('Exact values and native coding', 'exactvaluesandcoding'),\n          'JSONSchema': ('Offline schema validation', 'offlinevalidation'),\n          'JSONSchemaExamples': ('Verified exact candidates', 'verifiedcandidates'),\n          'JSONStreaming': ('Completion and backpressure', 'completionandbackpressure'),\n          'JSONPatch': ('Choosing and applying patches', 'applyingpatches'),\n          'JSONHTML': ('Exact interactive HTML', 'interactiverendering'),\n          'JSONBridges': ('Opt-in native conversions', 'numericfidelity'),\n          'JSONNavigation': ('Exact bounded structural traversal', 'traversal'),\n          'JSONInspection': ('Observed array evidence', 'arrayevidence'),\n          'JSONTransform': ('Scoped exact transformations', 'scopedtransforms'),\n          'JSONValueDSL': ('Trusted exact value authoring', 'authoredvalues'),\n          'JSONSchemaDSL': ('Authored schemas, engine validation', 'authoredschemas')}\nDESCRIPTIONS = {\n    'JSON': 'Exact values, strict UTF-8, native Codable, Pointer, presence and finite resource reports.',\n    'JSONSchema': 'Draft 2020-12, explicit offline registries, immutable plans, annotations and bounded regex.',\n    'JSONSchemaExamples': 'Opt-in deterministic exact candidates and conservative typed proposals, with native offline certification and finite budgets.',\n    'JSONStreaming': 'Pull events and values, strict NDJSON, root-array completion and awaited output chunks.',\n    'JSONPatch': 'Transactional RFC 6902 JSON Patch and RFC 7396 Merge Patch with exact value semantics.',\n    'JSONHTML': 'Exact standalone HTML with offline disclosure/search and native-byte copy/download.',\n    'JSONBridges': 'Opt-in trusted integer construction and policy-explicit Double and Foundation Decimal projection.',\n    'JSONNavigation': 'Exact typed DFS with physical and virtual scopes, explicit coverage and one cumulative budget.',\n    'JSONInspection': 'Array evidence, source-attached snapshots, tree and sparse-table views, exact sets and matrices, and directed graphs with finite reports.',\n    'JSONTransform': 'Exact query plans and guarded pull executions with cumulative finite limits.',\n    'JSONValueDSL': 'Trusted authored exact objects and arrays with finite finalization.',\n    'JSONSchemaDSL': 'Trusted authored schema declarations using native compilation and evaluation.'}\n\n\nclass Links(HTMLParser):\n    def __init__(self):\n        super().__init__()\n        self.urls = []\n\n    def handle_starttag(self, tag, attrs):\n        for key, value in attrs:\n            if key in ('href', 'src') and value:\n                self.urls.append(value)\n\n\ndef source_commit():\n    top = subprocess.run(['git', 'rev-parse', '--show-toplevel'], cwd=ROOT, capture_output=True, text=True)\n    if top.returncode or pathlib.Path(top.stdout.strip()).resolve() != ROOT:\n        return None\n    dirty = subprocess.run(['git', 'status', '--porcelain'], cwd=ROOT, capture_output=True, text=True, check=True)\n    if dirty.stdout.strip():\n        if os.environ.get('GITHUB_ACTIONS') == 'true':\n            raise ValueError('Publication inputs differ from the checked-out commit')\n        return None\n    return subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=ROOT, text=True).strip()\n\n\ndef source_version():\n    \"\"\"Read the source line's existing version authority, never the latest release.\"\"\"\n    source = (ROOT / 'Sources/JSONCLIEngine/CLIReleaseVersion.swift').read_text()\n    versions = re.findall(r'^\\s*package static let value = \"([^\"]+)\"\\s*$', source, re.MULTILINE)\n    if len(versions) != 1:\n        raise ValueError('Missing or ambiguous CLI source version')\n    return versions[0]\n\n\ndef observed_release():\n    path = os.environ.get('SWIFT_JSON_RELEASE_METADATA')\n    if path:\n        return load_metadata(path)\n    if os.environ.get('GITHUB_ACTIONS') == 'true':\n        raise ValueError('CI documentation requires an observed latest-release snapshot')\n    return None\n\n\ndef landing(commit, release=None):\n    cards = []\n    for product in PRODUCTS:\n        route = BASE_PATH + '/' + product + '/documentation/' + product.lower() + '/'\n        title, guide = GUIDES[product]\n        guide_route = BASE_PATH + '/' + product + '/documentation/documentation/' + guide + '/'\n        cards.append(f'''<article class=\"card\">\n<h2><a href=\"{route}\">{product}</a></h2><p>{DESCRIPTIONS[product]}</p>\n<a class=\"reference\" href=\"{route}\">API reference <span aria-hidden=\"true\">\u2192</span></a>\n<a href=\"{guide_route}\">{title}</a></article>''')\n    source = (f'<a href=\"{REPOSITORY}/commit/{commit}\"><code>{commit[:12]}</code></a>'\n              if commit else 'Local preview')\n    if release:\n        stable = (f'Latest stable: <a href=\"{html.escape(release[\"release_url\"], quote=True)}\">'\n                  f'Swift-JSON {html.escape(release[\"version\"])}</a>. For a frozen reference, use its ')\n        if release['documentation_url']:\n            stable += f'<a href=\"{html.escape(release[\"documentation_url\"], quote=True)}\">compiled DocC catalogs</a> or '\n        stable += f'<a href=\"{html.escape(release[\"source_url\"], quote=True)}\">tagged source documentation</a>.'\n    else:\n        stable = (f'<a href=\"{REPOSITORY}/releases/latest\">Latest stable release and versioned documentation</a>. '\n                  'This local preview has no observed release metadata.')\n    return f'''<!doctype html>\n<html lang=\"en\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Swift-JSON Documentation</title>\n<meta name=\"description\" content=\"Exact JSON for modern Swift. Explore the JSON, JSONSchema, JSONStreaming, JSONPatch and JSONHTML API references and guides.\">\n<link rel=\"canonical\" href=\"{SITE_URL}\">\n<style>\n:root {{ color-scheme: light dark; --background: #f7f9fc; --surface: #fff; --text: #182335; --muted: #4e5d73; --link: #135dc7; --border: #dce3ed; }}\n* {{ box-sizing: border-box; }} body {{ margin: 0; background: var(--background); color: var(--text); font: 17px/1.65 system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif; }}\na {{ color: var(--link); text-underline-offset: .18em; }} a:hover {{ text-decoration-thickness: 2px; }} a:focus-visible {{ outline: 3px solid var(--link); outline-offset: 5px; border-radius: 2px; }}\n.skip {{ position: absolute; top: -100px; left: 1rem; padding: .6rem 1rem; background: var(--surface); }} .skip:focus {{ top: 1rem; }}\n.container {{ max-width: 1080px; margin: 0 auto; padding: 0 28px; }}\nheader {{ border-bottom: 1px solid var(--border); background: var(--surface); }} nav {{ display: flex; align-items: center; justify-content: space-between; gap: 24px; min-height: 76px; }}\n.brand {{ font-weight: 700; color: var(--text); text-decoration: none; letter-spacing: -.025em; }} .nav-links {{ display: flex; flex-wrap: wrap; gap: 24px; font-size: 15px; }}\nmain {{ padding-top: 58px; }} .eyebrow {{ font-size: 13px; font-weight: 650; text-transform: uppercase; letter-spacing: .1em; color: var(--muted); }}\nh1 {{ font-size: clamp(36px, 6vw, 54px); line-height: 1.12; letter-spacing: -.045em; margin: 16px 0 22px; }}\n.intro {{ max-width: 790px; font-size: 21px; line-height: 1.6; color: var(--muted); }} .baseline {{ margin: 22px 0 36px; font-size: 15px; color: var(--muted); }}\n.grid {{ display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }}\n.card {{ display: flex; flex-direction: column; align-items: flex-start; padding: 28px; border: 1px solid var(--border); border-radius: 14px; background: var(--surface); }}\n.card h2 {{ font-size: 25px; margin: 0; letter-spacing: -.025em; }} .card h2 a {{ color: var(--text); text-decoration: none; }} .card p {{ color: var(--muted); margin: 14px 0 22px; flex: 1; }} .card > a {{ font-size: 15px; }} .reference {{ font-weight: 650; margin-bottom: 12px; }}\n.details {{ margin: 42px 0 48px; max-width: 840px; }} .details h2 {{ font-size: 22px; margin-bottom: 12px; }} .details p {{ color: var(--muted); }}\nfooter {{ border-top: 1px solid var(--border); padding: 24px 0 36px; color: var(--muted); font-size: 14px; }} code {{ font-size: .95em; }}\n@media (prefers-color-scheme: dark) {{ :root {{ --background: #111823; --surface: #192332; --text: #e8edf5; --muted: #b2bfd1; --link: #88b9ff; --border: #33435a; }} }}\n@media (max-width: 650px) {{ .container {{ padding: 0 20px; }} nav {{ align-items: flex-start; flex-direction: column; gap: 8px; padding-top: 16px; padding-bottom: 16px; }} main {{ padding-top: 38px; }} .grid {{ grid-template-columns: 1fr; }} .card {{ padding: 24px; }} .intro {{ font-size: 19px; }} }}\n</style></head><body>\n<a class=\"skip\" href=\"#content\">Skip to documentation</a>\n<header><nav class=\"container\" aria-label=\"Main navigation\"><a class=\"brand\" href=\"{BASE_PATH}/\">Swift-JSON</a>\n<div class=\"nav-links\"><a href=\"{REPOSITORY}#installation\">Get started</a><a href=\"{REPOSITORY}\">GitHub</a><a href=\"{REPOSITORY}/issues\">Support</a></div></nav></header>\n<main id=\"content\" class=\"container\"><div class=\"eyebrow\">Swift-JSON documentation</div>\n<h1>Exact JSON. Clear contracts.</h1>\n<p class=\"intro\">Keep decimal values exact, Unicode scalar keys distinct and resource use explicit. Explore {len(PRODUCTS)} Swift libraries that carry those semantics from input bytes to validated, transformed and encoded output.</p>\n<p class=\"baseline\">Swift 6.4+ \u00b7 Swift language mode 6 \u00b7 macOS/SDK 27+ \u00b7 No package dependencies</p>\n<p class=\"baseline\">{stable}</p>\n<section class=\"grid\" aria-label=\"Product references\">{''.join(cards)}</section>\n<section class=\"details\"><h2>Start with the contract</h2>\n<p>Read the <a href=\"{REPOSITORY}#readme\">package overview and executable examples</a>, then choose a reference above. The <a href=\"{REPOSITORY}/blob/main/Documentation/README.md\">behavior contracts</a> explain exact numbers, scalar identity, offline schema evaluation, cumulative budgets and stream completion.</p>\n<p>These native DocC references track <code>main</code> and publish after native, safety and documentation CI pass. Retain your resolved package commit for reproducible dependencies. Build source: {source}. <a href=\"{BASE_PATH}/build-info.json\">Build information</a>.</p></section></main>\n<footer><div class=\"container\">Maintained by <a href=\"https://github.com/ThorFuchs\">Thorsten Fuchs</a> \u00b7 <a href=\"{REPOSITORY}/blob/main/LICENSE\">Apache-2.0</a> \u00b7 <a href=\"{REPOSITORY}/blob/main/THIRD_PARTY_NOTICES.md\">Upstream notices</a> \u00b7 <a href=\"{REPOSITORY}/security/advisories/new\">Private vulnerability reporting</a></div></footer>\n</body></html>'''\n\n\ndef verify_site(site):\n    paths = sorted(site.rglob('*'))\n    if any(p.is_symlink() for p in paths):\n        raise ValueError('Site contains a symlink')\n    count = 0\n    for path in paths:\n        if not path.is_file():\n            continue\n        if path.suffix in ('.html', '.json', '.js', '.css', '.txt', '.xml'):\n            text = path.read_text()\n            if re.search(r'/Users/' + r'thorfuchs/|github_pat_[A-Za-z0-9_]{30,}|gh[pousr]_[A-Za-z0-9]{30,}|-----BEGIN .*PRIVATE KEY-----', text):\n                raise ValueError('Private path or credential marker in site: ' + str(path.relative_to(site)))\n        if path.suffix != '.html':\n            continue\n        links = Links()\n        links.feed(path.read_text())\n        for raw in links.urls:\n            url = urllib.parse.urlsplit(raw)\n            if url.scheme or url.netloc or not url.path:\n                continue\n            target = urllib.parse.unquote(url.path)\n            if target.startswith('/'):\n                if not target.startswith(BASE_PATH + '/'):\n                    raise ValueError('Link outside project base path in ' + str(path.relative_to(site)) + ': ' + raw)\n                target_path = site / target[len(BASE_PATH) + 1:]\n            else:\n                target_path = path.parent / target\n            target_path = target_path.resolve()\n            if site.resolve() not in target_path.parents and target_path != site.resolve():\n                raise ValueError('Link escapes site: ' + raw)\n            if not target_path.is_file() and not (target_path / 'index.html').is_file():\n                raise ValueError('Missing local route or asset: ' + raw)\n            count += 1\n    return count\n\n\ndef navigation_index(product_root, product):\n    \"\"\"Require the native Swift index for this catalog, including its guide routes.\"\"\"\n    path = product_root / 'index/index.json'\n    if path.is_symlink():\n        raise ValueError('Symlink navigation index: ' + product)\n    data = path.read_bytes()\n    index = json.loads(data)\n    if not isinstance(index, dict) or index.get('includedArchiveIdentifiers') != ['org.swift-json.' + product]:\n        raise ValueError('Navigation index catalog differs: ' + product)\n    languages = index.get('interfaceLanguages')\n    roots = languages.get('swift') if isinstance(languages, dict) else None\n    if (not isinstance(roots, list) or len(roots) != 1 or not isinstance(roots[0], dict)\n        or roots[0].get('path') != '/documentation/' + product.lower()\n        or roots[0].get('type') != 'module'):\n        raise ValueError('Missing native Swift navigation root: ' + product)\n    pending, routes = list(roots), set()\n    while pending:\n        node = pending.pop()\n        if not isinstance(node, dict) or not isinstance(node.get('children', []), list):\n            raise ValueError('Invalid native navigation node: ' + product)\n        pending.extend(node.get('children', []))\n        route = node.get('path')\n        if route is None:\n            continue\n        if not isinstance(route, str) or not route.startswith('/documentation/'):\n            raise ValueError('Invalid native navigation route: ' + product)\n        target = (product_root / route.lstrip('/') / 'index.html').resolve()\n        if product_root.resolve() not in target.parents or not target.is_file():\n            raise ValueError('Missing or escaping navigation route: ' + product + route)\n        routes.add(route)\n    guides = sorted('/' + p.parent.relative_to(product_root).as_posix()\n                    for p in (product_root / 'documentation/documentation').rglob('index.html'))\n    if not guides or any(route not in routes for route in guides):\n        raise ValueError('Missing authored guides in navigation index: ' + product)\n    return data, guides\n\n\ndef install_guide_navigation_index(product_root, product):\n    # The native client treats the guide namespace \"documentation\" as a locale\n    # when resolving its index. Preserve every emitted route and the native JSON;\n    # supply the same bytes at the additional URL requested on guide pages.\n    data, _ = navigation_index(product_root, product)\n    destination = product_root / 'index/documentation/index.json'\n    if destination.parent.is_symlink() or destination.is_symlink():\n        raise ValueError('Symlink guide navigation index: ' + product)\n    destination.parent.mkdir(exist_ok=True)\n    destination.write_bytes(data)\n\n\ndef verify_navigation_indexes(site):\n    records = []\n    for product in PRODUCTS:\n        data, guides = navigation_index(site / product, product)\n        alias = site / product / 'index/documentation/index.json'\n        if alias.is_symlink() or alias.read_bytes() != data:\n            raise ValueError('Guide navigation index differs from native bytes: ' + product)\n        records.append({'product': product, 'native_index': product + '/index/index.json',\n                        'guide_index': alias.relative_to(site).as_posix(),\n                        'sha256': hashlib.sha256(data).hexdigest(), 'guides': guides})\n    return records\n\n\ndef main():\n    output = ROOT / '.build/handoff/pages'\n    output.mkdir(parents=True, exist_ok=True)\n    site = output / 'site'\n    receipt = {'schema_version': 1, 'status': 'failed', 'site_url': SITE_URL,\n               'environment': collect(), 'transforms': []}\n    try:\n        if receipt['environment']['status'] != 'passed':\n            raise ValueError('Supported native toolchain unavailable')\n        release = observed_release()\n        receipt['latest_release'] = release\n        catalogs = ROOT / '.build/handoff/docc'\n        # Verify the exact compiler outputs already packaged by the DocC lane.\n        manifest = catalogs / 'compiled-catalogs.MANIFEST.sha256'\n        inputs = []\n        for line in manifest.read_text().splitlines():\n            expected, name = line.split('  ', 1)\n            path = catalogs / name\n            if path.is_symlink() or hashlib.sha256(path.read_bytes()).hexdigest() != expected:\n                raise ValueError('Qualified DocC file differs: ' + name)\n            inputs.append({'path': name, 'sha256': expected})\n        if not inputs:\n            raise ValueError('Zero qualified DocC inputs')\n        receipt['catalog_input_files'] = len(inputs)\n        receipt['catalog_manifest_sha256'] = hashlib.sha256(manifest.read_bytes()).hexdigest()\n        if site.exists():\n            shutil.rmtree(site)\n        site.mkdir()\n        for product in CATALOGS:\n            command = ['xcrun', 'docc', 'process-archive', 'transform-for-static-hosting',\n                       str(catalogs / (product + '.doccarchive')), '--output-path', str(site / product),\n                       '--hosting-base-path', BASE_PATH + '/' + product]\n            log = output / (product + '.log')\n            with log.open('w') as stream:\n                result = subprocess.run(command, cwd=ROOT, stdout=stream, stderr=subprocess.STDOUT, timeout=180)\n            entry = {'product': product, 'command': [arg.replace(str(ROOT), '.') for arg in command],\n                     'exit_code': result.returncode, 'log': log.relative_to(ROOT).as_posix(),\n                     'log_sha256': hashlib.sha256(log.read_bytes()).hexdigest()}\n            receipt['transforms'].append(entry)\n            if result.returncode:\n                raise ValueError('Native static-hosting transformation failed: ' + product)\n            routes = [product.lower()]\n            if product in PRODUCTS:\n                install_guide_navigation_index(site / product, product)\n                routes.append('documentation/' + GUIDES[product][1])\n            for route in routes:\n                if not (site / product / 'documentation' / route / 'index.html').is_file():\n                    raise ValueError('Missing product root or guide: ' + route)\n            if product == 'JSONSchemaExamples':\n                guides = ['verifiedcandidates', 'typedconstruction', 'advancedconstruction',\n                          'deterministicconstruction', 'policiesandlimits']\n                for guide in guides:\n                    if not (site / product / 'documentation/documentation' / guide / 'index.html').is_file():\n                        raise ValueError('Missing schema-examples guide: ' + guide)\n                receipt['schema_example_guides_verified'] = guides\n            # DocC transforms its emitted routes but retains the original archive\n            # root template. Make the product entry point an explicit static redirect.\n            route = BASE_PATH + '/' + product + '/documentation/' + product.lower() + '/'\n            (site / product / 'index.html').write_text(f'<!doctype html><html lang=\"en\"><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><meta http-equiv=\"refresh\" content=\"0; url={route}\"><link rel=\"canonical\" href=\"https://thorfuchs.github.io{route}\"><title>{product} \u00b7 Swift-JSON</title><p><a href=\"{route}\">Open the {product} reference</a>.</p></html>')\n        commit = source_commit()\n        receipt['source_commit'] = commit\n        (site / 'index.html').write_text(landing(commit, release))\n        (site / '.nojekyll').touch()\n        (site / '404.html').write_text(f'<!doctype html><html lang=\"en\"><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>Page not found \u00b7 Swift-JSON</title><h1>Page not found</h1><p><a href=\"{BASE_PATH}/\">Open Swift-JSON documentation</a> or <a href=\"{REPOSITORY}\">browse the source</a>.</p></html>')\n        (site / 'build-info.json').write_text(json.dumps({\n            'repository': REPOSITORY, 'source_commit': commit,\n            'ci_run': REPOSITORY + '/actions/runs/' + os.environ['GITHUB_RUN_ID'] if os.environ.get('GITHUB_RUN_ID') else None,\n            'swift': receipt['environment']['swift'], 'sdk': receipt['environment']['sdk'],\n            'macos': receipt['environment']['macos'], 'swift_language_mode': '6',\n            'products': list(PRODUCTS), 'catalogs': list(CATALOGS), 'channel': 'development',\n            'source_version': source_version(),\n            'latest_stable_observed': release['tag'] if release else None,\n            'stable_release': release['release_url'] if release else None,\n            'latest_release': release}, indent=2) + '\\n')\n        routes = sorted(p.relative_to(site).parent.as_posix() + '/' for p in site.rglob('index.html'))\n        urls = [SITE_URL if route == './' else SITE_URL + urllib.parse.quote(route, safe='/') for route in routes]\n        (site / 'sitemap.xml').write_text('<?xml version=\"1.0\" encoding=\"UTF-8\"?>\\n<urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\">\\n' + ''.join('<url><loc>' + html.escape(url) + '</loc></url>\\n' for url in urls) + '</urlset>\\n')\n        (site / 'robots.txt').write_text('User-agent: *\\nAllow: /\\nSitemap: ' + SITE_URL + 'sitemap.xml\\n')\n        receipt['navigator_indexes'] = verify_navigation_indexes(site)\n        receipt['local_links_verified'] = verify_site(site)\n        receipt['static_routes'] = len(routes)\n        paths = sorted(p for p in site.rglob('*') if p.is_file())\n        manifest = output / 'site.MANIFEST.sha256'\n        manifest.write_text(''.join(hashlib.sha256(p.read_bytes()).hexdigest() + '  ' + p.relative_to(site).as_posix() + '\\n' for p in paths))\n        receipt['site_files'] = len(paths)\n        receipt['site_manifest'] = manifest.relative_to(ROOT).as_posix()\n        receipt['site_manifest_sha256'] = hashlib.sha256(manifest.read_bytes()).hexdigest()\n        receipt['status'] = 'passed'\n    except (OSError, ValueError, subprocess.SubprocessError) as error:\n        receipt['error'] = str(error)\n    (output / 'receipt.json').write_text(json.dumps(receipt, indent=2) + '\\n')\n    print(json.dumps(receipt, indent=2))\n    return 0 if receipt['status'] == 'passed' else 1\n\n\nif __name__ == '__main__':\n    sys.exit(main())\n",
++      "encoding": "utf-8",
++      "sha": "40366400617a9aa0dc22b2c58673c5c3ce4de5aa",
++      "display_url": "https://github.com/ThorFuchs/Swift-JSON/blob/3f73fa98c7134957f64720a3fd421ef97a2c8068/Scripts/build_documentation_site.py",
++      "display_title": "build_documentation_site.py",
++      "sha256": "52a4674f882d0b34e8e167558e50ede2fe0f68ccb04539be09f34b567f736e2e"
++    },
++    {
++      "path": "Scripts/documentation_release.py",
++      "content": "#!/usr/bin/env python3\n# SPDX-License-Identifier: Apache-2.0\n\"\"\"Observe and replay GitHub's latest published stable release for documentation.\"\"\"\nimport argparse\nimport hashlib\nimport json\nimport os\nimport pathlib\nimport re\nimport sys\nimport urllib.parse\nimport urllib.request\n\nREPOSITORY = 'https://github.com/ThorFuchs/Swift-JSON'\nAPI_URL = 'https://api.github.com/repos/ThorFuchs/Swift-JSON/releases/latest'\nMAX_METADATA_BYTES = 2 * 1024 * 1024\n\n\nclass NoRedirect(urllib.request.HTTPRedirectHandler):\n    \"\"\"Keep the optional read token on the single approved GitHub API endpoint.\"\"\"\n    def redirect_request(self, request, response, code, message, headers, url):\n        return None\n\n\ndef release_metadata(data):\n    \"\"\"Validate external metadata and advertise only an actual uploaded DocC asset.\"\"\"\n    if not isinstance(data, dict):\n        raise ValueError('Expected a GitHub release object')\n    tag = data.get('tag_name')\n    if (not isinstance(tag, str) or not re.fullmatch(\n            r'v?(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)(?:\\+[0-9A-Za-z-]+(?:\\.[0-9A-Za-z-]+)*)?', tag)):\n        raise ValueError('Latest release must have a stable semantic version tag')\n    if (data.get('draft') is not False or data.get('prerelease') is not False\n            or not isinstance(data.get('published_at'), str) or not data['published_at']\n            or type(data.get('id')) is not int or data['id'] <= 0):\n        raise ValueError('Latest release must be published, non-draft and non-prerelease')\n    encoded_tag = urllib.parse.quote(tag, safe='')\n    release_url = REPOSITORY + '/releases/tag/' + encoded_tag\n    if data.get('html_url') != release_url:\n        raise ValueError('Release URL must belong to this repository and tag')\n    version = tag.removeprefix('v')\n    asset_name = 'Swift-JSON-' + version + '-DocC.tar.gz'\n    assets = data.get('assets')\n    if not isinstance(assets, list) or any(not isinstance(a, dict) for a in assets):\n        raise ValueError('Malformed release asset inventory')\n    matches = [a for a in assets if a.get('name') == asset_name]\n    if len(matches) > 1:\n        raise ValueError('Ambiguous compiled DocC asset')\n    documentation_url = None\n    if matches:\n        asset = matches[0]\n        expected_url = REPOSITORY + '/releases/download/' + encoded_tag + '/' + urllib.parse.quote(asset_name, safe='')\n        if (asset.get('state') != 'uploaded' or type(asset.get('size')) is not int\n                or asset['size'] <= 0 or asset.get('browser_download_url') != expected_url):\n            raise ValueError('Compiled DocC asset is unavailable or has a foreign URL')\n        documentation_url = expected_url\n    return {'release_id': data['id'], 'tag': tag, 'version': version,\n            'published_at': data['published_at'], 'release_url': release_url,\n            'source_url': REPOSITORY + '/tree/' + encoded_tag + '/Sources',\n            'documentation_url': documentation_url}\n\n\ndef decode_metadata(raw):\n    if len(raw) > MAX_METADATA_BYTES:\n        raise ValueError('Release metadata exceeds the 2 MiB build-input bound')\n    result = release_metadata(json.loads(raw))\n    return dict(result, api_url=API_URL, metadata_sha256=hashlib.sha256(raw).hexdigest())\n\n\ndef load_metadata(path):\n    with pathlib.Path(path).open('rb') as stream:\n        return decode_metadata(stream.read(MAX_METADATA_BYTES + 1))\n\n\ndef fetch_metadata(output):\n    headers = {'Accept': 'application/vnd.github+json', 'X-GitHub-Api-Version': '2026-03-10',\n               'User-Agent': 'Swift-JSON-documentation-build'}\n    token = os.environ.get('GITHUB_TOKEN')\n    if token:\n        headers['Authorization'] = 'Bearer ' + token\n    request = urllib.request.Request(API_URL, headers=headers)\n    with urllib.request.build_opener(NoRedirect()).open(request, timeout=30) as response:\n        if response.status != 200 or response.url != API_URL:\n            raise ValueError('Unexpected latest-release response or redirect')\n        raw = response.read(MAX_METADATA_BYTES + 1)\n    result = decode_metadata(raw)\n    output = pathlib.Path(output)\n    output.parent.mkdir(parents=True, exist_ok=True)\n    output.write_bytes(raw)\n    return result\n\n\ndef main():\n    parser = argparse.ArgumentParser(description=__doc__)\n    parser.add_argument('--output', required=True, help='Ignored JSON snapshot, retained with CI receipts')\n    args = parser.parse_args()\n    try:\n        print(json.dumps(fetch_metadata(args.output), indent=2))\n    except (OSError, ValueError) as error:\n        print('DOCUMENTATION_RELEASE failed: ' + str(error), file=sys.stderr)\n        return 1\n    return 0\n\n\nif __name__ == '__main__':\n    sys.exit(main())\n",
++      "encoding": "utf-8",
++      "sha": "f5b1c7d910e5ae1b007ac059f5278919a1759ceb",
++      "display_url": "https://github.com/ThorFuchs/Swift-JSON/blob/3f73fa98c7134957f64720a3fd421ef97a2c8068/Scripts/documentation_release.py",
++      "display_title": "documentation_release.py",
++      "sha256": "6b24e1262fd365c78678da75b1affc543721159e437bfeb71a22a6926b66daf0"
++    }
++  ]
++}
+diff --git a/Documentation/Release/RC1/PublicationPolicy-2026-10-29/VERIFICATION.json b/Documentation/Release/RC1/PublicationPolicy-2026-10-29/VERIFICATION.json
+new file mode 100644
+index 0000000..bb1598b
+--- /dev/null
++++ b/Documentation/Release/RC1/PublicationPolicy-2026-10-29/VERIFICATION.json
+@@ -0,0 +1,39 @@
++{
++  "date": "2026-10-29",
++  "timezone": "Europe/Berlin",
++  "decision": "RC1-D15",
++  "status": "recorded-and-statically-verified",
++  "scope": "Public source comparison, policy and offline navigation only. No native DocC, example, site, browser, CI or deployment execution.",
++  "public_reference_commit": "3f73fa98c7134957f64720a3fd421ef97a2c8068",
++  "public_reference_files_verified": [
++    {
++      "path": ".github/workflows/native.yml",
++      "git_blob_sha1": "2f1e707081c75d87fe5acad108cfacfaf0eae445",
++      "sha256": "d838c3fd3cd1b79d0e81f78968fbeb92f9c9ffb83036116873e4d120e2e75b7d"
++    },
++    {
++      "path": "Documentation/DocumentationTooling.md",
++      "git_blob_sha1": "a6a987bb1de5c2c312f055541146ef434cbbdb07",
++      "sha256": "1884f3379c956e45a151d36b89e61057492be0a6de92d16136aab8c0ef10bd31"
++    },
++    {
++      "path": "Scripts/build_documentation_site.py",
++      "git_blob_sha1": "40366400617a9aa0dc22b2c58673c5c3ce4de5aa",
++      "sha256": "52a4674f882d0b34e8e167558e50ede2fe0f68ccb04539be09f34b567f736e2e"
++    },
++    {
++      "path": "Scripts/documentation_release.py",
++      "git_blob_sha1": "f5b1c7d910e5ae1b007ac059f5278919a1759ceb",
++      "sha256": "6b24e1262fd365c78678da75b1affc543721159e437bfeb71a22a6926b66daf0"
++    }
++  ],
++  "protected_shipping_and_workflow_inputs_unchanged": 20,
++  "public_operations": "not-authorized",
++  "readiness_approval": "pending",
++  "website_live_verification": "not-run",
++  "source_review_notes": [
++    "Sibling references follow main and stable/tagged archives are linked separately; this adapter adds owner-approved versioned Pages references.",
++    "Stable-only metadata validation requires explicit adapter prerelease handling.",
++    "Automatic main deployment remains deferred under D12."
++  ]
++}
+diff --git a/Documentation/Release/RC1/SupportPolicy-2026-10-29/INDEX.json b/Documentation/Release/RC1/SupportPolicy-2026-10-29/INDEX.json
+new file mode 100644
+index 0000000..3ec811f
+--- /dev/null
++++ b/Documentation/Release/RC1/SupportPolicy-2026-10-29/INDEX.json
+@@ -0,0 +1,7 @@
++{
++  "scope": "D16 local policy/source verification only",
++  "files": {
++    "PUBLIC_SOURCE_CHECK.json": "35e2471d59d9d96f5732053ae575cb89ffd04db9928be115da85e868cdb19d82",
++    "VERIFICATION.json": "a4f2b19788594a5cfe6fc7f6a98d3aaa6c58af3582ba42f779f4bcfd3659b839"
++  }
++}
+diff --git a/Documentation/Release/RC1/SupportPolicy-2026-10-29/PUBLIC_SOURCE_CHECK.json b/Documentation/Release/RC1/SupportPolicy-2026-10-29/PUBLIC_SOURCE_CHECK.json
+new file mode 100644
+index 0000000..71ce8fc
+--- /dev/null
++++ b/Documentation/Release/RC1/SupportPolicy-2026-10-29/PUBLIC_SOURCE_CHECK.json
+@@ -0,0 +1,101 @@
++{
++  "status": "passed",
++  "scope": "Offline allowlisted source/file-link/fence checks only; fragments not compiled, compiler symbols/anchors/external URLs not resolved",
++  "date": "2026-10-29T16:24:32.123360+00:00",
++  "checker_sha256": "a9ecce35c9b03ae16c99c8f28b9ebd54daf67a227b03c4adc743bcb961fc2405",
++  "files": {
++    "README.md": "f81493b7d9dd718cee0df0a210818ee1458f2f232a3a0cbe7210d1b3603ba46b",
++    "CONTRIBUTING.md": "e3fa268b56a3d4cfc40dfa8f9d49df0ab613be036a789cd17516577623456085",
++    "INDEX.md": "fd7159b5a45e70b0d6b88f29848a9559014cb693c134115edf217b8e8a1d28cf",
++    "SUPPORT.md": "1e4f0ba759c1727d2e5d7479041863b6bc0586bd585de64eaa75cb8e02630961",
++    "SECURITY.md": "8ca722f8d779d70d37fae82ffc1eeefe7c69262a289de52cd9923250c8c33397",
++    "THIRD_PARTY_NOTICES.md": "7f6a5b5ef0a6645e52593dae6a7f989e319e3ca86c0250042f65b679925c72b9",
++    "CHANGELOG.md": "1c377e9298e11896a8b800474d67239d893c86ccabe3ed1a2789d3bc22bdc571",
++    ".github/PULL_REQUEST_TEMPLATE.md": "3280c1ec9001450c7605bc8bbe96de49224eb91f7d50872ba56c67b26a6c3120",
++    "Documentation/README.md": "fbe8a65e936f16f94d99a9035997d428fb99bfe4ac45d0ae5f65729eb4bb3a89",
++    "Documentation/GettingStarted.md": "27f55707d76941852783aa86362173aea1174fef08c68384f1dafe4d3481eaaf",
++    "Documentation/DocumentationTooling.md": "96b1e647ab85157ee2159faa60b3bc211f83443886f44ed6108a9f3774dcb4c7",
++    "Documentation/Release/RC1/PUBLIC_READINESS.md": "7c0602ed2c6737f61887e3d881b3412502c3db5deaeeea3f4445e7ef4f0d1e26",
++    "Documentation/Release/RC1/PAGES_DEPLOYMENT.md": "a731754b7902e171a139781d6561e3ab4a4466231af11c6cd7c8e0471abc1c96",
++    "Examples/VaporServer/README.md": "20e853992a09a0620566de5ba33b01effa1557baa78fa2f203a7f884d5c7297a",
++    "Examples/PublicConsumer/README.md": "81d005ef9f498c4dae7652e52c91cc6f58d0d86bbce9f732efd9d9be5babfa1b",
++    "Sources/JSONVapor/Documentation.docc/JSONVapor.md": "15cf1228a2ac3863e4f77dab43c17bc2f762fc5312bc62833c9f43b7e7d0ee6f",
++    "Sources/JSONVapor/Documentation.docc/ExactJSONAndHTTP.md": "16c2a23516f05b7848c89b7f6ffc17aa092f292a5a38255304f9c830815004a0",
++    "Sources/JSONVapor/Documentation.docc/TypedContentAndContext.md": "2e5a94764d9fca602dc852c27f29840d8369f030711e06625de6bcd47c69b5b9",
++    "Sources/JSONVapor/Documentation.docc/OfflineSchemaAndFailures.md": "ce40a8e14432f427188d3f1efa65ba17e5357546e96aa7ccd54735bf0a6d5f62",
++    "Sources/JSONVapor/Documentation.docc/ResourcesAndCancellation.md": "ff6747130eda65fb04eba9bb1c76f813333565fcfc3225c532527678dab417e3"
++  },
++  "local_file_links_checked": 104,
++  "docc_article_links_checked": 8,
++  "external_links_not_fetched": 14,
++  "swift_fences": [
++    {
++      "file": "README.md",
++      "line": 41,
++      "kind": "manifest-fragment",
++      "sha256": "e37c635a4b5042028dc2e3ebb59da417ac8e55bf6f61ed355bc181487b4ff8fb",
++      "native_validation": "not-run"
++    },
++    {
++      "file": "README.md",
++      "line": 49,
++      "kind": "manifest-fragment",
++      "sha256": "b03714de613f11f031fada74f6c4f9ab775b94e069c395d54d94e0a204e8dfb8",
++      "native_validation": "not-run"
++    },
++    {
++      "file": "README.md",
++      "line": 59,
++      "kind": "executable-example",
++      "sha256": "ba33ecaf7a094253a44825cce0fccfdf157a39e49a5d916f65c910586ccbf36e",
++      "native_validation": "not-run"
++    },
++    {
++      "file": "README.md",
++      "line": 78,
++      "kind": "executable-example",
++      "sha256": "5c241561d58e879c8200b619f686452f17e9eb6cd114a59c46268b07bffce03d",
++      "native_validation": "not-run"
++    },
++    {
++      "file": "Sources/JSONVapor/Documentation.docc/ExactJSONAndHTTP.md",
++      "line": 7,
++      "kind": "executable-example",
++      "sha256": "35a6370a6954d168a5faa53fb46f723ccadd01ecdae22d83b19e1b56da4d8f9b",
++      "native_validation": "not-run"
++    },
++    {
++      "file": "Sources/JSONVapor/Documentation.docc/ExactJSONAndHTTP.md",
++      "line": 24,
++      "kind": "executable-example",
++      "sha256": "5f7bc01a947524ae8c0e78e54b21bdb4da2aa68242cbef010df71d854c8df6f9",
++      "native_validation": "not-run"
++    },
++    {
++      "file": "Sources/JSONVapor/Documentation.docc/TypedContentAndContext.md",
++      "line": 7,
++      "kind": "executable-example",
++      "sha256": "e8cb4884710ec9f8c6e8ff3b26351072fede49a00a6de5dd1b9efadc2e2e3bf7",
++      "native_validation": "not-run"
++    },
++    {
++      "file": "Sources/JSONVapor/Documentation.docc/TypedContentAndContext.md",
++      "line": 22,
++      "kind": "executable-example",
++      "sha256": "9de84f0bcb89a34ad0b86dab2e82710ef31df3dfebfe79c76da39a73822156fc",
++      "native_validation": "not-run"
++    },
++    {
++      "file": "Sources/JSONVapor/Documentation.docc/OfflineSchemaAndFailures.md",
++      "line": 5,
++      "kind": "executable-example",
++      "sha256": "c1220a60e57bd8a54f962e7d3bd6ded8162281509dece0418eba8a36db44283d",
++      "native_validation": "not-run"
++    }
++  ],
++  "native_docc": "not-run",
++  "public_example_execution": "not-run",
++  "static_site_build": "not-run",
++  "browser_acceptance": "not-run",
++  "pages_deployment": "not-run"
++}
+diff --git a/Documentation/Release/RC1/SupportPolicy-2026-10-29/VERIFICATION.json b/Documentation/Release/RC1/SupportPolicy-2026-10-29/VERIFICATION.json
+new file mode 100644
+index 0000000..0aa76b0
+--- /dev/null
++++ b/Documentation/Release/RC1/SupportPolicy-2026-10-29/VERIFICATION.json
+@@ -0,0 +1,13 @@
++{
++  "date": "2026-10-29",
++  "timezone": "Europe/Berlin",
++  "decision": "RC1-D16",
++  "status": "recorded-and-statically-verified",
++  "scope": "Documentation/support channel policy only; no native build, workflow, issue creation, message or remote configuration change",
++  "public_source_files_checked": 20,
++  "protected_inputs_unchanged_from_head": 20,
++  "candidate_approval": "pending",
++  "public_operations": "not-authorized",
++  "public_support_url_verified": false,
++  "security_policy_unchanged": true
++}
+diff --git a/Examples/PublicConsumer/DOCUMENTATION_EXAMPLES.json b/Examples/PublicConsumer/DOCUMENTATION_EXAMPLES.json
+new file mode 100644
+index 0000000..ace9858
+--- /dev/null
++++ b/Examples/PublicConsumer/DOCUMENTATION_EXAMPLES.json
+@@ -0,0 +1,71 @@
++{
++  "scope": "Source synchronization and manifest-fragment checks; not native execution evidence",
++  "snippets": [
++    {
++      "file": "README.md",
++      "swift_ordinal": 0,
++      "line": 41,
++      "sha256": "e37c635a4b5042028dc2e3ebb59da417ac8e55bf6f61ed355bc181487b4ff8fb",
++      "kind": "manifest-fragment-checked-against-real-consumer"
++    },
++    {
++      "file": "README.md",
++      "swift_ordinal": 1,
++      "line": 49,
++      "sha256": "b03714de613f11f031fada74f6c4f9ab775b94e069c395d54d94e0a204e8dfb8",
++      "kind": "manifest-fragment-checked-against-real-consumer"
++    },
++    {
++      "file": "README.md",
++      "swift_ordinal": 2,
++      "line": 59,
++      "sha256": "ba33ecaf7a094253a44825cce0fccfdf157a39e49a5d916f65c910586ccbf36e",
++      "kind": "executable-example-with-runtime-exercise"
++    },
++    {
++      "file": "README.md",
++      "swift_ordinal": 3,
++      "line": 78,
++      "sha256": "5c241561d58e879c8200b619f686452f17e9eb6cd114a59c46268b07bffce03d",
++      "kind": "executable-example-with-runtime-exercise"
++    },
++    {
++      "file": "Sources/JSONVapor/Documentation.docc/ExactJSONAndHTTP.md",
++      "swift_ordinal": 0,
++      "line": 7,
++      "sha256": "35a6370a6954d168a5faa53fb46f723ccadd01ecdae22d83b19e1b56da4d8f9b",
++      "kind": "executable-example-with-runtime-exercise"
++    },
++    {
++      "file": "Sources/JSONVapor/Documentation.docc/ExactJSONAndHTTP.md",
++      "swift_ordinal": 1,
++      "line": 24,
++      "sha256": "5f7bc01a947524ae8c0e78e54b21bdb4da2aa68242cbef010df71d854c8df6f9",
++      "kind": "executable-example-with-runtime-exercise"
++    },
++    {
++      "file": "Sources/JSONVapor/Documentation.docc/OfflineSchemaAndFailures.md",
++      "swift_ordinal": 0,
++      "line": 5,
++      "sha256": "c1220a60e57bd8a54f962e7d3bd6ded8162281509dece0418eba8a36db44283d",
++      "kind": "executable-example-with-runtime-exercise"
++    },
++    {
++      "file": "Sources/JSONVapor/Documentation.docc/TypedContentAndContext.md",
++      "swift_ordinal": 0,
++      "line": 7,
++      "sha256": "e8cb4884710ec9f8c6e8ff3b26351072fede49a00a6de5dd1b9efadc2e2e3bf7",
++      "kind": "executable-example-with-runtime-exercise"
++    },
++    {
++      "file": "Sources/JSONVapor/Documentation.docc/TypedContentAndContext.md",
++      "swift_ordinal": 1,
++      "line": 22,
++      "sha256": "9de84f0bcb89a34ad0b86dab2e82710ef31df3dfebfe79c76da39a73822156fc",
++      "kind": "executable-example-with-runtime-exercise"
++    }
++  ],
++  "executable_examples": 7,
++  "manifest_fragments": 2,
++  "generated_source_sha256": "fd70502a207fb7f4d4260751aff196b2f847a1f3fb7ce1b78bf3b89e1b63d4bd"
++}
+diff --git a/Examples/PublicConsumer/Sources/PublicConsumer/DocumentationExamples.swift b/Examples/PublicConsumer/Sources/PublicConsumer/DocumentationExamples.swift
+new file mode 100644
+index 0000000..d87de14
+--- /dev/null
++++ b/Examples/PublicConsumer/Sources/PublicConsumer/DocumentationExamples.swift
+@@ -0,0 +1,183 @@
++// SPDX-License-Identifier: Apache-2.0
++// Generated by Scripts/documentation_examples.py; edit Markdown and reviewed exercises.
++// Inventory SHA-256: a2f81d0a008372838231e7dfe58874664fb40469119f55cda9deff9779baab4d
++import Foundation
++import JSON
++import JSONVapor
++import Vapor
++
++enum DocumentationExamples {
++    enum DocumentationFailure: Error {
++        case contract(String)
++        case cleanup(original: any Error, cleanup: any Error)
++    }
++
++    private static func withApplication(_ app: Application, check: () async throws -> Void) async throws {
++        do {
++            try await check()
++        } catch {
++            let original = error
++            do { try await app.shutdown() }
++            catch { throw DocumentationFailure.cleanup(original: original, cleanup: error) }
++            throw original
++        }
++        try await app.shutdown()
++        guard app.didShutdown else { throw DocumentationFailure.contract("application cleanup") }
++    }
++
++    static func run() async throws {
++        try await example0()
++        print("DOCUMENTATION EXAMPLE PASS: README.md#2")
++        try await example1()
++        print("DOCUMENTATION EXAMPLE PASS: README.md#3")
++        try await example2()
++        print("DOCUMENTATION EXAMPLE PASS: Sources/JSONVapor/Documentation.docc/ExactJSONAndHTTP.md#0")
++        try await example3()
++        print("DOCUMENTATION EXAMPLE PASS: Sources/JSONVapor/Documentation.docc/ExactJSONAndHTTP.md#1")
++        try await example4()
++        print("DOCUMENTATION EXAMPLE PASS: Sources/JSONVapor/Documentation.docc/OfflineSchemaAndFailures.md#0")
++        try await example5()
++        print("DOCUMENTATION EXAMPLE PASS: Sources/JSONVapor/Documentation.docc/TypedContentAndContext.md#0")
++        try await example6()
++        print("DOCUMENTATION EXAMPLE PASS: Sources/JSONVapor/Documentation.docc/TypedContentAndContext.md#1")
++    }
++
++    private static func example0() async throws {
++        #sourceLocation(file: "README.md", line: 60)
++
++
++
++
++        let codec = JSONVaporCodec()
++        let value = try codec.parse(Data(#"{"id":9007199254740993,"price":0.1,"é":1,"e\u0301":2}"#.utf8))
++        let bytes = try codec.serialize(value)
++
++        let schema = try JSONVaporSchema(source: #"{"type":"object","required":["id","price"]}"#)
++        try schema.requireValid(value)
++        #sourceLocation()
++        guard try codec.parse(bytes) == value, value.objectValue?.count == 4 else {
++            throw DocumentationFailure.contract("README exact/schema roundtrip")
++        }
++    }
++
++    private static func example1() async throws {
++        #sourceLocation(file: "README.md", line: 79)
++
++
++
++        var content = ContentConfiguration.default()
++        content.useJSONVapor(JSONVaporContentCoder())
++        let services = Application.ServiceConfiguration(contentConfiguration: content)
++        let app = try Application(services: services)
++        #sourceLocation()
++        try await withApplication(app) {
++            var encoded = Data()
++            var headers = Response().headers
++            try content.requireEncoder(for: .json).encode(42, to: &encoded, headers: &headers, userInfo: [:])
++            let decoded = try content.requireDecoder(for: .json).decode(Int.self, from: encoded, headers: headers, userInfo: [:])
++            guard decoded == 42 else { throw DocumentationFailure.contract("README content registration") }
++        }
++    }
++
++    private static func example2() async throws {
++        #sourceLocation(file: "Sources/JSONVapor/Documentation.docc/ExactJSONAndHTTP.md", line: 8)
++
++
++
++
++        let codec = JSONVaporCodec()
++        let value = try codec.parse(Data(#"{"large":9007199254740993,"fraction":0.1,"é":1,"e\u0301":2}"#.utf8))
++        let roundtrip = try codec.parse(codec.serialize(value))
++        precondition(value == roundtrip)
++        #sourceLocation()
++        guard value == roundtrip, value.objectValue?.count == 4 else {
++            throw DocumentationFailure.contract("DocC exact roundtrip")
++        }
++    }
++
++    private static func example3() async throws {
++        #sourceLocation(file: "Sources/JSONVapor/Documentation.docc/ExactJSONAndHTTP.md", line: 25)
++
++
++
++        func registerExactEcho(on app: Application) {
++            app.post("exact-echo") { request async throws -> JSONVaporResponse in
++                let value = try await request.parseExactJSON()
++                return JSONVaporResponse(value)
++            }
++        }
++        #sourceLocation()
++        let app = try Application()
++        try await withApplication(app) {
++            registerExactEcho(on: app)
++            guard app.routes.all.count == 1 else { throw DocumentationFailure.contract("route registration") }
++            let input = Data(#"{"large":9007199254740993,"fraction":0.1}"#.utf8)
++            let request = Request(method: .post, url: "/exact-echo", collectedBody: input)
++            var response = try await app.routes.all[0].responder.respond(to: request)
++            let output = try await response.body.collect()
++            let codec = JSONVaporCodec()
++            guard response.status == .ok, response.headers.contentType == .json,
++                  let output, try codec.parse(output) == codec.parse(input) else {
++                throw DocumentationFailure.contract("public exact route responder")
++            }
++        }
++    }
++
++    private static func example4() async throws {
++        #sourceLocation(file: "Sources/JSONVapor/Documentation.docc/OfflineSchemaAndFailures.md", line: 6)
++
++
++
++        let schema = try JSONVaporSchema(source: #"{"type":"integer","minimum":0}"#)
++        let value = try JSONVaporCodec().parse(Data("42".utf8))
++        let result = try schema.validate(value)
++        precondition(result.isValid)
++        try schema.requireValid(value)
++        #sourceLocation()
++        let invalid = try JSONVaporCodec().parse(Data("-1".utf8))
++        guard try !schema.validate(invalid).isValid else { throw DocumentationFailure.contract("schema false") }
++        do {
++            try schema.requireValid(invalid)
++            throw DocumentationFailure.contract("schema rejection missing")
++        } catch JSONVaporSchemaError.invalid {
++            // A completed semantic rejection; operational throws still propagate.
++        }
++    }
++
++    private static func example5() async throws {
++        #sourceLocation(file: "Sources/JSONVapor/Documentation.docc/TypedContentAndContext.md", line: 8)
++
++
++
++        func makeConfiguredApplication() throws -> Application {
++            var content = ContentConfiguration.default()
++            content.useJSONVapor(JSONVaporContentCoder())
++            return try Application(services: .init(contentConfiguration: content))
++        }
++        #sourceLocation()
++        let app = try makeConfiguredApplication()
++        try await withApplication(app) {
++            try await app.boot()
++            guard app.state == .booted else { throw DocumentationFailure.contract("application boot") }
++        }
++    }
++
++    private static func example6() async throws {
++        #sourceLocation(file: "Sources/JSONVapor/Documentation.docc/TypedContentAndContext.md", line: 23)
++
++
++
++        struct Item: Codable, Equatable {
++            let id: Int64
++            let name: String
++        }
++
++        let codec = JSONVaporCodec()
++        let input = Data(#"{"id":9007199254740993,"name":"sample"}"#.utf8)
++        let item = try codec.decode(Item.self, from: input)
++        precondition(item.id == 9007199254740993)
++        #sourceLocation()
++        guard try codec.decode(Item.self, from: codec.encode(item)) == item,
++              item.name == "sample" else { throw DocumentationFailure.contract("typed model roundtrip") }
++    }
++}
+diff --git a/INDEX.md b/INDEX.md
+new file mode 100644
+index 0000000..4134c90
+--- /dev/null
++++ b/INDEX.md
+@@ -0,0 +1,21 @@
++# Repository index
++
++Start with [README.md](README.md) for the product, exact baseline and actual qualification status. The [documentation hub](Documentation/README.md) organizes guided reading. Hosted documentation is a required RC1 gate; deployment has not been performed.
++
++| Task | Entry |
++|---|---|
++| Install a local checkout and reproduce | [Getting started](Documentation/GettingStarted.md) |
++| Understand the public API | [JSONVapor DocC source](Sources/JSONVapor/Documentation.docc/JSONVapor.md) |
++| Run the reference HTTP host | [Vapor demo](Examples/VaporServer/README.md) |
++| Exercise ordinary public imports | [Independent consumer](Examples/PublicConsumer/README.md) |
++| Contribute or review a change | [CONTRIBUTING.md](CONTRIBUTING.md) |
++| Report a vulnerability privately | [Security policy](SECURITY.md) |
++| Understand support and limitations | [Support](SUPPORT.md) |
++| Review licensing or release changes | [License](LICENSE), [notices](THIRD_PARTY_NOTICES.md), [changelog](CHANGELOG.md) |
++| Build and qualify documentation | [Documentation tooling](Documentation/DocumentationTooling.md) |
++| Review RC1 documentation/hygiene criteria | [Public readiness](Documentation/Release/RC1/PUBLIC_READINESS.md) |
++| Review current native receipts and blockers | [1.7.0 handshake](Documentation/Release/RC1/SWIFT_JSON_HANDSHAKE.md) |
++| Review the release contract | [RC1 decisions](Documentation/Release/RC1/DECISIONS.md), [specification](Documentation/Release/RC1/SPEC_DRAFT.md), [roadmap](Documentation/Release/RC1/ROADMAP_DRAFT.md), [approval workflow](Documentation/Release/RC1/RELEASE_APPROVAL_WORKFLOW.md) |
++| Inspect separate peer benchmark work | [Tools/Benchmarks](Tools/Benchmarks/README.md) |
++
++Historical V0–V3 packets and reproducers stay under [Documentation/Qualification](Documentation/Qualification/ACCEPTANCE.md) and `Reproducers/`. Their dates, pins and outcomes remain historical. The current RC1 decision log and handshake describe the present baseline; a bootstrap plan or archived result is not a current release approval.
+diff --git a/SUPPORT.md b/SUPPORT.md
+new file mode 100644
+index 0000000..1847f14
+--- /dev/null
++++ b/SUPPORT.md
+@@ -0,0 +1,11 @@
++# Support and project scope
++
++Swift-JSON-Vapor is an independently maintained, opt-in integration. It is not an official Vapor package or a replacement JSON engine. There is no published security-supported adapter release yet and no response/resolution SLA is promised.
++
++The [README](README.md) names the exact baseline and current evidence. RC1 requires macOS ARM64 and native Linux x86_64; required qualification is still incomplete. Linux ARM64 is deferred. Lower Apple deployment, other operating systems and WASI HTTP are unqualified. Compatibility with one named Vapor beta is not a promise about every Vapor 5 release.
++
++GitHub Issues is the owner-approved channel for reproducible defects and ordinary non-security support once this repository is public. Include the reproducible information in [CONTRIBUTING.md](CONTRIBUTING.md). During local preparation, use the existing maintainer discussion. The actual public repository's Issues URL and availability must be verified before it is advertised as a live support destination; this preview does not assert an operational tracker or hosted documentation URL.
++
++Sensitive vulnerabilities use the private address in [SECURITY.md](SECURITY.md), with generated reproductions and no customer secrets. The security disclosure address is not a guaranteed general support service.
++
++The demo illustrates engineering host policy. Applications still own authentication, TLS, rate limits, transport admission, logging and safe error responses. Finite JSON quotas and successful schema validation are not a complete deployment security guarantee. See [resource and cancellation boundaries](Sources/JSONVapor/Documentation.docc/ResourcesAndCancellation.md).
+diff --git a/Scripts/build_documentation.py b/Scripts/build_documentation.py
+new file mode 100644
+index 0000000..d63ebfe
+--- /dev/null
++++ b/Scripts/build_documentation.py
+@@ -0,0 +1,195 @@
++#!/usr/bin/env python3
++"""Extract real public graphs and qualify DocC from a successful external consumer build/run."""
++import argparse
++import datetime
++import gzip
++import hashlib
++import io
++import json
++import os
++from pathlib import Path
++import re
++import subprocess
++import tarfile
++from urllib.parse import unquote, urlsplit
++import documentation_examples
++import qualify
++
++ROOT = Path(__file__).resolve().parents[1]
++
++
++def sha(path):
++    return hashlib.sha256(path.read_bytes()).hexdigest()
++
++
++def coverage(graphs):
++    symbols = {}
++    for path in sorted(graphs.glob('*.symbols.json')):
++        for symbol in json.loads(path.read_text())['symbols']:
++            if symbol['kind']['identifier'] == 'swift.extension' or not symbol.get('location'):
++                continue
++            source = Path(unquote(urlsplit(symbol['location']['uri']).path)).resolve()
++            if not source.is_relative_to(ROOT / 'Sources/JSONVapor'):
++                continue
++            if symbol['accessLevel'] != 'public':
++                raise ValueError('Unexpected access level in public graph')
++            symbols[symbol['identifier']['precise']] = dict(symbol, source=source.relative_to(ROOT).as_posix())
++    if not symbols:
++        raise ValueError('No authored public symbols extracted')
++    owners = {symbol['source'] for symbol in symbols.values()}
++    expected = {p.relative_to(ROOT).as_posix() for p in (ROOT / 'Sources/JSONVapor').glob('*.swift')}
++    if owners != expected:
++        raise ValueError('Public graph does not cover every shipping source: ' + str(expected - owners))
++    titles = {s['names']['title'] for s in symbols.values()}
++    for title in ['parseExactJSON(using:)', 'useJSONVapor(_:)']:
++        if title not in titles:
++            raise ValueError('Missing public extension member: ' + title)
++    failures, rows = [], []
++    for symbol in sorted(symbols.values(), key=lambda s: s['identifier']['precise']):
++        text = '\n'.join(line['text'] for line in symbol.get('docComment', {}).get('lines', []))
++        label = '.'.join(symbol['pathComponents'])
++        errors = []
++        if not text.strip() or text.lstrip().startswith('- '):
++            errors.append('missing summary')
++        signature = symbol.get('functionSignature', {})
++        for parameter in signature.get('parameters', []):
++            name = parameter.get('internalName', parameter['name'])
++            if not re.search(r'^\s*- (?:Parameter )?' + re.escape(name) + r':\s*\S', text, re.M):
++                errors.append('missing parameter ' + name)
++        declaration = ''.join(f['spelling'] for f in symbol.get('declarationFragments', []))
++        if re.search(r'\b(?:throws|rethrows)\b', declaration) and not re.search(r'^\s*- Throws:\s*\S', text, re.M):
++            errors.append('missing throws contract')
++        result = ''.join(f['spelling'] for f in signature.get('returns', []))
++        if (symbol['kind']['identifier'] != 'swift.init' and result not in {'', '()', 'Void'}
++                and not re.search(r'^\s*- Returns:\s*\S', text, re.M)):
++            errors.append('missing return contract')
++        rows.append({'symbol': label, 'identifier': symbol['identifier']['precise'],
++                     'source': symbol['source'], 'errors': errors})
++        failures.extend(label + ': ' + error for error in errors)
++    return {'status': 'passed' if not failures else 'failed', 'authored_public_symbols': len(rows),
++            'covered_source_files': sorted(owners), 'symbols': rows, 'errors': failures,
++            'policy': 'Actual compiler graphs, source-owned public declarations including external-type extensions; extension containers and compiler-synthesized/no-location symbols excluded. Useful summaries plus named parameters, throws and non-Void returns checked.'}
++
++
++def package_archive(archive, output, stem='JSONVapor-DocC', manifest_name='DocC.MANIFEST.sha256'):
++    entries = []
++    for path in sorted(archive.rglob('*')):
++        if path.is_symlink():
++            raise ValueError('Symlink in compiled archive')
++        if path.is_file():
++            entries.append((path.relative_to(archive.parent).as_posix(), path.read_bytes()))
++    if not entries:
++        raise ValueError('Empty compiled archive')
++    manifest = output / manifest_name
++    manifest.write_text(''.join(hashlib.sha256(data).hexdigest() + '  ' + name + '\n' for name, data in entries))
++    packed = output / (stem + '.tar.gz')
++    with packed.open('wb') as raw:
++        with gzip.GzipFile(fileobj=raw, mode='wb', filename='', mtime=0) as compressed:
++            with tarfile.open(fileobj=compressed, mode='w', format=tarfile.GNU_FORMAT) as tar:
++                for name, data in entries:
++                    info = tarfile.TarInfo(name); info.size = len(data); info.mode = 0o644
++                    tar.addfile(info, io.BytesIO(data))
++    with tarfile.open(packed) as tar:
++        members = tar.getmembers()
++        if len(members) != len(entries):
++            raise ValueError('DocC transport inventory differs')
++        for member, (name, data) in zip(members, entries):
++            if not member.isfile() or member.name != name or tar.extractfile(member).read() != data:
++                raise ValueError('DocC transport bytes differ')
++    return {'archive': str(packed), 'sha256': sha(packed), 'file_manifest': str(manifest),
++            'file_manifest_sha256': sha(manifest), 'file_count': len(entries),
++            'policy': 'Preserved native filenames inside verified deterministic tar/gzip transport; no uploader-driven renaming'}
++
++
++def main():
++    parser = argparse.ArgumentParser(description=__doc__)
++    parser.add_argument('--profile', type=Path, required=True)
++    parser.add_argument('--discovery', type=Path, required=True)
++    parser.add_argument('--consumer-receipt', type=Path, required=True)
++    parser.add_argument('--output', type=Path, required=True)
++    args = parser.parse_args()
++    output = args.output.absolute()
++    if output.exists(): parser.error('Use a fresh output directory')
++    output.mkdir(parents=True)
++    report = {'status': 'failed', 'date': datetime.datetime.now(datetime.timezone.utc).isoformat(),
++              'scope': 'Real native symbol extraction, authored public comment coverage and DocC; site/browser/deployment are separate', 'commands': []}
++    try:
++        profile = json.loads(args.profile.read_text()); kind = qualify.validate_profile(profile)
++        env, _, _ = qualify.selected_environment(profile, os.environ)
++        discovery = json.loads(args.discovery.read_text())
++        build_path = Path(discovery['build_receipt']); build = json.loads(build_path.read_text())
++        run = json.loads(args.consumer_receipt.read_text())
++        for record, path in [(build, build_path), (run, args.consumer_receipt)]:
++            if type(record['exit_status']) is not int or record['exit_status'] != 0 or record['timed_out'] or record['capacity_exhausted']:
++                raise ValueError('Successful ordinary consumer build/run required')
++            if sha(path.parent / record['output']) != record['output_sha256']:
++                raise ValueError('Consumer command log hash differs')
++        binary = Path(discovery['binary'])
++        if discovery['status'] != 'passed' or sha(binary) != discovery['binary_sha256'] or sha(build_path) != discovery['build_receipt_sha256']:
++            raise ValueError('Discovered executable/build identity differs')
++        if run['argv'][0] != str(binary) or run['lane_context'] != build['lane_context']:
++            raise ValueError('Consumer execution does not match discovered build')
++        if build['lane_context']['profile'] != profile or build['lane_context']['instrumentation'] != 'none':
++            raise ValueError('Ordinary approved profile required')
++        source, inventory = documentation_examples.generate()
++        package = Path(build['package_path'])
++        if package.is_relative_to(ROOT): raise ValueError('Documentation consumer must be outside root')
++        if (package / 'Sources/PublicConsumer/DocumentationExamples.swift').read_text() != source:
++            raise ValueError('Executed consumer differs from current Markdown examples')
++        log = (args.consumer_receipt.parent / run['output']).read_text()
++        expected = [s['file'] + '#' + str(s['swift_ordinal']) for s in inventory['snippets'] if s['kind'].startswith('executable')]
++        actual = [line.removeprefix('DOCUMENTATION EXAMPLE PASS: ') for line in log.splitlines() if line.startswith('DOCUMENTATION EXAMPLE PASS: ')]
++        if actual != expected or 'PUBLIC DOCUMENTATION PASS:' not in log or 'PUBLIC CONSUMER PASS:' not in log:
++            raise ValueError('Incomplete/duplicated/mixed public-example completion')
++        compiled_keys = {'Package.swift', 'Package.resolved'} | {p.relative_to(ROOT).as_posix() for p in (ROOT / 'Sources/JSONVapor').rglob('*') if p.is_file()}
++        for phase in ['source_before', 'source_after']:
++            mapping = json.loads((build_path.parent / build[phase]['map']).read_text())
++            for key in compiled_keys:
++                if mapping[key] != sha(ROOT / key): raise ValueError('Compiled input changed: ' + key)
++        tools = {name: Path(profile['compiler']).parent / name for name in ['swift-symbolgraph-extract', 'docc']}
++        report.update(profile_sha256=sha(args.profile), tools={k: qualify.file_identity(v) for k, v in tools.items()},
++                      consumer_discovery_sha256=sha(args.discovery), consumer_run_receipt_sha256=sha(args.consumer_receipt),
++                      executed_examples=inventory, source_hashes={k: sha(ROOT / k) for k in sorted(compiled_keys)})
++        graphs = output / 'symbols'; graphs.mkdir(); modules = output / 'modules'; modules.mkdir()
++        def run_command(argv, name, timeout):
++            result = subprocess.run([str(v) for v in argv], env=env, cwd=ROOT, capture_output=True, text=True, timeout=timeout)
++            path = output / (name + '.log'); path.write_text(result.stdout + result.stderr)
++            record = {'argv': [str(v) for v in argv], 'exit_status': result.returncode,
++                      'log': path.name, 'log_sha256': sha(path)}
++            report['commands'].append(record)
++            if result.returncode: raise ValueError(name + ' command failed; inspect retained log')
++        argv = [tools['swift-symbolgraph-extract'], '-module-name', 'JSONVapor', '-I', binary.parent,
++                '-minimum-access-level', 'public', '-skip-synthesized-members', '-skip-inherited-docs',
++                '-emit-extension-block-symbols', '-output-dir', graphs, '-module-cache-path', modules]
++        if kind == 'macos':
++            arch = {'arm64': 'arm64', 'aarch64': 'arm64', 'x86_64': 'x86_64'}[profile['architecture']]
++            argv += ['-sdk', profile['sdk'], '-target', arch + '-apple-macos27.0']
++        maps = Path(build['lane_paths']['scratch']) / 'out/Intermediates.noindex/GeneratedModuleMaps'
++        for path in sorted(maps.glob('*.modulemap')):
++            if not (binary.parent / (path.stem + '.swiftmodule')).exists(): argv += ['-Xcc', '-fmodule-map-file=' + str(path)]
++        for path in sorted((Path(build['lane_paths']['scratch']) / 'checkouts').glob('*/Sources/*/include')):
++            argv += ['-Xcc', '-I' + str(path)]
++        run_command(argv, 'symbol-extraction', 180)
++        covered = coverage(graphs); (output / 'COVERAGE.json').write_text(json.dumps(covered, indent=2) + '\n')
++        report['coverage'] = covered
++        if covered['errors']: raise ValueError('Public comment coverage failed')
++        archive = output / 'JSONVapor.doccarchive'; diagnostics = output / 'diagnostics.json'
++        run_command([tools['docc'], 'convert', ROOT / 'Sources/JSONVapor/Documentation.docc',
++                     '--additional-symbol-graph-dir', graphs, '--output-dir', archive,
++                     '--fallback-bundle-identifier', 'org.swift-json-vapor.JSONVapor',
++                     '--fallback-display-name', 'JSONVapor', '--warnings-as-errors',
++                     '--no-transform-for-static-hosting', '--diagnostics-file', diagnostics], 'docc-convert', 180)
++        report['diagnostics_sha256'] = sha(diagnostics)
++        report['symbol_graphs'] = {p.name: sha(p) for p in graphs.glob('*.symbols.json')}
++        report['catalog'] = package_archive(archive, output)
++        report['archive_path'] = str(archive)
++        report['status'] = 'passed'
++    except (OSError, ValueError, KeyError, subprocess.SubprocessError) as error:
++        report['error'] = str(error)
++    (output / 'RESULT.json').write_text(json.dumps(report, indent=2) + '\n')
++    print(json.dumps({k: report[k] for k in ['status', 'scope', 'error'] if k in report}, indent=2))
++    return 0 if report['status'] == 'passed' else 1
++
++
++if __name__ == '__main__':
++    raise SystemExit(main())
+diff --git a/Scripts/build_documentation_site.py b/Scripts/build_documentation_site.py
+new file mode 100644
+index 0000000..036db2b
+--- /dev/null
++++ b/Scripts/build_documentation_site.py
+@@ -0,0 +1,228 @@
++#!/usr/bin/env python3
++"""Prepare a local DocC Pages payload from qualified bytes; never deploys or claims publication."""
++import argparse
++import datetime
++import hashlib
++import html
++from html.parser import HTMLParser
++import json
++import os
++from pathlib import Path
++import re
++import subprocess
++from urllib.parse import unquote, urlsplit
++import build_documentation
++import qualify
++
++ROOT = Path(__file__).resolve().parents[1]
++
++
++def sha(path): return hashlib.sha256(path.read_bytes()).hexdigest()
++
++
++def verify_archive_manifest(archive, manifest):
++    expected = {}
++    for line in manifest.read_text().splitlines():
++        digest, name = line.split('  ', 1)
++        path = Path(name)
++        if (not re.fullmatch('[0-9a-f]{64}', digest) or path.is_absolute()
++                or '..' in path.parts or not path.parts or path.parts[0] != archive.name
++                or name in expected):
++            raise ValueError('Malformed/duplicated archive manifest member')
++        expected[name] = digest
++    actual = {}
++    for path in archive.rglob('*'):
++        if path.is_symlink(): raise ValueError('Symlink in qualified archive')
++        if path.is_file(): actual[path.relative_to(archive.parent).as_posix()] = sha(path)
++    if not expected or actual != expected: raise ValueError('Qualified archive file inventory/hash differs')
++
++
++class Links(HTMLParser):
++    def __init__(self):
++        super().__init__(); self.links = []
++
++    def handle_starttag(self, tag, attrs):
++        for name, value in attrs:
++            if value and name in {'href', 'src'}: self.links.append(value)
++
++
++def local_file(site, base, url, current='/'):
++    parts = urlsplit(url)
++    if parts.scheme and parts.scheme not in {'https', 'http', 'mailto'}:
++        raise ValueError('Unsafe URL scheme: ' + url)
++    if parts.scheme or parts.netloc: return None
++    if not parts.path: return None
++    path = unquote(parts.path)
++    if path.startswith('/'):
++        if path != base and not path.startswith(base + '/'):
++            raise ValueError('URL escapes project base: ' + url)
++        relative = path[len(base):].lstrip('/')
++    else:
++        relative = str(Path(current).parent / path).lstrip('/')
++    target = (site / relative).resolve()
++    if not target.is_relative_to(site.resolve()): raise ValueError('Escaping site link: ' + url)
++    if target.is_dir(): target = target / 'index.html'
++    if not target.is_file(): raise ValueError('Missing site route/asset: ' + url)
++    return target
++
++
++def verify_site(site, base, channel_path, expected_guides):
++    links = routes = 0
++    for path in site.rglob('*'):
++        if path.is_symlink() or (path.is_file() and path.stat().st_nlink > 1):
++            raise ValueError('Linked file in Pages payload: ' + str(path.relative_to(site)))
++        if path.is_file():
++            content = path.read_bytes()
++            if any(token in content for token in [b'/Users/', b'/private/tmp/', b'-----BEGIN PRIVATE KEY-----', b'-----BEGIN OPENSSH PRIVATE KEY-----']):
++                raise ValueError('Private path/credential marker in served payload: ' + str(path.relative_to(site)))
++        if path.is_file() and path.suffix == '.html':
++            parser = Links(); parser.feed(path.read_text())
++            for url in parser.links:
++                if local_file(site, base, url, '/' + path.relative_to(site).as_posix()): links += 1
++            routes += 1
++    folder = site / channel_path
++    indexed = set()
++    index_path = folder / 'index/index.json'
++    index = json.loads(index_path.read_text())
++    def walk(value):
++        if isinstance(value, dict):
++            if isinstance(value.get('path'), str) and value['path'].startswith('/documentation/'):
++                local_file(site, base, base + '/' + channel_path + value['path'] + '/')
++                indexed.add(value['path'].lower())
++            for child in value.values(): walk(child)
++        elif isinstance(value, list):
++            for child in value: walk(child)
++    walk(index)
++    for route in expected_guides:
++        if route.lower() not in indexed: raise ValueError('Guide missing from navigator index: ' + route)
++    if not indexed: raise ValueError('Empty DocC navigator index')
++    data_routes = []
++    for path in (folder / 'data/documentation').rglob('*.json'):
++        route = '/' + path.relative_to(folder / 'data').with_suffix('').as_posix()
++        local_file(site, base, base + '/' + channel_path + route + '/')
++        data_routes.append(route)
++    return {'html_routes': routes, 'local_links_assets_checked': links,
++            'native_data_routes_checked': len(data_routes), 'navigator_routes_checked': len(indexed),
++            'guides': expected_guides, 'privacy_and_no_linked_files': 'passed',
++            'browser_acceptance': 'not established by static checks'}
++
++
++def landing(base, channel, path, routes, source, examples):
++    esc = html.escape
++    cards = ''.join('<a class="card" href="' + esc(base + '/' + path + route + '/', quote=True)
++                    + '"><h2>' + esc(title) + '</h2><span>Read the guide →</span></a>' for title, route in routes.items())
++    label = 'Local development preview' if channel == 'development' else 'Local candidate preview'
++    return f'''<!doctype html>
++<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
++<title>JSONVapor documentation — local preview</title><style>
++:root{{color-scheme:light dark;--bg:#f7f9fc;--surface:#fff;--text:#17233a;--muted:#43556c;--line:#d8e1ed;--link:#174ca0}}
++*{{box-sizing:border-box}}body{{margin:0;background:var(--bg);color:var(--text);font:17px/1.6 system-ui,sans-serif}}
++.wrap{{max-width:1100px;margin:auto;padding:0 28px}}header{{border-bottom:1px solid var(--line);background:var(--surface)}}
++nav{{display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:84px}}a{{color:var(--link);text-underline-offset:4px}}
++a:focus-visible{{outline:3px solid var(--link);outline-offset:5px}}nav a{{padding:12px 0}}.brand{{font-size:22px;font-weight:750;text-decoration:none;color:var(--text)}}
++.skip{{position:absolute;left:12px;top:-80px;background:var(--surface);padding:12px;z-index:2}}.skip:focus{{top:8px}}
++main{{padding-top:58px;padding-bottom:58px}}.eyebrow{{color:var(--muted);font-size:14px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}}
++h1{{font-size:clamp(36px,5.8vw,62px);line-height:1.1;letter-spacing:-.045em;max-width:850px;margin:20px 0}}.lead{{font-size:21px;color:var(--muted);max-width:800px}}
++.status{{border-left:4px solid var(--link);padding:8px 20px;margin:30px 0;background:var(--surface)}}.grid{{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:30px 0}}
++.card{{display:block;padding:26px;border:1px solid var(--line);border-radius:12px;background:var(--surface);text-decoration:none}}.card:hover{{border-color:var(--link)}}.card h2{{margin:0 0 12px;color:var(--text);font-size:21px}}.card span{{font-size:15px}}
++.reference{{display:inline-block;margin:8px 0;padding:13px 20px;background:var(--link);color:#fff;border-radius:8px;font-weight:650;text-decoration:none}}
++.details{{color:var(--muted);max-width:850px}}code{{font-size:.9em;overflow-wrap:anywhere}}footer{{border-top:1px solid var(--line);padding:24px 0;color:var(--muted);font-size:14px}}
++@media(prefers-color-scheme:dark){{:root{{--bg:#101a2b;--surface:#19263a;--text:#edf3fc;--muted:#bdcce0;--line:#3c4d64;--link:#94c0ff}}.reference{{color:#10203b}}}}
++@media(max-width:650px){{.wrap{{padding:0 20px}}nav{{flex-wrap:wrap;padding:12px 0;gap:8px 20px}}main{{padding-top:36px}}.grid{{grid-template-columns:1fr}}.lead{{font-size:19px}}}}
++</style></head><body><a class="skip" href="#content">Skip to documentation</a>
++<header><nav class="wrap" aria-label="Main navigation"><a class="brand" href="{esc(base, quote=True)}/">JSONVapor</a>
++<a href="{esc(base, quote=True)}/{esc(path, quote=True)}/documentation/jsonvapor/">API reference</a><a href="#guides">Guides</a></nav></header>
++<main id="content" tabindex="-1" class="wrap"><div class="eyebrow">{label}</div><h1>Exact JSON.<br>Explicit boundaries.</h1>
++<p class="lead">An opt-in Vapor companion for exact decimal values, scalar-distinct keys, deliberate Codable models and reusable offline schema validation.</p>
++<p>Swift-JSON 1.7.0 · Vapor 5.0.0-beta.4 · macOS 27</p>
++<div class="status"><strong>RC1 engineering preview — release not approved.</strong><br>
++No published adapter release metadata is configured for this local preview. Native DocC and {examples} public examples passed for the recorded inputs; sanitizer, native Linux and release gates remain separate.</div>
++<a class="reference" href="{esc(base, quote=True)}/{esc(path, quote=True)}/documentation/jsonvapor/">Explore the API reference →</a>
++<section id="guides" aria-label="Usage guides"><div class="grid">{cards}</div></section>
++<section class="details"><h2>Read the contract before choosing a path</h2><p>Exact JSON preserves mathematical numbers and decoded Unicode scalar identity. Typed models declare narrowing. Transport, parsing, writing and schema work have independent finite limits; the host owns status and redaction policy.</p>
++<p>Documentation source: <code>{esc(source)}</code>. This preview serves only the reviewed static documentation payload. It is not a public Pages deployment.</p>
++<p><a href="{esc(base, quote=True)}/build-info.json">Source and build information</a></p></section></main>
++<footer><div class="wrap">JSONVapor · Apache-2.0 original work · Local documentation qualification</div></footer></body></html>'''
++
++
++def main():
++    parser = argparse.ArgumentParser(description=__doc__)
++    parser.add_argument('--profile', type=Path, required=True)
++    parser.add_argument('--docc-result', type=Path, required=True)
++    parser.add_argument('--output', type=Path, required=True)
++    parser.add_argument('--base-path', required=True)
++    parser.add_argument('--channel', choices=['development', 'candidate'], default='development')
++    parser.add_argument('--version', default='0.1.0-rc.1')
++    args = parser.parse_args()
++    base = args.base_path.rstrip('/')
++    if not re.fullmatch(r'(?:/[A-Za-z0-9_-]+)+', base): parser.error('Supply a project base without escaping segments')
++    if not re.fullmatch(r'[0-9]+\.[0-9]+\.[0-9]+(?:-[A-Za-z0-9.-]+)?', args.version): parser.error('Unsupported preview version')
++    output = args.output.absolute()
++    if output.exists(): parser.error('Use a fresh output directory')
++    output.mkdir(parents=True)
++    report = {'status': 'failed', 'scope': 'Local native static-hosting transformation and payload checks; browser and public deployment remain separate',
++              'date': datetime.datetime.now(datetime.timezone.utc).isoformat(), 'channel': args.channel, 'base_path': base}
++    try:
++        native = json.loads(args.docc_result.read_text())
++        if native['status'] != 'passed' or native['coverage']['errors']: raise ValueError('Qualified native DocC required')
++        archive = Path(native['archive_path']); catalog = native['catalog']
++        if sha(Path(catalog['archive'])) != catalog['sha256'] or sha(Path(catalog['file_manifest'])) != catalog['file_manifest_sha256']:
++            raise ValueError('Qualified archive/manifest identity differs')
++        verify_archive_manifest(archive, Path(catalog['file_manifest']))
++        for name, digest in native['source_hashes'].items():
++            if sha(ROOT / name) != digest: raise ValueError('Native documentation source changed: ' + name)
++        profile = json.loads(args.profile.read_text()); qualify.validate_profile(profile)
++        docc = Path(profile['compiler']).parent / 'docc'
++        if sha(docc) != native['tools']['docc']['sha256']: raise ValueError('Native DocC tool changed')
++        env, _, _ = qualify.selected_environment(profile, os.environ)
++        site = output / 'site'; site.mkdir()
++        channel = 'development' if args.channel == 'development' else 'releases/' + args.version
++        destination = site / channel
++        argv = [str(docc), 'process-archive', 'transform-for-static-hosting', str(archive),
++                '--output-path', str(destination), '--hosting-base-path', base + '/' + channel]
++        command = subprocess.run(argv, capture_output=True, text=True, env=env, timeout=180)
++        log = output / 'transform.log'; log.write_text(command.stdout + command.stderr)
++        report['transform'] = {'argv': argv, 'exit_status': command.returncode, 'log_sha256': sha(log)}
++        if command.returncode: raise ValueError('Native static transformation failed')
++        # This DocC build transforms deep routes but leaves its template root index
++        # with absolute /js, /css and favicon URLs. Replace only that unused shell;
++        # compiled documentation routes and their correct base URLs stay native.
++        module_url = html.escape(base + '/' + channel + '/documentation/jsonvapor/', quote=True)
++        (destination / 'index.html').write_text('<!doctype html><html lang="en"><head><meta charset="utf-8">'
++            '<meta name="viewport" content="width=device-width,initial-scale=1">'
++            '<title>JSONVapor reference</title></head><body><h1>JSONVapor reference</h1>'
++            '<p><a href="' + module_url + '">Open the API reference</a></p></body></html>')
++        routes = {}
++        titles = {'Exact JSON and HTTP', 'Typed content and context', 'Offline schemas and failures', 'Resources and cancellation'}
++        for path in (destination / 'data/documentation').rglob('*.json'):
++            value = json.loads(path.read_text()); title = value.get('metadata', {}).get('title')
++            if title in titles:
++                routes[title] = '/' + path.relative_to(destination / 'data').with_suffix('').as_posix()
++        if set(routes) != titles: raise ValueError('Missing/ambiguous native guide inventory')
++        commit = subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=ROOT, text=True).strip()
++        digest = hashlib.sha256(json.dumps(native['source_hashes'], sort_keys=True).encode()).hexdigest()
++        metadata = {'product': 'JSONVapor', 'channel': args.channel, 'planned_candidate': args.version,
++                    'source_commit': commit, 'source_content_sha256': digest,
++                    'working_tree_dirty': bool(subprocess.check_output(['git', 'status', '--porcelain'], cwd=ROOT, text=True)),
++                    'native_docc_result_sha256': sha(args.docc_result), 'native_archive_sha256': catalog['sha256'],
++                    'public_examples_executed': native['executed_examples']['executable_examples'],
++                    'published_release_metadata': None, 'public_deployment': 'not-run', 'candidate_readiness': 'not-approved'}
++        (site / 'build-info.json').write_text(json.dumps(metadata, indent=2) + '\n')
++        (site / '.nojekyll').write_text('')
++        (site / 'index.html').write_text(landing(base, args.channel, channel, routes, commit[:12] + ' / content ' + digest[:12], metadata['public_examples_executed']))
++        report['checks'] = verify_site(site, base, channel, list(routes.values()))
++        files = {p.relative_to(site).as_posix(): sha(p) for p in sorted(site.rglob('*')) if p.is_file()}
++        manifest = output / 'site.MANIFEST.sha256'; manifest.write_text(''.join(h + '  ' + name + '\n' for name, h in files.items()))
++        transport = build_documentation.package_archive(site, output, 'JSONVapor-Pages-preview', 'transport.MANIFEST.sha256')
++        report.update(site=str(site), channel_path=channel, native_result_sha256=sha(args.docc_result),
++                      file_manifest=str(manifest), file_manifest_sha256=sha(manifest), files=files,
++                      transport=transport,
++                      public_metadata=metadata, status='passed', browser_acceptance='not-run', pages_deployment='not-run')
++    except (OSError, ValueError, KeyError, subprocess.SubprocessError) as error:
++        report['error'] = str(error)
++    (output / 'RESULT.json').write_text(json.dumps(report, indent=2) + '\n')
++    print(json.dumps({k: report[k] for k in ['status', 'scope', 'error'] if k in report}, indent=2))
++    return 0 if report['status'] == 'passed' else 1
++
++
++if __name__ == '__main__': raise SystemExit(main())
+diff --git a/Scripts/check_public_docs.py b/Scripts/check_public_docs.py
+new file mode 100644
+index 0000000..269b263
+--- /dev/null
++++ b/Scripts/check_public_docs.py
+@@ -0,0 +1,129 @@
++#!/usr/bin/env python3
++"""Offline public source/navigation checks; never a native DocC/site pass."""
++import argparse
++import datetime
++import hashlib
++import json
++from pathlib import Path
++import re
++from urllib.parse import unquote, urlsplit
++
++ROOT = Path(__file__).resolve().parents[1]
++CATALOG = 'Sources/JSONVapor/Documentation.docc'
++PUBLIC = [
++    'README.md', 'CONTRIBUTING.md', 'INDEX.md', 'SUPPORT.md', 'SECURITY.md',
++    'THIRD_PARTY_NOTICES.md', 'CHANGELOG.md', '.github/PULL_REQUEST_TEMPLATE.md',
++    'Documentation/README.md', 'Documentation/GettingStarted.md',
++    'Documentation/DocumentationTooling.md',
++    'Documentation/Release/RC1/PUBLIC_READINESS.md',
++    'Documentation/Release/RC1/PAGES_DEPLOYMENT.md',
++    'Examples/VaporServer/README.md', 'Examples/PublicConsumer/README.md',
++    *[CATALOG + '/' + name + '.md' for name in [
++        'JSONVapor', 'ExactJSONAndHTTP', 'TypedContentAndContext',
++        'OfflineSchemaAndFailures', 'ResourcesAndCancellation']],
++]
++
++
++def sha(data):
++    return hashlib.sha256(data).hexdigest()
++
++
++def markdown(text):
++    """Separate fenced snippets from prose without treating code as links."""
++    prose, snippets, body = [], [], []
++    opening = None
++    for number, line in enumerate(text.splitlines(keepends=True), 1):
++        match = re.match(r'^\s*(`{3,}|~{3,})([^\n]*)\n?$', line)
++        if opening is None:
++            if match:
++                opening = (match[1], match[2].strip(), number)
++                body = []
++            else:
++                prose.append(line)
++        elif (match and match[1][0] == opening[0][0]
++              and len(match[1]) >= len(opening[0]) and not match[2].strip()):
++            snippets.append({'language': opening[1], 'line': opening[2], 'source': ''.join(body)})
++            opening = None
++        else:
++            body.append(line)
++    if opening is not None:
++        raise ValueError('Unclosed fenced block at line ' + str(opening[2]))
++    return ''.join(prose), snippets
++
++
++def local_target(source, target):
++    parts = urlsplit(target)
++    if parts.scheme or parts.netloc:
++        return None
++    path = (source.parent / unquote(parts.path)).resolve() if parts.path else source
++    if not path.is_relative_to(ROOT):
++        raise ValueError('Local link escapes repository: ' + target)
++    parent = ROOT
++    for name in path.relative_to(ROOT).parts:
++        if name not in {entry.name for entry in parent.iterdir()}:
++            raise ValueError('Missing or case-mismatched link: ' + target)
++        parent = parent / name
++    if not path.is_file():
++        raise ValueError('Local link is not a file: ' + target)
++    return path
++
++
++def check():
++    files, examples = {}, []
++    local_links = external_links = article_links = 0
++    for name in PUBLIC:
++        path = ROOT / name
++        text = path.read_text(encoding='utf-8')
++        if '/Users/' in text or '/private/tmp/' in text:
++            raise ValueError('Private machine path in public source: ' + name)
++        prose, snippets = markdown(text)
++        for target in re.findall(r'(?<!!)\[[^\]]+\]\(([^)\s]+)\)', prose):
++            if local_target(path, target) is None:
++                external_links += 1
++            else:
++                local_links += 1
++        for article in re.findall(r'<doc:([^>]+)>', prose):
++            local_target(path, article + '.md')
++            article_links += 1
++        for snippet in snippets:
++            if snippet['language'] != 'swift':
++                continue
++            source = snippet['source']
++            kind = 'manifest-fragment' if source.lstrip().startswith(('.package(', '.product(')) else 'executable-example'
++            examples.append({'file': name, 'line': snippet['line'], 'kind': kind,
++                             'sha256': sha(source.encode()), 'native_validation': 'not-run'})
++        files[name] = sha(path.read_bytes())
++    readme = (ROOT / 'README.md').read_text()
++    pins = {p['identity']: p['state']['version'] for p in json.loads((ROOT / 'Package.resolved').read_text())['pins']}
++    for identity in ['swift-json', 'vapor']:
++        if pins[identity] not in readme:
++            raise ValueError('README omits actual pin: ' + identity)
++    if 'CONDITIONAL' not in readme:
++        raise ValueError('Current unapproved maturity label missing')
++    return {'status': 'passed', 'scope': 'Offline allowlisted source/file-link/fence checks only; fragments not compiled, compiler symbols/anchors/external URLs not resolved',
++            'date': datetime.datetime.now(datetime.timezone.utc).isoformat(),
++            'checker_sha256': sha(Path(__file__).read_bytes()), 'files': files,
++            'local_file_links_checked': local_links, 'docc_article_links_checked': article_links,
++            'external_links_not_fetched': external_links, 'swift_fences': examples,
++            'native_docc': 'not-run', 'public_example_execution': 'not-run',
++            'static_site_build': 'not-run', 'browser_acceptance': 'not-run', 'pages_deployment': 'not-run'}
++
++
++def main():
++    parser = argparse.ArgumentParser(description=__doc__)
++    parser.add_argument('--output', type=Path)
++    args = parser.parse_args()
++    if args.output and args.output.exists():
++        parser.error('Use a fresh receipt path')
++    report = check()
++    if args.output:
++        args.output.parent.mkdir(parents=True, exist_ok=True)
++        args.output.write_text(json.dumps(report, indent=2) + '\n')
++    print(json.dumps({'status': report['status'], 'scope': report['scope'],
++                      'files': len(report['files']), 'local_links': report['local_file_links_checked'],
++                      'swift_fences_inventoried_not_compiled': len(report['swift_fences']),
++                      'native_docc': 'not-run', 'pages_deployment': 'not-run'}, indent=2))
++
++
++if __name__ == '__main__':
++    main()
+diff --git a/Scripts/documentation_examples.py b/Scripts/documentation_examples.py
+new file mode 100644
+index 0000000..7d0c1ca
+--- /dev/null
++++ b/Scripts/documentation_examples.py
+@@ -0,0 +1,159 @@
++#!/usr/bin/env python3
++"""Bind every README/DocC Swift fence to manifest checks or executable public examples."""
++import argparse
++import hashlib
++import json
++from pathlib import Path
++import re
++from check_public_docs import markdown
++
++ROOT = Path(__file__).resolve().parents[1]
++CATALOG = ROOT / 'Sources/JSONVapor/Documentation.docc'
++SOURCE = ROOT / 'Examples/PublicConsumer/Sources/PublicConsumer/DocumentationExamples.swift'
++INVENTORY = ROOT / 'Examples/PublicConsumer/DOCUMENTATION_EXAMPLES.json'
++
++EXERCISES = {
++    ('README.md', 2): '''guard try codec.parse(bytes) == value, value.objectValue?.count == 4 else {
++    throw DocumentationFailure.contract("README exact/schema roundtrip")
++}''',
++    ('README.md', 3): '''try await withApplication(app) {
++    var encoded = Data()
++    var headers = Response().headers
++    try content.requireEncoder(for: .json).encode(42, to: &encoded, headers: &headers, userInfo: [:])
++    let decoded = try content.requireDecoder(for: .json).decode(Int.self, from: encoded, headers: headers, userInfo: [:])
++    guard decoded == 42 else { throw DocumentationFailure.contract("README content registration") }
++}''',
++    ('ExactJSONAndHTTP.md', 0): '''guard value == roundtrip, value.objectValue?.count == 4 else {
++    throw DocumentationFailure.contract("DocC exact roundtrip")
++}''',
++    ('ExactJSONAndHTTP.md', 1): '''let app = try Application()
++try await withApplication(app) {
++    registerExactEcho(on: app)
++    guard app.routes.all.count == 1 else { throw DocumentationFailure.contract("route registration") }
++    let input = Data(#"{"large":9007199254740993,"fraction":0.1}"#.utf8)
++    let request = Request(method: .post, url: "/exact-echo", collectedBody: input)
++    var response = try await app.routes.all[0].responder.respond(to: request)
++    let output = try await response.body.collect()
++    let codec = JSONVaporCodec()
++    guard response.status == .ok, response.headers.contentType == .json,
++          let output, try codec.parse(output) == codec.parse(input) else {
++        throw DocumentationFailure.contract("public exact route responder")
++    }
++}''',
++    ('TypedContentAndContext.md', 0): '''let app = try makeConfiguredApplication()
++try await withApplication(app) {
++    try await app.boot()
++    guard app.state == .booted else { throw DocumentationFailure.contract("application boot") }
++}''',
++    ('TypedContentAndContext.md', 1): '''guard try codec.decode(Item.self, from: codec.encode(item)) == item,
++      item.name == "sample" else { throw DocumentationFailure.contract("typed model roundtrip") }''',
++    ('OfflineSchemaAndFailures.md', 0): '''let invalid = try JSONVaporCodec().parse(Data("-1".utf8))
++guard try !schema.validate(invalid).isValid else { throw DocumentationFailure.contract("schema false") }
++do {
++    try schema.requireValid(invalid)
++    throw DocumentationFailure.contract("schema rejection missing")
++} catch JSONVaporSchemaError.invalid {
++    // A completed semantic rejection; operational throws still propagate.
++}''',
++}
++
++
++def normalized(text):
++    return re.sub(r'\s+', '', text)
++
++
++def generate():
++    snippets, imports, functions, calls, used = [], set(), [], [], set()
++    template = (ROOT / 'Examples/PublicConsumer/Package.swift').read_text()
++    paths = [ROOT / 'README.md', *sorted(CATALOG.glob('*.md'))]
++    for path in paths:
++        _, blocks = markdown(path.read_text())
++        swift = [b for b in blocks if b['language'] == 'swift']
++        for ordinal, block in enumerate(swift):
++            relative = path.relative_to(ROOT).as_posix()
++            content = block['source']
++            item = {'file': relative, 'swift_ordinal': ordinal, 'line': block['line'],
++                    'sha256': hashlib.sha256(content.encode()).hexdigest()}
++            if content.lstrip().startswith(('.package(', '.product(')):
++                for line in content.splitlines():
++                    if not line.strip(): continue
++                    if '.package(path:' in normalized(line):
++                        if '.package(path:' not in normalized(template):
++                            raise ValueError('Missing independent consumer local package locator')
++                    elif normalized(line.rstrip().rstrip(',')) not in normalized(template):
++                        raise ValueError('Manifest fragment differs from real consumer: ' + line)
++                item['kind'] = 'manifest-fragment-checked-against-real-consumer'
++                snippets.append(item)
++                continue
++            key = (path.name, ordinal)
++            if key not in EXERCISES:
++                raise ValueError('Executable fence needs a reviewed runtime exercise: ' + str(key))
++            used.add(key)
++            lines = []
++            for line in content.splitlines():
++                if line.startswith('import '):
++                    if line not in {'import Foundation', 'import JSON', 'import JSONVapor', 'import Vapor'}:
++                        raise ValueError('Unexpected/private example import: ' + line)
++                    imports.add(line); lines.append('')
++                else:
++                    lines.append(line)
++            index = len(functions)
++            body = '\n'.join('        ' + line if line else '' for line in lines)
++            hook = '\n'.join('        ' + line if line else '' for line in EXERCISES[key].splitlines())
++            functions.append(f'    private static func example{index}() async throws {{\n'
++                             f'        #sourceLocation(file: {json.dumps(relative)}, line: {block["line"] + 1})\n'
++                             + body + '\n        #sourceLocation()\n' + hook + '\n    }')
++            calls += [f'        try await example{index}()',
++                      '        print(' + json.dumps('DOCUMENTATION EXAMPLE PASS: ' + relative + '#' + str(ordinal)) + ')']
++            item['kind'] = 'executable-example-with-runtime-exercise'
++            snippets.append(item)
++    if used != set(EXERCISES):
++        raise ValueError('Stale or missing example exercises: ' + str(set(EXERCISES) - used))
++    inventory = {'scope': 'Source synchronization and manifest-fragment checks; not native execution evidence',
++                 'snippets': snippets, 'executable_examples': len(functions),
++                 'manifest_fragments': len(snippets) - len(functions)}
++    digest = hashlib.sha256(json.dumps(inventory, sort_keys=True).encode()).hexdigest()
++    source = '// SPDX-License-Identifier: Apache-2.0\n// Generated by Scripts/documentation_examples.py; edit Markdown and reviewed exercises.\n'
++    source += '// Inventory SHA-256: ' + digest + '\n' + '\n'.join(sorted(imports)) + '\n\n'
++    source += '''enum DocumentationExamples {
++    enum DocumentationFailure: Error {
++        case contract(String)
++        case cleanup(original: any Error, cleanup: any Error)
++    }
++
++    private static func withApplication(_ app: Application, check: () async throws -> Void) async throws {
++        do {
++            try await check()
++        } catch {
++            let original = error
++            do { try await app.shutdown() }
++            catch { throw DocumentationFailure.cleanup(original: original, cleanup: error) }
++            throw original
++        }
++        try await app.shutdown()
++        guard app.didShutdown else { throw DocumentationFailure.contract("application cleanup") }
++    }
++
++    static func run() async throws {
++'''
++    source += '\n'.join(calls) + '\n    }\n\n' + '\n\n'.join(functions) + '\n}\n'
++    inventory['generated_source_sha256'] = hashlib.sha256(source.encode()).hexdigest()
++    return source, inventory
++
++
++def main():
++    ap = argparse.ArgumentParser(description=__doc__)
++    ap.add_argument('--write', action='store_true')
++    args = ap.parse_args()
++    source, inventory = generate()
++    encoded = json.dumps(inventory, indent=2) + '\n'
++    if args.write:
++        SOURCE.write_text(source); INVENTORY.write_text(encoded)
++    if SOURCE.read_text() != source or INVENTORY.read_text() != encoded:
++        raise ValueError('Documentation/consumer drift; regenerate and review with --write')
++    print(json.dumps({'status': 'source-synchronized', 'executable_examples': inventory['executable_examples'],
++                      'manifest_fragments': inventory['manifest_fragments'], 'native_execution': 'not established by this check'}))
++
++
++if __name__ == '__main__':
++    main()
+diff --git a/Scripts/test_documentation.py b/Scripts/test_documentation.py
+new file mode 100644
+index 0000000..d6a795b
+--- /dev/null
++++ b/Scripts/test_documentation.py
+@@ -0,0 +1,132 @@
++#!/usr/bin/env python3
++"""TEST ONLY: negative controls for documentation checks; never native qualification."""
++import copy
++import json
++from pathlib import Path
++import tempfile
++import unittest
++from unittest.mock import patch
++import build_documentation as native
++import build_documentation_site as site
++import documentation_examples as examples
++
++
++class DocumentationControls(unittest.TestCase):
++    def setUp(self):
++        self.temp = tempfile.TemporaryDirectory(prefix='jsonvapor-doc-control-')
++        self.addCleanup(self.temp.cleanup)
++        self.root = Path(self.temp.name)
++
++    def payload(self):
++        root = self.root / 'site'; root.mkdir()
++        folder = root / 'development'
++        (folder / 'index').mkdir(parents=True)
++        (folder / 'data/documentation').mkdir(parents=True)
++        (folder / 'documentation/guide').mkdir(parents=True)
++        (folder / 'documentation/guide/index.html').write_text('<a href="/Project/">Home</a>')
++        (root / 'index.html').write_text('<a href="/Project/development/documentation/guide/">Guide</a>')
++        (folder / 'index/index.json').write_text(json.dumps({'path': '/documentation/guide'}))
++        (folder / 'data/documentation/guide.json').write_text('{}')
++        return root
++
++    def check_payload(self, root):
++        return site.verify_site(root, '/Project', 'development', ['/documentation/guide'])
++
++    def test_valid_minimal_payload(self):
++        self.assertEqual(self.check_payload(self.payload())['native_data_routes_checked'], 1)
++
++    def test_project_escape_and_traversal(self):
++        root = self.payload()
++        for url in ['/favicon.ico', '/Project/../../secret', 'javascript:alert(1)']:
++            with self.subTest(url=url), self.assertRaises(ValueError):
++                site.local_file(root, '/Project', url)
++
++    def test_missing_asset(self):
++        root = self.payload()
++        (root / 'index.html').write_text('<script src="/Project/missing.js"></script>')
++        with self.assertRaisesRegex(ValueError, 'Missing site route/asset'): self.check_payload(root)
++
++    def test_missing_deep_route(self):
++        root = self.payload()
++        (root / 'development/documentation/guide/index.html').unlink()
++        with self.assertRaises(ValueError): self.check_payload(root)
++
++    def test_missing_navigator_guide(self):
++        root = self.payload()
++        (root / 'development/index/index.json').write_text('{}')
++        with self.assertRaisesRegex(ValueError, 'Guide missing'): self.check_payload(root)
++
++    def test_private_bytes_in_nontext_extension(self):
++        root = self.payload(); (root / 'unexpected.bin').write_bytes(b'/Users/example/private')
++        with self.assertRaisesRegex(ValueError, 'Private path'): self.check_payload(root)
++
++    def test_symlink(self):
++        root = self.payload(); (root / 'linked').symlink_to(root / 'index.html')
++        with self.assertRaisesRegex(ValueError, 'Linked file'): self.check_payload(root)
++
++    def test_transport_preserves_native_names_and_bytes(self):
++        folder = self.root / 'native'; folder.mkdir()
++        (folder / 'init(_:codec:).json').write_bytes(b'{"test_only":true}')
++        result = native.package_archive(folder, self.root)
++        self.assertEqual(result['file_count'], 1)
++        first = Path(result['archive']).read_bytes()
++        self.assertEqual(native.package_archive(folder, self.root)['sha256'], result['sha256'])
++        self.assertEqual(Path(result['archive']).read_bytes(), first)
++
++    def test_archive_manifest_rejects_extra_missing_corrupt_duplicate_and_escape(self):
++        folder = self.root / 'native'; folder.mkdir()
++        path = folder / 'value.json'; path.write_text('{"test_only":true}')
++        packed = native.package_archive(folder, self.root)
++        manifest = Path(packed['file_manifest']); original = manifest.read_text()
++        site.verify_archive_manifest(folder, manifest)
++        for text in [original + original, original.replace('native/value.json', '../value.json')]:
++            manifest.write_text(text)
++            with self.assertRaises(ValueError): site.verify_archive_manifest(folder, manifest)
++        manifest.write_text(original)
++        extra = folder / 'extra.json'; extra.write_text('{}')
++        with self.assertRaises(ValueError): site.verify_archive_manifest(folder, manifest)
++        extra.unlink(); path.write_text('{}')
++        with self.assertRaises(ValueError): site.verify_archive_manifest(folder, manifest)
++        path.unlink()
++        with self.assertRaises(ValueError): site.verify_archive_manifest(folder, manifest)
++
++    def graph(self):
++        symbols = []
++        for i, path in enumerate(sorted((native.ROOT / 'Sources/JSONVapor').glob('*.swift'))):
++            title = ['parseExactJSON(using:)', 'useJSONVapor(_:)', 'test2', 'test3', 'test4'][i]
++            symbols.append({'identifier': {'precise': 'TEST_ONLY_' + str(i)}, 'accessLevel': 'public',
++                'kind': {'identifier': 'swift.method'}, 'location': {'uri': path.as_uri()},
++                'names': {'title': title}, 'pathComponents': [title],
++                'declarationFragments': [{'spelling': 'func sample(value: Int) throws -> Int'}],
++                'functionSignature': {'parameters': [{'name': 'value'}], 'returns': [{'spelling': 'Int'}]},
++                'docComment': {'lines': [{'text': text} for text in ['TEST ONLY useful summary.',
++                    '- Parameter value: Test argument.', '- Throws: Test error.', '- Returns: Test result.']]}})
++        return {'symbols': symbols}
++
++    def check_graph(self, graph):
++        path = self.root / 'TEST_ONLY.symbols.json'; path.write_text(json.dumps(graph))
++        return native.coverage(self.root)
++
++    def test_coverage_missing_parameter_throws_return_summary(self):
++        graph = self.graph()
++        self.assertEqual(self.check_graph(graph)['errors'], [])
++        for line, expected in [(0, 'missing summary'), (1, 'missing parameter value'),
++                               (2, 'missing throws contract'), (3, 'missing return contract')]:
++            broken = copy.deepcopy(graph)
++            if line == 0: broken['symbols'][0]['docComment']['lines'][0]['text'] = ''
++            else: broken['symbols'][0]['docComment']['lines'].pop(line)
++            with self.subTest(expected=expected):
++                self.assertTrue(any(expected in error for error in self.check_graph(broken)['errors']))
++
++    def test_coverage_rejects_missing_source_and_external_extension(self):
++        graph = self.graph(); graph['symbols'].pop()
++        with self.assertRaisesRegex(ValueError, 'every shipping source'): self.check_graph(graph)
++        graph = self.graph(); graph['symbols'][0]['names']['title'] = 'wrong'
++        with self.assertRaisesRegex(ValueError, 'Missing public extension'): self.check_graph(graph)
++
++    def test_unreviewed_or_changed_example_rejected(self):
++        with patch.dict(examples.EXERCISES, {}, clear=True), self.assertRaisesRegex(ValueError, 'reviewed runtime exercise'):
++            examples.generate()
++
++
++if __name__ == '__main__': unittest.main(verbosity=2)
+diff --git a/Sources/JSONVapor/Documentation.docc/ExactJSONAndHTTP.md b/Sources/JSONVapor/Documentation.docc/ExactJSONAndHTTP.md
+new file mode 100644
+index 0000000..7c3cd91
+--- /dev/null
++++ b/Sources/JSONVapor/Documentation.docc/ExactJSONAndHTTP.md
+@@ -0,0 +1,38 @@
++# Exact JSON and HTTP
++
++Keep complete exact JSON values separate from Swift model conversion.
++
++## Parse and serialize
++
++```swift
++import Foundation
++import JSON
++import JSONVapor
++
++let codec = JSONVaporCodec()
++let value = try codec.parse(Data(#"{"large":9007199254740993,"fraction":0.1,"é":1,"e\u0301":2}"#.utf8))
++let roundtrip = try codec.parse(codec.serialize(value))
++precondition(value == roundtrip)
++```
++
++`parse` admits one complete strict document. Duplicate decoded keys, invalid UTF-8, unpaired surrogate escapes and trailing documents fail. Exact decimals retain mathematical identity, including values outside a model integer or finite binary floating-point domain. Canonically equivalent keys with different Unicode scalar sequences remain distinct.
++
++Serialization can normalize whitespace, exponents and the spelling/sign of mathematical zero. Retain input `Data` separately if a signature, source map or audit requires byte identity.
++
++## Route exact values
++
++```swift
++import JSONVapor
++import Vapor
++
++func registerExactEcho(on app: Application) {
++    app.post("exact-echo") { request async throws -> JSONVaporResponse in
++        let value = try await request.parseExactJSON()
++        return JSONVaporResponse(value)
++    }
++}
++```
++
++The request extension collects through Vapor's body abstraction before parsing with the codec's separate limits. The response serializes the complete value and checks cancellation before constructing its JSON response. Neither operation routes the value through a model or Foundation generic JSON graph.
++
++This minimal registration fragment leaves transport limits and error/status/redaction policy to the host. Use the repository's separate demo when qualifying real HTTP failures and concurrency. A syntax error and an operational resource failure must not be collapsed into the same verdict. See <doc:ResourcesAndCancellation> and <doc:OfflineSchemaAndFailures>.
+diff --git a/Sources/JSONVapor/Documentation.docc/JSONVapor.md b/Sources/JSONVapor/Documentation.docc/JSONVapor.md
+new file mode 100644
+index 0000000..930ac07
+--- /dev/null
++++ b/Sources/JSONVapor/Documentation.docc/JSONVapor.md
+@@ -0,0 +1,34 @@
++# ``JSONVapor``
++
++Integrate exact JSON values, explicit native Codable conversion and reusable offline schemas with Vapor 5.
++
++## Overview
++
++Choose the exact path when decimal mathematics and decoded Unicode scalar member identity matter. Choose the typed content coder when the requested Swift model intentionally narrows that domain. Registration is opt-in and configured before application construction; the library does not replace Vapor's defaults automatically.
++
++This source catalog belongs to an unapproved RC1 engineering preview. The accepted dependency baseline is Swift-JSON 1.7.0 with Vapor 5.0.0-beta.4 and macOS 27. Qualification is bound to actual source/tool/command receipts; catalog presence alone proves neither native compilation, public-example execution nor hosted-site acceptance. Mac ordinary results do not establish sanitizer or native Linux support.
++
++The host owns transport admission, status codes, authentication and confidential logging. Parsing, writing, coding and schema operations have separate finite limits; the adapter makes no combined CPU/RSS/time guarantee.
++
++## Topics
++
++### Exact values and HTTP
++
++- ``JSONVaporCodec``
++- ``JSONVaporResponse``
++- <doc:ExactJSONAndHTTP>
++
++### Typed content and context
++
++- ``JSONVaporContentCoder``
++- <doc:TypedContentAndContext>
++
++### Offline validation
++
++- ``JSONVaporSchema``
++- ``JSONVaporSchemaError``
++- <doc:OfflineSchemaAndFailures>
++
++### Resource ownership and terminality
++
++- <doc:ResourcesAndCancellation>
+diff --git a/Sources/JSONVapor/Documentation.docc/OfflineSchemaAndFailures.md b/Sources/JSONVapor/Documentation.docc/OfflineSchemaAndFailures.md
+new file mode 100644
+index 0000000..0eec6f6
+--- /dev/null
++++ b/Sources/JSONVapor/Documentation.docc/OfflineSchemaAndFailures.md
+@@ -0,0 +1,30 @@
++# Offline schemas and failures
++
++Compile a reusable public schema plan and distinguish a completed rejection from an operational failure.
++
++```swift
++import Foundation
++import JSONVapor
++
++let schema = try JSONVaporSchema(source: #"{"type":"integer","minimum":0}"#)
++let value = try JSONVaporCodec().parse(Data("42".utf8))
++let result = try schema.validate(value)
++precondition(result.isValid)
++try schema.requireValid(value)
++```
++
++Compile during application preparation and reuse the immutable `JSONVaporSchema`. Each evaluation has independent operation state. `validate` returns the public Swift-JSON result. `requireValid` throws `JSONVaporSchemaError.invalid` only after a completed false verdict.
++
++Missing/invalid schema resources, evaluation exhaustion, cancellation and other thrown failures are not ordinary schema invalidity. Preserve the typed error boundary; a catch-all conversion to 400 or 422 conceals operational failures.
++
++## Admission and limits
++
++`init(source:options:)` parses source with default balanced parser limits and admits the schema document with its default profile. Its schema options govern compilation and evaluation as separate operations. For explicit document admission policy, prepare a `JSONSchemaDocument` through public Swift-JSON APIs and use `init(document:options:)`.
++
++Validation uses offline declared resources. No implicit DNS, filesystem or HTTP lookup is triggered by a schema reference. A new external schema-loading API is outside RC1.
++
++## Safe host errors
++
++The adapter does not select HTTP status codes or log rejected data. The demo maps completed invalidity to a bounded 422 body, syntax to 400, client input budgets to 413 and operational schema/model/output failures to server errors. Those are host policy choices, not automatic codec behavior.
++
++Public failures and logs must not echo request bytes, secret headers, arbitrary schema details or an arbitrary error description. Keep compilation at startup and apply <doc:ResourcesAndCancellation> at request boundaries.
+diff --git a/Sources/JSONVapor/Documentation.docc/ResourcesAndCancellation.md b/Sources/JSONVapor/Documentation.docc/ResourcesAndCancellation.md
+new file mode 100644
+index 0000000..7dca3bf
+--- /dev/null
++++ b/Sources/JSONVapor/Documentation.docc/ResourcesAndCancellation.md
+@@ -0,0 +1,26 @@
++# Resources and cancellation
++
++Keep finite operation policy, transport admission and successful publication distinct.
++
++| Stage | Owner and boundary |
++|---|---|
++| Body collection | Vapor and the application's transport/body policy |
++| Exact parsing | Codec parser options and the native strict whole-document parser |
++| Model conversion | The requested type and published coding limits/strategies |
++| Writing | Writer options and complete buffer serialization |
++| Schema preparation | Separate source parsing, document admission and compilation |
++| Schema evaluation | Per-evaluation public schema options and invocation state |
++
++These stages do not form one cumulative CPU, resident-memory or wall-time budget. Defaults are finite, but they do not replace authentication, rate limiting, bounded queues, transport timeouts or host monitoring. Logical operation accounting is not RSS.
++
++## Cancellation and publication
++
++The exact request extension checks cancellation around body collection. The exact response checks before and after serialization. The content coder finishes serialization and checks cancellation before changing the supplied body/headers. Underlying Swift-JSON operations implement their own progress checks; the adapter does not add a universal deadline.
++
++Native in-memory and actual HTTP witnesses are distinct. In the pinned HTTP/1.1 demo, both before-entry and after-owned-work cancellation produced Vapor's empty 500/connection-close fallback. No successful JSON was published, and an independent health request recovered. A truncated body produced terminal closure with no response bytes. These observations do not establish HTTP/2/3 behavior or guarantee cancellation of all work on every client disconnect.
++
++## Error classification and confidentiality
++
++A completed schema false verdict, invalid syntax, client input budget, output/evaluation budget, model representability error, cancellation and transport failure remain separate categories. The host chooses bounded public responses and fixed/redacted logs. Operational failure must not masquerade as a completed schema rejection.
++
++The reference server is an engineering qualification host with generated failure routes. It is not a production deployment template and makes no blanket denial-of-service or security claim. Sanitizer runtime, native Linux, clean automation and hosted documentation results require their own executed evidence; ordinary Mac tests do not supply them.
+diff --git a/Sources/JSONVapor/Documentation.docc/TypedContentAndContext.md b/Sources/JSONVapor/Documentation.docc/TypedContentAndContext.md
+new file mode 100644
+index 0000000..f8d21e1
+--- /dev/null
++++ b/Sources/JSONVapor/Documentation.docc/TypedContentAndContext.md
+@@ -0,0 +1,45 @@
++# Typed content and context
++
++Configure model conversion explicitly and preserve per-call ownership.
++
++## Opt in before creating the application
++
++```swift
++import JSONVapor
++import Vapor
++
++func makeConfiguredApplication() throws -> Application {
++    var content = ContentConfiguration.default()
++    content.useJSONVapor(JSONVaporContentCoder())
++    return try Application(services: .init(contentConfiguration: content))
++}
++```
++
++The caller owns the returned application's lifecycle. Registration replaces only the `application/json` encoder/decoder mapping. Other media types, JSON:API registration and independent applications retain their own configuration.
++
++## Declare the model's domain
++
++```swift
++import Foundation
++import JSONVapor
++
++struct Item: Codable, Equatable {
++    let id: Int64
++    let name: String
++}
++
++let codec = JSONVaporCodec()
++let input = Data(#"{"id":9007199254740993,"name":"sample"}"#.utf8)
++let item = try codec.decode(Item.self, from: input)
++precondition(item.id == 9007199254740993)
++```
++
++An `Int64` can represent that particular integer; larger exact JSON numbers can exceed it. Finite `Float`/`Double` projection may round. Swift String-keyed dictionaries cannot represent every scalar-distinct JSON object domain. Typed conversion must fail or narrow according to the requested types; it is not a universal exact path.
++
++The codec's default date policy is explicitly ISO-8601 and is not promised byte-for-byte identical to Foundation or Vapor formatting. Configure Date/Data strategies through the published Swift-JSON coding options when needed.
++
++## Context and encoding atomicity
++
++The codec copies coding options per call and merges supplied `userInfo`, with per-call values overriding configured defaults. Facades retain immutable configuration; they do not cache request-specific values. A caller-owned Sendable metadata object is not automatically deep-cloned.
++
++The content coder finishes serialization and checks cancellation before appending to the supplied body and setting its JSON content type. Encoding failure preserves the prior body and headers. Successful encoding appends, matching the pinned Vapor content contract. Use <doc:ExactJSONAndHTTP> when no typed model is wanted.

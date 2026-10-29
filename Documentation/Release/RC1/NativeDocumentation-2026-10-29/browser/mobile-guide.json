@@ -1,0 +1,12 @@
+{
+  "documentWidth": 390,
+  "scrollContainers": [
+    {
+      "class": "container-general",
+      "scrollWidth": 714,
+      "tag": "DIV",
+      "width": 348
+    }
+  ],
+  "width": 390
+}

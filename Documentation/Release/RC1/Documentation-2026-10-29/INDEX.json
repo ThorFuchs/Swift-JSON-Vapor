@@ -1,0 +1,8 @@
+{
+  "scope": "Local documentation preparation receipts only; not native/site/hosted success",
+  "files": {
+    "PREPARATION.json": "73e81b40d9590c7bbc11fdc1a99be0b5b94ac13a342678848bd384239a8f2fd3",
+    "PUBLIC_SOURCE_CHECK.json": "f55ad1842dd4241c5e9eb5951ee324d9e008511a000ec0199a30bfa3d8c4a34e",
+    "STATIC_NEGATIVE_CONTROLS.json": "3d26800bdd31c8ef52651067f3382cba77a450bd3d4e7edccb0046352bf97e0c"
+  }
+}

@@ -19,8 +19,14 @@ Read alongside [the repository audit](AUDIT_2026-10-28.md) and [the draft RC1 sp
 | ASan policy | Owner confirmed | Full shipping suites on both required platforms; instrumented demo/live TCP on at least one; actual instrumentation/execution proved separately |
 | Candidate identity | Owner confirmed | Planned `0.1.0-rc.1` against the frozen baseline; no tag/publication or completed qualification implied |
 | Private security contact | Owner confirmed | thorfuchs@outlook.com; local security policy updated, no response/resolution timeframe promised |
-| Published Swift-JSON handshake | Owner approved D10; conditional Mac qualification | Published 1.7.0 pinned with genuine locks; Mac suites/diagnostics/TCP passed; consumer build and Tools refresh capacity-blocked, required safety/Linux/CI open |
-| Publication workflow | Prepared draft | [Local candidate → exact evidence/owner review → explicit public-operation approval → publication verification](RELEASE_APPROVAL_WORKFLOW.md); no public operation authorized |
+| Published Swift-JSON handshake | Owner approved D10; conditional Mac qualification | Published 1.7.0 pinned with genuine locks; Mac suites/diagnostics/TCP and later independent Debug consumer passed; Tools refresh capacity-blocked, required safety/Linux/CI open |
+| Release approval model | Owner confirmed D11 | Separate approval of exact candidate readiness and of named public release operations; current approval record remains pending |
+| Publication execution method | Owner confirmed D12 | Explicitly initiated RC1 release steps with automated verification; automatic tag/release publication job deferred pending a proven process and separate review/authorization |
+| Postpublication completion | Owner confirmed D13 | Public tag/commit and artifact hash verification plus fresh URL/tag consumer resolve/build/run before declaring publication complete |
+| Public docs / repository hygiene | Owner confirmed D14 | Full public entry points, API/guides, compiled examples and native DocC; verified GitHub Pages documentation required for RC1 |
+| Documentation version policy | Owner confirmed D15 | Versioned release docs, current-release landing and separate development docs; source/observed adapter release metadata kept distinct, prereleases explicitly labelled |
+| Public non-security support | Owner confirmed D16 | GitHub Issues once the repository is public; verify the real destination before linking it, keep vulnerabilities on the private security route |
+| Remaining publication workflow | Prepared draft | [Local candidate → exact evidence/owner review → explicit public-operation approval → publication verification](RELEASE_APPROVAL_WORKFLOW.md); no public operation authorized |
 
 Confirmed choices and their conditions are recorded in [the decision log](DECISIONS.md). The TSan policy does not grant an exception to the existing blocker; any particular exception still needs explicit owner acceptance before RC1 approval. An actual race finding blocks RC1 pending resolution.
 
@@ -80,6 +86,8 @@ Execute the reviewed automation on clean required-platform environments after se
 
 Freeze API, dependency/platform baseline and candidate identity. Update release notes, supported/unsupported matrix, limitations/error guide, security disclosure route and release-graph notices. Verify the candidate archive/source/locks against the final relevant source and commands. Exercise public consumption of that local candidate and reproduce it from a clean extraction.
 
+Complete D14's [public-readiness gate](PUBLIC_READINESS.md): adopter-facing README, CONTRIBUTING, INDEX and documentation hub; API comments and DocC guides; compiled examples; native documentation diagnostics; static-site route/asset/navigation/accessibility checks; licensing and repository review conventions. Bind the compiled documentation and Pages payload to the candidate and review their hashes before deployment authorization. Hosted verification joins D13's postpublication completion checks. Preparing local drafts does not close this gate.
+
 Use one current release evidence index: source/graph/tools, ordinary suites, consumer, real HTTP, safety, CI, known limitations and exceptions. Keep relevant failures and source hashes. A documentation-only change does not require rebuilding unchanged graphs; a relevant implementation/graph/tool/harness change does require the corresponding requalification. Do not carry permanent fixed test counts or a historical `CONDITIONAL` snapshot script into a generic release decision.
 
 **Done when:** every required criterion is passed or has only the specific owner-approved exception allowed by the contract; no required platform is missing; the owner approves the exact candidate. Public repository setup, push/tag/publication and subsequent URL/tag consumer checks happen only under separate explicit instruction. Local RC1 readiness is not publication authorization.
@@ -104,4 +112,4 @@ No honest calendar commitment is possible until host/storage access is resolved 
 
 ## Suggested next discussion
 
-Review the approved Swift-JSON 1.7.0 rebaseline receipts and remaining prerequisites, then agree the prepared release approval workflow. The private security contact, planned candidate identity, feature freeze, ASan matrix and TSan policy remain settled; approval of any particular TSan exception remains a separate future decision.
+The release approval model, explicitly initiated method, completion gate, public documentation/version strategy and support channel are confirmed. [Native documentation evidence](NativeDocumentation-2026-10-29/README.md) now covers public examples, API comments, DocC and a local static/browser preview. Continue with release-metadata integration, a concrete disabled deployment recipe and review of workflow resources/destinations, alongside the remaining native-platform/safety prerequisites. Approval of any particular TSan exception remains a separate future decision.

@@ -1,0 +1,9 @@
+PUBLIC CONSUMER PASS: exact codec, native Codable, registration, schema, public Request/Response
+DOCUMENTATION EXAMPLE PASS: README.md#2
+DOCUMENTATION EXAMPLE PASS: README.md#3
+DOCUMENTATION EXAMPLE PASS: Sources/JSONVapor/Documentation.docc/ExactJSONAndHTTP.md#0
+DOCUMENTATION EXAMPLE PASS: Sources/JSONVapor/Documentation.docc/ExactJSONAndHTTP.md#1
+DOCUMENTATION EXAMPLE PASS: Sources/JSONVapor/Documentation.docc/OfflineSchemaAndFailures.md#0
+DOCUMENTATION EXAMPLE PASS: Sources/JSONVapor/Documentation.docc/TypedContentAndContext.md#0
+DOCUMENTATION EXAMPLE PASS: Sources/JSONVapor/Documentation.docc/TypedContentAndContext.md#1
+PUBLIC DOCUMENTATION PASS: all extracted executable README/DocC examples and lifecycle cleanup

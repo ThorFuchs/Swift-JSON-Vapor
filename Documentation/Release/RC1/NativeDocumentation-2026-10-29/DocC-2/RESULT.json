@@ -1,0 +1,437 @@
+{
+  "status": "passed",
+  "date": "2026-10-29T16:54:43.203630+00:00",
+  "scope": "Real native symbol extraction, authored public comment coverage and DocC; site/browser/deployment are separate",
+  "commands": [
+    {
+      "argv": [
+        "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-symbolgraph-extract",
+        "-module-name",
+        "JSONVapor",
+        "-I",
+        "/Users/thorfuchs/Projects/Swift-JSON-Vapor/.qualification/RC1-Docs-Native-2026-10-29/lanes/consumer-debug/scratch/out/Products/Debug",
+        "-minimum-access-level",
+        "public",
+        "-skip-synthesized-members",
+        "-skip-inherited-docs",
+        "-emit-extension-block-symbols",
+        "-output-dir",
+        "/Users/thorfuchs/Projects/Swift-JSON-Vapor/.qualification/RC1-Docs-Native-2026-10-29/DocC-2/symbols",
+        "-module-cache-path",
+        "/Users/thorfuchs/Projects/Swift-JSON-Vapor/.qualification/RC1-Docs-Native-2026-10-29/DocC-2/modules",
+        "-sdk",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk",
+        "-target",
+        "arm64-apple-macos27.0",
+        "-Xcc",
+        "-fmodule-map-file=/Users/thorfuchs/Projects/Swift-JSON-Vapor/.qualification/RC1-Docs-Native-2026-10-29/lanes/consumer-debug/scratch/out/Intermediates.noindex/GeneratedModuleMaps/CAsyncHTTPClient.modulemap",
+        "-Xcc",
+        "-fmodule-map-file=/Users/thorfuchs/Projects/Swift-JSON-Vapor/.qualification/RC1-Docs-Native-2026-10-29/lanes/consumer-debug/scratch/out/Intermediates.noindex/GeneratedModuleMaps/CNIOAtomics.modulemap",
+        "-Xcc",
+        "-fmodule-map-file=/Users/thorfuchs/Projects/Swift-JSON-Vapor/.qualification/RC1-Docs-Native-2026-10-29/lanes/consumer-debug/scratch/out/Intermediates.noindex/GeneratedModuleMaps/CNIOBoringSSLShims.modulemap",
+        "-Xcc",
+        "-fmodule-map-file=/Users/thorfuchs/Projects/Swift-JSON-Vapor/.qualification/RC1-Docs-Native-2026-10-29/lanes/consumer-debug/scratch/out/Intermediates.noindex/GeneratedModuleMaps/CNIODarwin.modulemap",
+        "-Xcc",
+        "-fmodule-map-file=/Users/thorfuchs/Projects/Swift-JSON-Vapor/.qualification/RC1-Docs-Native-2026-10-29/lanes/consumer-debug/scratch/out/Intermediates.noindex/GeneratedModuleMaps/CNIOExtrasZlib.modulemap",
+        "-Xcc",
+        "-fmodule-map-file=/Users/thorfuchs/Projects/Swift-JSON-Vapor/.qualification/RC1-Docs-Native-2026-10-29/lanes/consumer-debug/scratch/out/Intermediates.noindex/GeneratedModuleMaps/CNIOFreeBSD.modulemap",
+        "-Xcc",
+        "-fmodule-map-file=/Users/thorfuchs/Projects/Swift-JSON-Vapor/.qualification/RC1-Docs-Native-2026-10-29/lanes/consumer-debug/scratch/out/Intermediates.noindex/GeneratedModuleMaps/CNIOLLHTTP.modulemap",
+        "-Xcc",
+        "-fmodule-map-file=/Users/thorfuchs/Projects/Swift-JSON-Vapor/.qualification/RC1-Docs-Native-2026-10-29/lanes/consumer-debug/scratch/out/Intermediates.noindex/GeneratedModuleMaps/CNIOLinux.modulemap",
+        "-Xcc",
+        "-fmodule-map-file=/Users/thorfuchs/Projects/Swift-JSON-Vapor/.qualification/RC1-Docs-Native-2026-10-29/lanes/consumer-debug/scratch/out/Intermediates.noindex/GeneratedModuleMaps/CNIOOpenBSD.modulemap",
+        "-Xcc",
+        "-fmodule-map-file=/Users/thorfuchs/Projects/Swift-JSON-Vapor/.qualification/RC1-Docs-Native-2026-10-29/lanes/consumer-debug/scratch/out/Intermediates.noindex/GeneratedModuleMaps/CNIOPosix.modulemap",
+        "-Xcc",
+        "-fmodule-map-file=/Users/thorfuchs/Projects/Swift-JSON-Vapor/.qualification/RC1-Docs-Native-2026-10-29/lanes/consumer-debug/scratch/out/Intermediates.noindex/GeneratedModuleMaps/CNIOSHA1.modulemap",
+        "-Xcc",
+        "-fmodule-map-file=/Users/thorfuchs/Projects/Swift-JSON-Vapor/.qualification/RC1-Docs-Native-2026-10-29/lanes/consumer-debug/scratch/out/Intermediates.noindex/GeneratedModuleMaps/CNIOWASI.modulemap",
+        "-Xcc",
+        "-I/Users/thorfuchs/Projects/Swift-JSON-Vapor/.qualification/RC1-Docs-Native-2026-10-29/lanes/consumer-debug/scratch/checkouts/async-http-client/Sources/CAsyncHTTPClient/include",
+        "-Xcc",
+        "-I/Users/thorfuchs/Projects/Swift-JSON-Vapor/.qualification/RC1-Docs-Native-2026-10-29/lanes/consumer-debug/scratch/checkouts/swift-atomics/Sources/_AtomicsShims/include",
+        "-Xcc",
+        "-I/Users/thorfuchs/Projects/Swift-JSON-Vapor/.qualification/RC1-Docs-Native-2026-10-29/lanes/consumer-debug/scratch/checkouts/swift-crypto/Sources/CCryptoBoringSSL/include",
+        "-Xcc",
+        "-I/Users/thorfuchs/Projects/Swift-JSON-Vapor/.qualification/RC1-Docs-Native-2026-10-29/lanes/consumer-debug/scratch/checkouts/swift-crypto/Sources/CXKCP/include",
+        "-Xcc",
+        "-I/Users/thorfuchs/Projects/Swift-JSON-Vapor/.qualification/RC1-Docs-Native-2026-10-29/lanes/consumer-debug/scratch/checkouts/swift-crypto/Sources/CXKCPShims/include",
+        "-Xcc",
+        "-I/Users/thorfuchs/Projects/Swift-JSON-Vapor/.qualification/RC1-Docs-Native-2026-10-29/lanes/consumer-debug/scratch/checkouts/swift-distributed-tracing/Sources/_CWASI/include",
+        "-Xcc",
+        "-I/Users/thorfuchs/Projects/Swift-JSON-Vapor/.qualification/RC1-Docs-Native-2026-10-29/lanes/consumer-debug/scratch/checkouts/swift-nio/Sources/CNIOAtomics/include",
+        "-Xcc",
+        "-I/Users/thorfuchs/Projects/Swift-JSON-Vapor/.qualification/RC1-Docs-Native-2026-10-29/lanes/consumer-debug/scratch/checkouts/swift-nio/Sources/CNIODarwin/include",
+        "-Xcc",
+        "-I/Users/thorfuchs/Projects/Swift-JSON-Vapor/.qualification/RC1-Docs-Native-2026-10-29/lanes/consumer-debug/scratch/checkouts/swift-nio/Sources/CNIOFreeBSD/include",
+        "-Xcc",
+        "-I/Users/thorfuchs/Projects/Swift-JSON-Vapor/.qualification/RC1-Docs-Native-2026-10-29/lanes/consumer-debug/scratch/checkouts/swift-nio/Sources/CNIOLLHTTP/include",
+        "-Xcc",
+        "-I/Users/thorfuchs/Projects/Swift-JSON-Vapor/.qualification/RC1-Docs-Native-2026-10-29/lanes/consumer-debug/scratch/checkouts/swift-nio/Sources/CNIOLinux/include",
+        "-Xcc",
+        "-I/Users/thorfuchs/Projects/Swift-JSON-Vapor/.qualification/RC1-Docs-Native-2026-10-29/lanes/consumer-debug/scratch/checkouts/swift-nio/Sources/CNIOOpenBSD/include",
+        "-Xcc",
+        "-I/Users/thorfuchs/Projects/Swift-JSON-Vapor/.qualification/RC1-Docs-Native-2026-10-29/lanes/consumer-debug/scratch/checkouts/swift-nio/Sources/CNIOPosix/include",
+        "-Xcc",
+        "-I/Users/thorfuchs/Projects/Swift-JSON-Vapor/.qualification/RC1-Docs-Native-2026-10-29/lanes/consumer-debug/scratch/checkouts/swift-nio/Sources/CNIOSHA1/include",
+        "-Xcc",
+        "-I/Users/thorfuchs/Projects/Swift-JSON-Vapor/.qualification/RC1-Docs-Native-2026-10-29/lanes/consumer-debug/scratch/checkouts/swift-nio/Sources/CNIOWASI/include",
+        "-Xcc",
+        "-I/Users/thorfuchs/Projects/Swift-JSON-Vapor/.qualification/RC1-Docs-Native-2026-10-29/lanes/consumer-debug/scratch/checkouts/swift-nio/Sources/CNIOWindows/include",
+        "-Xcc",
+        "-I/Users/thorfuchs/Projects/Swift-JSON-Vapor/.qualification/RC1-Docs-Native-2026-10-29/lanes/consumer-debug/scratch/checkouts/swift-nio-extras/Sources/CNIOExtrasZlib/include",
+        "-Xcc",
+        "-I/Users/thorfuchs/Projects/Swift-JSON-Vapor/.qualification/RC1-Docs-Native-2026-10-29/lanes/consumer-debug/scratch/checkouts/swift-nio-ssl/Sources/CNIOBoringSSL/include",
+        "-Xcc",
+        "-I/Users/thorfuchs/Projects/Swift-JSON-Vapor/.qualification/RC1-Docs-Native-2026-10-29/lanes/consumer-debug/scratch/checkouts/swift-nio-ssl/Sources/CNIOBoringSSLShims/include",
+        "-Xcc",
+        "-I/Users/thorfuchs/Projects/Swift-JSON-Vapor/.qualification/RC1-Docs-Native-2026-10-29/lanes/consumer-debug/scratch/checkouts/swift-numerics/Sources/_NumericsShims/include",
+        "-Xcc",
+        "-I/Users/thorfuchs/Projects/Swift-JSON-Vapor/.qualification/RC1-Docs-Native-2026-10-29/lanes/consumer-debug/scratch/checkouts/swift-syntax/Sources/_InstructionCounter/include",
+        "-Xcc",
+        "-I/Users/thorfuchs/Projects/Swift-JSON-Vapor/.qualification/RC1-Docs-Native-2026-10-29/lanes/consumer-debug/scratch/checkouts/swift-syntax/Sources/_SwiftLibraryPluginProviderCShims/include",
+        "-Xcc",
+        "-I/Users/thorfuchs/Projects/Swift-JSON-Vapor/.qualification/RC1-Docs-Native-2026-10-29/lanes/consumer-debug/scratch/checkouts/swift-syntax/Sources/_SwiftSyntaxCShims/include",
+        "-Xcc",
+        "-I/Users/thorfuchs/Projects/Swift-JSON-Vapor/.qualification/RC1-Docs-Native-2026-10-29/lanes/consumer-debug/scratch/checkouts/swift-system/Sources/CSystem/include"
+      ],
+      "exit_status": 0,
+      "log": "symbol-extraction.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/docc",
+        "convert",
+        "/Users/thorfuchs/Projects/Swift-JSON-Vapor/Sources/JSONVapor/Documentation.docc",
+        "--additional-symbol-graph-dir",
+        "/Users/thorfuchs/Projects/Swift-JSON-Vapor/.qualification/RC1-Docs-Native-2026-10-29/DocC-2/symbols",
+        "--output-dir",
+        "/Users/thorfuchs/Projects/Swift-JSON-Vapor/.qualification/RC1-Docs-Native-2026-10-29/DocC-2/JSONVapor.doccarchive",
+        "--fallback-bundle-identifier",
+        "org.swift-json-vapor.JSONVapor",
+        "--fallback-display-name",
+        "JSONVapor",
+        "--warnings-as-errors",
+        "--no-transform-for-static-hosting",
+        "--diagnostics-file",
+        "/Users/thorfuchs/Projects/Swift-JSON-Vapor/.qualification/RC1-Docs-Native-2026-10-29/DocC-2/diagnostics.json"
+      ],
+      "exit_status": 0,
+      "log": "docc-convert.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "profile_sha256": "55bb09eeeff3f98bce95ec7aa2f0b2d57f1dc49d54f702428b671257b27bb51c",
+  "tools": {
+    "swift-symbolgraph-extract": {
+      "invocation_path": "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-symbolgraph-extract",
+      "symlink_target": "swift-frontend",
+      "sha256": "c8d5e6eaae5e355af6b2d5dfe95c060b3ef973e57f41a990284c82f1080678d1",
+      "bytes": 174291824
+    },
+    "docc": {
+      "invocation_path": "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/docc",
+      "symlink_target": null,
+      "sha256": "c0e136d7bcbb8e4631538b96564e9dfc569c23750227fd34619fd469f5a4dbce",
+      "bytes": 13317040
+    }
+  },
+  "consumer_discovery_sha256": "44112579be68d93f14a5c332710a06b1498cf96cdddec6bd3d4c8d2c8c23524b",
+  "consumer_run_receipt_sha256": "10fbf5e1e185ed562a93cca54bd27548062ee1841e24b36393ce2d46f0f406cb",
+  "executed_examples": {
+    "scope": "Source synchronization and manifest-fragment checks; not native execution evidence",
+    "snippets": [
+      {
+        "file": "README.md",
+        "swift_ordinal": 0,
+        "line": 41,
+        "sha256": "e37c635a4b5042028dc2e3ebb59da417ac8e55bf6f61ed355bc181487b4ff8fb",
+        "kind": "manifest-fragment-checked-against-real-consumer"
+      },
+      {
+        "file": "README.md",
+        "swift_ordinal": 1,
+        "line": 49,
+        "sha256": "b03714de613f11f031fada74f6c4f9ab775b94e069c395d54d94e0a204e8dfb8",
+        "kind": "manifest-fragment-checked-against-real-consumer"
+      },
+      {
+        "file": "README.md",
+        "swift_ordinal": 2,
+        "line": 59,
+        "sha256": "ba33ecaf7a094253a44825cce0fccfdf157a39e49a5d916f65c910586ccbf36e",
+        "kind": "executable-example-with-runtime-exercise"
+      },
+      {
+        "file": "README.md",
+        "swift_ordinal": 3,
+        "line": 78,
+        "sha256": "5c241561d58e879c8200b619f686452f17e9eb6cd114a59c46268b07bffce03d",
+        "kind": "executable-example-with-runtime-exercise"
+      },
+      {
+        "file": "Sources/JSONVapor/Documentation.docc/ExactJSONAndHTTP.md",
+        "swift_ordinal": 0,
+        "line": 7,
+        "sha256": "35a6370a6954d168a5faa53fb46f723ccadd01ecdae22d83b19e1b56da4d8f9b",
+        "kind": "executable-example-with-runtime-exercise"
+      },
+      {
+        "file": "Sources/JSONVapor/Documentation.docc/ExactJSONAndHTTP.md",
+        "swift_ordinal": 1,
+        "line": 24,
+        "sha256": "5f7bc01a947524ae8c0e78e54b21bdb4da2aa68242cbef010df71d854c8df6f9",
+        "kind": "executable-example-with-runtime-exercise"
+      },
+      {
+        "file": "Sources/JSONVapor/Documentation.docc/OfflineSchemaAndFailures.md",
+        "swift_ordinal": 0,
+        "line": 5,
+        "sha256": "c1220a60e57bd8a54f962e7d3bd6ded8162281509dece0418eba8a36db44283d",
+        "kind": "executable-example-with-runtime-exercise"
+      },
+      {
+        "file": "Sources/JSONVapor/Documentation.docc/TypedContentAndContext.md",
+        "swift_ordinal": 0,
+        "line": 7,
+        "sha256": "e8cb4884710ec9f8c6e8ff3b26351072fede49a00a6de5dd1b9efadc2e2e3bf7",
+        "kind": "executable-example-with-runtime-exercise"
+      },
+      {
+        "file": "Sources/JSONVapor/Documentation.docc/TypedContentAndContext.md",
+        "swift_ordinal": 1,
+        "line": 22,
+        "sha256": "9de84f0bcb89a34ad0b86dab2e82710ef31df3dfebfe79c76da39a73822156fc",
+        "kind": "executable-example-with-runtime-exercise"
+      }
+    ],
+    "executable_examples": 7,
+    "manifest_fragments": 2,
+    "generated_source_sha256": "fd70502a207fb7f4d4260751aff196b2f847a1f3fb7ce1b78bf3b89e1b63d4bd"
+  },
+  "source_hashes": {
+    "Package.resolved": "9f502d37661b9baeec99123e3804cd0a5683ecd71dd550a58008379d2db285cd",
+    "Package.swift": "fdf3612c16cc33fbb9971bd2bea6ff9f50464284d879955d09a711c8830333f6",
+    "Sources/JSONVapor/Documentation.docc/ExactJSONAndHTTP.md": "16c2a23516f05b7848c89b7f6ffc17aa092f292a5a38255304f9c830815004a0",
+    "Sources/JSONVapor/Documentation.docc/JSONVapor.md": "f2a3f8b50d943f1fc87add51d55fa9dead43d1ea3b098865396a322c762a5388",
+    "Sources/JSONVapor/Documentation.docc/OfflineSchemaAndFailures.md": "ce40a8e14432f427188d3f1efa65ba17e5357546e96aa7ccd54735bf0a6d5f62",
+    "Sources/JSONVapor/Documentation.docc/ResourcesAndCancellation.md": "ff6747130eda65fb04eba9bb1c76f813333565fcfc3225c532527678dab417e3",
+    "Sources/JSONVapor/Documentation.docc/TypedContentAndContext.md": "2e5a94764d9fca602dc852c27f29840d8369f030711e06625de6bcd47c69b5b9",
+    "Sources/JSONVapor/JSONVaporCodec.swift": "6adaf692c2ac23bd423540d69edd262a57ab83ff5dc95ba9d5bfab52f8ff4f97",
+    "Sources/JSONVapor/JSONVaporContentCoder.swift": "9a5c1938a0c735e10bc2bbff7c24a689ea6e353402d44c384c7416142f417e96",
+    "Sources/JSONVapor/JSONVaporResponse.swift": "2972db0583bb2add3cb573631d73759b2a3458e04d2181e8756a5ffcfb55e10e",
+    "Sources/JSONVapor/JSONVaporSchema.swift": "4d32f6aa1ef8963d9a1b7b8fdca7383d94a348c2fc58270d93f5e8612e3a0b62",
+    "Sources/JSONVapor/Request+ExactJSON.swift": "25ef79876c4cdf50b4d043f3f5cb12e23da3e879ccb1177b4c96f9c326ee468d"
+  },
+  "coverage": {
+    "status": "passed",
+    "authored_public_symbols": 30,
+    "covered_source_files": [
+      "Sources/JSONVapor/JSONVaporCodec.swift",
+      "Sources/JSONVapor/JSONVaporContentCoder.swift",
+      "Sources/JSONVapor/JSONVaporResponse.swift",
+      "Sources/JSONVapor/JSONVaporSchema.swift",
+      "Sources/JSONVapor/Request+ExactJSON.swift"
+    ],
+    "symbols": [
+      {
+        "symbol": "ContentConfiguration.useJSONVapor(_:)",
+        "identifier": "s:5Vapor20ContentConfigurationV9JSONVaporE03useD0yyAD0dB5CoderVF",
+        "source": "Sources/JSONVapor/JSONVaporContentCoder.swift",
+        "errors": []
+      },
+      {
+        "symbol": "Request.parseExactJSON(using:)",
+        "identifier": "s:5Vapor7RequestV9JSONVaporE14parseExactJSON5using0F0AGOAD0C5CodecV_tYaKF",
+        "source": "Sources/JSONVapor/Request+ExactJSON.swift",
+        "errors": []
+      },
+      {
+        "symbol": "JSONVaporSchemaError",
+        "identifier": "s:9JSONVapor0A11SchemaErrorO",
+        "source": "Sources/JSONVapor/JSONVaporSchema.swift",
+        "errors": []
+      },
+      {
+        "symbol": "JSONVaporSchemaError.invalid",
+        "identifier": "s:9JSONVapor0A11SchemaErrorO7invalidyA2CmF",
+        "source": "Sources/JSONVapor/JSONVaporSchema.swift",
+        "errors": []
+      },
+      {
+        "symbol": "JSONVaporContentCoder",
+        "identifier": "s:9JSONVapor0A12ContentCoderV",
+        "source": "Sources/JSONVapor/JSONVaporContentCoder.swift",
+        "errors": []
+      },
+      {
+        "symbol": "JSONVaporContentCoder.codec",
+        "identifier": "s:9JSONVapor0A12ContentCoderV5codecAA0A5CodecVvp",
+        "source": "Sources/JSONVapor/JSONVaporContentCoder.swift",
+        "errors": []
+      },
+      {
+        "symbol": "JSONVaporContentCoder.init(codec:)",
+        "identifier": "s:9JSONVapor0A12ContentCoderV5codecAcA0A5CodecV_tcfc",
+        "source": "Sources/JSONVapor/JSONVaporContentCoder.swift",
+        "errors": []
+      },
+      {
+        "symbol": "JSONVaporContentCoder.decode(_:from:headers:userInfo:)",
+        "identifier": "s:9JSONVapor0A12ContentCoderV6decode_4from7headers8userInfoxxm_10Foundation4DataV9HTTPTypes10HTTPFieldsVSDys010CodingUserH3KeyVs8Sendable_pGtKSeRzlF",
+        "source": "Sources/JSONVapor/JSONVaporContentCoder.swift",
+        "errors": []
+      },
+      {
+        "symbol": "JSONVaporContentCoder.encode(_:to:headers:userInfo:)",
+        "identifier": "s:9JSONVapor0A12ContentCoderV6encode_2to7headers8userInfoyx_10Foundation4DataVz9HTTPTypes10HTTPFieldsVzSDys010CodingUserH3KeyVs8Sendable_pGtKSERzlF",
+        "source": "Sources/JSONVapor/JSONVaporContentCoder.swift",
+        "errors": []
+      },
+      {
+        "symbol": "JSONVaporCodec",
+        "identifier": "s:9JSONVapor0A5CodecV",
+        "source": "Sources/JSONVapor/JSONVaporCodec.swift",
+        "errors": []
+      },
+      {
+        "symbol": "JSONVaporCodec.codingOptions",
+        "identifier": "s:9JSONVapor0A5CodecV13codingOptions4JSON010JSONCodingD0Vvp",
+        "source": "Sources/JSONVapor/JSONVaporCodec.swift",
+        "errors": []
+      },
+      {
+        "symbol": "JSONVaporCodec.parse(_:)",
+        "identifier": "s:9JSONVapor0A5CodecV5parsey4JSONAEO10Foundation4DataVKF",
+        "source": "Sources/JSONVapor/JSONVaporCodec.swift",
+        "errors": []
+      },
+      {
+        "symbol": "JSONVaporCodec.decode(_:from:userInfo:)",
+        "identifier": "s:9JSONVapor0A5CodecV6decode_4from8userInfoxxm_10Foundation4DataVSDys010CodingUserF3KeyVs8Sendable_pGtKSeRzlF",
+        "source": "Sources/JSONVapor/JSONVaporCodec.swift",
+        "errors": []
+      },
+      {
+        "symbol": "JSONVaporCodec.encode(_:userInfo:)",
+        "identifier": "s:9JSONVapor0A5CodecV6encode_8userInfo10Foundation4DataVx_SDys010CodingUserE3KeyVs8Sendable_pGtKSERzlF",
+        "source": "Sources/JSONVapor/JSONVaporCodec.swift",
+        "errors": []
+      },
+      {
+        "symbol": "JSONVaporCodec.parser",
+        "identifier": "s:9JSONVapor0A5CodecV6parser4JSON10JSONParserVvp",
+        "source": "Sources/JSONVapor/JSONVaporCodec.swift",
+        "errors": []
+      },
+      {
+        "symbol": "JSONVaporCodec.writer",
+        "identifier": "s:9JSONVapor0A5CodecV6writer4JSON10JSONWriterVvp",
+        "source": "Sources/JSONVapor/JSONVaporCodec.swift",
+        "errors": []
+      },
+      {
+        "symbol": "JSONVaporCodec.init(parsing:writing:coding:)",
+        "identifier": "s:9JSONVapor0A5CodecV7parsing7writing6codingAC4JSON18JSONParsingOptionsV_AG011JSONWritingH0VAG010JSONCodingH0Vtcfc",
+        "source": "Sources/JSONVapor/JSONVaporCodec.swift",
+        "errors": []
+      },
+      {
+        "symbol": "JSONVaporCodec.serialize(_:)",
+        "identifier": "s:9JSONVapor0A5CodecV9serializey10Foundation4DataV4JSONAHOKF",
+        "source": "Sources/JSONVapor/JSONVaporCodec.swift",
+        "errors": []
+      },
+      {
+        "symbol": "JSONVaporSchema",
+        "identifier": "s:9JSONVapor0A6SchemaV",
+        "source": "Sources/JSONVapor/JSONVaporSchema.swift",
+        "errors": []
+      },
+      {
+        "symbol": "JSONVaporSchema.requireValid(_:)",
+        "identifier": "s:9JSONVapor0A6SchemaV12requireValidyy4JSONAEOKF",
+        "source": "Sources/JSONVapor/JSONVaporSchema.swift",
+        "errors": []
+      },
+      {
+        "symbol": "JSONVaporSchema.plan",
+        "identifier": "s:9JSONVapor0A6SchemaV4plan10JSONSchema08CompiledD0Vvp",
+        "source": "Sources/JSONVapor/JSONVaporSchema.swift",
+        "errors": []
+      },
+      {
+        "symbol": "JSONVaporSchema.init(source:options:)",
+        "identifier": "s:9JSONVapor0A6SchemaV6source7optionsACSS_10JSONSchema0E7OptionsVtKcfc",
+        "source": "Sources/JSONVapor/JSONVaporSchema.swift",
+        "errors": []
+      },
+      {
+        "symbol": "JSONVaporSchema.options",
+        "identifier": "s:9JSONVapor0A6SchemaV7options10JSONSchema0D7OptionsVvp",
+        "source": "Sources/JSONVapor/JSONVaporSchema.swift",
+        "errors": []
+      },
+      {
+        "symbol": "JSONVaporSchema.init(document:options:)",
+        "identifier": "s:9JSONVapor0A6SchemaV8document7optionsAC10JSONSchema0E8DocumentV_AF0E7OptionsVtKcfc",
+        "source": "Sources/JSONVapor/JSONVaporSchema.swift",
+        "errors": []
+      },
+      {
+        "symbol": "JSONVaporSchema.validate(_:)",
+        "identifier": "s:9JSONVapor0A6SchemaV8validatey10JSONSchema20JSONValidationResultV4JSONAHOKF",
+        "source": "Sources/JSONVapor/JSONVaporSchema.swift",
+        "errors": []
+      },
+      {
+        "symbol": "JSONVaporResponse",
+        "identifier": "s:9JSONVapor0A8ResponseV",
+        "source": "Sources/JSONVapor/JSONVaporResponse.swift",
+        "errors": []
+      },
+      {
+        "symbol": "JSONVaporResponse.encodeResponse(for:)",
+        "identifier": "s:9JSONVapor0A8ResponseV06encodeB03for5Vapor0B0VAF7RequestV_tYaKF",
+        "source": "Sources/JSONVapor/JSONVaporResponse.swift",
+        "errors": []
+      },
+      {
+        "symbol": "JSONVaporResponse.codec",
+        "identifier": "s:9JSONVapor0A8ResponseV5codecAA0A5CodecVvp",
+        "source": "Sources/JSONVapor/JSONVaporResponse.swift",
+        "errors": []
+      },
+      {
+        "symbol": "JSONVaporResponse.value",
+        "identifier": "s:9JSONVapor0A8ResponseV5value4JSONAEOvp",
+        "source": "Sources/JSONVapor/JSONVaporResponse.swift",
+        "errors": []
+      },
+      {
+        "symbol": "JSONVaporResponse.init(_:codec:)",
+        "identifier": "s:9JSONVapor0A8ResponseV_5codecAC4JSONAEO_AA0A5CodecVtcfc",
+        "source": "Sources/JSONVapor/JSONVaporResponse.swift",
+        "errors": []
+      }
+    ],
+    "errors": [],
+    "policy": "Actual compiler graphs, source-owned public declarations including external-type extensions; extension containers and compiler-synthesized/no-location symbols excluded. Useful summaries plus named parameters, throws and non-Void returns checked."
+  },
+  "diagnostics_sha256": "1c0bccd3bc871b30b43ee993745287449128f78c0358c842d771a70744bddf55",
+  "symbol_graphs": {
+    "JSONVapor.symbols.json": "93420ff69cecffd30f819fe0f83eb2bd2ed02d17b40584401436140437a393a2",
+    "JSONVapor@Vapor.symbols.json": "6f347e008b54cac47977bf1587d30ca311cbf57743e1869d3da119b1438d0aa9"
+  },
+  "catalog": {
+    "archive": "/Users/thorfuchs/Projects/Swift-JSON-Vapor/.qualification/RC1-Docs-Native-2026-10-29/DocC-2/JSONVapor-DocC.tar.gz",
+    "sha256": "0a35bbaaad8e3fbdfd351f3325c7119df660c6cdb590165d3a174bcfcfb75bdb",
+    "file_manifest": "/Users/thorfuchs/Projects/Swift-JSON-Vapor/.qualification/RC1-Docs-Native-2026-10-29/DocC-2/DocC.MANIFEST.sha256",
+    "file_manifest_sha256": "a8e623bb0c4804d09a3375b010e6a3625b268a6b0c29dee674badf620c93016d",
+    "file_count": 89,
+    "policy": "Preserved native filenames inside verified deterministic tar/gzip transport; no uploader-driven renaming"
+  },
+  "archive_path": "/Users/thorfuchs/Projects/Swift-JSON-Vapor/.qualification/RC1-Docs-Native-2026-10-29/DocC-2/JSONVapor.doccarchive"
+}

@@ -1,0 +1,17 @@
+test_archive_manifest_rejects_extra_missing_corrupt_duplicate_and_escape (__main__.DocumentationControls) ... ok
+test_coverage_missing_parameter_throws_return_summary (__main__.DocumentationControls) ... ok
+test_coverage_rejects_missing_source_and_external_extension (__main__.DocumentationControls) ... ok
+test_missing_asset (__main__.DocumentationControls) ... ok
+test_missing_deep_route (__main__.DocumentationControls) ... ok
+test_missing_navigator_guide (__main__.DocumentationControls) ... ok
+test_private_bytes_in_nontext_extension (__main__.DocumentationControls) ... ok
+test_project_escape_and_traversal (__main__.DocumentationControls) ... ok
+test_symlink (__main__.DocumentationControls) ... ok
+test_transport_preserves_native_names_and_bytes (__main__.DocumentationControls) ... ok
+test_unreviewed_or_changed_example_rejected (__main__.DocumentationControls) ... ok
+test_valid_minimal_payload (__main__.DocumentationControls) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.050s
+
+OK

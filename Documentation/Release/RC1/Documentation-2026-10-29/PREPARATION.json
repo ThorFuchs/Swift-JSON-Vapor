@@ -1,0 +1,78 @@
+{
+  "date": "2026-10-29T12:12:24.956562+00:00",
+  "status": "local-source-preparation-only",
+  "decisions": [
+    "RC1-D13",
+    "RC1-D14"
+  ],
+  "source_head": "a5d6c3ea8aa8e8cadd9d8611e513c3c1b0ab7e3f",
+  "scope": "Public source drafts and offline hygiene checks; no new native build, DocC compilation, example execution, site, browser, CI or deployment qualification",
+  "static_commands": [
+    {
+      "argv": [
+        "python3",
+        "Scripts/check_bootstrap.py"
+      ],
+      "exit_status": 0,
+      "stdout": "STATIC BOOTSTRAP CHECK: PASS (no compile/runtime evidence)\nRepository .swift files (excluding dependencies/builds): 34\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "exit_status": 0,
+      "stdout": "",
+      "stderr": ""
+    }
+  ],
+  "protected_inputs_unchanged_from_head": {
+    ".github/workflows/linux.yml": "c1f5bb6e89454e52780964ab8217859e7a3ea2be4e61a71b414d6d486afb0ccc",
+    ".github/workflows/native.yml": "34167e78adfcef6239f6a6b36d71337496b3fde733bae3014fbd2f6197e6adb7",
+    "Examples/PublicConsumer/Package.swift": "fb06fecbc7deb7215f39097c39641fcaeb11902da1335f4a8a4fddee3315d33a",
+    "Examples/VaporServer/Package.resolved": "1fca224f2b1758475adcc09011a6a5242c9984f2e70bec5e660fd20296a2fdd0",
+    "Examples/VaporServer/Package.swift": "ba226204d2f0d3e123b8d69de5179032502652478b4641fea548d23124c8083a",
+    "Package.resolved": "9f502d37661b9baeec99123e3804cd0a5683ecd71dd550a58008379d2db285cd",
+    "Package.swift": "fdf3612c16cc33fbb9971bd2bea6ff9f50464284d879955d09a711c8830333f6",
+    "Sources/JSONVapor/JSONVaporCodec.swift": "cdbaeea76604b99736da439ba060b6f348f60f28a4a21e35e2d0ebf765aba21e",
+    "Sources/JSONVapor/JSONVaporContentCoder.swift": "24b5e94dcb23be15f376bca820656617e9b80924947f17add91f7faeb5c5c69e",
+    "Sources/JSONVapor/JSONVaporResponse.swift": "e4fc1268a558a0ac4c0840bbb3c5e047c1709a10d94eb57d34472b315cb58946",
+    "Sources/JSONVapor/JSONVaporSchema.swift": "4300f810c8cab1edfc561f37f19464a697f8ded61cfdaa361dacb687fd2f8d46",
+    "Sources/JSONVapor/Request+ExactJSON.swift": "c82edcd3e5eaa732e765b77c1a4fa1528d60c280da5d5058cab9b675a128776c",
+    "Tests/JSONVaporTests/JSONVaporAcceptanceTests.swift": "54c6240eab8877d80868c1d0740ce991616cdbb469fe109a6d7cd1690363de3b",
+    "Tests/JSONVaporTests/JSONVaporCodecTests.swift": "2fd06192f6a2c0fc32ff354f3990daa7ff7b0efd5302bff3bab2b8b07d10c112",
+    "Tests/JSONVaporTests/JSONVaporHTTPTests.swift": "21c478b6d06b1151e6530865ed6329ddb5539a395cb37fd5bf30b98f794fa0b9",
+    "Tests/JSONVaporTests/JSONVaporHTTPWitnessTests.swift": "1237d594844defba3b658420c0f8a1eadeeee8fa4ad89ca2c12a632388874e28",
+    "Tests/JSONVaporTests/JSONVaporRegistrationTests.swift": "4ba79f52fd5f1ba30480caaeaf242eb81aae0f7bea796f13d06cb4d4d8aaa258",
+    "Tests/JSONVaporTests/JSONVaporSchemaTests.swift": "363848c5fa3144701f0feec797783686aa6e072b6b67a544b8d2934505181c22",
+    "Tools/Benchmarks/Package.resolved": "e24e481ca6905550fb53aa76a7a965c7165c775026d1685cb8a7dc0bc15d766c",
+    "Tools/Benchmarks/Package.swift": "67f45b224727ccd77612331448b16e92ab72321f198a8fb9aad65cc4302af8de"
+  },
+  "sibling_reference": {
+    "release": "1.7.0",
+    "commit": "8557badef562cf2f059e964c113d4a7f60ecbe6c",
+    "reviewed_sources": {
+      "Documentation/DocumentationTooling.md": "dfd5c59c1af370673b42660c4850b41a699b1ce5c97d7692c63ac78c8e805252",
+      ".github/workflows/native.yml": "146dc21603e75e3d361616b4baf08ce9ad6b2f6778e4ab78981ce19252956bb8",
+      "Sources/JSON/Documentation.docc/JSON.md": "e5b8666baa5b97bb1922d75857bc7867e0a392396352b00d1ee1e24d3c17d894"
+    },
+    "automatic_main_deployment_not_adopted": true
+  },
+  "official_references": [
+    "https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages",
+    "https://docs.github.com/en/communities/setting-up-your-project-for-healthy-contributions/setting-guidelines-for-repository-contributors"
+  ],
+  "open_gates": [
+    "native API comment/symbol coverage",
+    "new public example compile/run",
+    "native DocC and static-site generation",
+    "browser/navigation/accessibility",
+    "Pages workflow review and explicit deployment",
+    "documentation version/routing policy",
+    "public support destination"
+  ],
+  "pages_and_public_operations_authorized": false,
+  "contributor_entry": "CONTRIBUTING.md"
+}

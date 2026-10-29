@@ -1,0 +1,101 @@
+{
+  "status": "passed",
+  "scope": "Offline allowlisted source/file-link/fence checks only; fragments not compiled, compiler symbols/anchors/external URLs not resolved",
+  "date": "2026-10-29T16:24:32.123360+00:00",
+  "checker_sha256": "a9ecce35c9b03ae16c99c8f28b9ebd54daf67a227b03c4adc743bcb961fc2405",
+  "files": {
+    "README.md": "f81493b7d9dd718cee0df0a210818ee1458f2f232a3a0cbe7210d1b3603ba46b",
+    "CONTRIBUTING.md": "e3fa268b56a3d4cfc40dfa8f9d49df0ab613be036a789cd17516577623456085",
+    "INDEX.md": "fd7159b5a45e70b0d6b88f29848a9559014cb693c134115edf217b8e8a1d28cf",
+    "SUPPORT.md": "1e4f0ba759c1727d2e5d7479041863b6bc0586bd585de64eaa75cb8e02630961",
+    "SECURITY.md": "8ca722f8d779d70d37fae82ffc1eeefe7c69262a289de52cd9923250c8c33397",
+    "THIRD_PARTY_NOTICES.md": "7f6a5b5ef0a6645e52593dae6a7f989e319e3ca86c0250042f65b679925c72b9",
+    "CHANGELOG.md": "1c377e9298e11896a8b800474d67239d893c86ccabe3ed1a2789d3bc22bdc571",
+    ".github/PULL_REQUEST_TEMPLATE.md": "3280c1ec9001450c7605bc8bbe96de49224eb91f7d50872ba56c67b26a6c3120",
+    "Documentation/README.md": "fbe8a65e936f16f94d99a9035997d428fb99bfe4ac45d0ae5f65729eb4bb3a89",
+    "Documentation/GettingStarted.md": "27f55707d76941852783aa86362173aea1174fef08c68384f1dafe4d3481eaaf",
+    "Documentation/DocumentationTooling.md": "96b1e647ab85157ee2159faa60b3bc211f83443886f44ed6108a9f3774dcb4c7",
+    "Documentation/Release/RC1/PUBLIC_READINESS.md": "7c0602ed2c6737f61887e3d881b3412502c3db5deaeeea3f4445e7ef4f0d1e26",
+    "Documentation/Release/RC1/PAGES_DEPLOYMENT.md": "a731754b7902e171a139781d6561e3ab4a4466231af11c6cd7c8e0471abc1c96",
+    "Examples/VaporServer/README.md": "20e853992a09a0620566de5ba33b01effa1557baa78fa2f203a7f884d5c7297a",
+    "Examples/PublicConsumer/README.md": "81d005ef9f498c4dae7652e52c91cc6f58d0d86bbce9f732efd9d9be5babfa1b",
+    "Sources/JSONVapor/Documentation.docc/JSONVapor.md": "15cf1228a2ac3863e4f77dab43c17bc2f762fc5312bc62833c9f43b7e7d0ee6f",
+    "Sources/JSONVapor/Documentation.docc/ExactJSONAndHTTP.md": "16c2a23516f05b7848c89b7f6ffc17aa092f292a5a38255304f9c830815004a0",
+    "Sources/JSONVapor/Documentation.docc/TypedContentAndContext.md": "2e5a94764d9fca602dc852c27f29840d8369f030711e06625de6bcd47c69b5b9",
+    "Sources/JSONVapor/Documentation.docc/OfflineSchemaAndFailures.md": "ce40a8e14432f427188d3f1efa65ba17e5357546e96aa7ccd54735bf0a6d5f62",
+    "Sources/JSONVapor/Documentation.docc/ResourcesAndCancellation.md": "ff6747130eda65fb04eba9bb1c76f813333565fcfc3225c532527678dab417e3"
+  },
+  "local_file_links_checked": 104,
+  "docc_article_links_checked": 8,
+  "external_links_not_fetched": 14,
+  "swift_fences": [
+    {
+      "file": "README.md",
+      "line": 41,
+      "kind": "manifest-fragment",
+      "sha256": "e37c635a4b5042028dc2e3ebb59da417ac8e55bf6f61ed355bc181487b4ff8fb",
+      "native_validation": "not-run"
+    },
+    {
+      "file": "README.md",
+      "line": 49,
+      "kind": "manifest-fragment",
+      "sha256": "b03714de613f11f031fada74f6c4f9ab775b94e069c395d54d94e0a204e8dfb8",
+      "native_validation": "not-run"
+    },
+    {
+      "file": "README.md",
+      "line": 59,
+      "kind": "executable-example",
+      "sha256": "ba33ecaf7a094253a44825cce0fccfdf157a39e49a5d916f65c910586ccbf36e",
+      "native_validation": "not-run"
+    },
+    {
+      "file": "README.md",
+      "line": 78,
+      "kind": "executable-example",
+      "sha256": "5c241561d58e879c8200b619f686452f17e9eb6cd114a59c46268b07bffce03d",
+      "native_validation": "not-run"
+    },
+    {
+      "file": "Sources/JSONVapor/Documentation.docc/ExactJSONAndHTTP.md",
+      "line": 7,
+      "kind": "executable-example",
+      "sha256": "35a6370a6954d168a5faa53fb46f723ccadd01ecdae22d83b19e1b56da4d8f9b",
+      "native_validation": "not-run"
+    },
+    {
+      "file": "Sources/JSONVapor/Documentation.docc/ExactJSONAndHTTP.md",
+      "line": 24,
+      "kind": "executable-example",
+      "sha256": "5f7bc01a947524ae8c0e78e54b21bdb4da2aa68242cbef010df71d854c8df6f9",
+      "native_validation": "not-run"
+    },
+    {
+      "file": "Sources/JSONVapor/Documentation.docc/TypedContentAndContext.md",
+      "line": 7,
+      "kind": "executable-example",
+      "sha256": "e8cb4884710ec9f8c6e8ff3b26351072fede49a00a6de5dd1b9efadc2e2e3bf7",
+      "native_validation": "not-run"
+    },
+    {
+      "file": "Sources/JSONVapor/Documentation.docc/TypedContentAndContext.md",
+      "line": 22,
+      "kind": "executable-example",
+      "sha256": "9de84f0bcb89a34ad0b86dab2e82710ef31df3dfebfe79c76da39a73822156fc",
+      "native_validation": "not-run"
+    },
+    {
+      "file": "Sources/JSONVapor/Documentation.docc/OfflineSchemaAndFailures.md",
+      "line": 5,
+      "kind": "executable-example",
+      "sha256": "c1220a60e57bd8a54f962e7d3bd6ded8162281509dece0418eba8a36db44283d",
+      "native_validation": "not-run"
+    }
+  ],
+  "native_docc": "not-run",
+  "public_example_execution": "not-run",
+  "static_site_build": "not-run",
+  "browser_acceptance": "not-run",
+  "pages_deployment": "not-run"
+}

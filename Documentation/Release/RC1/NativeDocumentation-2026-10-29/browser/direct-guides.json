@@ -1,0 +1,20 @@
+[
+  {
+    "slug": "typedcontentandcontext",
+    "title": "Typed content and context | Documentation",
+    "url": "http://127.0.0.1:50481/Swift-JSON-Vapor/development/documentation/jsonvapor/typedcontentandcontext/",
+    "heading": "Typed content and context"
+  },
+  {
+    "slug": "offlineschemaandfailures",
+    "title": "Offline schemas and failures | Documentation",
+    "url": "http://127.0.0.1:50481/Swift-JSON-Vapor/development/documentation/jsonvapor/offlineschemaandfailures/",
+    "heading": "Offline schemas and failures"
+  },
+  {
+    "slug": "resourcesandcancellation",
+    "title": "Resources and cancellation | Documentation",
+    "url": "http://127.0.0.1:50481/Swift-JSON-Vapor/development/documentation/jsonvapor/resourcesandcancellation/",
+    "heading": "Resources and cancellation"
+  }
+]

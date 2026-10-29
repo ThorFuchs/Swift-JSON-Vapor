@@ -2,6 +2,8 @@
 
 ## Unreleased — RC1 preparation (2026-10-29)
 
+- Require public README/contributor/index/support documentation, native DocC and compiled examples, repository hygiene and verified GitHub Pages documentation for RC1; source drafts and offline navigation checks do not close those gates.
+- Confirm separate candidate/public-operation approvals, explicitly initiated release steps and published tag/artifact/consumer verification before publication completion.
 - Adopt owner-approved exact Swift-JSON 1.7.0 with Vapor 5.0.0-beta.4; retain macOS 27, the shipping API and benchmark-only YYJSON 0.6.0.
 - Identify the installed Swift 6.4 release PM / Xcode 27.2 Swift 6.4.2 profile and regenerate genuine package locks for affected qualification.
 - Strengthen the HTTP witness oracle with strict JSON kinds, exact decimals, duplicate decoded-key rejection and Unicode scalar checks; retain 37 synthetic regression controls separately from native HTTP evidence.

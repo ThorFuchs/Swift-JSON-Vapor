@@ -1,0 +1,180 @@
+- link "Skip Navigation":
+  - /url: "#app-main"
+- navigation "API Reference":
+  - button "Open Documentation Navigator":
+  - heading "Documentation" [level=2]
+  - list:
+    - combobox
+    - generic: "Language:"
+    - text: Swift
+- navigation "JSONVapor":
+  - link "JSONVapor":
+    - /url: /Swift-JSON-Vapor/development/documentation/jsonvapor
+    - heading "JSONVapor" [level=2]
+  - generic "Documentation Navigator":
+    - heading "Exact values and HTTP" [level=3]:
+      - paragraph: Exact values and HTTP
+    - button "JSONVaporCodec" [expanded]:
+    - link "JSONVaporCodec":
+      - /url: /Swift-JSON-Vapor/development/documentation/jsonvapor/jsonvaporcodec
+      - paragraph: JSONVaporCodec
+    - heading "Initializers" [level=3]:
+      - paragraph: Initializers
+    - 'link "init(parsing: JSONParsingOptions, writing: JSONWritingOptions, coding: JSONCodingOptions)"':
+      - /url: /Swift-JSON-Vapor/development/documentation/jsonvapor/jsonvaporcodec/init(parsing:writing:coding:)
+      - paragraph: "init(parsing: JSONParsingOptions, writing: JSONWritingOptions, coding: JSONCodingOptions)"
+    - heading "Instance Properties" [level=3]:
+      - paragraph: Instance Properties
+    - 'link "let codingOptions: JSONCodingOptions"':
+      - /url: /Swift-JSON-Vapor/development/documentation/jsonvapor/jsonvaporcodec/codingoptions
+      - paragraph: "let codingOptions: JSONCodingOptions"
+    - 'link "let parser: JSONParser"':
+      - /url: /Swift-JSON-Vapor/development/documentation/jsonvapor/jsonvaporcodec/parser
+      - paragraph: "let parser: JSONParser"
+    - 'link "let writer: JSONWriter"':
+      - /url: /Swift-JSON-Vapor/development/documentation/jsonvapor/jsonvaporcodec/writer
+      - paragraph: "let writer: JSONWriter"
+    - heading "Instance Methods" [level=3]:
+      - paragraph: Instance Methods
+    - 'link "func decode<Model>(Model.Type, from: Data, userInfo: [CodingUserInfoKey : any Sendable]) throws -> Model"':
+      - /url: /Swift-JSON-Vapor/development/documentation/jsonvapor/jsonvaporcodec/decode(_:from:userinfo:)
+      - paragraph: "func decode<Model>(Model.Type, from: Data, userInfo: [CodingUserInfoKey : any Sendable]) throws -> Model"
+    - 'link "func encode<Model>(Model, userInfo: [CodingUserInfoKey : any Sendable]) throws -> Data"':
+      - /url: /Swift-JSON-Vapor/development/documentation/jsonvapor/jsonvaporcodec/encode(_:userinfo:)
+      - paragraph: "func encode<Model>(Model, userInfo: [CodingUserInfoKey : any Sendable]) throws -> Data"
+    - link "func parse(Data) throws -> JSON":
+      - /url: /Swift-JSON-Vapor/development/documentation/jsonvapor/jsonvaporcodec/parse(_:)
+      - paragraph: func parse(Data) throws -> JSON
+    - link "func serialize(JSON) throws -> Data":
+      - /url: /Swift-JSON-Vapor/development/documentation/jsonvapor/jsonvaporcodec/serialize(_:)
+      - paragraph: func serialize(JSON) throws -> Data
+    - button "JSONVaporResponse":
+    - link "JSONVaporResponse":
+      - /url: /Swift-JSON-Vapor/development/documentation/jsonvapor/jsonvaporresponse
+      - paragraph: JSONVaporResponse
+    - link "Exact JSON and HTTP" [active]:
+      - /url: /Swift-JSON-Vapor/development/documentation/jsonvapor/exactjsonandhttp
+      - paragraph: Exact JSON and HTTP
+    - heading "Typed content and context" [level=3]:
+      - paragraph: Typed content and context
+    - button "JSONVaporContentCoder":
+    - link "JSONVaporContentCoder":
+      - /url: /Swift-JSON-Vapor/development/documentation/jsonvapor/jsonvaporcontentcoder
+      - paragraph: JSONVaporContentCoder
+    - link "Typed content and context":
+      - /url: /Swift-JSON-Vapor/development/documentation/jsonvapor/typedcontentandcontext
+      - paragraph: Typed content and context
+    - heading "Offline validation" [level=3]:
+      - paragraph: Offline validation
+    - button "JSONVaporSchema":
+    - link "JSONVaporSchema":
+      - /url: /Swift-JSON-Vapor/development/documentation/jsonvapor/jsonvaporschema
+      - paragraph: JSONVaporSchema
+    - button "JSONVaporSchemaError":
+    - link "JSONVaporSchemaError":
+      - /url: /Swift-JSON-Vapor/development/documentation/jsonvapor/jsonvaporschemaerror
+      - paragraph: JSONVaporSchemaError
+    - link "Offline schemas and failures":
+      - /url: /Swift-JSON-Vapor/development/documentation/jsonvapor/offlineschemaandfailures
+      - paragraph: Offline schemas and failures
+    - heading "Resource ownership and terminality" [level=3]:
+      - paragraph: Resource ownership and terminality
+    - link "Resources and cancellation":
+      - /url: /Swift-JSON-Vapor/development/documentation/jsonvapor/resourcesandcancellation
+      - paragraph: Resources and cancellation
+    - heading "Extended Modules" [level=3]:
+      - paragraph: Extended Modules
+    - button "Vapor":
+    - link "Vapor":
+      - /url: /Swift-JSON-Vapor/development/documentation/jsonvapor/vapor
+      - paragraph: Vapor
+  - generic: 26 items were found. Tab back to navigate through them.
+  - paragraph
+  - search:
+    - button:
+    - generic "Filter":
+      - combobox "Filter"
+  - button "Open Quick Navigation": /
+  - generic: Navigator is ready
+- main:
+  - list "Breadcrumbs":
+    - link "JSONVapor":
+      - /url: /Swift-JSON-Vapor/development/documentation/jsonvapor
+    - text: /
+    - generic: Exact JSON and HTTP
+  - generic: Article
+  - heading "Exact JSON and HTTP" [level=1]
+  - generic: Keep complete exact JSON values separate from Swift model conversion.
+  - heading "Parse and serialize in page link" [level=2]:
+    - link "Parse and serialize in page link":
+      - /url: /Swift-JSON-Vapor/development/documentation/jsonvapor/exactjsonandhttp#Parse-and-serialize
+  - code:
+    - text: start of code block
+    - generic: import Foundation
+    - generic: import JSON
+    - generic: import JSONVapor
+    - generic: let codec = JSONVaporCodec()
+    - generic: "let value = try codec.parse(Data(#\"{\"large\":9007199254740993,\"fraction\":0.1,\"é\":1,\"e\\u0301\":2}\"#.utf8))"
+    - generic: let roundtrip = try codec.parse(codec.serialize(value))
+    - generic: precondition(value == roundtrip)
+    - text: end of code block
+  - paragraph:
+    - code: parse
+    - text: admits one complete strict document. Duplicate decoded keys, invalid UTF-8, unpaired surrogate escapes and trailing documents fail. Exact decimals retain mathematical identity, including values outside a model integer or finite binary floating-point domain. Canonically equivalent keys with different Unicode scalar sequences remain distinct.
+  - paragraph:
+    - text: Serialization can normalize whitespace, exponents and the spelling/sign of mathematical zero. Retain input
+    - code: Data
+    - text: separately if a signature, source map or audit requires byte identity.
+  - heading "Route exact values in page link" [level=2]:
+    - link "Route exact values in page link":
+      - /url: /Swift-JSON-Vapor/development/documentation/jsonvapor/exactjsonandhttp#Route-exact-values
+  - code:
+    - text: start of code block
+    - generic: import JSONVapor
+    - generic: import Vapor
+    - generic: "func registerExactEcho(on app: Application) {"
+    - generic: "app.post(\"exact-echo\") { request async throws -> JSONVaporResponse in"
+    - generic: let value = try await request.parseExactJSON()
+    - generic: return JSONVaporResponse(value)
+    - generic: "}"
+    - generic: "}"
+    - text: end of code block
+  - paragraph: The request extension collects through Vapor’s body abstraction before parsing with the codec’s separate limits. The response serializes the complete value and checks cancellation before constructing its JSON response. Neither operation routes the value through a model or Foundation generic JSON graph.
+  - paragraph:
+    - text: This minimal registration fragment leaves transport limits and error/status/redaction policy to the host. Use the repository’s separate demo when qualifying real HTTP failures and concurrency. A syntax error and an operational resource failure must not be collapsed into the same verdict. See
+    - link "Resources and cancellation":
+      - /url: /Swift-JSON-Vapor/development/documentation/jsonvapor/resourcesandcancellation
+    - text: and
+    - link "Offline schemas and failures":
+      - /url: /Swift-JSON-Vapor/development/documentation/jsonvapor/offlineschemaandfailures
+    - text: .
+  - heading "See Also in page link" [level=2]:
+    - link "See Also in page link":
+      - /url: /Swift-JSON-Vapor/development/documentation/jsonvapor/exactjsonandhttp#see-also
+  - heading "Exact values and HTTP in page link" [level=3]:
+    - link "Exact values and HTTP in page link":
+      - /url: /Swift-JSON-Vapor/development/documentation/jsonvapor/exactjsonandhttp#Exact-values-and-HTTP
+  - link "struct JSONVaporCodec":
+    - /url: /Swift-JSON-Vapor/development/documentation/jsonvapor/jsonvaporcodec
+    - code:
+      - text: struct
+      - text: JSONVapor
+      - text: Codec
+  - generic: Exact JSON parsing and writing plus explicitly typed native Codable conversion.
+  - link "struct JSONVaporResponse":
+    - /url: /Swift-JSON-Vapor/development/documentation/jsonvapor/jsonvaporresponse
+    - code:
+      - text: struct
+      - text: JSONVapor
+      - text: Response
+  - generic: Returns exact JSON over HTTP without an intermediate Foundation object graph.
+- generic: Current page is Exact JSON and HTTP
+- contentinfo:
+  - radiogroup "Select a color scheme preference":
+    - generic: Select a color scheme preference
+    - radio "Light"
+    - generic: Light
+    - radio "Dark"
+    - generic: Dark
+    - radio "Auto" [checked]
+    - generic: Auto

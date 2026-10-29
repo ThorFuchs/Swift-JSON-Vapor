@@ -1,0 +1,13 @@
+{
+  "date": "2026-10-29",
+  "timezone": "Europe/Berlin",
+  "decision": "RC1-D16",
+  "status": "recorded-and-statically-verified",
+  "scope": "Documentation/support channel policy only; no native build, workflow, issue creation, message or remote configuration change",
+  "public_source_files_checked": 20,
+  "protected_inputs_unchanged_from_head": 20,
+  "candidate_approval": "pending",
+  "public_operations": "not-authorized",
+  "public_support_url_verified": false,
+  "security_policy_unchanged": true
+}

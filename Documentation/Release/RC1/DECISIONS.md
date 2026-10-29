@@ -82,6 +82,61 @@ The approved installed Mac roles are the Swift **6.4 release package manager**, 
 
 Approval authorizes this local rebaseline and affected checks, not qualification passes, remote writes, CI enablement/dispatch, tags or publication. The previously rejected native command may now proceed with the explicit owner authorization.
 
-## Next decision
+## RC1-D11 — Two-step release approval
 
-Review the rebaseline's actual receipts and remaining prerequisites, then agree the prepared release approval workflow. Approval of any particular TSan exception and public release operations remain separate future decisions.
+**Confirmed 29 October 2026.** Adopt two separate owner approvals:
+
+1. **Candidate readiness:** approve the exact candidate commit, archive/evidence hashes and qualification record after the required gates are satisfied, including any separately accepted exception allowed by the agreed policy.
+2. **Public release operations:** give a separate, explicit instruction authorizing the named push, tag and publication actions for that approved candidate and destination.
+
+Candidate readiness approval alone grants no public-operation authorization. A particular TSan exception still needs its own explicit acceptance under D03. A relevant candidate/input change requires affected requalification and approval of the new identity.
+
+This confirms the approval model, not a candidate or release operation. The current rebaseline remains CONDITIONAL, required gates remain open, and the approval record remains pending. CI enablement/dispatch, upstream work and paid infrastructure retain their separate authorization requirements. Other workflow choices remain prepared proposals.
+
+## RC1-D12 — Explicitly initiated RC1 release execution
+
+**Confirmed 29 October 2026.** Adopt explicitly initiated release steps with automated verification for RC1. After the separate public-operation approval in D11, deliberately invoke only the named release operations for the approved candidate and destination, retain execution receipts and verify their results.
+
+Defer an automatic tag/release publication job until the RC1 process has been proven and its automation separately reviewed and authorized. Verification may be automated; policy adoption does not enable CI or dispatch a remote workflow.
+
+This confirms the execution method, not candidate readiness or permission to publish. The approval record remains pending, required gates remain open, and no push, tag or publication is authorized by this decision.
+
+## RC1-D13 — Publication completion gate
+
+**Confirmed 29 October 2026.** Declare publication complete only after the public tag resolves to the approved commit, published artifact checksums match the approved hashes, and a fresh external public consumer resolves the actual published URL/tag, generates its own genuine lock, builds and runs successfully. Retain the verification commands, identities and results. A failed check leaves publication verification incomplete; preserve the failure and seek the corresponding owner instruction before corrective public operations.
+
+This adopts the gate, not a candidate or publication operation. The two approvals in D11 remain pending.
+
+## RC1-D14 — Public documentation, repository hygiene and Pages
+
+**Confirmed 29 October 2026.** Make complete public release-readiness documentation and repository hygiene a required RC1 gate. The owner explicitly named README.md, INDEX.md, sibling-repository documentation quality and GitHub Pages deployment, and clarified the contributor filename as CONTRIBUTING.md.
+
+Use one canonical contributor guide in GitHub-recognized CONTRIBUTING.md. Maintain a public README, repository index, documentation hub, usage/API/error/resource/platform guides, support/security guidance, changelog, licensing/notices and contribution/review conventions. Qualification history remains available with its actual scope; it must not replace the adopter's introduction or imply unexecuted support.
+
+Follow the sibling Swift-JSON structure with source DocC catalogs, useful public symbol comments, compiled public examples, native documentation diagnostics and an independently verified static site. RC1 acceptance requires source/commit identity, working links/assets/navigation, accessible reading and code presentation, and a reproducible documentation archive/site manifest. Hosted documentation on GitHub Pages must be verified before declaring RC1 publication complete.
+
+Pages deployment is a public release operation covered by D11/D12: prepare and qualify locally first, then explicitly authorize the named deployment of reviewed bytes. Keep CI disabled and automatic publication deferred. Do not copy the sibling's automatic main-branch trigger or its stale development/release labels. These decisions add no shipping API, dependency, platform or qualification pass.
+
+The measurable requirements and open work are in [PUBLIC_READINESS.md](PUBLIC_READINESS.md). Local drafts and static navigation checks do not substitute for native DocC, example execution, browser or deployed Pages evidence.
+
+## RC1-D15 — Versioned documentation and sibling-aligned publication
+
+**Confirmed 29 October 2026.** Adopt versioned release documentation with a current-release landing page and clearly separate development documentation. Follow the public Swift-JSON repository's native DocC qualification, compiled examples, static artifact/manifests, separate protected Pages deployment and observed release-metadata pattern, adapted to this single-product adapter and D11/D12 approval model.
+
+Bind each release reference to its exact approved source/tag and retain its qualified archive/site identity. The current-release entry points to a verified published version; development references identify their own source commit and must not imply a release. A candidate such as `0.1.0-rc.1` is labelled prerelease, never stable. Release labels/downloads come from verified metadata for this adapter repository, separately from its Swift-JSON/Vapor dependency versions. Preserve the observed metadata as a build input; do not hardcode a stale latest-release label or infer publication from a version string.
+
+The reviewed public Swift-JSON source at `3f73fa98c7134957f64720a3fd421ef97a2c8068` serves main-source references and links to stable/tagged archives using captured release metadata. Our versioned release routes implement the owner's additional policy; they are not claimed as existing sibling routes. Its stable-only metadata parser must not be copied unchanged for this prerelease. See [the comparison and route policy](PAGES_DEPLOYMENT.md).
+
+RC1 deployment remains explicitly initiated after approval of concrete bytes. No automatic main deployment, workflow enablement, repository creation or publication is authorized. Site generation, native/example/browser checks, the actual destination and deployment remain open work. Any metadata refresh that changes approved payload bytes requires review/approval of the new artifact identity.
+
+## RC1-D16 — Public support channel
+
+**Confirmed 29 October 2026.** Use GitHub Issues for reproducible defects and ordinary non-security support once this repository is public. Private vulnerability reports continue through the owner-approved address in SECURITY.md under D08. Reports should use generated reproductions and omit customer data, credentials and sensitive vulnerability details.
+
+During local preparation, continue using the existing maintainer discussion. Verify the actual public repository's Issues destination and availability before advertising a live support link. No general support SLA is introduced, and the private security address is not repurposed as a general support mailbox.
+
+This adopts a channel policy only. It does not authorize repository creation, enabling remote features, opening an issue, sending a message or publishing anything. Candidate readiness and public-operation approvals remain pending.
+
+## Next work
+
+The release approval model, explicitly initiated execution, completion gate, public documentation requirement, version strategy and support channel are recorded. Continue concrete documentation/Pages preparation and qualification against those decisions, while preserving the open capacity, public-consumer, native Linux, sanitizer and clean-automation gates. Review exact artifacts, workflow resources and destinations when they are concrete; policy adoption grants no execution pass or public-operation approval.

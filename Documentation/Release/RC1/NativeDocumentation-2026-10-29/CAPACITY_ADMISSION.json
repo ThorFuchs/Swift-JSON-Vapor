@@ -1,0 +1,35 @@
+{
+  "date": "2026-10-29",
+  "timezone": "Europe/Berlin",
+  "purpose": "Ordinary native documentation/public-consumer build admission; not benchmark host admission",
+  "samples": [
+    {
+      "utc": "2026-10-29T16:40:14.769664+00:00",
+      "disk": {
+        "total": 994662584320,
+        "used": 986152542208,
+        "free": 8510042112
+      }
+    },
+    {
+      "utc": "2026-10-29T16:40:15.773949+00:00",
+      "disk": {
+        "total": 994662584320,
+        "used": 986152718336,
+        "free": 8509865984
+      }
+    },
+    {
+      "utc": "2026-10-29T16:40:16.779162+00:00",
+      "disk": {
+        "total": 994662584320,
+        "used": 986153025536,
+        "free": 8509558784
+      }
+    }
+  ],
+  "start_reserve_bytes": 6000000000,
+  "active_floor_bytes": 2000000000,
+  "material_change": "Earlier consumer preflight refused below 2.5 GB; capacity is now independently reobserved substantially above that state",
+  "profile_sha256": "55bb09eeeff3f98bce95ec7aa2f0b2d57f1dc49d54f702428b671257b27bb51c"
+}

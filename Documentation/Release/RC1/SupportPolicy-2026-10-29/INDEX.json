@@ -1,0 +1,7 @@
+{
+  "scope": "D16 local policy/source verification only",
+  "files": {
+    "PUBLIC_SOURCE_CHECK.json": "35e2471d59d9d96f5732053ae575cb89ffd04db9928be115da85e868cdb19d82",
+    "VERIFICATION.json": "a4f2b19788594a5cfe6fc7f6a98d3aaa6c58af3582ba42f779f4bcfd3659b839"
+  }
+}

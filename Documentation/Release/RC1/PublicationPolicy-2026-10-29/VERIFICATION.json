@@ -1,0 +1,39 @@
+{
+  "date": "2026-10-29",
+  "timezone": "Europe/Berlin",
+  "decision": "RC1-D15",
+  "status": "recorded-and-statically-verified",
+  "scope": "Public source comparison, policy and offline navigation only. No native DocC, example, site, browser, CI or deployment execution.",
+  "public_reference_commit": "3f73fa98c7134957f64720a3fd421ef97a2c8068",
+  "public_reference_files_verified": [
+    {
+      "path": ".github/workflows/native.yml",
+      "git_blob_sha1": "2f1e707081c75d87fe5acad108cfacfaf0eae445",
+      "sha256": "d838c3fd3cd1b79d0e81f78968fbeb92f9c9ffb83036116873e4d120e2e75b7d"
+    },
+    {
+      "path": "Documentation/DocumentationTooling.md",
+      "git_blob_sha1": "a6a987bb1de5c2c312f055541146ef434cbbdb07",
+      "sha256": "1884f3379c956e45a151d36b89e61057492be0a6de92d16136aab8c0ef10bd31"
+    },
+    {
+      "path": "Scripts/build_documentation_site.py",
+      "git_blob_sha1": "40366400617a9aa0dc22b2c58673c5c3ce4de5aa",
+      "sha256": "52a4674f882d0b34e8e167558e50ede2fe0f68ccb04539be09f34b567f736e2e"
+    },
+    {
+      "path": "Scripts/documentation_release.py",
+      "git_blob_sha1": "f5b1c7d910e5ae1b007ac059f5278919a1759ceb",
+      "sha256": "6b24e1262fd365c78678da75b1affc543721159e437bfeb71a22a6926b66daf0"
+    }
+  ],
+  "protected_shipping_and_workflow_inputs_unchanged": 20,
+  "public_operations": "not-authorized",
+  "readiness_approval": "pending",
+  "website_live_verification": "not-run",
+  "source_review_notes": [
+    "Sibling references follow main and stable/tagged archives are linked separately; this adapter adds owner-approved versioned Pages references.",
+    "Stable-only metadata validation requires explicit adapter prerelease handling.",
+    "Automatic main deployment remains deferred under D12."
+  ]
+}

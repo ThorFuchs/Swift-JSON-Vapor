@@ -2,7 +2,7 @@
 
 Draft started 28 October 2026 · Decisions updated 29 October 2026 · Not a release approval
 
-This draft consolidates the implemented contract and lessons from V0–V3. It does not rewrite historical evidence or authorize execution/publication. The support matrix, separate benchmark track, TSan exception policy, ASan coverage matrix, dependency/toolchain baseline, feature freeze, planned candidate identity and private security contact are owner-confirmed; other changes remain proposals until we agree the roadmap. See [the decision log](DECISIONS.md).
+This draft consolidates the implemented contract and lessons from V0–V3. It does not rewrite historical evidence or authorize execution/publication. The support matrix, separate benchmark track, TSan exception policy, ASan coverage matrix, dependency/toolchain baseline, feature freeze, planned candidate identity, private security contact, two-step release approval model and explicitly initiated RC1 release execution with automated verification are owner-confirmed; other changes remain proposals until we agree the roadmap. See [the decision log](DECISIONS.md).
 
 ## Product promise
 
@@ -63,6 +63,7 @@ These are proposed acceptance requirements, not passes granted by the draft.
 | R7 | Clean repeatability | Actual clean automated execution on the required Mac/Linux targets; pinned and revalidated runner/tool resources, active capacity/runtime guards and retained failure receipts |
 | R8 | Release usability/ownership | Compiled public examples, current platform/limitations/error guides, accurate changelog, maintainer-controlled disclosure route and reviewed release-graph notices |
 | R9 | Candidate freeze | Source/locks/graph/tools/test counts/HTTP/safety/CI evidence tied to final relevant inputs; reproducible candidate archive/install check and explicit owner decision |
+| R10 | Public documentation / repository hygiene — owner confirmed D14 | [Public-readiness acceptance](PUBLIC_READINESS.md), including public entry points, native API DocC, compiled examples, verified static site and explicitly authorized GitHub Pages deployment; hosted verification before publication completion |
 
 R5's ASan matrix is agreed. An unresolved memory-safety finding blocks RC1; inadequate capacity leaves the requirement open. Ordinary tests do not substitute for instrumented execution. No ASan exception has been granted. Supported adapter diagnostics remain separately scoped and do not substitute for sanitizer runtime evidence.
 
@@ -83,3 +84,11 @@ Keep the same verified original inputs, common typed model, full observable cons
 Linux ARM64, lower Apple deployment, WASI HTTP, Android/Windows/musl, Content Collections, streaming, external schema registry API, ORM/Fluent integration, NewCodable adapters, an end-to-end global meter and extended performance/profiler lanes are outside RC1.
 
 Agreeing a roadmap authorizes only the implementation scope we explicitly accept. Pushes, tags, repository creation, publication, CI enablement/dispatch, upstream changes and paid infrastructure still require separate maintainer instruction. Local candidate readiness and public release are distinct decisions.
+
+D11 confirms two separate owner approvals: first the exact candidate commit, archive/evidence hashes and qualification record after the required gates are satisfied; then the named public release operations and destination. A specific permitted TSan exception requires separate acceptance under D03. The model is agreed; no candidate approval or publication authorization has been granted.
+
+D12 confirms explicitly initiated RC1 release steps with automated verification after the second approval. An automatic tag/release publication job is deferred until the process is proven and its automation separately reviewed and authorized. Policy adoption enables no CI workflow and authorizes no public operation.
+
+D13 confirms public tag/commit and artifact checksum verification plus a fresh published URL/tag consumer resolve/build/run before publication is complete. D14 adds full public documentation and repository hygiene to RC1, including verified hosted GitHub Pages documentation. D15 confirms versioned release references with a current-release landing and clearly separate development documentation. Source commit and observed adapter release metadata are separate identities; RC1 remains explicitly labelled prerelease. Site generation and deployment must identify the approved source and reviewed payload; no deployment is authorized yet.
+
+D16 confirms GitHub Issues for ordinary bugs and non-security support once the repository is public. Verify the actual destination before advertising it. Private security disclosure remains under D08; no general support SLA or remote operation is authorized by adopting the channel.

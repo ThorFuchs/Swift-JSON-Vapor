@@ -1,0 +1,11 @@
+{
+  "scope": "TEST ONLY synthetic checker controls, not native/compiler/browser evidence",
+  "argv": [
+    "/Applications/Xcode.app/Contents/Developer/usr/bin/python3",
+    "-B",
+    "Scripts/test_documentation.py"
+  ],
+  "exit_status": 0,
+  "log_sha256": "c53352aba5eb10b8aac7542a4fc3351e3be161e1bb014685613f16fb2e24f0eb",
+  "test_count": 12
+}

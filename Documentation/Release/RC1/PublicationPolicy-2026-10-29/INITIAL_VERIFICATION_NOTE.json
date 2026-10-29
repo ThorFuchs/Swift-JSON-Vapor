@@ -1,0 +1,16 @@
+{
+  "scope": "Local review-script attempts; neither is a native/product failure",
+  "status": "reviewer-assertions-corrected",
+  "attempts": [
+    {
+      "error": "AssertionError: ('AUDIT_2026-10-28.md', '../../../.github/workflows/')",
+      "reason": "Historical audit links a valid directory; changed historical-link review to existence rather than file-only."
+    },
+    {
+      "error": "AssertionError: Documentation/DocumentationTooling.md",
+      "reason": "This existing manifested draft is still untracked. git diff omitted it from the review script edited-path set; replaced that set with explicit policy-edit paths."
+    }
+  ],
+  "public_source_checker": "passed unchanged",
+  "native_or_remote_execution": false
+}

@@ -1,0 +1,46 @@
+{
+  "time_utc": "2026-10-29T16:40:21.440682+00:00",
+  "source": "/Users/thorfuchs/Projects/Swift-JSON-Vapor/.qualification/RC1-Handshake-2026-10-29/lanes/consumer-debug",
+  "target": "/Users/thorfuchs/Projects/Swift-JSON-Vapor/.qualification/RC1-Docs-Native-2026-10-29/lanes/consumer-debug",
+  "graph_receipt": ".qualification/RC1-Handshake-2026-10-29/final-graph-consumer-debug.json",
+  "graph_receipt_sha256": "195d48e770222e19694d427f723df43892962f0ef8c98983c4a32a0502061b78",
+  "operations": [
+    [
+      "cp",
+      "-cR",
+      "/Users/thorfuchs/Projects/Swift-JSON-Vapor/.qualification/RC1-Handshake-2026-10-29/lanes/consumer-debug/cache",
+      "/Users/thorfuchs/Projects/Swift-JSON-Vapor/.qualification/RC1-Docs-Native-2026-10-29/lanes/consumer-debug/cache"
+    ],
+    [
+      "cp",
+      "-cR",
+      "/Users/thorfuchs/Projects/Swift-JSON-Vapor/.qualification/RC1-Handshake-2026-10-29/lanes/consumer-debug/scratch/repositories",
+      "/Users/thorfuchs/Projects/Swift-JSON-Vapor/.qualification/RC1-Docs-Native-2026-10-29/lanes/consumer-debug/scratch/repositories"
+    ],
+    [
+      "cp",
+      "-cR",
+      "/Users/thorfuchs/Projects/Swift-JSON-Vapor/.qualification/RC1-Handshake-2026-10-29/lanes/consumer-debug/scratch/checkouts",
+      "/Users/thorfuchs/Projects/Swift-JSON-Vapor/.qualification/RC1-Docs-Native-2026-10-29/lanes/consumer-debug/scratch/checkouts"
+    ],
+    [
+      "cp",
+      "-c",
+      "/Users/thorfuchs/Projects/Swift-JSON-Vapor/.qualification/RC1-Handshake-2026-10-29/lanes/consumer-debug/scratch/workspace-state.json",
+      "/Users/thorfuchs/Projects/Swift-JSON-Vapor/.qualification/RC1-Docs-Native-2026-10-29/lanes/consumer-debug/scratch/workspace-state.json"
+    ]
+  ],
+  "compiled_products_copied": false,
+  "module_caches_copied": false,
+  "before": {
+    "total": 994662584320,
+    "used": 986216579072,
+    "free": 8446005248
+  },
+  "after": {
+    "total": 994662584320,
+    "used": 986300788736,
+    "free": 8361795584
+  },
+  "note": "Source-only warm seed; independent writable outputs. Git alternates may reference preserved source repositories. Never remove their backing source while needed."
+}

@@ -1,21 +1,47 @@
-# Vapor 5 qualification demo
+# Vapor qualification demo
 
-Current template pin: owner-approved Swift-JSON **1.7.0**, Vapor **5.0.0-beta.4**, macOS **27**. Fresh graph/build/TCP results are tracked in the [RC1 handshake](../../Documentation/Release/RC1/SWIFT_JSON_HANDSHAKE.md); the V0.5 paragraph below describes its original graph only.
+This separate executable uses the exact root product with its own genuine lock, Swift-JSON **1.7.0**, Vapor **5.0.0-beta.4** and macOS **27**. The [RC1 handshake](../../Documentation/Release/RC1/SWIFT_JSON_HANDSHAKE.md) records its fresh Mac build and 60 real TCP witnesses. Linux, sanitizer and throughput results remain separate and unqualified.
 
-This separate SwiftPM executable compiled and ran on macOS 27 ARM64 with Swift 6.4 and the pinned Vapor 5.0.0-beta.4 / Swift-JSON 1.5.1 graph. Its own normally generated `Package.resolved` and checkout verification are retained. V0.5's successful TCP run started the binary in a temporary directory outside this repository and recorded 60 witnesses. This is an engineering demo, with synthetic failure and cancellation routes, not a production deployment configuration.
+## Build and discover the executable
 
-From the repository root, with the installed tools selected in `Documentation/Qualification/V0_5/TOOLCHAIN_PROFILE.json`:
+Run from the repository root. Select a profile matching the actual host; the following uses the approved Mac roles. Use a fresh wave/labels for a later attempt and preserve failed receipts. These commands are reproduction instructions, not newly executed evidence.
 
 ```sh
-python3 Scripts/qualify.py --label demo-resolve --lane example --package Examples/VaporServer -- swift package resolve
-python3 Scripts/qualify.py --label demo-build --lane example --package Examples/VaporServer --timeout 1200 -- swift build -c debug -j 4 --force-resolved-versions
-python3 Scripts/qualify.py --label demo-http --lane example --package Examples/VaporServer --timeout 180 -- python3 Scripts/http_witness.py
+python3 Scripts/qualify.py --wave RC1-Demo --profile Documentation/Release/RC1/MACOS_PROFILE.json --label demo-resolve --lane demo --package Examples/VaporServer --min-free-bytes 3000000000 --disk-floor-bytes 1500000000 -- swift package resolve
+python3 Scripts/qualify.py --wave RC1-Demo --profile Documentation/Release/RC1/MACOS_PROFILE.json --label demo-build --lane demo --package Examples/VaporServer --timeout 1800 --min-free-bytes 3000000000 --disk-floor-bytes 1500000000 -- swift build -c debug -j 2 -Xswiftc -j2 -Xswiftc -gnone -Xcc -g0 --disable-index-store --force-resolved-versions
+python3 Scripts/qualify.py --wave RC1-Demo --profile Documentation/Release/RC1/MACOS_PROFILE.json --label demo-bin --lane demo --package Examples/VaporServer -- swift build -c debug --show-bin-path --force-resolved-versions
+python3 Scripts/discover_executable.py --query-receipt .qualification/RC1-Demo/demo-bin.json --build-receipt .qualification/RC1-Demo/demo-build.json --product VaporJSONExample --output .qualification/RC1-Demo/demo-binary.json
 ```
 
-Use fresh labels. The harness starts and stops only its owned process group on an ephemeral localhost port, verifies JSON values, body framing and safe errors/logs, and leaves command, binary-hash, HTTP and server-log receipts in `.qualification/V0_5`. It sends actual POST bodies and known-length/chunked overlimits, starts 16 echo requests plus an independent failure together, and checks per-call userInfo through public encoding. It tests cancellation before entry and after 512 completed native encoding calls, then independent healthy requests.
+Use the actual path from the discovery record; do not hardcode a Mac build layout on Linux. The following invokes the HTTP harness with all required explicit paths and keeps its command under the recorder:
 
-For manual inspection, run the built binary from any directory with optional `JSONVAPOR_PORT=8080`. `/health`, `/exact`, `POST /echo` and `POST /validated` are the useful happy paths. The product schema requires a string `name` and nonnegative number `price`, with no extra properties. `/exact` and `/echo` retain exact mathematical numbers and decoded Unicode scalar key identity. Number spelling, including the sign of mathematical zero, can normalize.
+```python
+from pathlib import Path
+import json
+import subprocess
+import sys
 
-The demo sets Vapor's body collection limit to 16 KiB. Its host middleware deliberately logs fixed categories and never error descriptions or rejected bodies/secret headers. It maps syntax to 400, client body/parser-input budget to 413, completed schema invalidity to 422, and schema/model/configuration/output failures to server errors. The underlying library continues throwing original typed errors. See the qualification [error policy](../../Documentation/Qualification/V0_5/ERROR_POLICY.md).
+root = Path.cwd()
+evidence = root / '.qualification/RC1-Demo'
+discovery = evidence / 'demo-binary.json'
+binary = json.loads(discovery.read_text())['binary']
+subprocess.run([
+    sys.executable, 'Scripts/qualify.py', '--wave', 'RC1-Demo',
+    '--profile', 'Documentation/Release/RC1/MACOS_PROFILE.json',
+    '--label', 'demo-http', '--lane', 'demo', '--package', 'Examples/VaporServer',
+    '--timeout', '180', '--disk-floor-bytes', '1500000000', '--',
+    sys.executable, str(root / 'Scripts/http_witness.py'),
+    '--binary', binary, '--output', str(evidence / 'HTTP'),
+    '--source-root', str(root), '--discovery-receipt', str(discovery),
+], check=True)
+```
 
-The pinned HTTP/1.1 transport can replace an already-cancelled handler's 503 with an empty 500 and `Connection: close`; that exact terminal shape was observed and checked. Truncated transport input closed without a response and produced a distinct `transport` host category. Neither is a successful JSON publication. No HTTP/2, HTTP/3, client-disconnect-to-work-cancellation equivalence, Linux, sanitizer or throughput claim follows from this TCP run.
+The harness starts/stops its owned demo process on an ephemeral localhost port and uses a temporary working directory outside the repository. It verifies exact values, framing, safe failures/logs, 16 concurrent echo successes plus an independent failure, per-call context, cancellation checkpoints, transport terminality and healthy recovery. It produces command, source/binary identity, HTTP and server-log receipts.
+
+## Inspect the host policy
+
+For manual inspection, run the discovered binary with optional `JSONVAPOR_PORT=8080`. `/health` returns plain `ok`. `/exact`, `POST /echo` and `POST /validated` exercise exact JSON. The product schema requires string `name`, nonnegative numeric `price` and no extra properties. Mathematical values and scalar key identity are preserved; number spelling can normalize.
+
+The demo sets a 16 KiB body-collection limit. Fixed/redacted host middleware maps syntax to 400, client body/parser-input budget to 413, completed schema invalidity to 422 and operational schema/model/configuration/output failures to server errors. The library continues propagating typed failures. The [historical error contract](../../Documentation/Qualification/V0_5/ERROR_POLICY.md) and current handshake separate host choices from executed source identities.
+
+Pinned HTTP/1.1 cancellation produced empty 500 plus connection-close instead of the handler's intended 503. Truncated input closed without response bytes and was classified as transport failure. No successful JSON was published; these observations establish neither HTTP/2/3 behavior nor general client-disconnect cancellation. This is an engineering qualification host with generated failure routes, not a production deployment template.

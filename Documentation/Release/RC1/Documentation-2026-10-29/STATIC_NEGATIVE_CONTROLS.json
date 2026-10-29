@@ -1,0 +1,42 @@
+{
+  "status": "passed",
+  "test_only": true,
+  "scope": "Synthetic static documentation-checker controls; no Swift/native/site/browser execution",
+  "date": "2026-10-29T12:10:34.095517+00:00",
+  "checker_sha256": "a9ecce35c9b03ae16c99c8f28b9ebd54daf67a227b03c4adc743bcb961fc2405",
+  "cases": [
+    {
+      "case": "unclosed",
+      "status": "passed",
+      "expected": "rejected"
+    },
+    {
+      "case": "wrong-closing-fence",
+      "status": "passed",
+      "expected": "rejected"
+    },
+    {
+      "case": "code-fence-links-not-treated-as-prose",
+      "status": "passed"
+    },
+    {
+      "case": "wrong-case",
+      "status": "passed",
+      "expected": "rejected"
+    },
+    {
+      "case": "missing-target",
+      "status": "passed",
+      "expected": "rejected"
+    },
+    {
+      "case": "escape-root",
+      "status": "passed",
+      "expected": "rejected"
+    },
+    {
+      "case": "external-url-is-not-fetched",
+      "status": "passed"
+    }
+  ]
+}

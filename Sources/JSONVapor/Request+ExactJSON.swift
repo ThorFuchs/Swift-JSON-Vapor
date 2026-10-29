@@ -9,6 +9,9 @@ public extension Request {
     ///
     /// The caller must choose suitable HTTP responses for syntax, schema and
     /// quota failures. No input/error bodies are automatically logged.
+    /// - Parameter codec: Exact parser policy applied after transport body collection.
+    /// - Returns: One complete exact value admitted by both transport and parser policies.
+    /// - Throws: Body/transport failures, native syntax/resource failures or cancellation.
     func parseExactJSON(using codec: JSONVaporCodec = .init()) async throws -> JSON {
         try Task.checkCancellation()
         let bytes = try await body.collect() ?? Data()
