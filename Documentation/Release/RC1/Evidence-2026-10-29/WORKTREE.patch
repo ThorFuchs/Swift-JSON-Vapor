@@ -1,0 +1,2758 @@
+diff --git a/AGENTS.md b/AGENTS.md
+index 4b9c5d2..bfca5fd 100644
+--- a/AGENTS.md
++++ b/AGENTS.md
+@@ -3,7 +3,7 @@
+ 1. Read `README.md`, `CODEX_KICKOFF.md`, `Documentation/Architecture/*` and `Documentation/Qualification/ACCEPTANCE.md` before editing.
+ 2. This ZIP is a **bootstrap candidate**, not an accepted release. Preserve accurate unqualified labels until native commands pass.
+ 3. Create a dedicated topic branch; preserve a clean `main`. Do not push, tag, publish, open upstream issues or modify Swift-JSON/Vapor upstream without explicit maintainer instruction.
+-4. Pin Swift-JSON 1.5.1 and Vapor 5.0.0-beta.4. If a pin is incompatible, return a minimal reproducer and a proposed change; don't silently advance.
++4. Pin Swift-JSON 1.7.0 and Vapor 5.0.0-beta.4 (owner-approved RC1 rebaseline, 29 October 2026; see Documentation/Release/RC1/DECISIONS.md). If a pin is incompatible, return a minimal reproducer and a proposed change; don't silently advance.
+ 5. Keep the runtime root manifest to its two upstream packages and one shipping library product. YYJSON and NewCodable stay in `Tools/Benchmarks` only.
+ 6. Prefer real public APIs over reflection/private symbols. Do not introduce unsafe `Sendable` assertions or `@unchecked Sendable` to suppress errors.
+ 7. Preserve exact JSON decimal and Unicode key identity in direct paths. Model conversion must declare any narrowing.
+diff --git a/CHANGELOG.md b/CHANGELOG.md
+index 2a00425..4735d81 100644
+--- a/CHANGELOG.md
++++ b/CHANGELOG.md
+@@ -1,5 +1,14 @@
+ # Changelog
+ 
++## Unreleased — RC1 preparation (2026-10-29)
++
++- Adopt owner-approved exact Swift-JSON 1.7.0 with Vapor 5.0.0-beta.4; retain macOS 27, the shipping API and benchmark-only YYJSON 0.6.0.
++- Identify the installed Swift 6.4 release PM / Xcode 27.2 Swift 6.4.2 profile and regenerate genuine package locks for affected qualification.
++- Strengthen the HTTP witness oracle with strict JSON kinds, exact decimals, duplicate decoded-key rejection and Unicode scalar checks; retain 37 synthetic regression controls separately from native HTTP evidence.
++- Prepare an explicit candidate/evidence review and public-operation approval workflow. Planned candidate identity remains `0.1.0-rc.1`; no tag or publication is authorized.
++
++Actual native execution and open safety/Linux/CI gates are recorded in the [RC1 handshake](Documentation/Release/RC1/SWIFT_JSON_HANDSHAKE.md). Historical results remain tied to their original graph and tools.
++
+ ## Unreleased — Bootstrap 0.1 (2026-10-16)
+ 
+ - Scaffold standalone `Swift-JSON-Vapor` repository and `JSONVapor` SwiftPM product.
+diff --git a/CODEX_KICKOFF.md b/CODEX_KICKOFF.md
+index 038558f..51d5e33 100644
+--- a/CODEX_KICKOFF.md
++++ b/CODEX_KICKOFF.md
+@@ -1,5 +1,7 @@
+ # Codex launch — Swift-JSON-Vapor V0 / world-class Vapor adapter
+ 
++> Historical V0 brief/ledger. Current RC1 decisions and the owner-approved Swift-JSON 1.7.0/tool-role rebaseline are recorded in [Documentation/Release/RC1/DECISIONS.md](Documentation/Release/RC1/DECISIONS.md). Preserve this ledger's original scope; use the RC1 handshake for new execution evidence.
++
+ **Date:** 2026-10-16. **Mission:** Qualify and harden this scaffold into a polished, opt-in `JSONVapor` SwiftPM package + executable Vapor 5 reference server + reproducible, correctness-gated small JSON peer benchmark. Remain a separate sibling to Swift-JSON, Swift-Liquid and Swift-Liquid-Vapor. No remote publication is authorized.
+ 
+ ## Binding baseline
+diff --git a/Documentation/Architecture/PLATFORMS.md b/Documentation/Architecture/PLATFORMS.md
+index c508dde..dd5eca0 100644
+--- a/Documentation/Architecture/PLATFORMS.md
++++ b/Documentation/Architecture/PLATFORMS.md
+@@ -1,12 +1,14 @@
+ # Toolchain and platform contract
+ 
+-**Release-pin facts:** Swift-JSON 1.5.1 uses `swift-tools-version: 6.4`, language mode 6 and currently declares macOS 27/iOS 27. Vapor 5.0.0-beta.4 uses Swift 6.4, macOS 26.2+, and provides a Swift-native `ContentConfiguration` integration surface. JSONVapor's initial **macOS 27** manifest is therefore the intersection, not a claim that its actual code requires 27.
++**Release-pin facts:** Owner-approved Swift-JSON 1.7.0 uses `swift-tools-version: 6.4`, language mode 6 and currently declares macOS 27/iOS 27. Vapor 5.0.0-beta.4 uses Swift 6.4, macOS 26.2+, and provides a Swift-native `ContentConfiguration` integration surface. JSONVapor's initial **macOS 27** manifest is therefore the intersection, not a claim that its actual code requires 27.
+ 
+-Linux has no deployment-version entry in SwiftPM. Swift-JSON has qualified Linux ARM64/x86_64 with Swift 6.4; that does **not** automatically qualify the combined Vapor 5 + JSONVapor graph. Codex must run real native Linux build/test/HTTP witnesses, including both architectures before making broad architecture claims. Android/Bionic, Windows, FreeBSD, musl and older Swift compilers remain unqualified until independently executed.
++Linux has no deployment-version entry in SwiftPM. Upstream qualification does **not** automatically qualify the combined Vapor 5 + JSONVapor graph. RC1 requires real native Linux x86_64 build/test/HTTP witnesses. Linux ARM64 is deferred by owner decision and remains unqualified; do not extrapolate either architecture from another host. Android/Bionic, Windows, FreeBSD, musl and older Swift compilers remain unqualified until independently executed.
+ 
+ Swift-JSON's WASI core ports are useful for **JSON-only** composition and future Content Collections, but that is not a claim that this Vapor HTTP adapter runs under WASI. A WASI build of the JSON core cannot be counted as a JSONVapor WASI test. iOS/iPadOS applications are out of scope for this server-specific Vapor product, even though Swift-JSON itself supports mobile targets.
+ 
+-## Native qualification matrix
++The [RC1 handshake](../Release/RC1/SWIFT_JSON_HANDSHAKE.md) records current exact graph/tool identities and execution; the original pending matrix below is historical V0 scope. No upstream or ordinary Mac result grants a sanitizer/Linux pass.
++
++## Historical V0 native qualification matrix
+ 
+ | Target | Compile | Behavior | Safety | Release claim |
+ |---|---|---|---|---|
+diff --git a/Documentation/Qualification/ACCEPTANCE.md b/Documentation/Qualification/ACCEPTANCE.md
+index e59c77e..f32cea2 100644
+--- a/Documentation/Qualification/ACCEPTANCE.md
++++ b/Documentation/Qualification/ACCEPTANCE.md
+@@ -1,5 +1,7 @@
+ # V0 acceptance gate ledger — all PENDING until Codex receipts
+ 
++> Historical V0 brief/ledger. Current RC1 decisions and the owner-approved Swift-JSON 1.7.0/tool-role rebaseline are recorded in [the RC1 decision log](../Release/RC1/DECISIONS.md). Preserve this ledger's original scope; use the RC1 handshake for new execution evidence.
++
+ The bootstrap is **not accepted merely because files and tests exist**. Every positive label must cite a compiler/run command, exit status, environment, source tree hash, package lock, and a stable count of executed tests. Incompatible or unavailable platforms stay unqualified.
+ 
+ | Gate | Priority | Required work | Pass evidence |
+diff --git a/Documentation/Release/RC1/ROADMAP_DRAFT.md b/Documentation/Release/RC1/ROADMAP_DRAFT.md
+index e315da9..dff6421 100644
+--- a/Documentation/Release/RC1/ROADMAP_DRAFT.md
++++ b/Documentation/Release/RC1/ROADMAP_DRAFT.md
+@@ -1,6 +1,6 @@
+ # Roadmap to RC1 — draft 1
+ 
+-28 October 2026 · Discussion draft · No implementation commitment or release approval yet
++Draft started 28 October 2026 · Decisions updated 29 October 2026 · No implementation commitment or release approval yet
+ 
+ **Build toward a small, qualified adapter rather than a larger feature set.** The runtime is already implemented. Our critical path is a trustworthy release contract and checks, adequate native execution capacity, Linux x86_64, safety and clean reproduction. Controlled benchmark timings proceed separately.
+ 
+@@ -13,11 +13,18 @@ Read alongside [the repository audit](AUDIT_2026-10-28.md) and [the draft RC1 sp
+ | Required platforms | Owner confirmed | macOS ARM64 and native Linux x86_64 |
+ | Linux ARM64 | Owner confirmed | Deferred and unqualified for RC1 |
+ | Comparative timings | Owner confirmed | Separate track; no unsupported performance claims |
+-| Feature boundary | Proposed | Finish the implemented exact/typed/offline-schema product; no new framework features |
+-| Dependency baseline | Proposed | Keep current exact pins and tool roles; review any rebaseline explicitly |
+-| Safety policy | Open | Agree the ASan matrix and whether a narrowly documented upstream/compiler TSan exception can permit RC1 |
+-| Candidate identity | Open | Proposed `0.1.0-rc.1`, tested against the named Vapor beta baseline |
+-| Disclosure/publication | Open | Owner supplies disclosure route and later authorizes any remote/release operation |
++| Feature boundary | Owner confirmed | Freeze the implemented exact/typed/offline-schema product; permit defect fixes and qualification-driven clarifications, defer new framework capabilities |
++| Dependency/toolchain baseline | Owner confirmed | D10 rebaseline: Swift-JSON 1.7.0, Vapor 5.0.0-beta.4, Swift 6.4 release PM / Xcode 27.2 Swift 6.4.2 profile and macOS 27; retain benchmark-only swift-yyjson 0.6.0 |
++| TSan policy | Owner confirmed | Pursue a real runtime pass; allow only a separately reviewed exception for a proven external compiler blocker, never an automatic waiver |
++| ASan policy | Owner confirmed | Full shipping suites on both required platforms; instrumented demo/live TCP on at least one; actual instrumentation/execution proved separately |
++| Candidate identity | Owner confirmed | Planned `0.1.0-rc.1` against the frozen baseline; no tag/publication or completed qualification implied |
++| Private security contact | Owner confirmed | thorfuchs@outlook.com; local security policy updated, no response/resolution timeframe promised |
++| Published Swift-JSON handshake | Owner approved D10; conditional Mac qualification | Published 1.7.0 pinned with genuine locks; Mac suites/diagnostics/TCP passed; consumer build and Tools refresh capacity-blocked, required safety/Linux/CI open |
++| Publication workflow | Prepared draft | [Local candidate → exact evidence/owner review → explicit public-operation approval → publication verification](RELEASE_APPROVAL_WORKFLOW.md); no public operation authorized |
++
++Confirmed choices and their conditions are recorded in [the decision log](DECISIONS.md). The TSan policy does not grant an exception to the existing blocker; any particular exception still needs explicit owner acceptance before RC1 approval. An actual race finding blocks RC1 pending resolution.
++
++The requested [Swift-JSON 1.7.0 handshake](SWIFT_JSON_HANDSHAKE.md) is owner-approved by D10, superseding the earlier Swift-JSON/tool-role freeze; historical receipts do not transfer to a changed dependency or compiler build.
+ 
+ ## Milestone 0 — Agree and adopt one RC1 contract
+ 
+@@ -93,8 +100,8 @@ Critical path: **contract → viable hosts/checks → API/oracle closure → bot
+ 
+ Use small reviewable local changes, attach receipts to the relevant work and maintain one current ledger. We do not need another handoff packet or a new ZIP for every task. Keep the final candidate artifact reproducible and the prior evidence intact. Avoid architectural rewrites, new evidence frameworks and broad test churn without a concrete problem.
+ 
+-No honest calendar commitment is possible until host/storage access and the TSan policy are resolved. The first implementation batch, once we agree this roadmap, should adopt the current contract, close the strict HTTP-oracle gap, and prepare viable Mac/Linux x86_64 execution. It should not add product features or chase benchmark charts.
++No honest calendar commitment is possible until host/storage access is resolved and the remaining product/release decisions are agreed. The first implementation batch, once we agree this roadmap, should adopt the current contract, close the strict HTTP-oracle gap, and prepare viable Mac/Linux x86_64 execution. It should not add product features or chase benchmark charts.
+ 
+ ## Suggested next discussion
+ 
+-The two remaining choices with the largest effect are whether to keep the existing Vapor-beta baseline for this RC and what safety evidence/exception policy we require for TSan. With those agreed, we can turn Milestones 0–2 into the first committed implementation batch.
++Review the approved Swift-JSON 1.7.0 rebaseline receipts and remaining prerequisites, then agree the prepared release approval workflow. The private security contact, planned candidate identity, feature freeze, ASan matrix and TSan policy remain settled; approval of any particular TSan exception remains a separate future decision.
+diff --git a/Documentation/Release/RC1/SPEC_DRAFT.md b/Documentation/Release/RC1/SPEC_DRAFT.md
+index 14a8bf5..f2f42d8 100644
+--- a/Documentation/Release/RC1/SPEC_DRAFT.md
++++ b/Documentation/Release/RC1/SPEC_DRAFT.md
+@@ -1,14 +1,14 @@
+ # RC1 product and acceptance specification — draft 1
+ 
+-28 October 2026 · For owner discussion · Not a release approval
++Draft started 28 October 2026 · Decisions updated 29 October 2026 · Not a release approval
+ 
+-This draft consolidates the implemented contract and lessons from V0–V3. It does not rewrite historical evidence or authorize execution/publication. The support-matrix and benchmark-gate decisions below are owner-confirmed; other changes remain proposals until we agree the roadmap.
++This draft consolidates the implemented contract and lessons from V0–V3. It does not rewrite historical evidence or authorize execution/publication. The support matrix, separate benchmark track, TSan exception policy, ASan coverage matrix, dependency/toolchain baseline, feature freeze, planned candidate identity and private security contact are owner-confirmed; other changes remain proposals until we agree the roadmap. See [the decision log](DECISIONS.md).
+ 
+ ## Product promise
+ 
+ An independently versioned, opt-in Vapor companion for exact JSON request/response values, explicitly narrowed typed Codable conversion and reusable offline JSON Schema admission. Its differentiators are decimal/scalar fidelity and visible validation/resource/error boundaries. No throughput advantage is part of the RC1 promise.
+ 
+-One shipping library product, `JSONVapor`; two direct packages, Swift-JSON and Vapor. Keep the four implemented facades (`JSONVaporCodec`, `JSONVaporContentCoder`, `JSONVaporResponse`, `JSONVaporSchema`), the schema-invalid error and public registration/request extensions. No planned API expansion is needed to reach this candidate. Any API change requires a concrete audited use case and review before the freeze.
++One shipping library product, `JSONVapor`; two direct packages, Swift-JSON and Vapor. The owner-confirmed feature freeze retains the four implemented facades (`JSONVaporCodec`, `JSONVaporContentCoder`, `JSONVaporResponse`, `JSONVaporSchema`), the schema-invalid error and public registration/request extensions. Defect fixes, verification improvements, documentation, qualification work and necessary contract clarifications remain in scope. Any necessary public API change requires focused review and affected requalification; new framework capabilities are deferred beyond RC1.
+ 
+ ## Baseline and support
+ 
+@@ -17,14 +17,19 @@ One shipping library product, `JSONVapor`; two direct packages, Swift-JSON and V
+ | Required Mac | Native ARM64, macOS 27, identified Swift 6.4 tool roles |
+ | Required Linux | Native x86_64, initial Ubuntu 24.04 qualification, identified Swift 6.4 tools |
+ | Linux ARM64 | Deferred by owner; no RC1 support claim |
+-| Direct dependency baseline | Swift-JSON 1.5.1 and Vapor 5.0.0-beta.4, exact pins pending any separate compatibility decision |
++| Direct dependency baseline | Owner-approved D10 rebaseline: Swift-JSON 1.7.0 and Vapor 5.0.0-beta.4, exact pins |
++| Tool/deployment baseline | Owner-confirmed freeze: Swift 6.4, installed Swift 6.4 release PM / Xcode 27.2 Swift 6.4.2 profile and macOS 27 deployment; native Linux tool qualification still required |
++| Benchmark peer baseline | Existing swift-yyjson 0.6.0 pin, isolated in Tools/Benchmarks |
+ | Reproducibility | Root reference lock retained; examples/tools keep genuine independent locks; fresh consumer resolves its own graph |
+-| Version | Proposed `0.1.0-rc.1`; not chosen/tagged/published by this draft |
++| Version | Owner-confirmed planned identity: `0.1.0-rc.1`; not tagged or published, qualification/release approval still required |
+ | Compatibility claim | The executed baseline and supported matrix; no blanket compatibility with all Vapor 5 versions |
+ | Security maturity | Prerelease integration, with an agreed disclosure route and explicit limits; no blanket production-safety guarantee |
++| Private security contact | Owner-approved [thorfuchs@outlook.com](mailto:thorfuchs@outlook.com), documented in the security policy; no guaranteed response/resolution timeframe specified |
+ 
+ Do not lower macOS deployment, upgrade tools/pins or modify upstream as an incidental fix. A selected version change opens a deliberate graph/API/platform requalification task. This draft makes no statement that the audited pins are the latest available releases.
+ 
++The [29 October publication handshake](SWIFT_JSON_HANDSHAKE.md) verifies Swift-JSON 1.7.0 and proposes exact adoption with an identified installed Mac profile. The owner approved adoption in D10, superseding D05 for Swift-JSON and the Mac compiler build. Genuine lock generation and affected native requalification are tracked in the handshake status. The [prepared release approval workflow](RELEASE_APPROVAL_WORKFLOW.md) makes baseline adoption, candidate readiness and public-operation authorization separate recorded decisions.
++
+ ## Invariants
+ 
+ | Boundary | Required behavior |
+@@ -53,13 +58,17 @@ These are proposed acceptance requirements, not passes granted by the draft.
+ | R2 | Trustworthy checks | Strict type-sensitive/scalar-exact HTTP oracle with synthetic negative controls; required tooling runs on a clean checkout with explicit supported scope |
+ | R3 | Both required native platforms | Full Debug/Release suites; public consumer; separate runnable demo and real TCP exact/schema/resource/confidentiality/concurrency/cancellation/transport witnesses |
+ | R4 | Consumer/graph isolation | Reference-lock verification plus genuine independent consumer lock; no benchmark peer in shipping reachability; no `@testable`/private shim in the consumer |
+-| R5 | Runtime safety | Proposed default: full ASan suite on both required platforms; instrumented demo/TCP on at least one required native platform, reported separately; supported adapter diagnostics scoped accurately |
+-| R6 | Thread safety decision | Actual relevant TSan runtime execution on a supported native lane, or a narrowly approved compiler-blocker exception with ordinary controls/reproducer and remaining runtime risk explicit |
++| R5 | ASan coverage — owner confirmed | Full shipping test suite under ASan on macOS ARM64 and native Linux x86_64; instrumented demo/live TCP on at least one of those platforms; instrumented binary/runtime and actual results identified separately |
++| R6 | Thread safety policy — owner confirmed | Pursue actual relevant TSan runtime execution on a supported native lane; an exception requires proof of an external compiler blocker and separate owner acceptance under the conditions below |
+ | R7 | Clean repeatability | Actual clean automated execution on the required Mac/Linux targets; pinned and revalidated runner/tool resources, active capacity/runtime guards and retained failure receipts |
+ | R8 | Release usability/ownership | Compiled public examples, current platform/limitations/error guides, accurate changelog, maintainer-controlled disclosure route and reviewed release-graph notices |
+ | R9 | Candidate freeze | Source/locks/graph/tools/test counts/HTTP/safety/CI evidence tied to final relevant inputs; reproducible candidate archive/install check and explicit owner decision |
+ 
+-R5's precise sanitizer matrix and R6's exception policy need discussion before implementation is committed. A compiler block is never a sanitizer pass. Missing native Linux x86_64 cannot be substituted by an exception for a platform we explicitly require. If a TSan exception is accepted, the public ledger must continue saying runtime checks are blocked, and the approval must identify the exception rather than claim every safety gate passed.
++R5's ASan matrix is agreed. An unresolved memory-safety finding blocks RC1; inadequate capacity leaves the requirement open. Ordinary tests do not substitute for instrumented execution. No ASan exception has been granted. Supported adapter diagnostics remain separately scoped and do not substitute for sanitizer runtime evidence.
++
++R6's policy is agreed: pursue a genuine TSan pass, with a narrow exception available only for a proven external compiler blocker. A particular exception requires an isolated reproducer and ordinary-build controls, all other agreed RC1 requirements passing, explicit disclosure that TSan runtime checks remain unqualified, and separate owner acceptance before RC1 approval. An actual race finding blocks RC1 pending resolution. Approving this policy does not waive the existing blocker.
++
++A compiler block is never a sanitizer pass. Missing native Linux x86_64 or inadequate capacity cannot be substituted by this compiler-blocker exception. If an exception is accepted, the public ledger must retain the blocked runtime status and identify the exception rather than claim every safety gate passed. Reassess any exception before a stable release.
+ 
+ Use the full intended suites and explain any exclusions. Current counts (28 functions / 36 invocations, 60 TCP) are historical baseline observations, not permanent target numbers or permission to keep future missing cases green. Documentation-only changes need not reset unchanged native code evidence; relevant source, graph, compiler or harness changes require the corresponding checks again.
+ 
+diff --git a/Examples/PublicConsumer/Package.swift b/Examples/PublicConsumer/Package.swift
+index 5e34368..c91d106 100644
+--- a/Examples/PublicConsumer/Package.swift
++++ b/Examples/PublicConsumer/Package.swift
+@@ -4,7 +4,7 @@ let package = Package(
+     name:"JSONVaporPublicConsumer", platforms:[.macOS("27.0")],
+     dependencies:[
+         .package(path:"../.."),
+-        .package(url:"https://github.com/ThorFuchs/Swift-JSON.git",exact:"1.5.1"),
++        .package(url:"https://github.com/ThorFuchs/Swift-JSON.git",exact:"1.7.0"),
+         .package(url:"https://github.com/vapor/vapor.git",exact:"5.0.0-beta.4")
+     ],
+     targets:[.executableTarget(name:"PublicConsumer",dependencies:[
+diff --git a/Examples/PublicConsumer/README.md b/Examples/PublicConsumer/README.md
+index 5d6c671..d779fe6 100644
+--- a/Examples/PublicConsumer/README.md
++++ b/Examples/PublicConsumer/README.md
+@@ -1,12 +1,14 @@
+ # Independent public consumer
+ 
++The current template pins Swift-JSON **1.7.0** and Vapor **5.0.0-beta.4**. The [RC1 handshake](../../Documentation/Release/RC1/SWIFT_JSON_HANDSHAKE.md) tracks a fresh outside-root resolution/build/run; V0.5 evidence below keeps its original inputs. Use the explicit [RC1 Mac profile](../../Documentation/Release/RC1/MACOS_PROFILE.json) on this host.
++
+ This separate executable uses ordinary imports and public codec, ContentConfiguration, schema, Request and Response APIs. It has no `@testable`, private shim or dependency override. V0.5 copied it to `/private/tmp/jsonvapor-public-consumer-v05-yu6xgyrr`, changed only the root package's local path locator to an absolute path, generated its own real lock, verified all 31 checkouts, built it and executed it from that outside directory. The native snapshot, including its genuine lock and exact source hashes, is under `SRC/NativePublicConsumer` in the return ZIP. This template intentionally does not substitute a root or sibling lock.
+ 
+ For a new run, copy this directory outside the repository, set the local `.package(path:)` locator to this repository's absolute path, and use fresh receipt labels:
+ 
+ ```sh
+-python3 Scripts/qualify.py --label consumer-resolve --lane consumer --package /absolute/path/to/copied-consumer -- swift package resolve
+-python3 Scripts/qualify.py --label consumer-build --lane consumer --package /absolute/path/to/copied-consumer --timeout 1200 -- swift build -c debug -j 4 --force-resolved-versions
++python3 Scripts/qualify.py --wave RC1 --profile Documentation/Release/RC1/MACOS_PROFILE.json --label consumer-resolve --lane consumer --package /absolute/path/to/copied-consumer -- swift package resolve
++python3 Scripts/qualify.py --wave RC1 --profile Documentation/Release/RC1/MACOS_PROFILE.json --label consumer-build --lane consumer --package /absolute/path/to/copied-consumer --timeout 1200 -- swift build -c debug -j 4 --force-resolved-versions
+ ```
+ 
+ Execute the produced `PublicConsumer` from the independent directory through `qualify.py --cwd /absolute/path/to/copied-consumer --package /absolute/path/to/copied-consumer --label consumer-run -- /absolute/path/to/PublicConsumer`. The selected manager's macOS build layout in V0.5 was `.qualification/V0_5/lanes/consumer/scratch/out/Products/Debug/PublicConsumer`. Other managers may use another layout; record the actual binary path and hash.
+diff --git a/Examples/VaporServer/Package.resolved b/Examples/VaporServer/Package.resolved
+index 475cdfd..9d4cde0 100644
+--- a/Examples/VaporServer/Package.resolved
++++ b/Examples/VaporServer/Package.resolved
+@@ -1,5 +1,5 @@
+ {
+-  "originHash" : "bc9efc8d607b41f382b0dbc14ccffbfb678bb021a08ffe8a9b30ca7ebadd0a60",
++  "originHash" : "ba226204d2f0d3e123b8d69de5179032502652478b4641fea548d23124c8083a",
+   "pins" : [
+     {
+       "identity" : "async-http-client",
+@@ -159,8 +159,8 @@
+       "kind" : "remoteSourceControl",
+       "location" : "https://github.com/ThorFuchs/Swift-JSON.git",
+       "state" : {
+-        "revision" : "0dc4e1991e8320edcbc666d4f5bac1b13e181b01",
+-        "version" : "1.5.1"
++        "revision" : "8557badef562cf2f059e964c113d4a7f60ecbe6c",
++        "version" : "1.7.0"
+       }
+     },
+     {
+diff --git a/Examples/VaporServer/Package.swift b/Examples/VaporServer/Package.swift
+index e030072..6ecf3da 100644
+--- a/Examples/VaporServer/Package.swift
++++ b/Examples/VaporServer/Package.swift
+@@ -8,7 +8,7 @@ let package = Package(
+     dependencies: [
+         .package(path: "../.."),
+         .package(url: "https://github.com/vapor/vapor.git", exact: "5.0.0-beta.4"),
+-        .package(url: "https://github.com/ThorFuchs/Swift-JSON.git", exact: "1.5.1"),
++        .package(url: "https://github.com/ThorFuchs/Swift-JSON.git", exact: "1.7.0"),
+     ],
+     targets: [
+         .executableTarget(name: "VaporJSONExample", dependencies: [
+diff --git a/Examples/VaporServer/README.md b/Examples/VaporServer/README.md
+index bb49784..e408109 100644
+--- a/Examples/VaporServer/README.md
++++ b/Examples/VaporServer/README.md
+@@ -1,5 +1,7 @@
+ # Vapor 5 qualification demo
+ 
++Current template pin: owner-approved Swift-JSON **1.7.0**, Vapor **5.0.0-beta.4**, macOS **27**. Fresh graph/build/TCP results are tracked in the [RC1 handshake](../../Documentation/Release/RC1/SWIFT_JSON_HANDSHAKE.md); the V0.5 paragraph below describes its original graph only.
++
+ This separate SwiftPM executable compiled and ran on macOS 27 ARM64 with Swift 6.4 and the pinned Vapor 5.0.0-beta.4 / Swift-JSON 1.5.1 graph. Its own normally generated `Package.resolved` and checkout verification are retained. V0.5's successful TCP run started the binary in a temporary directory outside this repository and recorded 60 witnesses. This is an engineering demo, with synthetic failure and cancellation routes, not a production deployment configuration.
+ 
+ From the repository root, with the installed tools selected in `Documentation/Qualification/V0_5/TOOLCHAIN_PROFILE.json`:
+diff --git a/Package.resolved b/Package.resolved
+index 30178c4..5998b90 100644
+--- a/Package.resolved
++++ b/Package.resolved
+@@ -1,5 +1,5 @@
+ {
+-  "originHash" : "446ad88fd3aed47a38d59d87087d6e3816e9935ba843d216ad638aed5ffea542",
++  "originHash" : "fdf3612c16cc33fbb9971bd2bea6ff9f50464284d879955d09a711c8830333f6",
+   "pins" : [
+     {
+       "identity" : "async-http-client",
+@@ -159,8 +159,8 @@
+       "kind" : "remoteSourceControl",
+       "location" : "https://github.com/ThorFuchs/Swift-JSON.git",
+       "state" : {
+-        "revision" : "0dc4e1991e8320edcbc666d4f5bac1b13e181b01",
+-        "version" : "1.5.1"
++        "revision" : "8557badef562cf2f059e964c113d4a7f60ecbe6c",
++        "version" : "1.7.0"
+       }
+     },
+     {
+diff --git a/Package.swift b/Package.swift
+index 21adb37..3ce858f 100644
+--- a/Package.swift
++++ b/Package.swift
+@@ -2,8 +2,8 @@
+ // SPDX-License-Identifier: Apache-2.0
+ import PackageDescription
+ 
+-// Swift-JSON 1.5.1 and Vapor 5.0.0-beta.4 are the explicitly qualified candidates
+-// for this bootstrap. Update pins only after recording a fresh compatibility gate.
++// Owner-approved RC1 baseline; native compatibility evidence is recorded separately.
++// Keep exact pins unless a new baseline is explicitly approved.
+ let package = Package(
+     name: "Swift-JSON-Vapor",
+     platforms: [.macOS("27.0")],
+@@ -11,7 +11,7 @@ let package = Package(
+         .library(name: "JSONVapor", targets: ["JSONVapor"]),
+     ],
+     dependencies: [
+-        .package(url: "https://github.com/ThorFuchs/Swift-JSON.git", exact: "1.5.1"),
++        .package(url: "https://github.com/ThorFuchs/Swift-JSON.git", exact: "1.7.0"),
+         .package(url: "https://github.com/vapor/vapor.git", exact: "5.0.0-beta.4"),
+     ],
+     targets: [
+diff --git a/README.md b/README.md
+index c6c1219..cf0313e 100644
+--- a/README.md
++++ b/README.md
+@@ -4,7 +4,9 @@
+ 
+ An independently versioned SwiftPM companion to [Swift-JSON](https://github.com/ThorFuchs/Swift-JSON) and [Vapor](https://github.com/vapor/vapor). Use it when exact JSON values, scalar-distinct keys, reusable Draft 2020-12 validation, and explicit resource policies matter. The integration is **opt-in**: it never changes Vapor's default decoder without application configuration.
+ 
+-> **Status: V1 CONDITIONAL; release not approved.** Fresh macOS 27 ARM64 Debug and Release each pass 28 test functions (36 parameterized invocations), and a rebuilt separate demo passes all 60 live TCP witnesses, including 16 concurrent successes plus independent failure. Supported warnings/strict-memory diagnostics pass for all five adapter Swift files. Two full ASan attempts are capacity-blocked; TSan is compiler-blocked before tests; native Linux hosts are unavailable. CI preparation is local and disabled. The accepted V0.5 public consumer evidence is preserved, not counted as a fresh V1 run. See the [V1 return](Documentation/Qualification/V1/RETURN.md) for exact scope, receipts and disposition.
++> **Current RC1: CONDITIONAL; release not approved.** [Swift-JSON 1.7.0 rebaseline](Documentation/Release/RC1/SWIFT_JSON_HANDSHAKE.md) now passes fresh Mac ARM64 Debug/Release (28 functions / 36 invocations each), scoped adapter diagnostics and all 60 real TCP witnesses with a strict JSON oracle. The independent consumer resolves its own genuine lock but its build is capacity-blocked; Tools Release also hit the disk floor before refreshed correctness. Safety/Linux/CI gates remain open and timings remain not-run. [Release approval workflow prepared](Documentation/Release/RC1/RELEASE_APPROVAL_WORKFLOW.md). Historical V1–V3 results below retain their original 1.5.1 inputs.
++
++> **Historical V1 status: CONDITIONAL; release not approved.** Fresh macOS 27 ARM64 Debug and Release each pass 28 test functions (36 parameterized invocations), and a rebuilt separate demo passes all 60 live TCP witnesses, including 16 concurrent successes plus independent failure. Supported warnings/strict-memory diagnostics pass for all five adapter Swift files. Two full ASan attempts are capacity-blocked; TSan is compiler-blocked before tests; native Linux hosts are unavailable. CI preparation is local and disabled. The accepted V0.5 public consumer evidence is preserved, not counted as a fresh V1 run. See the [V1 return](Documentation/Qualification/V1/RETURN.md) for exact scope, receipts and disposition.
+ 
+ The [audited V0 HOLD](Documentation/Qualification/Return-2026-10-18/RETURN.md) remains historical evidence: it had zero executed adapter tests and no root lock. V0.5 recovered the graph without changing either upstream pin or deployment. V1 preserves that accepted baseline and adds portable qualification tooling, fresh Mac regression/TCP evidence and separate safety lanes. See the [V1 return](Documentation/Qualification/V1/RETURN.md) and [platform matrix](Documentation/Qualification/V1/PLATFORM_MATRIX.md) for executed results and unavailable lanes. Native Linux hosts are unavailable; CI preparation is local and disabled. V2 now has a native correctness-qualified independent benchmark harness: 13 eligible work/peer pairs, six offline adverse cases, and zero timing rows because the host failed load/capacity admission. See the [V2 CONDITIONAL return](Documentation/Qualification/V2/RETURN.md). V3 adds concrete mismatch reproducers and 41 test-only evidence-validation cases, with a rebuilt correctness pass and a single refused admission attempt: zero native timing rows. See the [V3 CONDITIONAL return](Documentation/Qualification/V3/RETURN.md). V1 safety/Linux/CI gates remain unchanged. No remote writes were performed.
+ 
+@@ -12,9 +14,9 @@ The [audited V0 HOLD](Documentation/Qualification/Return-2026-10-18/RETURN.md) r
+ 
+ | Component | Pin / policy |
+ |---|---|
+-| Swift-JSON | `1.5.1` (exact, released) |
++| Swift-JSON | `1.7.0` (exact, released; owner-approved RC1 baseline, qualification scope above) |
+ | Vapor | `5.0.0-beta.4` (exact) |
+-| Swift tools | `6.4+`, strict Swift 6 mode |
++| Swift tools | `6.4` manifest; Mac qualification uses 6.4 release PM / Xcode 27.2 Swift 6.4.2 compiler, strict Swift 6 mode |
+ | Apple deployment | macOS `27.0`, inherited from pinned Swift-JSON; **not** a proven intrinsic minimum |
+ | Server targets | macOS and Linux must be individually qualified; WASI is a JSON-core research target, **not** qualified as a Vapor server |
+ | Runtime package products | One, `JSONVapor`; YYJSON and NewCodable absent from shipping reachability. Vapor's transitive graph includes C support targets; native Swift describes the JSON engine and adapter |
+@@ -82,12 +84,12 @@ Swift-JSON-Vapor/
+ ## Native reproduction
+ 
+ ```sh
+-python3 Scripts/qualify.py --label local-resolve -- swift package resolve
+-python3 Scripts/qualify.py --label local-debug --lane local-debug --timeout 1200 -- swift test -c debug -j 2 --force-resolved-versions
+-python3 Scripts/qualify.py --label local-release --lane local-release --timeout 1200 -- swift test -c release -j 2 --force-resolved-versions
++python3 Scripts/qualify.py --wave RC1 --profile Documentation/Release/RC1/MACOS_PROFILE.json --label local-resolve --lane local-debug -- swift package resolve
++python3 Scripts/qualify.py --wave RC1 --profile Documentation/Release/RC1/MACOS_PROFILE.json --label local-debug --lane local-debug --timeout 1800 --disk-floor-bytes 1500000000 -- swift test -c debug -j 2 -Xswiftc -j2 -Xswiftc -gnone -Xcc -g0 --disable-index-store --force-resolved-versions
++python3 Scripts/qualify.py --wave RC1 --profile Documentation/Release/RC1/MACOS_PROFILE.json --label local-release --lane local-release --configuration release --timeout 1800 --disk-floor-bytes 1500000000 -- swift test -c release -j 2 -Xswiftc -j2 -Xswiftc -gnone -Xcc -g0 --disable-index-store --force-resolved-versions
+ ```
+ 
+-The recorder selects the four absolute roles in [macos.json](Documentation/Qualification/V1/Profiles/macos.json), including `SWIFT_EXEC` and `SWIFTPM_CUSTOM_LIBS_DIR`, and preserves per-command evidence. Adapt that explicit profile to installed tools on another host; do not substitute a sibling lock or silently switch versions. Use fresh labels and separate lanes for package, configuration and sanitizer. Select `--profile`, `--wave`, `--evidence-dir` and `--artifacts-dir` explicitly on another host; the Linux profile requires native absolute tools and removes Apple overrides. The [V1 reproduction guide](Documentation/Qualification/V1/REPRODUCING.md) covers discovery and HTTP. Commands serialize within a wave; caches and host load are recorded, so this is no clean-cache performance claim. See the [demo instructions](Examples/VaporServer/README.md) and [public consumer](Examples/PublicConsumer/README.md).
++The recorder selects the four absolute roles in [the approved RC1 Mac profile](Documentation/Release/RC1/MACOS_PROFILE.json), including `SWIFT_EXEC` and `SWIFTPM_CUSTOM_LIBS_DIR`, and preserves per-command evidence. Adapt that explicit profile to installed tools on another host; do not substitute a sibling lock or silently switch versions. Use fresh labels and separate lanes for package, configuration and sanitizer. Select `--profile`, `--wave`, `--evidence-dir` and `--artifacts-dir` explicitly on another host; the Linux profile requires native absolute tools and removes Apple overrides. The [V1 reproduction guide](Documentation/Qualification/V1/REPRODUCING.md) covers discovery and HTTP. Commands serialize within a wave; caches and host load are recorded, so this is no clean-cache performance claim. See the [demo instructions](Examples/VaporServer/README.md) and [public consumer](Examples/PublicConsumer/README.md).
+ 
+ Host middleware owns public status and logging policy. The demo returns bounded syntax 400, client input/body 413, semantic schema 422 and distinct operational errors. Cancellation is terminal: the tested HTTP/1.1 server emitted its empty 500/connection-close fallback after cancellation, while in-memory policy can return 503. No successful JSON payload was published. See [ERROR_POLICY.md](Documentation/Qualification/V0_5/ERROR_POLICY.md).
+ 
+diff --git a/SECURITY.md b/SECURITY.md
+index ba18874..5359c13 100644
+--- a/SECURITY.md
++++ b/SECURITY.md
+@@ -1,5 +1,5 @@
+-# Security policy — bootstrap
++# Security policy — prerelease
+ 
+-There is no released security-supported version of this integration yet. Do not send vulnerability details or untrusted customer data in public issues. Reproduction reports should use generated fixtures without secrets. A release will need a maintainer-controlled disclosure address or GitHub private reporting route.
++There is no released security-supported version of this integration yet. Report potentially sensitive vulnerabilities privately to [thorfuchs@outlook.com](mailto:thorfuchs@outlook.com). Do not send vulnerability details or untrusted customer data in public issues. Reproduction reports should use generated fixtures without secrets. No guaranteed response or resolution timeframe is currently specified.
+ 
+ The package enforces Swift-JSON's operation limits and relies on Vapor's transport/body limit for HTTP admission. These are independent bounded operations, not a complete CPU time, RSS or network rate limit. Do not assert that Swift-JSON's finite quotas prevent all denial of service attacks or that successful JSON Schema validation makes HTML content safe. A host controls auth, response status, request size, logging and redaction.
+diff --git a/Scripts/check_bootstrap.py b/Scripts/check_bootstrap.py
+index b927393..97d00ba 100644
+--- a/Scripts/check_bootstrap.py
++++ b/Scripts/check_bootstrap.py
+@@ -9,7 +9,7 @@ from pathlib import Path
+ ROOT=Path(__file__).resolve().parents[1]
+ manifest=(ROOT/'Package.swift').read_text()
+ assert '// swift-tools-version: 6.4' in manifest
+-assert 'exact: "1.5.1"' in manifest
++assert 'exact: "1.7.0"' in manifest
+ assert 'exact: "5.0.0-beta.4"' in manifest
+ assert '.library(name: "JSONVapor", targets: ["JSONVapor"])' in manifest
+ assert 'YYJSON' not in manifest and 'swift-yyjson' not in manifest
+diff --git a/Scripts/ci_qualify.py b/Scripts/ci_qualify.py
+index f67b8ff..898fac0 100644
+--- a/Scripts/ci_qualify.py
++++ b/Scripts/ci_qualify.py
+@@ -12,7 +12,7 @@ import sys
+ import tempfile
+ 
+ ROOT=Path(__file__).absolute().parents[1]
+-LOCK='39c1d6ce9303f163552975b79685861f0a95e165967e4413ba6c555e98faa1d6'
++LOCK='9f502d37661b9baeec99123e3804cd0a5683ecd71dd550a58008379d2db285cd'
+ 
+ def main():
+     ap=argparse.ArgumentParser(description=__doc__);ap.add_argument('--profile',type=Path,required=True)
+diff --git a/Scripts/http_witness.py b/Scripts/http_witness.py
+index 46e6c48..b714395 100644
+--- a/Scripts/http_witness.py
++++ b/Scripts/http_witness.py
+@@ -1,13 +1,13 @@
+ #!/usr/bin/env python3
+ """Real localhost TCP witnesses for the independently built demo; no SwiftPM/fetch."""
+-import argparse, concurrent.futures, datetime, decimal, hashlib, http.client, json, os, platform
++import argparse, concurrent.futures, datetime, hashlib, http.client, json, os, platform
+ from pathlib import Path
+ import signal, socket, subprocess, tempfile, threading, time
++from http_json_oracle import exact, equivalent
+ 
+ SENTINELS=[b'BODY-SENTINEL',b'HEADER-SENTINEL',b'SCHEMA-SENTINEL',b'USERINFO-SENTINEL']
+ 
+ def sha(data): return hashlib.sha256(data).hexdigest()
+-def exact(data): return json.loads(data.decode('utf-8'),parse_float=decimal.Decimal)
+ 
+ def main():
+     global ROOT, OUT, BINARY
+@@ -67,7 +67,7 @@ def main():
+                 '/model-failure':'model-operation', '/context-failure':'model-operation',
+                 '/cancel-before':'cancelled', '/cancel-work':'cancelled'
+             }[path]
+-            assert exact(data)=={'error':category},label+' incorrect failure category'
++            assert equivalent(exact(data),{'error':category}),label+' incorrect failure category'
+         if path!='/health' and not cancellation_abort:
+             assert any(k.lower()=='content-type' and v.startswith('application/json') for k,v in pairs),label+' media type'
+         assert not any(k.lower()=='authorization' for k,v in pairs),label+' secret response header'
+@@ -89,11 +89,11 @@ def main():
+                 else: raise AssertionError('Demo startup timeout')
+                 assert request('health','GET','/health')==b'ok'
+                 doc=exact(request('exact','GET','/exact'))
+-                assert doc['large']==9007199254740993 and doc['precise']==decimal.Decimal('0.1') and doc['exponent']==decimal.Decimal('1e400') and doc['zero']==0
++                assert equivalent(doc, exact(b'{"large":9007199254740993,"precise":0.1,"exponent":1e400,"zero":0}'))
+                 raw='{"large":9007199254740993,"fraction":0.1,"exp":1e400,"zero":-0,"é":1,"e\\u0301":2,"astral":"🧪","present":null}'.encode()
+-                echoed=exact(request('exact-unicode-echo','POST','/echo',raw)); assert echoed==exact(raw) and len(echoed)==8
++                echoed=exact(request('exact-unicode-echo','POST','/echo',raw)); assert equivalent(echoed,exact(raw)) and len(echoed)==8
+                 valid=b'{"name":"accepted","price":0.1}'
+-                assert exact(request('validated','POST','/validated',valid))==exact(valid)
++                assert equivalent(exact(request('validated','POST','/validated',valid)),exact(valid))
+                 for label,raw in [('malformed',b'{"secret":"BODY-SENTINEL"} trailing'),('duplicate',b'{"a":1,"\\u0061":2}'),('bad-utf8',b'"\xff"'),('surrogate',b'"\\uD800"'),('second-document',b'{} {}'),('nonfinite',b'NaN')]:
+                     request(label,'POST','/echo',raw,400)
+                 request('schema-invalid','POST','/validated',b'{"name":"BODY-SENTINEL","price":-1}',422)
+@@ -104,13 +104,13 @@ def main():
+                 request('schema-operational','POST','/schema-operation',b'null',500)
+                 request('schema-evaluation-resource','POST','/schema-resource',b'"'+b'x'*4097+b'"',500)
+                 for path in ['output-budget','model-failure','config-failure','context-failure']: request(path,'GET','/'+path,expected=500)
+-                assert exact(request('default-context','GET','/context'))=='default'
++                assert equivalent(exact(request('default-context','GET','/context')),'default')
+                 barrier=threading.Barrier(17)
+                 def success(i):
+                     raw=('{"large":'+str(9007199254740993+i)+',"owner":"request-'+str(i)+'"}').encode()
+                     barrier.wait()
+-                    assert exact(request('concurrent-success-'+str(i),'POST','/echo',raw))==exact(raw)
+-                    assert exact(request('concurrent-context-'+str(i),'GET','/context',context='ctx-'+str(i)))=='ctx-'+str(i)
++                    assert equivalent(exact(request('concurrent-success-'+str(i),'POST','/echo',raw)),exact(raw))
++                    assert equivalent(exact(request('concurrent-context-'+str(i),'GET','/context',context='ctx-'+str(i))),'ctx-'+str(i))
+                 def failure():
+                     barrier.wait(); request('concurrent-independent-failure','POST','/validated',b'{"name":"BODY-SENTINEL","price":-1}',422)
+                 with concurrent.futures.ThreadPoolExecutor(max_workers=17) as pool:
+@@ -151,6 +151,7 @@ def main():
+                 'instrumentation':discovery['lane_context']['instrumentation'],
+                 'runtime_environment':{k:env.get(k) for k in ['ASAN_OPTIONS','TSAN_OPTIONS','DYLD_PRINT_LIBRARIES','LD_DEBUG']},
+                 'binary_sha256':sha(BINARY.read_bytes()),'port':port,'server_exit_status':process.returncode,
++                'oracle_sources':{p.name:sha(p.read_bytes()) for p in [Path(__file__),Path(__file__).with_name('http_json_oracle.py')]},
+                 'server_log':log_path.name,'journal':journal.name,'server_log_sha256':sha(logs),'server_logs_confidential':True,
+                 'transport_failure_category_verified':True,'cancellation_categories_verified':2,
+                 'owned_encoding_elements_before_cancellation':512,'concurrent_successes':16,'concurrent_context_checks':16,'independent_failure':True,
+diff --git a/Scripts/verify_graph.py b/Scripts/verify_graph.py
+index c37bd32..6232e6e 100644
+--- a/Scripts/verify_graph.py
++++ b/Scripts/verify_graph.py
+@@ -16,7 +16,7 @@ for item in state:
+     assert not status,(identity,status)
+     rows.append({'identity':identity,'revision':head,'version':pin['state'].get('version'),'checkout':str(checkout),'clean':True})
+ assert {r['identity'] for r in rows}==set(by_id)
+-for identity,version,revision in [('swift-json','1.5.1','0dc4e1991e8320edcbc666d4f5bac1b13e181b01'),('vapor','5.0.0-beta.4','88754c79b3bb298e2ff2765b092691aae8c757b1')]:
++for identity,version,revision in [('swift-json','1.7.0','8557badef562cf2f059e964c113d4a7f60ecbe6c'),('vapor','5.0.0-beta.4','88754c79b3bb298e2ff2765b092691aae8c757b1')]:
+     if identity in by_id:
+         assert by_id[identity]['state']=={'revision':revision,'version':version},identity
+ assert not any('yyjson' in r['identity'].lower() or 'newcodable' in r['identity'].lower() for r in rows)
+diff --git a/Tools/Benchmarks/Package.resolved b/Tools/Benchmarks/Package.resolved
+index 160ac66..17e6386 100644
+--- a/Tools/Benchmarks/Package.resolved
++++ b/Tools/Benchmarks/Package.resolved
+@@ -1,13 +1,13 @@
+ {
+-  "originHash" : "06e197440dfac7d7a9330d74913220444d4620c4ea56532fc7063a16c04f05ba",
++  "originHash" : "67f45b224727ccd77612331448b16e92ab72321f198a8fb9aad65cc4302af8de",
+   "pins" : [
+     {
+       "identity" : "swift-json",
+       "kind" : "remoteSourceControl",
+       "location" : "https://github.com/ThorFuchs/Swift-JSON.git",
+       "state" : {
+-        "revision" : "0dc4e1991e8320edcbc666d4f5bac1b13e181b01",
+-        "version" : "1.5.1"
++        "revision" : "8557badef562cf2f059e964c113d4a7f60ecbe6c",
++        "version" : "1.7.0"
+       }
+     },
+     {
+diff --git a/Tools/Benchmarks/Package.swift b/Tools/Benchmarks/Package.swift
+index 16ed759..a3fd075 100644
+--- a/Tools/Benchmarks/Package.swift
++++ b/Tools/Benchmarks/Package.swift
+@@ -8,7 +8,7 @@ let package = Package(
+     name: "JSONVaporBenchmarks",
+     platforms: [.macOS("27.0")],
+     dependencies: [
+-        .package(url: "https://github.com/ThorFuchs/Swift-JSON.git", exact: "1.5.1"),
++        .package(url: "https://github.com/ThorFuchs/Swift-JSON.git", exact: "1.7.0"),
+         .package(url: "https://github.com/mattt/swift-yyjson.git", exact: "0.6.0"),
+     ],
+     targets: [
+diff --git a/Tools/Benchmarks/README.md b/Tools/Benchmarks/README.md
+index 8880264..a3f227d 100644
+--- a/Tools/Benchmarks/README.md
++++ b/Tools/Benchmarks/README.md
+@@ -1,20 +1,20 @@
+ # Independent correctness-gated benchmark
+ 
+-This development-only package pins Swift-JSON 1.5.1 and swift-yyjson 0.6.0; Foundation comes from the selected native SDK. It never enters JSONVapor's shipping graph. V3 qualification and disposition are in `Documentation/Qualification/V3` at repository root. No timing is a result until correctness, frozen inputs, Release identity and quiet-host admission all pass.
++This development-only package now pins owner-approved Swift-JSON 1.7.0 and swift-yyjson 0.6.0; Foundation comes from the selected native SDK. It never enters JSONVapor's shipping graph. Fresh rebaseline evidence is tracked in `Documentation/Release/RC1/SWIFT_JSON_HANDSHAKE.md`; historical 1.5.1 V3 qualification and disposition are in `Documentation/Qualification/V3` at repository root. No timing is a result until correctness, frozen inputs, Release identity and quiet-host admission all pass.
+ 
+ Explicit network preparation, from repository root:
+ 
+ ```sh
+ python3 Tools/Benchmarks/Scripts/fetch_fixtures.py
+ python3 Tools/Benchmarks/Scripts/model_coverage.py
+-python3 Scripts/qualify.py --wave V3 --label bench-resolve --lane bench-release --configuration release --package Tools/Benchmarks -- swift package resolve
+-python3 Scripts/qualify.py --wave V3 --label bench-build --lane bench-release --package Tools/Benchmarks --timeout 600 --disk-floor-bytes 500000000 --verbose -- swift build -c release -j 1 -Xswiftc -j1 --disable-index-store --force-resolved-versions
+-python3 Scripts/qualify.py --wave V3 --label bench-bin --lane bench-release --package Tools/Benchmarks -- swift build -c release --show-bin-path --force-resolved-versions
+-python3 Scripts/discover_executable.py --query-receipt .qualification/V3/bench-bin.json --build-receipt .qualification/V3/bench-build.json --product JSONVaporBench --output .qualification/V3/bench-binary.json
+-python3 Tools/Benchmarks/Scripts/prepare_run.py --build-receipt .qualification/V3/bench-build.json --discovery .qualification/V3/bench-binary.json --output .qualification/V3/RUN_INPUTS.json
++python3 Scripts/qualify.py --wave RC1-Benchmark --profile Documentation/Release/RC1/MACOS_PROFILE.json --label bench-resolve --lane bench-release --configuration release --package Tools/Benchmarks -- swift package resolve
++python3 Scripts/qualify.py --wave RC1-Benchmark --profile Documentation/Release/RC1/MACOS_PROFILE.json --label bench-build --lane bench-release --package Tools/Benchmarks --timeout 600 --disk-floor-bytes 500000000 --verbose -- swift build -c release -j 1 -Xswiftc -j1 --disable-index-store --force-resolved-versions
++python3 Scripts/qualify.py --wave RC1-Benchmark --profile Documentation/Release/RC1/MACOS_PROFILE.json --label bench-bin --lane bench-release --package Tools/Benchmarks -- swift build -c release --show-bin-path --force-resolved-versions
++python3 Scripts/discover_executable.py --query-receipt .qualification/RC1-Benchmark/bench-bin.json --build-receipt .qualification/RC1-Benchmark/bench-build.json --product JSONVaporBench --output .qualification/RC1-Benchmark/bench-binary.json
++python3 Tools/Benchmarks/Scripts/prepare_run.py --build-receipt .qualification/RC1-Benchmark/bench-build.json --discovery .qualification/RC1-Benchmark/bench-binary.json --output .qualification/RC1-Benchmark/RUN_INPUTS.json
+ ```
+ 
+-Use fresh labels/output paths and the accepted explicit four-role Mac profile. Native data hashing uses the selected SDK's CryptoKit; a host lacking it fails explicitly as unqualified, not silently switching a hashing implementation. Linux is unqualified and unavailable in this wave. No toolchain or dependency upgrade is part of reproduction.
++Use fresh labels/output paths and the accepted explicit four-role Mac profile. Native data hashing uses the selected SDK's CryptoKit; a host lacking it fails explicitly as unqualified, not silently switching a hashing implementation. Linux is unqualified and unavailable in this wave. The approved RC1 rebaseline changes Swift-JSON and the installed Mac profile; do not silently select another dependency or tool profile while reproducing it.
+ 
+ Read the actual absolute `binary` from RUN_INPUTS.json. Invoke it directly with `--mode correctness --root /absolute/Tools/Benchmarks --fixtures /absolute/Tools/Benchmarks/Fixtures --identity /absolute/RUN_INPUTS.json --output /absolute/correctness.jsonl`. The executable itself verifies source/model/options/lock/binary identity and all three fixture lengths, pinned Git blob SHA-1, SHA-256 and provenance before decoding and at completion. There is no fetch in execution. `adverse_inputs.py --identity PATH --output NEW_DIRECTORY` runs missing/truncated/tampered/wrong-provenance checks under Mac OS network denial.
+ 
+diff --git a/Tools/Benchmarks/Scripts/prepare_run.py b/Tools/Benchmarks/Scripts/prepare_run.py
+index 95b86f9..46ea866 100644
+--- a/Tools/Benchmarks/Scripts/prepare_run.py
++++ b/Tools/Benchmarks/Scripts/prepare_run.py
+@@ -15,7 +15,7 @@ def main():
+  for phase in ['source_before','source_after']:
+   source=json.loads((args.build_receipt.parent/build[phase]['map']).read_text())
+   for name,digest in files.items():assert source['Tools/Benchmarks/'+name]==digest,(phase,name)
+- peers={'Swift-JSON':'1.5.1@0dc4e1991e8320edcbc666d4f5bac1b13e181b01','YYJSON':'0.6.0@ecccc733f4817f483f79db348f34237c39a6bcce','Foundation':'selected SDK/compiler; '+build['toolchain']}
++ peers={'Swift-JSON':'1.7.0@8557badef562cf2f059e964c113d4a7f60ecbe6c','YYJSON':'0.6.0@ecccc733f4817f483f79db348f34237c39a6bcce','Foundation':'selected SDK/compiler; '+build['toolchain']}
+  lock=json.loads((PACKAGE/'Package.resolved').read_text())['pins'];assert len(lock)==2
+  for pin in lock:
+   key={'swift-json':'Swift-JSON','swift-yyjson':'YYJSON'}[pin['identity']];assert pin['state']['version']+'@'+pin['state']['revision']==peers[key]
+diff --git a/Tools/Benchmarks/Sources/JSONVaporBench/Input.swift b/Tools/Benchmarks/Sources/JSONVaporBench/Input.swift
+index f05dc0a..f32dcf4 100644
+--- a/Tools/Benchmarks/Sources/JSONVaporBench/Input.swift
++++ b/Tools/Benchmarks/Sources/JSONVaporBench/Input.swift
+@@ -56,7 +56,7 @@ func verifiedInputs(_ directory: URL) throws -> [String: Data] {
+     return result
+ }
+ func verifyIdentity(_ identity: RunIdentity, root: URL) throws {
+-    guard identity.files.count >= 6, identity.peers["Swift-JSON"] == "1.5.1@0dc4e1991e8320edcbc666d4f5bac1b13e181b01", identity.peers["YYJSON"] == "0.6.0@ecccc733f4817f483f79db348f34237c39a6bcce" else { throw BenchError.input("Incomplete source/peer identity") }
++    guard identity.files.count >= 6, identity.peers["Swift-JSON"] == "1.7.0@8557badef562cf2f059e964c113d4a7f60ecbe6c", identity.peers["YYJSON"] == "0.6.0@ecccc733f4817f483f79db348f34237c39a6bcce" else { throw BenchError.input("Incomplete source/peer identity") }
+     for (path, hash) in identity.files {
+         guard !path.hasPrefix("/"), !path.split(separator: "/").contains("..") else { throw BenchError.input("Unsafe identity path") }
+         guard try sha256(Data(contentsOf: root.appendingPathComponent(path))) == hash else { throw BenchError.input("Frozen source/model/options/lock changed: " + path) }
+diff --git a/Documentation/Release/RC1/DECISIONS.md b/Documentation/Release/RC1/DECISIONS.md
+new file mode 100644
+index 0000000..25e6d04
+--- /dev/null
++++ b/Documentation/Release/RC1/DECISIONS.md
+@@ -0,0 +1,87 @@
++# RC1 decision log
++
++Owner-confirmed decisions from the roadmap discussion. Confirmation of a policy is distinct from satisfying its checks, granting a specific exception or approving publication. Other specification proposals remain drafts.
++
++## RC1-D01 — Required platforms
++
++**Confirmed 28 October 2026.** Require native macOS ARM64 and Linux x86_64 qualification for RC1. Defer Linux ARM64 and keep it explicitly unqualified. No platform pass is granted by this scope decision.
++
++## RC1-D02 — Comparative benchmark timings
++
++**Confirmed 28 October 2026.** Keep controlled peer timings as a separate evidence track. They do not block RC1 when no performance claims are made. Actual timing publication still requires the correctness, qualification and raw-to-summary evidence contract.
++
++## RC1-D03 — TSan release policy
++
++**Confirmed 28 October 2026.** Pursue a genuine TSan runtime pass. Permit a narrowly reviewed RC1 exception only for a proven external compiler blocker.
++
++A particular exception requires:
++
++- An isolated reproducer and ordinary-build controls demonstrating the external blocker.
++- All other agreed RC1 requirements passing.
++- Clear disclosure that TSan runtime checks remain unqualified, with remaining risk explicit.
++- Separate, explicit owner acceptance of that particular exception before RC1 approval.
++
++An actual race finding blocks RC1 pending resolution. The existing compiler blocker has not received a waiver. Capacity/host unavailability is not a compiler exception, and no lane may be relabeled passed. Reassess any accepted exception before a stable release. This decision does not authorize unchanged blocked retries, tool/pin changes, upstream work or publication.
++
++## RC1-D04 — ASan coverage matrix
++
++**Confirmed 28 October 2026.** Require the full shipping test suite under ASan on both macOS ARM64 and native Linux x86_64, plus an instrumented demo and live TCP witnesses on at least one of those required platforms.
++
++Each lane must identify its instrumented binary/runtime and retain actual execution results separately. An ordinary test or HTTP pass does not substitute for ASan execution. An unresolved memory-safety finding blocks RC1; inadequate capacity leaves the requirement open. This decision grants no ASan exception and does not extend the narrowly reviewed TSan compiler-blocker policy to ASan.
++
++The matrix is an agreed requirement, not evidence of completion or authorization to repeat unchanged capacity-blocked work.
++
++## RC1-D05 — Dependency and toolchain baseline
++
++**Confirmed 29 October 2026.** Freeze the current baseline for RC1:
++
++- Swift-JSON **1.5.1** and Vapor **5.0.0-beta.4**, retaining their exact pins.
++- Swift **6.4**, preserving the recorded Mac tool-role profile; native Linux tools still require independent identification and qualification.
++- macOS **27** deployment.
++- Existing benchmark-only swift-yyjson **0.6.0** pin and the independent Tools package boundary.
++
++Keep the genuine reference locks. A fresh public consumer still resolves and records its own graph. RC1 compatibility wording must identify the named Vapor beta and actually qualified platforms, without claiming compatibility with all Vapor 5 releases or asserting these are the latest available versions.
++
++Any dependency/toolchain rebaseline requires a separate explicit compatibility decision and affected checks to be rerun. The TSan exception policy does not authorize an incidental pin/tool change. This decision changes no manifest, lock, installed tool, deployment setting or qualification status.
++
++## RC1-D06 — Feature freeze
++
++**Confirmed 29 October 2026.** Freeze RC1 around the implemented exact JSON request/response paths, opt-in typed Codable integration and reusable offline schema validation.
++
++Allow defect fixes, verification improvements, documentation, qualification work and contract clarifications needed to qualify that product. Any necessary public API change still requires focused review and affected requalification; this is not permission to expand the feature set.
++
++Defer Content Collections, streaming, external schema-loading APIs, NewCodable integration, a combined end-to-end resource budget and other new framework capabilities beyond RC1. The agreed platform/dependency boundaries and truthful error/resource/semantics contracts remain in force. This scope decision does not mark any qualification gate passed or authorize publication.
++
++## RC1-D07 — Candidate version identity
++
++**Confirmed 29 October 2026.** Adopt **`0.1.0-rc.1`** as the planned first release-candidate version of this independently versioned integration. Compatibility wording must name Swift-JSON 1.5.1, Vapor 5.0.0-beta.4 and the actually qualified support matrix.
++
++V0–V3 remain engineering/qualification milestones, separate from public versioning. Any subsequent published candidate receives a new identity, such as `0.1.0-rc.2`; an existing published candidate must not be silently replaced.
++
++This decision does not mark qualification complete, create a tag, publish a release or authorize remote writes. The candidate remains subject to the agreed release evidence and explicit owner approval.
++
++## RC1-D08 — Private security disclosure
++
++**Confirmed 29 October 2026.** Use the owner-supplied address **thorfuchs@outlook.com** for private security reports. The owner approved its use in the security policy. Sensitive vulnerability details and customer data must not be posted in public issues; reproductions should use generated fixtures without secrets.
++
++The local security policy records the address. No email was sent and no mailbox setup or deliverability test was performed. No response/resolution timeframe is promised and no external reporting facility was configured. This decision does not approve publication or establish a released security-supported version.
++
++## RC1-D09 — Published upstream handshake and release workflow preparation
++
++**Requested 29 October 2026; baseline adoption pending.** The owner requested synchronization with the latest published Swift-JSON and preparation of the release approval workflow. Read-only verification confirmed published 1.7.0 at `8557badef562cf2f059e964c113d4a7f60ecbe6c`. The [handshake](SWIFT_JSON_HANDSHAKE.md) records consumed public API comparison, publication provenance and the unapplied exact-pin proposal.
++
++Automatic approval review rejected native root resolution because it interpreted the request as a compatibility handshake, with explicit approval still required to advance D05's frozen shipping pin. The three manifests were restored and all genuine locks remain unchanged. The proposed Mac tool roles also differ from the historical compiler build: installed Swift 6.4 release PM with Xcode 27.2's Swift 6.4.2 compiler, SDK and PM libraries. No new adapter native qualification ran.
++
++The [release approval workflow](RELEASE_APPROVAL_WORKFLOW.md) and [empty approval record](RELEASE_APPROVAL_RECORD.json) are prepared for discussion. They require a concrete local candidate/evidence before owner review and explicit authorization for exact public operations. Preparing these documents does not approve their execution or supersede D05/D07 compatibility wording. The security address and all other confirmed decisions remain intact.
++
++## RC1-D10 — Approved Swift-JSON 1.7.0 rebaseline
++
++**Confirmed 29 October 2026.** In direct response to the explicit baseline approval question, the owner approved exact Swift-JSON **1.7.0** at `8557badef562cf2f059e964c113d4a7f60ecbe6c` across root/demo/Tools, genuine lock regeneration and affected requalification. The public-consumer template follows the same graph and resolves independently.
++
++The approved installed Mac roles are the Swift **6.4 release package manager**, Xcode **27.2 build 27B48**'s Apple Swift **6.4.2** compiler, **SDK 27.2** and that Xcode's PM manifest/plugin libraries. This supersedes D05's Swift-JSON pin and historical Mac tool-role build for new RC1 work; D05 and old receipts remain historical. D07's compatibility wording follows the newly approved pin. Vapor **5.0.0-beta.4**, benchmark-only YYJSON **0.6.0**, macOS **27**, the feature freeze and all safety/platform requirements remain unchanged.
++
++Approval authorizes this local rebaseline and affected checks, not qualification passes, remote writes, CI enablement/dispatch, tags or publication. The previously rejected native command may now proceed with the explicit owner authorization.
++
++## Next decision
++
++Review the rebaseline's actual receipts and remaining prerequisites, then agree the prepared release approval workflow. Approval of any particular TSan exception and public release operations remain separate future decisions.
+diff --git a/Documentation/Release/RC1/HANDSHAKE_BASELINE.json b/Documentation/Release/RC1/HANDSHAKE_BASELINE.json
+new file mode 100644
+index 0000000..f6da53c
+--- /dev/null
++++ b/Documentation/Release/RC1/HANDSHAKE_BASELINE.json
+@@ -0,0 +1,23 @@
++{
++  "date": "2026-10-29",
++  "head": "64fcf887bbe96dd0609e7ae145cd496dd6571a3f",
++  "branch": "codex/rc1-swift-json-handshake",
++  "preexisting_diff": " Documentation/Release/RC1/ROADMAP_DRAFT.md | 20 ++++++++++++--------\n Documentation/Release/RC1/SPEC_DRAFT.md    | 23 +++++++++++++++--------\n MANIFEST.sha256                            |  7 ++++---\n SECURITY.md                                |  4 ++--\n 4 files changed, 33 insertions(+), 21 deletions(-)\n",
++  "preserved_files": {
++    "Package.swift": "446ad88fd3aed47a38d59d87087d6e3816e9935ba843d216ad638aed5ffea542",
++    "Package.resolved": "39c1d6ce9303f163552975b79685861f0a95e165967e4413ba6c555e98faa1d6",
++    "Examples/VaporServer/Package.swift": "bc9efc8d607b41f382b0dbc14ccffbfb678bb021a08ffe8a9b30ca7ebadd0a60",
++    "Examples/VaporServer/Package.resolved": "880a97e32a2749fc619062e2ae038d439ae30af3ba8657390e9eef55f03008e2",
++    "Tools/Benchmarks/Package.swift": "001c221b3a7a978f6db422cf488a5bae4668dad089720104c5e8a70b1f0d33b6",
++    "Tools/Benchmarks/Package.resolved": "bdb17dd374d3a363247e115a79ec08c2c2057f752f09b7a8959f396ed66a1711"
++  },
++  "compiler": "Apple Swift version 6.4.2 (swiftlang-6.4.2.1.9 clang-2100.4.1.1)\nTarget: arm64-apple-macosx27.0.0\n",
++  "xcode": "Xcode 27.2\nBuild version 27B48\n",
++  "sdk": "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk",
++  "historical_profile_untouched": true,
++  "disk": {
++    "total": 994662584320,
++    "used": 987904184320,
++    "free": 6758400000
++  }
++}
+diff --git a/Documentation/Release/RC1/HANDSHAKE_PREAPPROVAL_STATUS.json b/Documentation/Release/RC1/HANDSHAKE_PREAPPROVAL_STATUS.json
+new file mode 100644
+index 0000000..1f0ff8e
+--- /dev/null
++++ b/Documentation/Release/RC1/HANDSHAKE_PREAPPROVAL_STATUS.json
+@@ -0,0 +1,16 @@
++{
++  "status": "approval-blocked-before-native-resolution",
++  "reason": "Automatic approval review requires explicit approval of the exact shipping pin change despite the latest sync/handshake request.",
++  "root_resolution_executed": false,
++  "shipping_manifests_restored": true,
++  "locks_changed": false,
++  "native_integration_executed": false,
++  "proposed_swift_json": "1.7.0",
++  "proposed_revision": "8557badef562cf2f059e964c113d4a7f60ecbe6c",
++  "vapor_unchanged": "5.0.0-beta.4",
++  "yyjson_unchanged": "0.6.0",
++  "compiler_proposal": "Apple Swift 6.4.2 (swiftlang-6.4.2.1.9 clang-2100.4.1.1)",
++  "xcode_proposal": "27.2 build 27B48; SDK 27.2",
++  "historical_profile_untouched": true,
++  "proposal_patch_sha256": "2526fec97081ce6338d46bd35e54728ba9fed5a2350ee3f4a312bacd70249e1c"
++}
+diff --git a/Documentation/Release/RC1/HANDSHAKE_STATUS.json b/Documentation/Release/RC1/HANDSHAKE_STATUS.json
+new file mode 100644
+index 0000000..529dff7
+--- /dev/null
++++ b/Documentation/Release/RC1/HANDSHAKE_STATUS.json
+@@ -0,0 +1,29 @@
++{
++  "status": "conditional-mac-ordinary-qualified-capacity-open",
++  "updated_utc": "2026-10-29T10:23:25.644877+00:00",
++  "approval": "Owner directly approved exact 1.7.0 across root/demo/Tools, genuine lock generation and affected checks using installed Swift 6.4 release PM / Xcode 27.2 Swift 6.4.2 profile. See D10.",
++  "swift_json": "1.7.0",
++  "revision": "8557badef562cf2f059e964c113d4a7f60ecbe6c",
++  "vapor": "5.0.0-beta.4",
++  "yyjson": "0.6.0",
++  "macos_deployment": "27.0",
++  "root_resolution_executed": true,
++  "root_lock_sha256": "9f502d37661b9baeec99123e3804cd0a5683ecd71dd550a58008379d2db285cd",
++  "root_debug": "passed; 28 functions / 36 parameterized invocations",
++  "adapter_diagnostics": "passed; five files warnings-as-errors and strict memory safety",
++  "root_release": "passed; 28 functions / 36 invocations",
++  "demo": "passed; 60 real TCP witnesses with strict oracle",
++  "external_consumer": "own genuine lock/31-pin graph verified; build and run not executed due capacity preflight",
++  "benchmark_correctness": "new graph/fixture/model verified; Release build capacity-aborted; refreshed correctness and schedule not-run",
++  "benchmark_timings": "not-run; separate track",
++  "sanitizers": "open; no pass claimed or unchanged retry",
++  "native_linux_x86_64": "unavailable; no host supplied",
++  "native_linux_arm64": "deferred/unqualified",
++  "ci": "disabled/unexecuted",
++  "publication": "not-authorized",
++  "historical_profile_untouched": true,
++  "preapproval_status": "HANDSHAKE_PREAPPROVAL_STATUS.json",
++  "disposition": "CONDITIONAL",
++  "native_timing_rows": 0,
++  "matrix": "Evidence-2026-10-29/EXECUTED_MATRIX.json"
++}
+diff --git a/Documentation/Release/RC1/HANDSHAKE_VERIFICATION.json b/Documentation/Release/RC1/HANDSHAKE_VERIFICATION.json
+new file mode 100644
+index 0000000..901d2a7
+--- /dev/null
++++ b/Documentation/Release/RC1/HANDSHAKE_VERIFICATION.json
+@@ -0,0 +1,50 @@
++{
++  "kind": "static-documentation-and-proposal-verification",
++  "date": "2026-10-29T09:53:31.363896+00:00",
++  "branch": "codex/rc1-swift-json-handshake",
++  "head": "64fcf887bbe96dd0609e7ae145cd496dd6571a3f",
++  "checks": {
++    "rc1_json_files_parse": true,
++    "frozen_manifests_and_locks_unchanged": true,
++    "consumed_source_hashes_match_checkout": true,
++    "upstream_checkout_clean": true,
++    "upstream_release_commit_matches": true,
++    "proposal_patch_hash_matches": true,
++    "local_markdown_links_resolve": true
++  },
++  "commands": [
++    {
++      "argv": [
++        "git",
++        "diff",
++        "--check"
++      ],
++      "exit_status": 0,
++      "stdout": "",
++      "stderr": ""
++    },
++    {
++      "argv": [
++        "git",
++        "apply",
++        "--check",
++        "Documentation/Release/RC1/SWIFT_JSON_1_7_0_PROPOSAL.patch"
++      ],
++      "exit_status": 0,
++      "stdout": "",
++      "stderr": ""
++    },
++    {
++      "argv": [
++        "python3",
++        "Scripts/check_bootstrap.py"
++      ],
++      "exit_status": 0,
++      "stdout": "STATIC BOOTSTRAP CHECK: PASS (no compile/runtime evidence)\nRepository .swift files (excluding dependencies/builds): 29\n",
++      "stderr": ""
++    }
++  ],
++  "native_adapter_commands_executed": false,
++  "remote_writes_performed": false,
++  "approval_record_status": "pending"
++}
+diff --git a/Documentation/Release/RC1/MACOS_PROFILE.json b/Documentation/Release/RC1/MACOS_PROFILE.json
+new file mode 100644
+index 0000000..3de06fa
+--- /dev/null
++++ b/Documentation/Release/RC1/MACOS_PROFILE.json
+@@ -0,0 +1,10 @@
++{
++  "name": "rc1-installed-swift-6.4.2-xcode-27.2",
++  "package_manager": "/Users/thorfuchs/Library/Developer/Toolchains/swift-6.4.0-RELEASE.xctoolchain/usr/bin/swift",
++  "compiler": "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
++  "developer_dir": "/Applications/Xcode.app/Contents/Developer",
++  "sdk": "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk",
++  "pm_libraries": "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/pm",
++  "platform": "macos",
++  "architecture": "arm64"
++}
+diff --git a/Documentation/Release/RC1/RELEASE_APPROVAL_RECORD.json b/Documentation/Release/RC1/RELEASE_APPROVAL_RECORD.json
+new file mode 100644
+index 0000000..b623af5
+--- /dev/null
++++ b/Documentation/Release/RC1/RELEASE_APPROVAL_RECORD.json
+@@ -0,0 +1,26 @@
++{
++  "schema_version": 1,
++  "status": "pending",
++  "planned_version": "0.1.0-rc.1",
++  "candidate_commit": null,
++  "candidate_tree": null,
++  "source_archive_sha256": null,
++  "evidence_index_sha256": null,
++  "baseline_decision_reference": "DECISIONS.md#rc1-d10--approved-swift-json-170-rebaseline",
++  "required_gate_matrix_reference": null,
++  "disposition": null,
++  "tsan_specific_exception_acceptance_reference": null,
++  "owner_readiness_instruction_reference": null,
++  "public_operations_approval": {
++    "status": "not-authorized",
++    "owner_instruction_reference": null,
++    "approved_at": null,
++    "destination_repository": null,
++    "operations": [],
++    "candidate_commit": null,
++    "source_archive_sha256": null,
++    "evidence_index_sha256": null
++  },
++  "publication_receipts": [],
++  "postpublication_consumer_receipt": null
++}
+diff --git a/Documentation/Release/RC1/RELEASE_APPROVAL_WORKFLOW.md b/Documentation/Release/RC1/RELEASE_APPROVAL_WORKFLOW.md
+new file mode 100644
+index 0000000..dcf727f
+--- /dev/null
++++ b/Documentation/Release/RC1/RELEASE_APPROVAL_WORKFLOW.md
+@@ -0,0 +1,77 @@
++# RC1 release approval workflow — prepared draft
++
++29 October 2026 · Planned candidate `0.1.0-rc.1` · No publication approval granted
++
++Prepare a complete local candidate, review its exact identity and evidence, then obtain explicit owner approval for the named release operations. The [decision log](DECISIONS.md) and [specification](SPEC_DRAFT.md) define the product and permitted exceptions. This workflow prepares their execution; it neither marks a gate passed nor authorizes a remote operation.
++
++## 1. Agree the baseline
++
++The owner approved the [Swift-JSON 1.7.0/tool-profile rebaseline](SWIFT_JSON_HANDSHAKE.md) in D10. This supersedes D05 for the Swift-JSON pin and historical Mac compiler build; affected checks must now qualify the accepted inputs. Record the accepted exact release commit, tool roles and deployment before resolving or qualifying a changed graph. A dependency upgrade does not enlarge the feature freeze.
++
++Keep native macOS ARM64 and Linux x86_64 required. Linux ARM64 remains deferred. Comparative timings remain a separate evidence track; omit performance claims in RC1 material unless a separately qualified measurement supports them.
++
++## 2. Build a local review candidate
++
++Use a dedicated local topic branch and retain maintainer refs/work. Close the known HTTP-oracle gap, including type-sensitive and scalar-exact negative controls. Bring the active README, API/error/platform guides, acceptance entry point, changelog, notices and security policy into agreement with the accepted baseline. Preserve historical V0–V3 claims as historical evidence.
++
++Qualify the following against the candidate's relevant inputs. Record passed, failed, blocked, unavailable, deferred and not-run distinctly; each executed lane needs command, exit status, host/tool identity, source/graph/harness hashes and raw output.
++
++| Required evidence | Approval condition |
++|---|---|
++| Ordinary native checks | Full Debug and Release suites on Mac ARM64 and native Linux x86_64, with discovered case counts and explicit supported diagnostics |
++| Independent adoption | Public consumer outside the root, genuine independent lock, ordinary public imports, plus separately built runnable demo on both required platforms |
++| Real TCP behavior | Strict exact/scalar values, typed/context behavior, schema false versus operational failure, resource classification, confidentiality, cancellation/transport terminality and recovery on both platforms; at least 16 concurrent successes plus independent failure |
++| ASan | Full shipping suites on both required platforms; instrumented demo and real TCP on at least one, with instrumentation/runtime identity |
++| TSan | Actual relevant native runtime pass, or the specific external-compiler exception below; a detected race must be fixed |
++| Repeatability | Successful clean automated runs on both required platforms with active capacity/runtime guards and retained failures; CI enablement/dispatch still needs its own prior instruction |
++| Usability and graph | Compiled public examples, exact root/demo/Tools/consumer graph identities, isolated benchmark peers, release-graph notices, accurate limitations and private disclosure contact |
++| Candidate extraction | Clean archive extraction, source/lock verification and successful local public adoption of the frozen candidate |
++
++Missing Linux x86_64, insufficient ASan capacity or ordinary test failures leave RC1 unready. No timing measurements are required when no performance claim is made. No unchanged blocked sanitizer/host work should be repeated solely to fill a checklist.
++
++For a TSan compiler exception, retain the isolated external-blocker reproducer, ordinary control, exact compiler/dependency identity and proposed risk disclosure. All other agreed requirements must pass. Obtain separate owner acceptance of that particular exception; the general D03 policy is not an acceptance. Preserve the blocked runtime status and reassess before stable release.
++
++## 3. Freeze the review package
++
++Create one local evidence index and distributable source archive from an identified clean candidate commit. Preserve unrelated work separately rather than folding it into the candidate. Include:
++
++- Full commit and tree IDs, branch/status, source hashes, Git bundle and patches needed to reconstruct the work.
++- Genuine root, demo and Tools locks; the independent consumer's own manifest/lock and source identities.
++- Exact tool-role profiles, host architecture/OS and Linux image/tool identities, binary hashes and command receipts.
++- Executed-case matrix and raw ordinary/consumer/demo/TCP/safety/clean-run output; explicit non-executed lanes, exclusions and failures.
++- API/compatibility wording, release notes, notices, disclosure contact and any separately accepted exception with its scope.
++- SHA-256 identities for the final archive and evidence index, stored in an external review record to avoid self-referential hashing.
++
++Bind every reused receipt to the relevant source/graph/compiler/harness inputs. An implementation, graph or tool change invalidates affected qualification; a harness correction requires affected witnesses again. A docs-only correction does not by itself erase unchanged native evidence, but still changes the final candidate/artifact identity.
++
++Do not claim a ZIP's own hash inside that ZIP, fabricate a lock or count a planned command as executed. Retain failures even when a later attempt succeeds. Do not attach secrets, rejected request bodies or arbitrary schema/authorization details to public material.
++
++## 4. Review and record readiness
++
++The owner reviews the exact candidate, evidence index, compatibility claims and exception disclosures. Fill [RELEASE_APPROVAL_RECORD.json](RELEASE_APPROVAL_RECORD.json) with verified identities and links; its initial `pending`/null values are deliberate. A filled template alone is not authorization: retain the owner's actual dated instruction as the approval evidence.
++
++Use these dispositions consistently:
++
++| Disposition | Meaning |
++|---|---|
++| GO | All required gates pass and the owner approves the exact local candidate; public operations still require the named authorization below |
++| CONDITIONAL | Local engineering can continue with explicit open gates; not permission to publish RC1. At final release review, use only for a fully disclosed, specifically owner-accepted TSan compiler exception with every other requirement satisfied |
++| HOLD | A blocking failure, unresolved baseline/identity problem or missing prerequisite prevents the proposed next qualification/release step |
++
++If any relevant input changes after review, update hashes/evidence and obtain approval of the new identity. No existing published candidate may be replaced; a subsequent publication needs a new version.
++
++## 5. Approve public operations explicitly
++
++Request only the operations needed after the local package is concrete and reviewable. The owner's instruction must identify candidate commit, archive/index SHA-256, version, destination repository and permitted operations (for example, a specific push, creating the candidate tag and publishing named assets). Do not infer authorization for repository creation, upstream issues/patches, CI enablement/dispatch, paid infrastructure or messages to others from approval of a local candidate.
++
++There is no remote release job enabled by this draft. Any future automation must fail closed on absent/mismatched approval, changed candidate inputs or incomplete required evidence. Review the exact workflow and pinned execution resources before separately authorizing its enablement. No release credentials are needed to prepare this local review package.
++
++## 6. Verify an authorized publication
++
++Only after explicit authorization, perform the named operations and retain their receipts. Verify the public tag resolves to the approved commit and published asset checksums match the approved artifacts. Then run a fresh URL/tag public consumer and retain its genuine lock and output. Record public URLs and postpublication status.
++
++If a postpublication check fails, preserve the evidence and report the failure; do not silently move a tag or replace an asset. Any withdrawal, correction or new candidate publication requires the corresponding owner instruction.
++
++## Current readiness
++
++This is a prepared workflow, not an RC1 readiness claim. Baseline adoption is approved; see the handshake status and receipts for actual 1.7.0 adapter execution. Mac ordinary suites/diagnostics/demo/TCP passed, while the independent consumer build and Tools refresh are capacity-blocked. The V1 safety, native Linux x86_64 and clean automation gates remain open. Historical Mac and benchmark evidence retain their original inputs and scope. No remote writes or CI changes were performed.
+diff --git a/Documentation/Release/RC1/SWIFT_JSON_1_7_0_HANDSHAKE.json b/Documentation/Release/RC1/SWIFT_JSON_1_7_0_HANDSHAKE.json
+new file mode 100644
+index 0000000..457640f
+--- /dev/null
++++ b/Documentation/Release/RC1/SWIFT_JSON_1_7_0_HANDSHAKE.json
+@@ -0,0 +1,33 @@
++{
++  "release": {
++    "tag_name": "1.7.0",
++    "html_url": "https://github.com/ThorFuchs/Swift-JSON/releases/tag/1.7.0",
++    "published_at": "2026-10-28T09:20:26Z",
++    "draft": false,
++    "prerelease": false
++  },
++  "tag_object": "02da1a5bd857ead33f9d02129eed96d143e2abe0",
++  "commit": "8557badef562cf2f059e964c113d4a7f60ecbe6c",
++  "tree": "c914b8914c9130a3a07a3ed82fb41dde33c37402",
++  "checkout_clean": true,
++  "consumed_sources": {
++    "Package.swift": "4e4415b9a631bf029c8994debccc0d09ec116347034f569ded32c7c241b343f4",
++    "Sources/JSON/Codec/JSONParser.swift": "9cf5f49d6902d4b837249415a8981f1d9da16f9c6f1dc56e8f68821e1788fee9",
++    "Sources/JSON/Codec/JSONWriter.swift": "aab11e0c955428baaa171550d8623d7fe431375c140821faea88d3c45548344d",
++    "Sources/JSON/Coding/JSONCodingStrategies.swift": "8012bebfdde427cfe15e5a97e9ce1b5521201fe237e2aec1ecfb16a21b9921b8",
++    "Sources/JSON/Coding/JSONValueEncoder.swift": "6d055afca916c0fa1873213227dd54c03c949c07e0463bfe6abc47efd6a83923",
++    "Sources/JSON/Coding/JSONValueDecoder.swift": "7412f92ae9e7fb1a9915fe6fa9fa707ebaa9943f02c2aac142d8b7fc08434a63",
++    "Sources/JSONSchema/Compilation/JSONSchemaCompiler.swift": "35e778b77a0d19605720aaade9ebcbba50d19820bc71f5d24f977cfd7f4a6271",
++    "Sources/JSONSchema/Compilation/CompiledJSONSchema.swift": "2639c72c7b42cd4a0816dab710d0d7c6921cf009e91846eac933af8c83669fcd",
++    "Sources/JSONSchema/Document/JSONSchemaDocument.swift": "0561cec5d6265ef3d6225f0d76944a40ddcfccfa1f8074e693c101653c2a072e",
++    "Sources/JSONSchema/Limits/JSONSchemaOptions.swift": "6e85ae15308b9d547b6a876a7a931b17a3775083491453501ffd3c5a6bfe4ec1"
++  },
++  "consumed_api_diff": "diff --git a/Sources/JSONSchema/Compilation/JSONSchemaCompiler.swift b/Sources/JSONSchema/Compilation/JSONSchemaCompiler.swift\nindex f1afd60..b9487d8 100644\n--- a/Sources/JSONSchema/Compilation/JSONSchemaCompiler.swift\n+++ b/Sources/JSONSchema/Compilation/JSONSchemaCompiler.swift\n@@ -66,6 +66,12 @@ public struct JSONSchemaCompiler: Sendable {\n         var state = JSONSchemaCompilation(options: options)\n         return try state.compile(document, registry: registry, meter: &meter)\n     }\n+    /// Package composition preserves the admitted document and its source map.\n+    package func compile(_ document: JSONSchemaDocument, registry: JSONSchemaRegistry,\n+                         meter: inout JSONWorkMeter) throws -> CompiledJSONSchema {\n+        var state = JSONSchemaCompilation(options: options)\n+        return try state.compile(document, registry: registry, meter: &meter)\n+    }\n }\n \n /// Invocation-owned mutable graph builder. Every lookup remains exact and charged.",
++  "deployment": "macOS 27 unchanged",
++  "swift": "6.4 unchanged",
++  "adopter_products": [
++    "JSON",
++    "JSONSchema"
++  ],
++  "upstream_results_are_adapter_results": false
++}
+diff --git a/Documentation/Release/RC1/SWIFT_JSON_1_7_0_PROPOSAL.patch b/Documentation/Release/RC1/SWIFT_JSON_1_7_0_PROPOSAL.patch
+new file mode 100644
+index 0000000..20b6f3f
+--- /dev/null
++++ b/Documentation/Release/RC1/SWIFT_JSON_1_7_0_PROPOSAL.patch
+@@ -0,0 +1,47 @@
++diff --git a/Examples/VaporServer/Package.swift b/Examples/VaporServer/Package.swift
++--- a/Examples/VaporServer/Package.swift
+++++ b/Examples/VaporServer/Package.swift
++@@ -8,7 +8,7 @@
++     dependencies: [
++         .package(path: "../.."),
++         .package(url: "https://github.com/vapor/vapor.git", exact: "5.0.0-beta.4"),
++-        .package(url: "https://github.com/ThorFuchs/Swift-JSON.git", exact: "1.5.1"),
+++        .package(url: "https://github.com/ThorFuchs/Swift-JSON.git", exact: "1.7.0"),
++     ],
++     targets: [
++         .executableTarget(name: "VaporJSONExample", dependencies: [
++diff --git a/Package.swift b/Package.swift
++--- a/Package.swift
+++++ b/Package.swift
++@@ -2,8 +2,8 @@
++ // SPDX-License-Identifier: Apache-2.0
++ import PackageDescription
++ 
++-// Swift-JSON 1.5.1 and Vapor 5.0.0-beta.4 are the explicitly qualified candidates
++-// for this bootstrap. Update pins only after recording a fresh compatibility gate.
+++// Proposed Swift-JSON 1.7.0 with Vapor 5.0.0-beta.4; qualification pending.
+++// Apply only after baseline approval and record fresh compatibility evidence.
++ let package = Package(
++     name: "Swift-JSON-Vapor",
++     platforms: [.macOS("27.0")],
++@@ -11,7 +11,7 @@
++         .library(name: "JSONVapor", targets: ["JSONVapor"]),
++     ],
++     dependencies: [
++-        .package(url: "https://github.com/ThorFuchs/Swift-JSON.git", exact: "1.5.1"),
+++        .package(url: "https://github.com/ThorFuchs/Swift-JSON.git", exact: "1.7.0"),
++         .package(url: "https://github.com/vapor/vapor.git", exact: "5.0.0-beta.4"),
++     ],
++     targets: [
++diff --git a/Tools/Benchmarks/Package.swift b/Tools/Benchmarks/Package.swift
++--- a/Tools/Benchmarks/Package.swift
+++++ b/Tools/Benchmarks/Package.swift
++@@ -8,7 +8,7 @@
++     name: "JSONVaporBenchmarks",
++     platforms: [.macOS("27.0")],
++     dependencies: [
++-        .package(url: "https://github.com/ThorFuchs/Swift-JSON.git", exact: "1.5.1"),
+++        .package(url: "https://github.com/ThorFuchs/Swift-JSON.git", exact: "1.7.0"),
++         .package(url: "https://github.com/mattt/swift-yyjson.git", exact: "0.6.0"),
++     ],
++     targets: [
+diff --git a/Documentation/Release/RC1/SWIFT_JSON_HANDSHAKE.md b/Documentation/Release/RC1/SWIFT_JSON_HANDSHAKE.md
+new file mode 100644
+index 0000000..5b26b25
+--- /dev/null
++++ b/Documentation/Release/RC1/SWIFT_JSON_HANDSHAKE.md
+@@ -0,0 +1,70 @@
++# Swift-JSON publication and compatibility handshake
++
++29 October 2026 · CONDITIONAL · Mac ordinary adapter/demo qualified; capacity-dependent work remains open
++
++The latest published upstream release is [Swift-JSON 1.7.0](https://github.com/ThorFuchs/Swift-JSON/releases/tag/1.7.0), published on **28 October 2026 at 09:20:26 UTC**. GitHub's release API reports `draft: false` and `prerelease: false`. This supersedes the historical prepublication labels in upstream development documents; it does not supersede our adapter's agreed dependency freeze by itself.
++
++| Identity | Verified value |
++|---|---|
++| Annotated tag object | `02da1a5bd857ead33f9d02129eed96d143e2abe0` |
++| Release commit | `8557badef562cf2f059e964c113d4a7f60ecbe6c` |
++| Source tree | `c914b8914c9130a3a07a3ed82fb41dde33c37402` |
++| Published qualification asset SHA-256 | `c3926dd2efd5e9abe5519f6571125a9f5c2b5cec7ec98f86b7fd38db62ae2889` |
++
++The published asset checksum matches the downloaded `SHA256SUMS`. This is an integrity comparison against the same publication, not an independent signature. The [release command receipt](UPSTREAM_RELEASE_RECEIPT.json), [source comparison](SWIFT_JSON_1_7_0_HANDSHAKE.json), [publication checksums](UPSTREAM_SHA256SUMS.txt) and [upstream qualification asset](Swift-JSON-1.7.0-qualification.json) retain the provenance. Upstream qualification is upstream evidence; none of its passes count as adapter execution.
++
++## Consumed API review
++
++Compare 1.5.1 with the exact 1.7.0 commit for the public interfaces used by `JSONVapor`: parsing, writing, value encoder/decoder, coding strategies, compiled schema, document admission, compiler and schema options. The compared parser/writer/coding/document/options files are unchanged. The schema compiler adds a package-internal overload for composition; its consumed public surface is unchanged. File hashes and the focused diff are in the source-comparison receipt.
++
++This supports attempting compatibility qualification without an adapter API rewrite. It is source inspection, not a compile or runtime pass. Additional upstream products and composition facilities remain outside RC1. Keep the shipping graph at its two direct packages and one library product; consume only `JSON` and `JSONSchema` from Swift-JSON. Preserve exact decimal/scalar semantics, separate exact and Codable paths, public schema interfaces and distinct operational errors.
++
++## Approved baseline and preserved proposal
++
++The owner explicitly approved the rebaseline in D10. The root, demo, independent benchmark and public-consumer template now pin exact Swift-JSON 1.7.0. The [proposal patch](SWIFT_JSON_1_7_0_PROPOSAL.patch) is the preserved preapproval review artifact, not a patch to reapply to the upgraded tree. Genuine resolution, active identity-check updates and native checks are recorded separately. Vapor remains 5.0.0-beta.4, benchmark-only YYJSON remains 0.6.0, and macOS remains 27.
++
++The historical Mac profile points to an Xcode-beta application that is no longer present. The [approved installed profile](MACOS_PROFILE.json) uses the installed Swift 6.4 release package manager, Xcode 27.2 build 27B48's Apple Swift 6.4.2 compiler and SDK 27.2, and that Xcode's manifest/plugin libraries. No tool was installed or upgraded. This differs from the recorded historical compiler build and was explicitly accepted in D10 and requires fresh evidence; do not treat historical Mac passes as new-profile passes.
++
++The initial preapproval attempt was rejected by automatic review before execution. The owner then explicitly approved the exact pin/tool-role change; the genuine root resolution succeeded. Only Swift-JSON changed among the 31 root pins. The [preapproval status](HANDSHAKE_PREAPPROVAL_STATUS.json), [preapproval baseline identities](HANDSHAKE_BASELINE.json) and [current execution status](HANDSHAKE_STATUS.json) keep these stages distinct.
++
++## Executed results and limits
++
++[The executed-case matrix](Evidence-2026-10-29/EXECUTED_MATRIX.json) distinguishes every pass from blocked/non-executed work. [The evidence index](Evidence-2026-10-29/INDEX.json) binds raw logs, commands, tool/source maps, genuine locks and cleanup receipts.
++
++| Lane | Result on approved Mac ARM64 profile |
++|---|---|
++| Root graph and lock | Passed; 31 clean checkouts; only Swift-JSON changed |
++| Full Debug suite | Passed; 28 functions / 36 parameterized invocations |
++| Full Release suite | Passed; 28 functions / 36 parameterized invocations |
++| Adapter diagnostics | Passed; all five Swift files, warnings-as-errors and strict memory safety; ordinary modules |
++| Shipping linkage | Passed; actual 90-target link list excludes YYJSON/NewCodable |
++| Strict HTTP oracle controls | 37 synthetic cases passed; separate from native results |
++| Separate demo / real TCP | Passed; own genuine lock, separately built Debug executable, 60 witnesses outside repository |
++| Independent public consumer | Own genuine lock and 31-pin graph passed; build/run **not executed**, capacity preflight refused twice |
++| Tools graph / fixtures / Twitter model audit | Passed; real two-peer lock, original pinned bytes and unchanged model audit |
++| Tools Release / fresh correctness / schedule | Build capacity-aborted; no successful new binary, refreshed correctness identity or schedule |
++| Measurement | Not-run; zero new native timing rows and no admission attempt |
++
++No adapter Swift source or shipping test changed. Native test builds used `-gnone`, `-g0` and disabled indexing to reduce storage, with ordinary Debug/Release optimization modes preserved. Verified source-only warm caches were copied into separate lanes; neither compiled products nor package locks were seeded into the independent consumer. These are not clean-cache, hosted-CI or performance results.
++
++The live TCP set includes 16 concurrent successes plus independent failure, separate context isolation checks, exact decimals/scalar keys, schema false versus operational/resource failure, bounded public errors and secret-free logs. Both cancellation routes produced the pinned empty HTTP/1.1 **500 + connection-close** fallback, with no successful JSON body. The truncated transport produced no response bytes, followed by healthy recovery. This is actual terminality evidence, not a universal 503 or protocol-independence claim.
++
++The consumer's first build and its post-cache-reclamation retry were refused before execution by the 2,500,000,000-byte start reserve. The smaller Tools Release build started but crossed the **1,500,000,000-byte active floor** at a sampled **1,386,676,224 bytes** free; the recorder terminated its owned process group and returned **125**. This is a capacity blocker, not an API/compiler failure. Successful receipts and the failed build were retained before removing only reproducible outputs/caches; no unrelated project or maintainer source was removed. No unchanged native retry follows these capacity results.
++
++The old 13/15 benchmark eligibility remains historical **1.5.1** evidence. Do not attach it to the new graph. The finite Canada numeric policy, original fixtures/model, peer scope and separate Tools boundary remain unchanged. NewCodable and timings stay not-run. The audit's benchmark receipt-type validation gap still needs closure before timing publication.
++
++**Disposition: CONDITIONAL for this rebaseline; RC1 is not release-ready.** Required native Linux x86_64, ASan, TSan and clean automation remain open. Historical V1 failures/unavailable lanes are retained, not rerun or relabeled as results of the new graph/profile. Linux ARM64 remains deferred. No specific TSan exception has been accepted; CI remains disabled. Historical maintenance checks also need their missing V1 fixture/profile assumptions removed before clean release automation can be qualified.
++
++The owner approved the baseline, not public release operations. The [approval workflow](RELEASE_APPROVAL_WORKFLOW.md) is prepared and [its approval record](RELEASE_APPROVAL_RECORD.json) remains pending. No push, tag, upstream edit, repository creation, message, CI dispatch or publication occurred.
++
++## Remaining work and reproduction
++
++1. The exact baseline decision is D10; active agent/compatibility guidance is updated. Preserve historical packets and their inputs.
++2. Genuine root, demo, Tools and external-consumer locks are retained with recorded resolution commands. Active root graph, CI recipe lock and Tools peer checks now identify the approved inputs. Retain these exact locks; do not fabricate or substitute one package's lock for another.
++3. Debug/Release, diagnostics and strict-oracle real HTTP are complete on Mac. Resume the outside-root consumer build/discovery/run only after stable capacity supports the same 2.5 GB start reserve and 1.5 GB active floor. Preserve the refusal history; choose a fresh receipt label.
++4. After adequate stable capacity, rebuild Tools Release, discover the actual binary and refresh run identities, correctness, offline controls and schedule. The build here was interrupted, so do not skip those stages. Measurement stays separate and not-run without a separately admitted run.
++5. Retain safety/Linux/clean-automation gates as open until actually executed under materially viable prerequisites. Do not repeat unchanged blocked lanes or infer a pass from the upstream release.
++
++The proposed release process is in [RELEASE_APPROVAL_WORKFLOW.md](RELEASE_APPROVAL_WORKFLOW.md). Neither preparing it nor adopting a dependency authorizes remote writes, CI enablement/dispatch, tagging or publication.
++
++Use the explicit [Mac profile](MACOS_PROFILE.json), a fresh wave/labels and the recorder as shown in the root README. Raw receipts contain the actual absolute commands and flags. The retained external consumer snapshot is [here](Evidence-2026-10-29/NativePublicConsumer/Package.swift), with its own [genuine lock](Evidence-2026-10-29/NativePublicConsumer/Package.resolved). When recreating it elsewhere, change only the root package path locator to the actual checkout, resolve normally, and record the new consumer identity. Discover executable paths with the selected SwiftPM's `--show-bin-path` and `discover_executable.py`; do not assume a Mac layout on Linux.
+diff --git a/Documentation/Release/RC1/Swift-JSON-1.7.0-qualification.json b/Documentation/Release/RC1/Swift-JSON-1.7.0-qualification.json
+new file mode 100644
+index 0000000..82dfca8
+--- /dev/null
++++ b/Documentation/Release/RC1/Swift-JSON-1.7.0-qualification.json
+@@ -0,0 +1,1484 @@
++{
++  "schema_version": 2,
++  "release": "1.7.0",
++  "state": "QUALIFIED_POSTTAG_PREPUBLICATION_SNAPSHOT",
++  "assembled_utc": "2026-10-28T09:13:18.144427+00:00",
++  "source": {
++    "commit": "8557badef562cf2f059e964c113d4a7f60ecbe6c",
++    "tree": "c914b8914c9130a3a07a3ed82fb41dde33c37402",
++    "tag": "1.7.0",
++    "tag_object": "02da1a5bd857ead33f9d02129eed96d143e2abe0",
++    "version": "1.7.0",
++    "cli_identity": "sha256:138ae7e8bc2f4392db7aafaa000f60db5915658a1b34a55f12a9c27958da1312",
++    "files": 1507,
++    "reviewed_candidate": "32e9726fa97132fb7cf0439af3dcec972aea6666",
++    "exact_reviewed_tree_equal": true,
++    "pull_request": "https://github.com/ThorFuchs/Swift-JSON/pull/70"
++  },
++  "scope": {
++    "library_products": 12,
++    "public_supporting_module_without_product": "JSONDSLCore",
++    "executable": "swift-json",
++    "root_package_dependencies": 0,
++    "tools_compiler_minimum": "6.4",
++    "swift_language_mode": "6",
++    "apple_deployment_sdk_minimum": "27",
++    "license": "Apache-2.0; retained upstream notices",
++    "authored_declarations": 1500,
++    "unchanged_from_qualified_main": 1500,
++    "new_declarations_in_preparation": 0,
++    "documented_modules": [
++      "JSON",
++      "JSONBridges",
++      "JSONDSLCore",
++      "JSONHTML",
++      "JSONInspection",
++      "JSONNavigation",
++      "JSONPatch",
++      "JSONSchema",
++      "JSONSchemaDSL",
++      "JSONSchemaExamples",
++      "JSONStreaming",
++      "JSONTransform",
++      "JSONValueDSL"
++    ],
++    "library_product_names": [
++      "JSON",
++      "JSONBridges",
++      "JSONHTML",
++      "JSONInspection",
++      "JSONNavigation",
++      "JSONPatch",
++      "JSONSchema",
++      "JSONSchemaDSL",
++      "JSONSchemaExamples",
++      "JSONStreaming",
++      "JSONTransform",
++      "JSONValueDSL"
++    ]
++  },
++  "postmerge_hosted": {
++    "status": "passed",
++    "runs": {
++      "Native": 40638563689,
++      "Linux": 40638563681
++    },
++    "jobs": 8,
++    "lane_records": 12,
++    "verified_log_references": 2288,
++    "lanes": [
++      {
++        "provider_artifact": "native-safety",
++        "lane": "safety",
++        "execution_commit": "8557badef562cf2f059e964c113d4a7f60ecbe6c",
++        "status": "passed",
++        "commands": 4,
++        "receipt_sha256": "0e1e53cf45da3ee50f9d650e19c7982bbf438750dcb7f3c78ee49f5db5eaf086",
++        "root_populations": [
++          {
++            "functions": 975,
++            "by_bundle": [
++              10,
++              16,
++              16,
++              23,
++              30,
++              34,
++              47,
++              57,
++              79,
++              88,
++              97,
++              98,
++              190,
++              190
++            ],
++            "parameters": 390
++          },
++          {
++            "functions": 60,
++            "by_bundle": [
++              1,
++              1,
++              1,
++              1,
++              1,
++              2,
++              3,
++              4,
++              4,
++              5,
++              10,
++              11,
++              16
++            ],
++            "parameters": 0
++          }
++        ],
++        "environment": {
++          "os": "Darwin",
++          "architecture": "arm64",
++          "swift": "Apple Swift version 6.4.2 (swiftlang-6.4.2.1.9 clang-2100.4.1.1)",
++          "sdk": "27.2",
++          "macos": "27.0.1",
++          "distribution": null,
++          "libc": null
++        }
++      },
++      {
++        "provider_artifact": "native-docs",
++        "lane": "docs",
++        "execution_commit": "8557badef562cf2f059e964c113d4a7f60ecbe6c",
++        "status": "passed",
++        "commands": 2,
++        "receipt_sha256": "7bb56d6f6a5cb546a8f0e19c28e2c32713d0b527ea72f39492a20aa96a57be82",
++        "root_populations": [],
++        "environment": {
++          "os": "Darwin",
++          "architecture": "arm64",
++          "swift": "Apple Swift version 6.4.2 (swiftlang-6.4.2.1.9 clang-2100.4.1.1)",
++          "sdk": "27.2",
++          "macos": "27.0.1",
++          "distribution": null,
++          "libc": null
++        }
++      },
++      {
++        "provider_artifact": "linux-x86_64-linux-safety",
++        "lane": "linux-safety",
++        "execution_commit": "8557badef562cf2f059e964c113d4a7f60ecbe6c",
++        "status": "passed",
++        "commands": 5,
++        "receipt_sha256": "85c27dc58fc4469802320e1ee2d9d4159265aa3283c911f938bfbe2fc362f60f",
++        "root_populations": [
++          {
++            "functions": 959,
++            "by_bundle": [
++              10,
++              16,
++              16,
++              23,
++              30,
++              34,
++              47,
++              57,
++              79,
++              81,
++              88,
++              98,
++              190,
++              190
++            ],
++            "parameters": 390
++          },
++          {
++            "functions": 59,
++            "by_bundle": [
++              1,
++              1,
++              1,
++              1,
++              1,
++              2,
++              3,
++              4,
++              4,
++              4,
++              10,
++              11,
++              16
++            ],
++            "parameters": 0
++          }
++        ],
++        "environment": {
++          "os": "Linux",
++          "architecture": "x86_64",
++          "swift": "Swift version 6.4 (swift-6.4-RELEASE)\nTarget: x86_64-unknown-linux-gnu",
++          "sdk": null,
++          "macos": null,
++          "distribution": {
++            "PRETTY_NAME": "\"Ubuntu 24.04.5 LTS\"",
++            "NAME": "\"Ubuntu\"",
++            "VERSION_ID": "\"24.04\"",
++            "VERSION": "\"24.04.5 LTS (Noble Numbat)\"",
++            "VERSION_CODENAME": "noble",
++            "ID": "ubuntu",
++            "ID_LIKE": "debian",
++            "HOME_URL": "\"https://www.ubuntu.com/\"",
++            "SUPPORT_URL": "\"https://help.ubuntu.com/\"",
++            "BUG_REPORT_URL": "\"https://bugs.launchpad.net/ubuntu/\"",
++            "PRIVACY_POLICY_URL": "\"https://www.ubuntu.com/legal/terms-and-policies/privacy-policy\"",
++            "UBUNTU_CODENAME": "noble",
++            "LOGO": "ubuntu-logo"
++          },
++          "libc": [
++            "glibc",
++            "2.39"
++          ]
++        }
++      },
++      {
++        "provider_artifact": "linux-arm64-linux-safety",
++        "lane": "linux-safety",
++        "execution_commit": "8557badef562cf2f059e964c113d4a7f60ecbe6c",
++        "status": "passed",
++        "commands": 5,
++        "receipt_sha256": "d636a1151e250f0391512343c0e8e93fdc9679da58a856afa01b20027cdd8d44",
++        "root_populations": [
++          {
++            "functions": 959,
++            "by_bundle": [
++              10,
++              16,
++              16,
++              23,
++              30,
++              34,
++              47,
++              57,
++              79,
++              81,
++              88,
++              98,
++              190,
++              190
++            ],
++            "parameters": 390
++          },
++          {
++            "functions": 59,
++            "by_bundle": [
++              1,
++              1,
++              1,
++              1,
++              1,
++              2,
++              3,
++              4,
++              4,
++              4,
++              10,
++              11,
++              16
++            ],
++            "parameters": 0
++          }
++        ],
++        "environment": {
++          "os": "Linux",
++          "architecture": "aarch64",
++          "swift": "Swift version 6.4 (swift-6.4-RELEASE)\nTarget: aarch64-unknown-linux-gnu",
++          "sdk": null,
++          "macos": null,
++          "distribution": {
++            "PRETTY_NAME": "\"Ubuntu 24.04.5 LTS\"",
++            "NAME": "\"Ubuntu\"",
++            "VERSION_ID": "\"24.04\"",
++            "VERSION": "\"24.04.5 LTS (Noble Numbat)\"",
++            "VERSION_CODENAME": "noble",
++            "ID": "ubuntu",
++            "ID_LIKE": "debian",
++            "HOME_URL": "\"https://www.ubuntu.com/\"",
++            "SUPPORT_URL": "\"https://help.ubuntu.com/\"",
++            "BUG_REPORT_URL": "\"https://bugs.launchpad.net/ubuntu/\"",
++            "PRIVACY_POLICY_URL": "\"https://www.ubuntu.com/legal/terms-and-policies/privacy-policy\"",
++            "UBUNTU_CODENAME": "noble",
++            "LOGO": "ubuntu-logo"
++          },
++          "libc": [
++            "glibc",
++            "2.39"
++          ]
++        }
++      },
++      {
++        "provider_artifact": "linux-arm64-linux",
++        "lane": "composition",
++        "execution_commit": "8557badef562cf2f059e964c113d4a7f60ecbe6c",
++        "status": "passed",
++        "commands": 9,
++        "root_populations": [
++          {
++            "functions": 12,
++            "counts": [
++              12
++            ],
++            "parameters": 0
++          },
++          {
++            "functions": 12,
++            "counts": [
++              12
++            ],
++            "parameters": 0
++          },
++          {
++            "functions": 5,
++            "counts": [
++              5
++            ],
++            "parameters": 0
++          },
++          {
++            "functions": 5,
++            "counts": [
++              5
++            ],
++            "parameters": 0
++          },
++          {
++            "functions": 5,
++            "counts": [
++              5
++            ],
++            "parameters": 0
++          }
++        ],
++        "environment": {
++          "os": "Linux",
++          "architecture": "aarch64",
++          "swift": "Swift version 6.4 (swift-6.4-RELEASE)\nTarget: aarch64-unknown-linux-gnu",
++          "sdk": null,
++          "macos": null,
++          "distribution": {
++            "PRETTY_NAME": "\"Ubuntu 24.04.5 LTS\"",
++            "NAME": "\"Ubuntu\"",
++            "VERSION_ID": "\"24.04\"",
++            "VERSION": "\"24.04.5 LTS (Noble Numbat)\"",
++            "VERSION_CODENAME": "noble",
++            "ID": "ubuntu",
++            "ID_LIKE": "debian",
++            "HOME_URL": "\"https://www.ubuntu.com/\"",
++            "SUPPORT_URL": "\"https://help.ubuntu.com/\"",
++            "BUG_REPORT_URL": "\"https://bugs.launchpad.net/ubuntu/\"",
++            "PRIVACY_POLICY_URL": "\"https://www.ubuntu.com/legal/terms-and-policies/privacy-policy\"",
++            "UBUNTU_CODENAME": "noble",
++            "LOGO": "ubuntu-logo"
++          },
++          "libc": [
++            "glibc",
++            "2.39"
++          ]
++        }
++      },
++      {
++        "provider_artifact": "linux-arm64-linux",
++        "lane": "linux",
++        "execution_commit": "8557badef562cf2f059e964c113d4a7f60ecbe6c",
++        "status": "passed",
++        "commands": 54,
++        "root_populations": [
++          {
++            "functions": 959,
++            "counts": [
++              10,
++              16,
++              16,
++              23,
++              30,
++              34,
++              47,
++              57,
++              79,
++              81,
++              88,
++              98,
++              190,
++              190
++            ],
++            "parameters": 390
++          },
++          {
++            "functions": 959,
++            "counts": [
++              10,
++              16,
++              16,
++              23,
++              30,
++              34,
++              47,
++              57,
++              79,
++              81,
++              88,
++              98,
++              190,
++              190
++            ],
++            "parameters": 390
++          },
++          {
++            "functions": 3,
++            "counts": [
++              3
++            ],
++            "parameters": 0
++          },
++          {
++            "functions": 1,
++            "counts": [
++              1
++            ],
++            "parameters": 0
++          }
++        ],
++        "environment": {
++          "os": "Linux",
++          "architecture": "aarch64",
++          "swift": "Swift version 6.4 (swift-6.4-RELEASE)\nTarget: aarch64-unknown-linux-gnu",
++          "sdk": null,
++          "macos": null,
++          "distribution": {
++            "PRETTY_NAME": "\"Ubuntu 24.04.5 LTS\"",
++            "NAME": "\"Ubuntu\"",
++            "VERSION_ID": "\"24.04\"",
++            "VERSION": "\"24.04.5 LTS (Noble Numbat)\"",
++            "VERSION_CODENAME": "noble",
++            "ID": "ubuntu",
++            "ID_LIKE": "debian",
++            "HOME_URL": "\"https://www.ubuntu.com/\"",
++            "SUPPORT_URL": "\"https://help.ubuntu.com/\"",
++            "BUG_REPORT_URL": "\"https://bugs.launchpad.net/ubuntu/\"",
++            "PRIVACY_POLICY_URL": "\"https://www.ubuntu.com/legal/terms-and-policies/privacy-policy\"",
++            "UBUNTU_CODENAME": "noble",
++            "LOGO": "ubuntu-logo"
++          },
++          "libc": [
++            "glibc",
++            "2.39"
++          ]
++        }
++      },
++      {
++        "provider_artifact": "linux-x86_64-linux",
++        "lane": "composition",
++        "execution_commit": "8557badef562cf2f059e964c113d4a7f60ecbe6c",
++        "status": "passed",
++        "commands": 9,
++        "root_populations": [
++          {
++            "functions": 12,
++            "counts": [
++              12
++            ],
++            "parameters": 0
++          },
++          {
++            "functions": 12,
++            "counts": [
++              12
++            ],
++            "parameters": 0
++          },
++          {
++            "functions": 5,
++            "counts": [
++              5
++            ],
++            "parameters": 0
++          },
++          {
++            "functions": 5,
++            "counts": [
++              5
++            ],
++            "parameters": 0
++          },
++          {
++            "functions": 5,
++            "counts": [
++              5
++            ],
++            "parameters": 0
++          }
++        ],
++        "environment": {
++          "os": "Linux",
++          "architecture": "x86_64",
++          "swift": "Swift version 6.4 (swift-6.4-RELEASE)\nTarget: x86_64-unknown-linux-gnu",
++          "sdk": null,
++          "macos": null,
++          "distribution": {
++            "PRETTY_NAME": "\"Ubuntu 24.04.5 LTS\"",
++            "NAME": "\"Ubuntu\"",
++            "VERSION_ID": "\"24.04\"",
++            "VERSION": "\"24.04.5 LTS (Noble Numbat)\"",
++            "VERSION_CODENAME": "noble",
++            "ID": "ubuntu",
++            "ID_LIKE": "debian",
++            "HOME_URL": "\"https://www.ubuntu.com/\"",
++            "SUPPORT_URL": "\"https://help.ubuntu.com/\"",
++            "BUG_REPORT_URL": "\"https://bugs.launchpad.net/ubuntu/\"",
++            "PRIVACY_POLICY_URL": "\"https://www.ubuntu.com/legal/terms-and-policies/privacy-policy\"",
++            "UBUNTU_CODENAME": "noble",
++            "LOGO": "ubuntu-logo"
++          },
++          "libc": [
++            "glibc",
++            "2.39"
++          ]
++        }
++      },
++      {
++        "provider_artifact": "linux-x86_64-linux",
++        "lane": "linux",
++        "execution_commit": "8557badef562cf2f059e964c113d4a7f60ecbe6c",
++        "status": "passed",
++        "commands": 54,
++        "root_populations": [
++          {
++            "functions": 959,
++            "counts": [
++              10,
++              16,
++              16,
++              23,
++              30,
++              34,
++              47,
++              57,
++              79,
++              81,
++              88,
++              98,
++              190,
++              190
++            ],
++            "parameters": 390
++          },
++          {
++            "functions": 959,
++            "counts": [
++              10,
++              16,
++              16,
++              23,
++              30,
++              34,
++              47,
++              57,
++              79,
++              81,
++              88,
++              98,
++              190,
++              190
++            ],
++            "parameters": 390
++          },
++          {
++            "functions": 3,
++            "counts": [
++              3
++            ],
++            "parameters": 0
++          },
++          {
++            "functions": 1,
++            "counts": [
++              1
++            ],
++            "parameters": 0
++          }
++        ],
++        "environment": {
++          "os": "Linux",
++          "architecture": "x86_64",
++          "swift": "Swift version 6.4 (swift-6.4-RELEASE)\nTarget: x86_64-unknown-linux-gnu",
++          "sdk": null,
++          "macos": null,
++          "distribution": {
++            "PRETTY_NAME": "\"Ubuntu 24.04.5 LTS\"",
++            "NAME": "\"Ubuntu\"",
++            "VERSION_ID": "\"24.04\"",
++            "VERSION": "\"24.04.5 LTS (Noble Numbat)\"",
++            "VERSION_CODENAME": "noble",
++            "ID": "ubuntu",
++            "ID_LIKE": "debian",
++            "HOME_URL": "\"https://www.ubuntu.com/\"",
++            "SUPPORT_URL": "\"https://help.ubuntu.com/\"",
++            "BUG_REPORT_URL": "\"https://bugs.launchpad.net/ubuntu/\"",
++            "PRIVACY_POLICY_URL": "\"https://www.ubuntu.com/legal/terms-and-policies/privacy-policy\"",
++            "UBUNTU_CODENAME": "noble",
++            "LOGO": "ubuntu-logo"
++          },
++          "libc": [
++            "glibc",
++            "2.39"
++          ]
++        }
++      },
++      {
++        "provider_artifact": "native-archive",
++        "lane": "archive",
++        "execution_commit": "8557badef562cf2f059e964c113d4a7f60ecbe6c",
++        "status": "passed",
++        "commands": 2,
++        "root_populations": [],
++        "environment": {
++          "os": "Darwin",
++          "architecture": "arm64",
++          "swift": "Apple Swift version 6.4.2 (swiftlang-6.4.2.1.9 clang-2100.4.1.1)",
++          "sdk": "27.2",
++          "macos": "27.0.1",
++          "distribution": null,
++          "libc": null
++        }
++      },
++      {
++        "provider_artifact": "native-archive",
++        "lane": "native",
++        "execution_commit": null,
++        "status": "passed",
++        "commands": 58,
++        "root_populations": [
++          {
++            "functions": 975,
++            "counts": [
++              10,
++              16,
++              16,
++              23,
++              30,
++              34,
++              47,
++              57,
++              79,
++              88,
++              97,
++              98,
++              190,
++              190
++            ],
++            "parameters": 390
++          },
++          {
++            "functions": 975,
++            "counts": [
++              10,
++              16,
++              16,
++              23,
++              30,
++              34,
++              47,
++              57,
++              79,
++              88,
++              97,
++              98,
++              190,
++              190
++            ],
++            "parameters": 390
++          },
++          {
++            "functions": 3,
++            "counts": [
++              3
++            ],
++            "parameters": 0
++          },
++          {
++            "functions": 3,
++            "counts": [
++              3
++            ],
++            "parameters": 0
++          },
++          {
++            "functions": 1,
++            "counts": [
++              1
++            ],
++            "parameters": 0
++          }
++        ],
++        "environment": {
++          "os": "Darwin",
++          "architecture": "arm64",
++          "swift": "Apple Swift version 6.4.2 (swiftlang-6.4.2.1.9 clang-2100.4.1.1)",
++          "sdk": "27.2",
++          "macos": "27.0.1",
++          "distribution": null,
++          "libc": null
++        }
++      },
++      {
++        "provider_artifact": "native-native",
++        "lane": "composition",
++        "execution_commit": "8557badef562cf2f059e964c113d4a7f60ecbe6c",
++        "status": "passed",
++        "commands": 9,
++        "root_populations": [
++          {
++            "functions": 12,
++            "counts": [
++              12
++            ],
++            "parameters": 0
++          },
++          {
++            "functions": 12,
++            "counts": [
++              12
++            ],
++            "parameters": 0
++          },
++          {
++            "functions": 5,
++            "counts": [
++              5
++            ],
++            "parameters": 0
++          },
++          {
++            "functions": 5,
++            "counts": [
++              5
++            ],
++            "parameters": 0
++          },
++          {
++            "functions": 5,
++            "counts": [
++              5
++            ],
++            "parameters": 0
++          }
++        ],
++        "environment": {
++          "os": "Darwin",
++          "architecture": "arm64",
++          "swift": "Apple Swift version 6.4.2 (swiftlang-6.4.2.1.9 clang-2100.4.1.1)",
++          "sdk": "27.2",
++          "macos": "27.0.1",
++          "distribution": null,
++          "libc": null
++        }
++      },
++      {
++        "provider_artifact": "native-native",
++        "lane": "native",
++        "execution_commit": "8557badef562cf2f059e964c113d4a7f60ecbe6c",
++        "status": "passed",
++        "commands": 58,
++        "root_populations": [
++          {
++            "functions": 975,
++            "counts": [
++              10,
++              16,
++              16,
++              23,
++              30,
++              34,
++              47,
++              57,
++              79,
++              88,
++              97,
++              98,
++              190,
++              190
++            ],
++            "parameters": 390
++          },
++          {
++            "functions": 975,
++            "counts": [
++              10,
++              16,
++              16,
++              23,
++              30,
++              34,
++              47,
++              57,
++              79,
++              88,
++              97,
++              98,
++              190,
++              190
++            ],
++            "parameters": 390
++          },
++          {
++            "functions": 3,
++            "counts": [
++              3
++            ],
++            "parameters": 0
++          },
++          {
++            "functions": 3,
++            "counts": [
++              3
++            ],
++            "parameters": 0
++          },
++          {
++            "functions": 1,
++            "counts": [
++              1
++            ],
++            "parameters": 0
++          }
++        ],
++        "environment": {
++          "os": "Darwin",
++          "architecture": "arm64",
++          "swift": "Apple Swift version 6.4.2 (swiftlang-6.4.2.1.9 clang-2100.4.1.1)",
++          "sdk": "27.2",
++          "macos": "27.0.1",
++          "distribution": null,
++          "libc": null
++        }
++      }
++    ]
++  },
++  "documentation": {
++    "status": "deployed_and_live_verified",
++    "run": 40638563689,
++    "artifact": 12794762778,
++    "artifact_sha256": "4d13feab94b1a06ba5ee370678bd25ba3391bfd2f4c1571bc3b51dad0c1a7af4",
++    "site_files": 5045,
++    "live_files_compared": 13,
++    "catalogs": 13,
++    "authored_declarations": 1500,
++    "documented_declarations": 1500,
++    "declaration_changes": 0,
++    "source_version": "1.7.0"
++  },
++  "docc_rebuild_comparison": {
++    "same_source_tree": true,
++    "same_files": 5027,
++    "changed_bytes_files": 2195,
++    "JSON_key_order_only": 2195,
++    "semantic_JSON_or_other_file_changes": 0,
++    "byte_reproducibility_claim": false
++  },
++  "platform_scopes": {
++    "WASI": {
++      "status": "PASS_SCOPED_REUSE_PLUS_AFFECTED_CODEGEN",
++      "fresh_full_refresh": "BLOCKED_ENOSPC; original failure retained",
++      "reused_runtime_or_sdk_scope": {
++        "execution_source": "a9e1c80cff29165d3ab7aa4115eff2174cce206c",
++        "source_manifest_sha256": "95158af952f7275285a570620164eabd0ba661be33db6232a0c22f73e73be6a2",
++        "receipt_sha256": "d2efc21208c340a9f005de3978b3e7e2392b41b4afbb5068ca0b3065c822c7ad",
++        "wasi_receipt_sha256": "36335ce5fa74b865bbc4f56e8bb740017ccaf79556df784dcfcd7baf4f83861d",
++        "commands": 82,
++        "scope": "Node871 functions/353 parameters Debug/Release, 49 caps, independent suites; WasmKit14 public functions, rooted20 vectors and selected command parity; old original execution only"
++      },
++      "library_inputs_verified": 209,
++      "test_policy_inputs_verified": 317,
++      "fresh_metadata_probe": {
++        "receipt_sha256": "d67d52f9490c56b2af3229db814e0eda4c41b53b597bb4074b1076ba386576f6",
++        "commands": 19,
++        "objects": 12,
++        "scope": "Exact two changed metadata files; Debug/Release full object code generation with strict memory/warnings-as-errors for iPhoneOS, simulator and pinned WASI SDK"
++      },
++      "whole_root_new_execution_claim": false,
++      "fresh_metadata_objects_for_this_target": 4
++    },
++    "Apple SDK": {
++      "status": "PASS_SCOPED_REUSE_PLUS_AFFECTED_CODEGEN",
++      "fresh_full_refresh": "BLOCKED_ENOSPC; original failure retained",
++      "reused_runtime_or_sdk_scope": {
++        "execution_source": "c94369fa53e6ada898dafbc9c548e9a5e1d97875",
++        "receipt_sha256": "9404bc613033a56bb4e97365e264306e30ac645ab2405fde3551c7845c6225c8",
++        "commands": 8,
++        "scope": "Release iPhoneOS/iPhoneSimulator builds of four newly admitted library roots and dependencies; SDK compilation only"
++      },
++      "library_inputs_verified": 209,
++      "test_policy_inputs_verified": 317,
++      "fresh_metadata_probe": {
++        "receipt_sha256": "d67d52f9490c56b2af3229db814e0eda4c41b53b597bb4074b1076ba386576f6",
++        "commands": 19,
++        "objects": 12,
++        "scope": "Exact two changed metadata files; Debug/Release full object code generation with strict memory/warnings-as-errors for iPhoneOS, simulator and pinned WASI SDK"
++      },
++      "whole_root_new_execution_claim": false,
++      "fresh_metadata_objects_for_both_sdks": 8,
++      "compiled_roots": [
++        "JSONInspection",
++        "JSONSchemaDSL",
++        "JSONTransform",
++        "JSONValueDSL"
++      ],
++      "compiled_dependency_closure": [
++        "JSON",
++        "JSONDSLCore",
++        "JSONFilterRuntime",
++        "JSONInspection",
++        "JSONNavigation",
++        "JSONRegexRuntime",
++        "JSONSchema",
++        "JSONSchemaDSL",
++        "JSONTransform",
++        "JSONValueDSL"
++      ],
++      "compiled_input_files": 157
++    }
++  },
++  "portable_reuse_boundary": "Original82 WASI/8 SDK runs for exact unchanged209 library/317 test-policy inputs; four SDK roots/ten dependencies/157 compiled inputs;19 new metadata-codegen commands/12 objects. No new full root/device/WASI sanitizer/CLI-runtime claim. Failed full-refresh ENOSPC remains failed.",
++  "resource_conformance_requirements": {
++    "expected_root_functions": {
++      "native": 975,
++      "linux": 959,
++      "wasi": 871
++    },
++    "expected_parameter_invocations": {
++      "native": 390,
++      "linux": 390,
++      "wasi": 353
++    },
++    "core_metric_witnesses": 49,
++    "cli_metrics": 16,
++    "maintenance_identities": 126,
++    "witness_completion": "See actual lane outcomes; requirements do not imply completion",
++    "policy_exclusions": "Reported separately from evaluated successes; ordinary validation false is distinct from operational failure",
++    "capacity_policy": "Finite initial policy and witnessed refusals; not a hard RSS/throughput or allocation guarantee"
++  },
++  "source_fixture_policy_hashes": {
++    "Documentation/Architecture/ResourceProfiles.json": "7d9533ddd2705e4ba8a82edd8e675c1a56d917902ea18f752902dc1f215eeeaa",
++    "Documentation/Architecture/UpstreamPins.json": "4ff48522f85011734b8f5a5368e5e1f5fcebd39fd29e633638df38b8820ab3d0",
++    "Documentation/Qualification/FixtureRegistry.json": "c917956af7f8f830b10cc1e2c6483c8a2a3f014fa2015f3385996ac0c487910e",
++    "Documentation/Qualification/LimitsMatrix.json": "afdfa0006c1fdfce488be464cb698c6e0a08b09cb907b75133aa6764e31c1b28",
++    "Documentation/Qualification/TestDiscovery.json": "8c7d32209de7b764688000f25fa9f94ab345b05fb57b74d100b6b704e815fc3a",
++    "Package.swift": "4e4415b9a631bf029c8994debccc0d09ec116347034f569ded32c7c241b343f4"
++  },
++  "native_conformance": {
++    "status": "passed",
++    "source": "32e9726fa97132fb7cf0439af3dcec972aea6666",
++    "suites": [
++      {
++        "repository": "nst/JSONTestSuite",
++        "observed_cases": 318,
++        "passed_cases": 287,
++        "policy_cases": 31,
++        "failed_cases": 0,
++        "unexpected_skips": 0
++      },
++      {
++        "repository": "json-schema-org/JSON-Schema-Test-Suite",
++        "observed_cases": 2337,
++        "passed_cases": 2300,
++        "policy_cases": 37,
++        "failed_cases": 0,
++        "unexpected_skips": 0
++      }
++    ],
++    "authored": [
++      {
++        "failed": 0,
++        "failures": [],
++        "input_sha256": "f4dade756a47d4f73d28d0657f2260e27670b27432c0d34af751e3df83dd8d65",
++        "name": "authored_public_semantics",
++        "observed": 82
++      },
++      {
++        "failed": 0,
++        "failures": [],
++        "name": "public_budget_and_counter_boundaries",
++        "observed": 9
++      },
++      {
++        "failed": 0,
++        "failures": [],
++        "name": "deterministic_malformed_utf8_replay",
++        "observed": 4396,
++        "seed": "0x53574946544a534f"
++      }
++    ],
++    "consumer": {
++      "status": "passed",
++      "positiveCases": 8,
++      "negativeCases": 12,
++      "operationalErrors": 2
++    },
++    "watchdog": {
++      "status": "passed",
++      "exit_code": 0
++    }
++  },
++  "performance": {
++    "G4": "HOLD zero accepted controlled timing samples",
++    "P4": "Exact-source owner-accepted exception, carried only by exact tree/source equality",
++    "speed_throughput_allocation_RSS_claim": false,
++    "review_trigger_percent": 10,
++    "partial_windows": "44/150 and119/150 separate, incomplete",
++    "historical_streaming_disposition": "Retained approximately11% regression"
++  },
++  "exact_version_consumer": {
++    "status": "passed",
++    "repository": "https://github.com/ThorFuchs/Swift-JSON.git",
++    "requirement": "exact1.7.0",
++    "Package.resolved": {
++      "originHash": "d956b9f43a10eada6425e7f0e0d345fc08434fe08415b7d03b7ebe9f5bca52db",
++      "pins": [
++        {
++          "identity": "swift-json",
++          "kind": "remoteSourceControl",
++          "location": "https://github.com/ThorFuchs/Swift-JSON.git",
++          "state": {
++            "revision": "8557badef562cf2f059e964c113d4a7f60ecbe6c",
++            "version": "1.7.0"
++          }
++        }
++      ],
++      "version": 3
++    },
++    "source_files_verified": 1507,
++    "root_external_dependencies": [],
++    "library_products": 12,
++    "executable": "swift-json",
++    "environment": {
++      "compiler": "Apple Swift version 6.4.2 (swiftlang-6.4.2.1.9 clang-2100.4.1.1)\nTarget: arm64-apple-macosx27.0.0",
++      "macos": "27.0",
++      "sdk": "27.2",
++      "language": "6"
++    },
++    "mirror_policy": "Fresh isolated SwiftPM configuration; effective Git URL equals canonical public HTTPS URL.",
++    "commands": [
++      {
++        "name": "compiler",
++        "exit_code": 0,
++        "status": "passed",
++        "log_sha256": "448e3f9c46706640fe62ea0140ecfccbb330baba2076b2916c0423af9642ee06"
++      },
++      {
++        "name": "resolve",
++        "exit_code": 0,
++        "status": "passed",
++        "log_sha256": "26bf0b8e02bdcbcbf87bd34c50279124ee89e279e0a5af7810cfedd83528b99c"
++      },
++      {
++        "name": "manifest",
++        "exit_code": 0,
++        "status": "passed",
++        "log_sha256": "4a7314c977fdb45fb44e2330ce36596924f8cf5948d70dfa6b43002296b7e577"
++      },
++      {
++        "name": "debug-NavigationConsumer",
++        "exit_code": 0,
++        "status": "passed",
++        "log_sha256": "89940783747cab3c646ef6d34daed4d3c828c9d885b99b7dc59327716c20b452"
++      },
++      {
++        "name": "debug-ExactProjectionConsumer",
++        "exit_code": 0,
++        "status": "passed",
++        "log_sha256": "20392899e610337a1171a0b819d5cd7d93f3d00c6bf774189b3b93f3572783fb"
++      },
++      {
++        "name": "debug-GraphPublicConsumer",
++        "exit_code": 0,
++        "status": "passed",
++        "log_sha256": "3b83de87e764ef503e847fe43d2acf9173ecce25e6624953c1ec7dafd7db34c1"
++      },
++      {
++        "name": "debug-TransformConsumer",
++        "exit_code": 0,
++        "status": "passed",
++        "log_sha256": "800dc4bce24cf7f1f5472e20eb761713dbf7eb9b13c62acc353117928ee6f82f"
++      },
++      {
++        "name": "debug-CombinedConsumer",
++        "exit_code": 0,
++        "status": "passed",
++        "log_sha256": "ff7f4a7dc19a9a55144ecf5d08eef72783ff128eb2fa5ace49076f1cb673cd1c"
++      },
++      {
++        "name": "debug-cli-build",
++        "exit_code": 0,
++        "status": "passed",
++        "log_sha256": "d9e9cfd8ed873dedf1ee204ff59e11e46a394bc04ec286257ed6b6837c1c8709"
++      },
++      {
++        "name": "debug-cli-version",
++        "exit_code": 0,
++        "status": "passed",
++        "log_sha256": "35657231e67abb1c20da192447131ecbc82996b744396910a9ff53f7a8474d03"
++      },
++      {
++        "name": "debug-cli-json",
++        "exit_code": 0,
++        "status": "passed",
++        "log_sha256": "7374bb3dd65107a0b604eb5ef68df9aba35d0216213d4136acfb276ff09282ed"
++      },
++      {
++        "name": "release-NavigationConsumer",
++        "exit_code": 0,
++        "status": "passed",
++        "log_sha256": "3a05e976c81197a42d99fd2d320914d93f0c0ea810e445848f48a1634f77cbaa"
++      },
++      {
++        "name": "release-ExactProjectionConsumer",
++        "exit_code": 0,
++        "status": "passed",
++        "log_sha256": "9c9e21ba6a7890804157a844bbd9fb5261c0566bcf50b71047335322715db770"
++      },
++      {
++        "name": "release-GraphPublicConsumer",
++        "exit_code": 0,
++        "status": "passed",
++        "log_sha256": "3151f57bedf0f3e738eaa410559be73ac5c0a75222d16923cb465a3037412ec9"
++      },
++      {
++        "name": "release-TransformConsumer",
++        "exit_code": 0,
++        "status": "passed",
++        "log_sha256": "82fbcc59778bc5c29c4d30bfa62202728241967cb33e1d10ddbacc161c644f29"
++      },
++      {
++        "name": "release-CombinedConsumer",
++        "exit_code": 0,
++        "status": "passed",
++        "log_sha256": "294621906c0fa7e89b1d2a88e5a46fae2bec8bc28d499b2a547e3fce34331294"
++      },
++      {
++        "name": "release-cli-build",
++        "exit_code": 0,
++        "status": "passed",
++        "log_sha256": "0af082b5c9a342a291ccc5ef20b1c97e0aaa7c097f1c526b9f6cae3917c693fa"
++      },
++      {
++        "name": "release-cli-text",
++        "exit_code": 0,
++        "status": "passed",
++        "log_sha256": "35657231e67abb1c20da192447131ecbc82996b744396910a9ff53f7a8474d03"
++      },
++      {
++        "name": "release-cli-json",
++        "exit_code": 0,
++        "status": "passed",
++        "log_sha256": "7374bb3dd65107a0b604eb5ef68df9aba35d0216213d4136acfb276ff09282ed"
++      },
++      {
++        "name": "tagged-cli-identity",
++        "exit_code": 0,
++        "status": "passed",
++        "log_sha256": "ceb91115c26e0733967365504b80006972adcf8f8d5ecf13f49511f116ca3455"
++      }
++    ],
++    "scenarios_each_debug_and_release": {
++      "Navigation": 18,
++      "ExactProjection": 20,
++      "Graph": 16,
++      "Transform": 12,
++      "combined_imported_libraries": 12,
++      "packaged_registry_documents": 9
++    },
++    "packaged_resource_checks": [
++      {
++        "configuration": "debug",
++        "bundle": "Swift-JSON_JSONSchema.bundle",
++        "files": [
++          {
++            "path": "Provenance.json",
++            "sha256": "6ce1ca706dd99ebea2cf129fcb836ab08965a4caac970cb7d5fc427ea3e3ce7b"
++          },
++          {
++            "path": "meta/applicator.json",
++            "sha256": "c4a6e4147b91fef7fea6dc058cb1bf93402f7414b76578a8b16aaf1dad6aacef"
++          },
++          {
++            "path": "meta/content.json",
++            "sha256": "08343747764e4a5814262793cf4d652057a7913863c5950d43297e8e1fdac5b6"
++          },
++          {
++            "path": "meta/core.json",
++            "sha256": "c2d12a8e4dd11d336dfc83a3f663aa4c69f0b49b3beb094ffeb25b5316f4803d"
++          },
++          {
++            "path": "meta/format-annotation.json",
++            "sha256": "abc775adfefd89d22358170d9bf93f4ebd2349563bbbedd60f02bef7c812bcc0"
++          },
++          {
++            "path": "meta/format-assertion.json",
++            "sha256": "c52242b9a1bb786b26c3e82c7add428c31f9c96e575dce99e56ea5feaa6da20c"
++          },
++          {
++            "path": "meta/meta-data.json",
++            "sha256": "8f76d6e14f41b9b92ef933b708cdc5144c8b5268651ad11918485fb1754f1c76"
++          },
++          {
++            "path": "meta/unevaluated.json",
++            "sha256": "2dbfbcb73994b670b0976492adee1fffb46c21682784d2f5a4ca561f9e2d0cb4"
++          },
++          {
++            "path": "meta/validation.json",
++            "sha256": "7010a31e541f32d2be721e2de348df75c9b36876a3ed304877fc0abda1d37a58"
++          },
++          {
++            "path": "schema.json",
++            "sha256": "41da76f5afb7ce062d248f762463a92f7ca47e4e0f905b224ba6afeef91ded0f"
++          }
++        ]
++      },
++      {
++        "configuration": "debug",
++        "bundle": "Swift-JSON_JSONSchema.bundle",
++        "files": [
++          {
++            "path": "Provenance.json",
++            "sha256": "6ce1ca706dd99ebea2cf129fcb836ab08965a4caac970cb7d5fc427ea3e3ce7b"
++          },
++          {
++            "path": "meta/applicator.json",
++            "sha256": "c4a6e4147b91fef7fea6dc058cb1bf93402f7414b76578a8b16aaf1dad6aacef"
++          },
++          {
++            "path": "meta/content.json",
++            "sha256": "08343747764e4a5814262793cf4d652057a7913863c5950d43297e8e1fdac5b6"
++          },
++          {
++            "path": "meta/core.json",
++            "sha256": "c2d12a8e4dd11d336dfc83a3f663aa4c69f0b49b3beb094ffeb25b5316f4803d"
++          },
++          {
++            "path": "meta/format-annotation.json",
++            "sha256": "abc775adfefd89d22358170d9bf93f4ebd2349563bbbedd60f02bef7c812bcc0"
++          },
++          {
++            "path": "meta/format-assertion.json",
++            "sha256": "c52242b9a1bb786b26c3e82c7add428c31f9c96e575dce99e56ea5feaa6da20c"
++          },
++          {
++            "path": "meta/meta-data.json",
++            "sha256": "8f76d6e14f41b9b92ef933b708cdc5144c8b5268651ad11918485fb1754f1c76"
++          },
++          {
++            "path": "meta/unevaluated.json",
++            "sha256": "2dbfbcb73994b670b0976492adee1fffb46c21682784d2f5a4ca561f9e2d0cb4"
++          },
++          {
++            "path": "meta/validation.json",
++            "sha256": "7010a31e541f32d2be721e2de348df75c9b36876a3ed304877fc0abda1d37a58"
++          },
++          {
++            "path": "schema.json",
++            "sha256": "41da76f5afb7ce062d248f762463a92f7ca47e4e0f905b224ba6afeef91ded0f"
++          }
++        ]
++      },
++      {
++        "configuration": "release",
++        "bundle": "Swift-JSON_JSONSchema.bundle",
++        "files": [
++          {
++            "path": "Provenance.json",
++            "sha256": "6ce1ca706dd99ebea2cf129fcb836ab08965a4caac970cb7d5fc427ea3e3ce7b"
++          },
++          {
++            "path": "meta/applicator.json",
++            "sha256": "c4a6e4147b91fef7fea6dc058cb1bf93402f7414b76578a8b16aaf1dad6aacef"
++          },
++          {
++            "path": "meta/content.json",
++            "sha256": "08343747764e4a5814262793cf4d652057a7913863c5950d43297e8e1fdac5b6"
++          },
++          {
++            "path": "meta/core.json",
++            "sha256": "c2d12a8e4dd11d336dfc83a3f663aa4c69f0b49b3beb094ffeb25b5316f4803d"
++          },
++          {
++            "path": "meta/format-annotation.json",
++            "sha256": "abc775adfefd89d22358170d9bf93f4ebd2349563bbbedd60f02bef7c812bcc0"
++          },
++          {
++            "path": "meta/format-assertion.json",
++            "sha256": "c52242b9a1bb786b26c3e82c7add428c31f9c96e575dce99e56ea5feaa6da20c"
++          },
++          {
++            "path": "meta/meta-data.json",
++            "sha256": "8f76d6e14f41b9b92ef933b708cdc5144c8b5268651ad11918485fb1754f1c76"
++          },
++          {
++            "path": "meta/unevaluated.json",
++            "sha256": "2dbfbcb73994b670b0976492adee1fffb46c21682784d2f5a4ca561f9e2d0cb4"
++          },
++          {
++            "path": "meta/validation.json",
++            "sha256": "7010a31e541f32d2be721e2de348df75c9b36876a3ed304877fc0abda1d37a58"
++          },
++          {
++            "path": "schema.json",
++            "sha256": "41da76f5afb7ce062d248f762463a92f7ca47e4e0f905b224ba6afeef91ded0f"
++          }
++        ]
++      },
++      {
++        "configuration": "release",
++        "bundle": "Swift-JSON_JSONSchema.bundle",
++        "files": [
++          {
++            "path": "Provenance.json",
++            "sha256": "6ce1ca706dd99ebea2cf129fcb836ab08965a4caac970cb7d5fc427ea3e3ce7b"
++          },
++          {
++            "path": "meta/applicator.json",
++            "sha256": "c4a6e4147b91fef7fea6dc058cb1bf93402f7414b76578a8b16aaf1dad6aacef"
++          },
++          {
++            "path": "meta/content.json",
++            "sha256": "08343747764e4a5814262793cf4d652057a7913863c5950d43297e8e1fdac5b6"
++          },
++          {
++            "path": "meta/core.json",
++            "sha256": "c2d12a8e4dd11d336dfc83a3f663aa4c69f0b49b3beb094ffeb25b5316f4803d"
++          },
++          {
++            "path": "meta/format-annotation.json",
++            "sha256": "abc775adfefd89d22358170d9bf93f4ebd2349563bbbedd60f02bef7c812bcc0"
++          },
++          {
++            "path": "meta/format-assertion.json",
++            "sha256": "c52242b9a1bb786b26c3e82c7add428c31f9c96e575dce99e56ea5feaa6da20c"
++          },
++          {
++            "path": "meta/meta-data.json",
++            "sha256": "8f76d6e14f41b9b92ef933b708cdc5144c8b5268651ad11918485fb1754f1c76"
++          },
++          {
++            "path": "meta/unevaluated.json",
++            "sha256": "2dbfbcb73994b670b0976492adee1fffb46c21682784d2f5a4ca561f9e2d0cb4"
++          },
++          {
++            "path": "meta/validation.json",
++            "sha256": "7010a31e541f32d2be721e2de348df75c9b36876a3ed304877fc0abda1d37a58"
++          },
++          {
++            "path": "schema.json",
++            "sha256": "41da76f5afb7ce062d248f762463a92f7ca47e4e0f905b224ba6afeef91ded0f"
++          }
++        ]
++      }
++    ],
++    "binary_hashes": [
++      {
++        "name": "NavigationConsumer",
++        "configuration": "debug",
++        "bytes": 1911152,
++        "sha256": "07c1afe6c19172286592813d870d825898915fdef8659103875341490a403491"
++      },
++      {
++        "name": "ExactProjectionConsumer",
++        "configuration": "debug",
++        "bytes": 2679344,
++        "sha256": "418c7e32d2787398413b23d305325e14c2f18d0f7f94f724e386506bd18bf61a"
++      },
++      {
++        "name": "GraphPublicConsumer",
++        "configuration": "debug",
++        "bytes": 2668640,
++        "sha256": "d2926c75297e66456dfe421d0983676ccbaac96f619da269f1045e8fbf24ce23"
++      },
++      {
++        "name": "TransformConsumer",
++        "configuration": "debug",
++        "bytes": 2977568,
++        "sha256": "b3fa6fe5c25a88057fa9277ba8535b6afbae797054668a724af3813fdd490b9a"
++      },
++      {
++        "name": "CombinedConsumer",
++        "configuration": "debug",
++        "bytes": 8947392,
++        "sha256": "f508776abd08c11385696b1f80278c17ec710db4fb90c57a79da57c225265111"
++      },
++      {
++        "name": "swift-json",
++        "configuration": "debug",
++        "bytes": 7825840,
++        "sha256": "160956d9f3aede71ce26bf5f1e4c1ec72590edadba73a4faf4a304810b5b5e8e"
++      },
++      {
++        "name": "NavigationConsumer",
++        "configuration": "release",
++        "bytes": 1417536,
++        "sha256": "ad635f8ac27ba557ad1b0eab065434f5f1f0f827084566a45da20bec231f78e8"
++      },
++      {
++        "name": "ExactProjectionConsumer",
++        "configuration": "release",
++        "bytes": 1865288,
++        "sha256": "3885254dc78deb83d059b54cdf848705cea9206465f5ceace347e8ea805adb1a"
++      },
++      {
++        "name": "GraphPublicConsumer",
++        "configuration": "release",
++        "bytes": 1867600,
++        "sha256": "d450855f3c5e1348afa49b0c06041175486c2e0b10e6962d6b1556c1bd8f6104"
++      },
++      {
++        "name": "TransformConsumer",
++        "configuration": "release",
++        "bytes": 2151056,
++        "sha256": "870f85b39339ddd79812b83360ceaf6af24f921a91551d85a80f5a75bf3d2900"
++      },
++      {
++        "name": "CombinedConsumer",
++        "configuration": "release",
++        "bytes": 5502512,
++        "sha256": "f944a7ec574d07b24d94d5c437a34496bd22dc8eb0155cc0498fea82837ee3df"
++      },
++      {
++        "name": "swift-json",
++        "configuration": "release",
++        "bytes": 4833608,
++        "sha256": "de28c41ccc74f84255e8b74878ef1900669cad5a9afc223f8072827651f411e5"
++      }
++    ],
++    "finished_utc": "2026-10-28T09:12:06.337975+00:00",
++    "verification_wrapper_corrections": [
++      "Plain CLI version text was initially decoded as JSON; corrected to documented --version --json.",
++      "Raw bundle enumerator was corrected to actual macOS Contents/Resources layout. Public integrity loader already passed.",
++      "Both failed wrapper receipts remain preserved; no product source or fixture changed and no library failure was waived."
++    ]
++  },
++  "original_preparation_snapshot": {
++    "source": "32e9726fa97132fb7cf0439af3dcec972aea6666",
++    "receipt_sha256": "d9a9c3a70f1ac25dc1bd98f5815419bd1d0f17be46b1ebe2f36b2e35e0230684",
++    "preserved": true,
++    "not_relabelled_as_postmerge": true
++  },
++  "assets": [
++    {
++      "name": "Swift-JSON-1.7.0-source.tar.gz",
++      "bytes": 2159435,
++      "sha256": "6878714a6ea728ebdf00e386ae062064345c634f0d4670eb9ef255fde4db519e"
++    },
++    {
++      "name": "Swift-JSON-1.7.0-DocC.tar.gz",
++      "bytes": 5185459,
++      "sha256": "fd2d8440525b2170d19360a70ffb1c7f0f9ff8cade1eb163267097994f2809d5"
++    },
++    {
++      "name": "Swift-JSON-1.7.0-DocC.MANIFEST.sha256",
++      "bytes": 770629,
++      "sha256": "5beb4f4f1f8910b2d93f1fcc4836fe68c0037c7bb96f2b0e3d06aa7a336d4cd7"
++    }
++  ],
++  "publication_boundary": {
++    "protected_merge": true,
++    "annotated_remote_tag_verified": true,
++    "GitHub_release_publication": "Pending at this timestamped asset assembly; see official release metadata for completed publication.",
++    "public_url": "https://github.com/ThorFuchs/Swift-JSON/releases/tag/1.7.0"
++  },
++  "limitations": [
++    "Local original SDK/WASI attempts hit ENOSPC and remain failed even if retried successfully",
++    "Historical source-bound receipts are not new executions",
++    "SDK compilation is not device runtime; physical-iPad deferral remains",
++    "Node full WASI and selected WasmKit scopes are distinct; no WASI sanitizer/full CLI/browser/Embedded guarantee",
++    "No public store/follow, aggregate batches, persistence or wider retrieval added",
++    "No source/package protection weakened",
++    "Original failed build/profiling attempts remain failures; partial profiles and explicit waiver are not measured passes.",
++    "Deployed documentation stable1.6.1 label is the verified prepublication observation; official GitHub release metadata is authoritative.",
++    "No public store/follow, persistence, aggregate batches or lower platform support is introduced."
++  ]
++}
+diff --git a/Documentation/Release/RC1/UPSTREAM_RELEASE_RECEIPT.json b/Documentation/Release/RC1/UPSTREAM_RELEASE_RECEIPT.json
+new file mode 100644
+index 0000000..03db86e
+--- /dev/null
++++ b/Documentation/Release/RC1/UPSTREAM_RELEASE_RECEIPT.json
+@@ -0,0 +1,11 @@
++{
++  "argv": [
++    "gh",
++    "api",
++    "repos/ThorFuchs/Swift-JSON/releases/latest"
++  ],
++  "exit_status": 0,
++  "stdout": "{\"url\":\"https://api.github.com/repos/ThorFuchs/Swift-JSON/releases/426455534\",\"assets_url\":\"https://api.github.com/repos/ThorFuchs/Swift-JSON/releases/426455534/assets\",\"upload_url\":\"https://uploads.github.com/repos/ThorFuchs/Swift-JSON/releases/426455534/assets{?name,label}\",\"html_url\":\"https://github.com/ThorFuchs/Swift-JSON/releases/tag/1.7.0\",\"id\":426455534,\"author\":{\"login\":\"ThorFuchs\",\"id\":76904008,\"node_id\":\"MDQ6VXNlcjc2OTA0MDA4\",\"avatar_url\":\"https://avatars.githubusercontent.com/u/76904008?v=4\",\"gravatar_id\":\"\",\"url\":\"https://api.github.com/users/ThorFuchs\",\"html_url\":\"https://github.com/ThorFuchs\",\"followers_url\":\"https://api.github.com/users/ThorFuchs/followers\",\"following_url\":\"https://api.github.com/users/ThorFuchs/following{/other_user}\",\"gists_url\":\"https://api.github.com/users/ThorFuchs/gists{/gist_id}\",\"starred_url\":\"https://api.github.com/users/ThorFuchs/starred{/owner}{/repo}\",\"subscriptions_url\":\"https://api.github.com/users/ThorFuchs/subscriptions\",\"organizations_url\":\"https://api.github.com/users/ThorFuchs/orgs\",\"repos_url\":\"https://api.github.com/users/ThorFuchs/repos\",\"events_url\":\"https://api.github.com/users/ThorFuchs/events{/privacy}\",\"received_events_url\":\"https://api.github.com/users/ThorFuchs/received_events\",\"type\":\"User\",\"user_view_type\":\"public\",\"site_admin\":false},\"node_id\":\"RE_kwDOVEBFus4ZazHu\",\"tag_name\":\"1.7.0\",\"target_commitish\":\"8557badef562cf2f059e964c113d4a7f60ecbe6c\",\"name\":\"Swift-JSON 1.7.0\",\"draft\":false,\"immutable\":false,\"prerelease\":false,\"created_at\":\"2026-10-28T09:01:33Z\",\"updated_at\":\"2026-10-28T09:20:26Z\",\"published_at\":\"2026-10-28T09:20:26Z\",\"assets\":[{\"url\":\"https://api.github.com/repos/ThorFuchs/Swift-JSON/releases/assets/684447063\",\"id\":684447063,\"node_id\":\"RA_kwDOVEBFus4oy9VX\",\"name\":\"SHA256SUMS\",\"label\":\"\",\"uploader\":{\"login\":\"ThorFuchs\",\"id\":76904008,\"node_id\":\"MDQ6VXNlcjc2OTA0MDA4\",\"avatar_url\":\"https://avatars.githubusercontent.com/u/76904008?v=4\",\"gravatar_id\":\"\",\"url\":\"https://api.github.com/users/ThorFuchs\",\"html_url\":\"https://github.com/ThorFuchs\",\"followers_url\":\"https://api.github.com/users/ThorFuchs/followers\",\"following_url\":\"https://api.github.com/users/ThorFuchs/following{/other_user}\",\"gists_url\":\"https://api.github.com/users/ThorFuchs/gists{/gist_id}\",\"starred_url\":\"https://api.github.com/users/ThorFuchs/starred{/owner}{/repo}\",\"subscriptions_url\":\"https://api.github.com/users/ThorFuchs/subscriptions\",\"organizations_url\":\"https://api.github.com/users/ThorFuchs/orgs\",\"repos_url\":\"https://api.github.com/users/ThorFuchs/repos\",\"events_url\":\"https://api.github.com/users/ThorFuchs/events{/privacy}\",\"received_events_url\":\"https://api.github.com/users/ThorFuchs/received_events\",\"type\":\"User\",\"user_view_type\":\"public\",\"site_admin\":false},\"content_type\":\"application/octet-stream\",\"state\":\"uploaded\",\"size\":398,\"digest\":\"sha256:614968a1ee9263d537522e7cfd2c45c391d478308808a3fbeca8cfb35ade5997\",\"download_count\":2,\"created_at\":\"2026-10-28T09:14:46Z\",\"updated_at\":\"2026-10-28T09:14:46Z\",\"browser_download_url\":\"https://github.com/ThorFuchs/Swift-JSON/releases/download/1.7.0/SHA256SUMS\"},{\"url\":\"https://api.github.com/repos/ThorFuchs/Swift-JSON/releases/assets/684447061\",\"id\":684447061,\"node_id\":\"RA_kwDOVEBFus4oy9VV\",\"name\":\"Swift-JSON-1.7.0-DocC.MANIFEST.sha256\",\"label\":\"\",\"uploader\":{\"login\":\"ThorFuchs\",\"id\":76904008,\"node_id\":\"MDQ6VXNlcjc2OTA0MDA4\",\"avatar_url\":\"https://avatars.githubusercontent.com/u/76904008?v=4\",\"gravatar_id\":\"\",\"url\":\"https://api.github.com/users/ThorFuchs\",\"html_url\":\"https://github.com/ThorFuchs\",\"followers_url\":\"https://api.github.com/users/ThorFuchs/followers\",\"following_url\":\"https://api.github.com/users/ThorFuchs/following{/other_user}\",\"gists_url\":\"https://api.github.com/users/ThorFuchs/gists{/gist_id}\",\"starred_url\":\"https://api.github.com/users/ThorFuchs/starred{/owner}{/repo}\",\"subscriptions_url\":\"https://api.github.com/users/ThorFuchs/subscriptions\",\"organizations_url\":\"https://api.github.com/users/ThorFuchs/orgs\",\"repos_url\":\"https://api.github.com/users/ThorFuchs/repos\",\"events_url\":\"https://api.github.com/users/ThorFuchs/events{/privacy}\",\"received_events_url\":\"https://api.github.com/users/ThorFuchs/received_events\",\"type\":\"User\",\"user_view_type\":\"public\",\"site_admin\":false},\"content_type\":\"application/octet-stream\",\"state\":\"uploaded\",\"size\":770629,\"digest\":\"sha256:5beb4f4f1f8910b2d93f1fcc4836fe68c0037c7bb96f2b0e3d06aa7a336d4cd7\",\"download_count\":3,\"created_at\":\"2026-10-28T09:14:46Z\",\"updated_at\":\"2026-10-28T09:14:49Z\",\"browser_download_url\":\"https://github.com/ThorFuchs/Swift-JSON/releases/download/1.7.0/Swift-JSON-1.7.0-DocC.MANIFEST.sha256\"},{\"url\":\"https://api.github.com/repos/ThorFuchs/Swift-JSON/releases/assets/684447060\",\"id\":684447060,\"node_id\":\"RA_kwDOVEBFus4oy9VU\",\"name\":\"Swift-JSON-1.7.0-DocC.tar.gz\",\"label\":\"\",\"uploader\":{\"login\":\"ThorFuchs\",\"id\":76904008,\"node_id\":\"MDQ6VXNlcjc2OTA0MDA4\",\"avatar_url\":\"https://avatars.githubusercontent.com/u/76904008?v=4\",\"gravatar_id\":\"\",\"url\":\"https://api.github.com/users/ThorFuchs\",\"html_url\":\"https://github.com/ThorFuchs\",\"followers_url\":\"https://api.github.com/users/ThorFuchs/followers\",\"following_url\":\"https://api.github.com/users/ThorFuchs/following{/other_user}\",\"gists_url\":\"https://api.github.com/users/ThorFuchs/gists{/gist_id}\",\"starred_url\":\"https://api.github.com/users/ThorFuchs/starred{/owner}{/repo}\",\"subscriptions_url\":\"https://api.github.com/users/ThorFuchs/subscriptions\",\"organizations_url\":\"https://api.github.com/users/ThorFuchs/orgs\",\"repos_url\":\"https://api.github.com/users/ThorFuchs/repos\",\"events_url\":\"https://api.github.com/users/ThorFuchs/events{/privacy}\",\"received_events_url\":\"https://api.github.com/users/ThorFuchs/received_events\",\"type\":\"User\",\"user_view_type\":\"public\",\"site_admin\":false},\"content_type\":\"application/x-gtar\",\"state\":\"uploaded\",\"size\":5185459,\"digest\":\"sha256:fd2d8440525b2170d19360a70ffb1c7f0f9ff8cade1eb163267097994f2809d5\",\"download_count\":3,\"created_at\":\"2026-10-28T09:14:46Z\",\"updated_at\":\"2026-10-28T09:15:00Z\",\"browser_download_url\":\"https://github.com/ThorFuchs/Swift-JSON/releases/download/1.7.0/Swift-JSON-1.7.0-DocC.tar.gz\"},{\"url\":\"https://api.github.com/repos/ThorFuchs/Swift-JSON/releases/assets/684447054\",\"id\":684447054,\"node_id\":\"RA_kwDOVEBFus4oy9VO\",\"name\":\"Swift-JSON-1.7.0-qualification.json\",\"label\":\"\",\"uploader\":{\"login\":\"ThorFuchs\",\"id\":76904008,\"node_id\":\"MDQ6VXNlcjc2OTA0MDA4\",\"avatar_url\":\"https://avatars.githubusercontent.com/u/76904008?v=4\",\"gravatar_id\":\"\",\"url\":\"https://api.github.com/users/ThorFuchs\",\"html_url\":\"https://github.com/ThorFuchs\",\"followers_url\":\"https://api.github.com/users/ThorFuchs/followers\",\"following_url\":\"https://api.github.com/users/ThorFuchs/following{/other_user}\",\"gists_url\":\"https://api.github.com/users/ThorFuchs/gists{/gist_id}\",\"starred_url\":\"https://api.github.com/users/ThorFuchs/starred{/owner}{/repo}\",\"subscriptions_url\":\"https://api.github.com/users/ThorFuchs/subscriptions\",\"organizations_url\":\"https://api.github.com/users/ThorFuchs/orgs\",\"repos_url\":\"https://api.github.com/users/ThorFuchs/repos\",\"events_url\":\"https://api.github.com/users/ThorFuchs/events{/privacy}\",\"received_events_url\":\"https://api.github.com/users/ThorFuchs/received_events\",\"type\":\"User\",\"user_view_type\":\"public\",\"site_admin\":false},\"content_type\":\"application/json\",\"state\":\"uploaded\",\"size\":45804,\"digest\":\"sha256:c3926dd2efd5e9abe5519f6571125a9f5c2b5cec7ec98f86b7fd38db62ae2889\",\"download_count\":3,\"created_at\":\"2026-10-28T09:14:46Z\",\"updated_at\":\"2026-10-28T09:14:46Z\",\"browser_download_url\":\"https://github.com/ThorFuchs/Swift-JSON/releases/download/1.7.0/Swift-JSON-1.7.0-qualification.json\"},{\"url\":\"https://api.github.com/repos/ThorFuchs/Swift-JSON/releases/assets/684447058\",\"id\":684447058,\"node_id\":\"RA_kwDOVEBFus4oy9VS\",\"name\":\"Swift-JSON-1.7.0-source.tar.gz\",\"label\":\"\",\"uploader\":{\"login\":\"ThorFuchs\",\"id\":76904008,\"node_id\":\"MDQ6VXNlcjc2OTA0MDA4\",\"avatar_url\":\"https://avatars.githubusercontent.com/u/76904008?v=4\",\"gravatar_id\":\"\",\"url\":\"https://api.github.com/users/ThorFuchs\",\"html_url\":\"https://github.com/ThorFuchs\",\"followers_url\":\"https://api.github.com/users/ThorFuchs/followers\",\"following_url\":\"https://api.github.com/users/ThorFuchs/following{/other_user}\",\"gists_url\":\"https://api.github.com/users/ThorFuchs/gists{/gist_id}\",\"starred_url\":\"https://api.github.com/users/ThorFuchs/starred{/owner}{/repo}\",\"subscriptions_url\":\"https://api.github.com/users/ThorFuchs/subscriptions\",\"organizations_url\":\"https://api.github.com/users/ThorFuchs/orgs\",\"repos_url\":\"https://api.github.com/users/ThorFuchs/repos\",\"events_url\":\"https://api.github.com/users/ThorFuchs/events{/privacy}\",\"received_events_url\":\"https://api.github.com/users/ThorFuchs/received_events\",\"type\":\"User\",\"user_view_type\":\"public\",\"site_admin\":false},\"content_type\":\"application/x-gtar\",\"state\":\"uploaded\",\"size\":2159435,\"digest\":\"sha256:6878714a6ea728ebdf00e386ae062064345c634f0d4670eb9ef255fde4db519e\",\"download_count\":2,\"created_at\":\"2026-10-28T09:14:46Z\",\"updated_at\":\"2026-10-28T09:14:55Z\",\"browser_download_url\":\"https://github.com/ThorFuchs/Swift-JSON/releases/download/1.7.0/Swift-JSON-1.7.0-source.tar.gz\"}],\"tarball_url\":\"https://api.github.com/repos/ThorFuchs/Swift-JSON/tarball/1.7.0\",\"zipball_url\":\"https://api.github.com/repos/ThorFuchs/Swift-JSON/zipball/1.7.0\",\"body\":\"# Swift-JSON 1.7.0\\n\\nRelease target: [`8557badef562cf2f059e964c113d4a7f60ecbe6c`](https://github.com/ThorFuchs/Swift-JSON/commit/8557badef562cf2f059e964c113d4a7f60ecbe6c), admitted through [PR #70](https://github.com/ThorFuchs/Swift-JSON/pull/70). Its tree exactly matches the reviewed candidate `32e9726`; version metadata alone did not publish this release.\\n\\nSwift-JSON 1.7.0 brings the reviewed structural and transformation tools into one additive release:\\n\\n- **JSONInspection** provides complete or prefix-scoped array evidence, source-attached snapshots, checked trees and sparse object tables, exact structural sets, numeric matrices and source-bound directed graphs with bounded BFS.\\n- **JSONTransform** exposes the shared compiler and pull VM through guarded, invocation-owned execution, exact native values and cumulative CLI accounting.\\n- **JSONValueDSL and JSONSchemaDSL** build authored values and schema documents. Their checked finalization uses the existing exact model and native schema compiler; authored staging and callbacks remain caller work.\\n\\nThe package contains twelve optional libraries plus `swift-json`. JSONDSLCore is a supporting public module without a separate library product. Existing core, schema, examples, streaming, Patch, HTML, bridges and Navigation APIs remain intact. All products in a SwiftPM tag share the package version.\\n\\n## Compatibility\\n\\nThe public surface is additive to stable 1.6.1. Exact decimal values, decoded Unicode scalar identity, ordered object storage, order-independent equality, strict UTF-8, offline immutable schema plans, finite operation budgets and source-map coherence retain their contracts. Missing values, explicit null, ordinary validation failure, resource exhaustion and cancellation remain distinct.\\n\\nSwift tools/compiler 6.4+, Swift language mode 6 and Apple deployment/SDK 27+ remain required. Linux and WASI support retain their documented architecture and runtime scopes. Root package dependencies remain empty. Original code remains Apache-2.0 with upstream notices retained.\\n\\n## Qualification and limits\\n\\nAll eight post-merge Native/Linux product checks and automatic documentation publication passed on the actual release commit. Use the accompanying source-bound qualification receipt for actual commands, environments, counts and platform outcomes. Compiler/SDK builds do not establish physical-device runtime results. Independent-suite policy exclusions remain separate from evaluated successes; preserved failed attempts and successful retries retain their own outcomes.\\n\\nThe maintainer accepted a performance exception only for this exact release source. Navigation G4 remains **HOLD**, with zero accepted controlled timing samples; Transform P4 is explicitly waived for this source. Neither is a measured pass. The separate 44/150 and 119/150 partial windows remain incomplete. No new speed, throughput, allocation-efficiency or RSS claim is made. The historical streaming disposition and unchanged 10% review trigger remain. Logical retained bytes are accounting quantities, distinct from process memory.\\n\\nPublic store/follow access, batch operations, persistence and wider retrieval remain later gates. The [release roadmap](https://github.com/ThorFuchs/Swift-JSON/blob/32e9726fa97132fb7cf0439af3dcec972aea6666/Documentation/ReleaseRoadmap.md) records those proposed waves.\\n\\nThe attached source archive, thirteen-catalog compiled DocC, documentation manifest, qualification receipt and SHA-256 checksums identify the qualified bytes. The qualification asset is a timestamped prepublication snapshot; later publication does not rewrite its historical fields. See the [release checklist](https://github.com/ThorFuchs/Swift-JSON/blob/32e9726fa97132fb7cf0439af3dcec972aea6666/Documentation/Qualification/Release1.7Preparation.md) for the gates.\\n\\n\\nDocumentation: [hosted API and guides](https://thorfuchs.github.io/Swift-JSON/). At the verified deployment it reports source 1.7.0 at the release commit; its stable 1.6.1 label records the prepublication observation. This label is separate from the official latest GitHub release.\\n\"}",
++  "stderr": "",
++  "time_utc": "2026-10-29T09:42:25.637767+00:00"
++}
+diff --git a/Documentation/Release/RC1/UPSTREAM_SHA256SUMS.txt b/Documentation/Release/RC1/UPSTREAM_SHA256SUMS.txt
+new file mode 100644
+index 0000000..754fc23
+--- /dev/null
++++ b/Documentation/Release/RC1/UPSTREAM_SHA256SUMS.txt
+@@ -0,0 +1,4 @@
++5beb4f4f1f8910b2d93f1fcc4836fe68c0037c7bb96f2b0e3d06aa7a336d4cd7  Swift-JSON-1.7.0-DocC.MANIFEST.sha256
++fd2d8440525b2170d19360a70ffb1c7f0f9ff8cade1eb163267097994f2809d5  Swift-JSON-1.7.0-DocC.tar.gz
++c3926dd2efd5e9abe5519f6571125a9f5c2b5cec7ec98f86b7fd38db62ae2889  Swift-JSON-1.7.0-qualification.json
++6878714a6ea728ebdf00e386ae062064345c634f0d4670eb9ef255fde4db519e  Swift-JSON-1.7.0-source.tar.gz
+diff --git a/Scripts/http_json_oracle.py b/Scripts/http_json_oracle.py
+new file mode 100644
+index 0000000..6137863
+--- /dev/null
++++ b/Scripts/http_json_oracle.py
+@@ -0,0 +1,53 @@
++"""Strict, scalar-preserving JSON oracle for HTTP witnesses, independent of Swift.
++
++Numbers compare by exact decimal mathematics; object order and negative-zero
++spelling are not promised by the adapter. JSON kinds and decoded keys are exact.
++"""
++import decimal
++import json
++
++
++def _reject_constant(token):
++    raise ValueError('Non-JSON numeric constant: ' + token)
++
++
++def _object(pairs):
++    result = {}
++    for key, value in pairs:
++        if key in result:
++            raise ValueError('Duplicate decoded JSON member')
++        result[key] = value
++    return result
++
++
++def _identity(value):
++    kind = type(value)
++    if value is None:
++        return ('null',)
++    if kind is bool:
++        return ('boolean', value)
++    if kind in (decimal.Decimal, int):
++        number = decimal.Decimal(value)
++        if not number.is_finite():
++            raise ValueError('Nonfinite JSON number')
++        return ('number', number)
++    if kind is str:
++        value.encode('utf-8', errors='strict')  # Reject unpaired surrogate scalars.
++        return ('string', value)
++    if kind is list:
++        return ('array', tuple(_identity(item) for item in value))
++    if kind is dict:
++        return ('object', tuple(sorted((_identity(k), _identity(v)) for k, v in value.items())))
++    raise ValueError('Unsupported oracle value kind: ' + kind.__name__)
++
++
++def exact(data):
++    value = json.loads(data.decode('utf-8', errors='strict'),
++                       parse_int=decimal.Decimal, parse_float=decimal.Decimal,
++                       parse_constant=_reject_constant, object_pairs_hook=_object)
++    _identity(value)
++    return value
++
++
++def equivalent(left, right):
++    return _identity(left) == _identity(right)
+diff --git a/Scripts/test_http_json_oracle.py b/Scripts/test_http_json_oracle.py
+new file mode 100644
+index 0000000..5d3c627
+--- /dev/null
++++ b/Scripts/test_http_json_oracle.py
+@@ -0,0 +1,69 @@
++#!/usr/bin/env python3
++"""Synthetic oracle regression controls; never native/server qualification."""
++import argparse
++import datetime
++import hashlib
++import json
++from pathlib import Path
++from http_json_oracle import exact, equivalent
++
++
++def main():
++    parser = argparse.ArgumentParser(description=__doc__)
++    parser.add_argument('--output', type=Path, required=True)
++    args = parser.parse_args()
++    assert not args.output.exists(), 'Use a fresh receipt'
++    rows = []
++    rejected = {
++        'duplicate-literal': b'{"a":1,"a":2}',
++        'duplicate-escaped': b'{"a":1,"\\u0061":2}',
++        'duplicate-supplementary': '{"🧪":1,"\\uD83E\\uDDEA":2}'.encode(),
++        'nested-duplicate': b'{"outer":{"a":1,"a":2}}',
++        'nan': b'NaN', 'infinity': b'Infinity', 'negative-infinity': b'-Infinity',
++        'nested-nan': b'{"x":[NaN]}', 'invalid-utf8': b'"\xff"',
++        'unpaired-high': b'"\\uD800"', 'unpaired-low': b'"\\uDC00"',
++        'unpaired-key': b'{"\\uD800":1}', 'nested-unpaired': b'["\\uD800"]',
++        'trailing-document': b'{} {}', 'trailing-junk': b'{}x',
++        'leading-zero': b'01', 'leading-plus': b'+1', 'missing-fraction': b'1.',
++        'missing-exponent': b'1e', 'trailing-comma': b'[1,]',
++        'control-character': b'"\x01"', 'bom': b'\xef\xbb\xbf{}',
++    }
++    for name, raw in rejected.items():
++        try:
++            exact(raw)
++        except (ValueError, UnicodeError):
++            rows.append({'case': name, 'expectation': 'rejected', 'status': 'passed'})
++        else:
++            raise AssertionError('Invalid JSON accepted: ' + name)
++    comparisons = [
++        ('false-versus-zero', b'false', b'0', False),
++        ('true-versus-one', b'true', b'1', False),
++        ('nested-kind-mismatch', b'{"x":[false]}', b'{"x":[0]}', False),
++        ('null-versus-absent', b'{"x":null}', b'{}', False),
++        ('string-versus-number', b'"1"', b'1', False),
++        ('large-integer-neighbor', b'9007199254740993', b'9007199254740992', False),
++        ('fraction-neighbor', b'0.1', b'0.10000000000000001', False),
++        ('array-order', b'[1,2]', b'[2,1]', False),
++        ('scalar-distinct-keys', '{"é":1}'.encode(), b'{"e\\u0301":1}', False),
++        ('scalar-distinct-values', '"é"'.encode(), b'"e\\u0301"', False),
++        ('mathematical-zero', b'-0', b'0.0', True),
++        ('exponent-equivalence', b'1e400', b'10e399', True),
++        ('object-order', b'{"a":1,"b":2}', b'{"b":2.0,"a":1e0}', True),
++        ('supplementary-escape', '"🧪"'.encode(), b'"\\uD83E\\uDDEA"', True),
++        ('coexisting-scalar-keys', '{"é":1,"e\\u0301":2}'.encode(),
++         b'{"e\\u0301":2,"\\u00e9":1}', True),
++    ]
++    for name, left, right, expected in comparisons:
++        assert equivalent(exact(left), exact(right)) is expected, name
++        rows.append({'case': name, 'expectation': 'equal' if expected else 'distinct', 'status': 'passed'})
++    report = {'status': 'passed', 'scope': 'TEST_ONLY synthetic strict JSON oracle controls; no HTTP/server execution',
++              'time_utc': datetime.datetime.now(datetime.timezone.utc).isoformat(), 'case_count': len(rows), 'cases': rows,
++              'sources': {p.name: hashlib.sha256(p.read_bytes()).hexdigest()
++                          for p in [Path(__file__), Path(__file__).with_name('http_json_oracle.py')]}}
++    args.output.parent.mkdir(parents=True, exist_ok=True)
++    args.output.write_text(json.dumps(report, indent=2) + '\n')
++    print(json.dumps({'status': 'passed', 'test_only_cases': len(rows)}))
++
++
++if __name__ == '__main__':
++    main()

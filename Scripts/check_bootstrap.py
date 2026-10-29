@@ -9,7 +9,7 @@ from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
 manifest=(ROOT/'Package.swift').read_text()
 assert '// swift-tools-version: 6.4' in manifest
-assert 'exact: "1.5.1"' in manifest
+assert 'exact: "1.7.0"' in manifest
 assert 'exact: "5.0.0-beta.4"' in manifest
 assert '.library(name: "JSONVapor", targets: ["JSONVapor"])' in manifest
 assert 'YYJSON' not in manifest and 'swift-yyjson' not in manifest

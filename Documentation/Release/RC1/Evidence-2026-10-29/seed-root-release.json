@@ -1,0 +1,46 @@
+{
+  "time_utc": "2026-10-29T10:02:41.362956+00:00",
+  "source": "/Users/thorfuchs/Projects/Swift-JSON-Vapor/.qualification/RC1-Handshake-2026-10-29/lanes/root-debug",
+  "target": "/Users/thorfuchs/Projects/Swift-JSON-Vapor/.qualification/RC1-Handshake-2026-10-29/lanes/root-release",
+  "graph_receipt": ".qualification/RC1-Handshake-2026-10-29/graph-root-debug.json",
+  "graph_receipt_sha256": "3c73a299fe8a389e761329411af4e83b662ed20dc306437de459886c25a994fa",
+  "operations": [
+    [
+      "cp",
+      "-cR",
+      "/Users/thorfuchs/Projects/Swift-JSON-Vapor/.qualification/RC1-Handshake-2026-10-29/lanes/root-debug/cache",
+      "/Users/thorfuchs/Projects/Swift-JSON-Vapor/.qualification/RC1-Handshake-2026-10-29/lanes/root-release/cache"
+    ],
+    [
+      "cp",
+      "-cR",
+      "/Users/thorfuchs/Projects/Swift-JSON-Vapor/.qualification/RC1-Handshake-2026-10-29/lanes/root-debug/scratch/repositories",
+      "/Users/thorfuchs/Projects/Swift-JSON-Vapor/.qualification/RC1-Handshake-2026-10-29/lanes/root-release/scratch/repositories"
+    ],
+    [
+      "cp",
+      "-cR",
+      "/Users/thorfuchs/Projects/Swift-JSON-Vapor/.qualification/RC1-Handshake-2026-10-29/lanes/root-debug/scratch/checkouts",
+      "/Users/thorfuchs/Projects/Swift-JSON-Vapor/.qualification/RC1-Handshake-2026-10-29/lanes/root-release/scratch/checkouts"
+    ],
+    [
+      "cp",
+      "-c",
+      "/Users/thorfuchs/Projects/Swift-JSON-Vapor/.qualification/RC1-Handshake-2026-10-29/lanes/root-debug/scratch/workspace-state.json",
+      "/Users/thorfuchs/Projects/Swift-JSON-Vapor/.qualification/RC1-Handshake-2026-10-29/lanes/root-release/scratch/workspace-state.json"
+    ]
+  ],
+  "compiled_products_copied": false,
+  "module_caches_copied": false,
+  "before": {
+    "total": 994662584320,
+    "used": 990480789504,
+    "free": 4181794816
+  },
+  "after": {
+    "total": 994662584320,
+    "used": 990486228992,
+    "free": 4176355328
+  },
+  "note": "Source-only warm seed; independent writable outputs. Git alternates may reference preserved source repositories. Never remove their backing source while needed."
+}

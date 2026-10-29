@@ -1,0 +1,26 @@
+{
+  "status": "completed",
+  "time_utc": "2026-10-29T10:08:08.457620+00:00",
+  "reason": "Preserve successful separate Release suite and graph receipts, then free reproducible native output for independent demo and consumer checks.",
+  "exact_removed_paths": [
+    "/Users/thorfuchs/Projects/Swift-JSON-Vapor/.qualification/RC1-Handshake-2026-10-29/lanes/root-release/scratch/out"
+  ],
+  "removed_file_count": 9069,
+  "removed_hash_map": ".qualification/RC1-Handshake-2026-10-29/reclaim-root-release-hashes.json",
+  "removed_hash_map_sha256": "b67dc39fec1d2b9c1f1958fe33475bbb4d95102c853f7864fcde4cd955ade149",
+  "completed_receipt": ".qualification/RC1-Handshake-2026-10-29/root-release-tests.json",
+  "completed_receipt_sha256": "71fe602becd6233518187c21813e38ea26f20567393630a343dd29206dd24129",
+  "preserved_capacity_failure": false,
+  "preserved_compiler_failure_reproducer": null,
+  "source_locks_checkouts_caches_and_other_projects_untouched": true,
+  "before": {
+    "total": 994662584320,
+    "used": 992233656320,
+    "free": 2428928000
+  },
+  "after": {
+    "total": 994662584320,
+    "used": 991160504320,
+    "free": 3502080000
+  }
+}

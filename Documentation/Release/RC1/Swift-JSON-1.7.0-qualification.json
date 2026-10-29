@@ -1,0 +1,1484 @@
+{
+  "schema_version": 2,
+  "release": "1.7.0",
+  "state": "QUALIFIED_POSTTAG_PREPUBLICATION_SNAPSHOT",
+  "assembled_utc": "2026-10-28T09:13:18.144427+00:00",
+  "source": {
+    "commit": "8557badef562cf2f059e964c113d4a7f60ecbe6c",
+    "tree": "c914b8914c9130a3a07a3ed82fb41dde33c37402",
+    "tag": "1.7.0",
+    "tag_object": "02da1a5bd857ead33f9d02129eed96d143e2abe0",
+    "version": "1.7.0",
+    "cli_identity": "sha256:138ae7e8bc2f4392db7aafaa000f60db5915658a1b34a55f12a9c27958da1312",
+    "files": 1507,
+    "reviewed_candidate": "32e9726fa97132fb7cf0439af3dcec972aea6666",
+    "exact_reviewed_tree_equal": true,
+    "pull_request": "https://github.com/ThorFuchs/Swift-JSON/pull/70"
+  },
+  "scope": {
+    "library_products": 12,
+    "public_supporting_module_without_product": "JSONDSLCore",
+    "executable": "swift-json",
+    "root_package_dependencies": 0,
+    "tools_compiler_minimum": "6.4",
+    "swift_language_mode": "6",
+    "apple_deployment_sdk_minimum": "27",
+    "license": "Apache-2.0; retained upstream notices",
+    "authored_declarations": 1500,
+    "unchanged_from_qualified_main": 1500,
+    "new_declarations_in_preparation": 0,
+    "documented_modules": [
+      "JSON",
+      "JSONBridges",
+      "JSONDSLCore",
+      "JSONHTML",
+      "JSONInspection",
+      "JSONNavigation",
+      "JSONPatch",
+      "JSONSchema",
+      "JSONSchemaDSL",
+      "JSONSchemaExamples",
+      "JSONStreaming",
+      "JSONTransform",
+      "JSONValueDSL"
+    ],
+    "library_product_names": [
+      "JSON",
+      "JSONBridges",
+      "JSONHTML",
+      "JSONInspection",
+      "JSONNavigation",
+      "JSONPatch",
+      "JSONSchema",
+      "JSONSchemaDSL",
+      "JSONSchemaExamples",
+      "JSONStreaming",
+      "JSONTransform",
+      "JSONValueDSL"
+    ]
+  },
+  "postmerge_hosted": {
+    "status": "passed",
+    "runs": {
+      "Native": 40638563689,
+      "Linux": 40638563681
+    },
+    "jobs": 8,
+    "lane_records": 12,
+    "verified_log_references": 2288,
+    "lanes": [
+      {
+        "provider_artifact": "native-safety",
+        "lane": "safety",
+        "execution_commit": "8557badef562cf2f059e964c113d4a7f60ecbe6c",
+        "status": "passed",
+        "commands": 4,
+        "receipt_sha256": "0e1e53cf45da3ee50f9d650e19c7982bbf438750dcb7f3c78ee49f5db5eaf086",
+        "root_populations": [
+          {
+            "functions": 975,
+            "by_bundle": [
+              10,
+              16,
+              16,
+              23,
+              30,
+              34,
+              47,
+              57,
+              79,
+              88,
+              97,
+              98,
+              190,
+              190
+            ],
+            "parameters": 390
+          },
+          {
+            "functions": 60,
+            "by_bundle": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              2,
+              3,
+              4,
+              4,
+              5,
+              10,
+              11,
+              16
+            ],
+            "parameters": 0
+          }
+        ],
+        "environment": {
+          "os": "Darwin",
+          "architecture": "arm64",
+          "swift": "Apple Swift version 6.4.2 (swiftlang-6.4.2.1.9 clang-2100.4.1.1)",
+          "sdk": "27.2",
+          "macos": "27.0.1",
+          "distribution": null,
+          "libc": null
+        }
+      },
+      {
+        "provider_artifact": "native-docs",
+        "lane": "docs",
+        "execution_commit": "8557badef562cf2f059e964c113d4a7f60ecbe6c",
+        "status": "passed",
+        "commands": 2,
+        "receipt_sha256": "7bb56d6f6a5cb546a8f0e19c28e2c32713d0b527ea72f39492a20aa96a57be82",
+        "root_populations": [],
+        "environment": {
+          "os": "Darwin",
+          "architecture": "arm64",
+          "swift": "Apple Swift version 6.4.2 (swiftlang-6.4.2.1.9 clang-2100.4.1.1)",
+          "sdk": "27.2",
+          "macos": "27.0.1",
+          "distribution": null,
+          "libc": null
+        }
+      },
+      {
+        "provider_artifact": "linux-x86_64-linux-safety",
+        "lane": "linux-safety",
+        "execution_commit": "8557badef562cf2f059e964c113d4a7f60ecbe6c",
+        "status": "passed",
+        "commands": 5,
+        "receipt_sha256": "85c27dc58fc4469802320e1ee2d9d4159265aa3283c911f938bfbe2fc362f60f",
+        "root_populations": [
+          {
+            "functions": 959,
+            "by_bundle": [
+              10,
+              16,
+              16,
+              23,
+              30,
+              34,
+              47,
+              57,
+              79,
+              81,
+              88,
+              98,
+              190,
+              190
+            ],
+            "parameters": 390
+          },
+          {
+            "functions": 59,
+            "by_bundle": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              2,
+              3,
+              4,
+              4,
+              4,
+              10,
+              11,
+              16
+            ],
+            "parameters": 0
+          }
+        ],
+        "environment": {
+          "os": "Linux",
+          "architecture": "x86_64",
+          "swift": "Swift version 6.4 (swift-6.4-RELEASE)\nTarget: x86_64-unknown-linux-gnu",
+          "sdk": null,
+          "macos": null,
+          "distribution": {
+            "PRETTY_NAME": "\"Ubuntu 24.04.5 LTS\"",
+            "NAME": "\"Ubuntu\"",
+            "VERSION_ID": "\"24.04\"",
+            "VERSION": "\"24.04.5 LTS (Noble Numbat)\"",
+            "VERSION_CODENAME": "noble",
+            "ID": "ubuntu",
+            "ID_LIKE": "debian",
+            "HOME_URL": "\"https://www.ubuntu.com/\"",
+            "SUPPORT_URL": "\"https://help.ubuntu.com/\"",
+            "BUG_REPORT_URL": "\"https://bugs.launchpad.net/ubuntu/\"",
+            "PRIVACY_POLICY_URL": "\"https://www.ubuntu.com/legal/terms-and-policies/privacy-policy\"",
+            "UBUNTU_CODENAME": "noble",
+            "LOGO": "ubuntu-logo"
+          },
+          "libc": [
+            "glibc",
+            "2.39"
+          ]
+        }
+      },
+      {
+        "provider_artifact": "linux-arm64-linux-safety",
+        "lane": "linux-safety",
+        "execution_commit": "8557badef562cf2f059e964c113d4a7f60ecbe6c",
+        "status": "passed",
+        "commands": 5,
+        "receipt_sha256": "d636a1151e250f0391512343c0e8e93fdc9679da58a856afa01b20027cdd8d44",
+        "root_populations": [
+          {
+            "functions": 959,
+            "by_bundle": [
+              10,
+              16,
+              16,
+              23,
+              30,
+              34,
+              47,
+              57,
+              79,
+              81,
+              88,
+              98,
+              190,
+              190
+            ],
+            "parameters": 390
+          },
+          {
+            "functions": 59,
+            "by_bundle": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              2,
+              3,
+              4,
+              4,
+              4,
+              10,
+              11,
+              16
+            ],
+            "parameters": 0
+          }
+        ],
+        "environment": {
+          "os": "Linux",
+          "architecture": "aarch64",
+          "swift": "Swift version 6.4 (swift-6.4-RELEASE)\nTarget: aarch64-unknown-linux-gnu",
+          "sdk": null,
+          "macos": null,
+          "distribution": {
+            "PRETTY_NAME": "\"Ubuntu 24.04.5 LTS\"",
+            "NAME": "\"Ubuntu\"",
+            "VERSION_ID": "\"24.04\"",
+            "VERSION": "\"24.04.5 LTS (Noble Numbat)\"",
+            "VERSION_CODENAME": "noble",
+            "ID": "ubuntu",
+            "ID_LIKE": "debian",
+            "HOME_URL": "\"https://www.ubuntu.com/\"",
+            "SUPPORT_URL": "\"https://help.ubuntu.com/\"",
+            "BUG_REPORT_URL": "\"https://bugs.launchpad.net/ubuntu/\"",
+            "PRIVACY_POLICY_URL": "\"https://www.ubuntu.com/legal/terms-and-policies/privacy-policy\"",
+            "UBUNTU_CODENAME": "noble",
+            "LOGO": "ubuntu-logo"
+          },
+          "libc": [
+            "glibc",
+            "2.39"
+          ]
+        }
+      },
+      {
+        "provider_artifact": "linux-arm64-linux",
+        "lane": "composition",
+        "execution_commit": "8557badef562cf2f059e964c113d4a7f60ecbe6c",
+        "status": "passed",
+        "commands": 9,
+        "root_populations": [
+          {
+            "functions": 12,
+            "counts": [
+              12
+            ],
+            "parameters": 0
+          },
+          {
+            "functions": 12,
+            "counts": [
+              12
+            ],
+            "parameters": 0
+          },
+          {
+            "functions": 5,
+            "counts": [
+              5
+            ],
+            "parameters": 0
+          },
+          {
+            "functions": 5,
+            "counts": [
+              5
+            ],
+            "parameters": 0
+          },
+          {
+            "functions": 5,
+            "counts": [
+              5
+            ],
+            "parameters": 0
+          }
+        ],
+        "environment": {
+          "os": "Linux",
+          "architecture": "aarch64",
+          "swift": "Swift version 6.4 (swift-6.4-RELEASE)\nTarget: aarch64-unknown-linux-gnu",
+          "sdk": null,
+          "macos": null,
+          "distribution": {
+            "PRETTY_NAME": "\"Ubuntu 24.04.5 LTS\"",
+            "NAME": "\"Ubuntu\"",
+            "VERSION_ID": "\"24.04\"",
+            "VERSION": "\"24.04.5 LTS (Noble Numbat)\"",
+            "VERSION_CODENAME": "noble",
+            "ID": "ubuntu",
+            "ID_LIKE": "debian",
+            "HOME_URL": "\"https://www.ubuntu.com/\"",
+            "SUPPORT_URL": "\"https://help.ubuntu.com/\"",
+            "BUG_REPORT_URL": "\"https://bugs.launchpad.net/ubuntu/\"",
+            "PRIVACY_POLICY_URL": "\"https://www.ubuntu.com/legal/terms-and-policies/privacy-policy\"",
+            "UBUNTU_CODENAME": "noble",
+            "LOGO": "ubuntu-logo"
+          },
+          "libc": [
+            "glibc",
+            "2.39"
+          ]
+        }
+      },
+      {
+        "provider_artifact": "linux-arm64-linux",
+        "lane": "linux",
+        "execution_commit": "8557badef562cf2f059e964c113d4a7f60ecbe6c",
+        "status": "passed",
+        "commands": 54,
+        "root_populations": [
+          {
+            "functions": 959,
+            "counts": [
+              10,
+              16,
+              16,
+              23,
+              30,
+              34,
+              47,
+              57,
+              79,
+              81,
+              88,
+              98,
+              190,
+              190
+            ],
+            "parameters": 390
+          },
+          {
+            "functions": 959,
+            "counts": [
+              10,
+              16,
+              16,
+              23,
+              30,
+              34,
+              47,
+              57,
+              79,
+              81,
+              88,
+              98,
+              190,
+              190
+            ],
+            "parameters": 390
+          },
+          {
+            "functions": 3,
+            "counts": [
+              3
+            ],
+            "parameters": 0
+          },
+          {
+            "functions": 1,
+            "counts": [
+              1
+            ],
+            "parameters": 0
+          }
+        ],
+        "environment": {
+          "os": "Linux",
+          "architecture": "aarch64",
+          "swift": "Swift version 6.4 (swift-6.4-RELEASE)\nTarget: aarch64-unknown-linux-gnu",
+          "sdk": null,
+          "macos": null,
+          "distribution": {
+            "PRETTY_NAME": "\"Ubuntu 24.04.5 LTS\"",
+            "NAME": "\"Ubuntu\"",
+            "VERSION_ID": "\"24.04\"",
+            "VERSION": "\"24.04.5 LTS (Noble Numbat)\"",
+            "VERSION_CODENAME": "noble",
+            "ID": "ubuntu",
+            "ID_LIKE": "debian",
+            "HOME_URL": "\"https://www.ubuntu.com/\"",
+            "SUPPORT_URL": "\"https://help.ubuntu.com/\"",
+            "BUG_REPORT_URL": "\"https://bugs.launchpad.net/ubuntu/\"",
+            "PRIVACY_POLICY_URL": "\"https://www.ubuntu.com/legal/terms-and-policies/privacy-policy\"",
+            "UBUNTU_CODENAME": "noble",
+            "LOGO": "ubuntu-logo"
+          },
+          "libc": [
+            "glibc",
+            "2.39"
+          ]
+        }
+      },
+      {
+        "provider_artifact": "linux-x86_64-linux",
+        "lane": "composition",
+        "execution_commit": "8557badef562cf2f059e964c113d4a7f60ecbe6c",
+        "status": "passed",
+        "commands": 9,
+        "root_populations": [
+          {
+            "functions": 12,
+            "counts": [
+              12
+            ],
+            "parameters": 0
+          },
+          {
+            "functions": 12,
+            "counts": [
+              12
+            ],
+            "parameters": 0
+          },
+          {
+            "functions": 5,
+            "counts": [
+              5
+            ],
+            "parameters": 0
+          },
+          {
+            "functions": 5,
+            "counts": [
+              5
+            ],
+            "parameters": 0
+          },
+          {
+            "functions": 5,
+            "counts": [
+              5
+            ],
+            "parameters": 0
+          }
+        ],
+        "environment": {
+          "os": "Linux",
+          "architecture": "x86_64",
+          "swift": "Swift version 6.4 (swift-6.4-RELEASE)\nTarget: x86_64-unknown-linux-gnu",
+          "sdk": null,
+          "macos": null,
+          "distribution": {
+            "PRETTY_NAME": "\"Ubuntu 24.04.5 LTS\"",
+            "NAME": "\"Ubuntu\"",
+            "VERSION_ID": "\"24.04\"",
+            "VERSION": "\"24.04.5 LTS (Noble Numbat)\"",
+            "VERSION_CODENAME": "noble",
+            "ID": "ubuntu",
+            "ID_LIKE": "debian",
+            "HOME_URL": "\"https://www.ubuntu.com/\"",
+            "SUPPORT_URL": "\"https://help.ubuntu.com/\"",
+            "BUG_REPORT_URL": "\"https://bugs.launchpad.net/ubuntu/\"",
+            "PRIVACY_POLICY_URL": "\"https://www.ubuntu.com/legal/terms-and-policies/privacy-policy\"",
+            "UBUNTU_CODENAME": "noble",
+            "LOGO": "ubuntu-logo"
+          },
+          "libc": [
+            "glibc",
+            "2.39"
+          ]
+        }
+      },
+      {
+        "provider_artifact": "linux-x86_64-linux",
+        "lane": "linux",
+        "execution_commit": "8557badef562cf2f059e964c113d4a7f60ecbe6c",
+        "status": "passed",
+        "commands": 54,
+        "root_populations": [
+          {
+            "functions": 959,
+            "counts": [
+              10,
+              16,
+              16,
+              23,
+              30,
+              34,
+              47,
+              57,
+              79,
+              81,
+              88,
+              98,
+              190,
+              190
+            ],
+            "parameters": 390
+          },
+          {
+            "functions": 959,
+            "counts": [
+              10,
+              16,
+              16,
+              23,
+              30,
+              34,
+              47,
+              57,
+              79,
+              81,
+              88,
+              98,
+              190,
+              190
+            ],
+            "parameters": 390
+          },
+          {
+            "functions": 3,
+            "counts": [
+              3
+            ],
+            "parameters": 0
+          },
+          {
+            "functions": 1,
+            "counts": [
+              1
+            ],
+            "parameters": 0
+          }
+        ],
+        "environment": {
+          "os": "Linux",
+          "architecture": "x86_64",
+          "swift": "Swift version 6.4 (swift-6.4-RELEASE)\nTarget: x86_64-unknown-linux-gnu",
+          "sdk": null,
+          "macos": null,
+          "distribution": {
+            "PRETTY_NAME": "\"Ubuntu 24.04.5 LTS\"",
+            "NAME": "\"Ubuntu\"",
+            "VERSION_ID": "\"24.04\"",
+            "VERSION": "\"24.04.5 LTS (Noble Numbat)\"",
+            "VERSION_CODENAME": "noble",
+            "ID": "ubuntu",
+            "ID_LIKE": "debian",
+            "HOME_URL": "\"https://www.ubuntu.com/\"",
+            "SUPPORT_URL": "\"https://help.ubuntu.com/\"",
+            "BUG_REPORT_URL": "\"https://bugs.launchpad.net/ubuntu/\"",
+            "PRIVACY_POLICY_URL": "\"https://www.ubuntu.com/legal/terms-and-policies/privacy-policy\"",
+            "UBUNTU_CODENAME": "noble",
+            "LOGO": "ubuntu-logo"
+          },
+          "libc": [
+            "glibc",
+            "2.39"
+          ]
+        }
+      },
+      {
+        "provider_artifact": "native-archive",
+        "lane": "archive",
+        "execution_commit": "8557badef562cf2f059e964c113d4a7f60ecbe6c",
+        "status": "passed",
+        "commands": 2,
+        "root_populations": [],
+        "environment": {
+          "os": "Darwin",
+          "architecture": "arm64",
+          "swift": "Apple Swift version 6.4.2 (swiftlang-6.4.2.1.9 clang-2100.4.1.1)",
+          "sdk": "27.2",
+          "macos": "27.0.1",
+          "distribution": null,
+          "libc": null
+        }
+      },
+      {
+        "provider_artifact": "native-archive",
+        "lane": "native",
+        "execution_commit": null,
+        "status": "passed",
+        "commands": 58,
+        "root_populations": [
+          {
+            "functions": 975,
+            "counts": [
+              10,
+              16,
+              16,
+              23,
+              30,
+              34,
+              47,
+              57,
+              79,
+              88,
+              97,
+              98,
+              190,
+              190
+            ],
+            "parameters": 390
+          },
+          {
+            "functions": 975,
+            "counts": [
+              10,
+              16,
+              16,
+              23,
+              30,
+              34,
+              47,
+              57,
+              79,
+              88,
+              97,
+              98,
+              190,
+              190
+            ],
+            "parameters": 390
+          },
+          {
+            "functions": 3,
+            "counts": [
+              3
+            ],
+            "parameters": 0
+          },
+          {
+            "functions": 3,
+            "counts": [
+              3
+            ],
+            "parameters": 0
+          },
+          {
+            "functions": 1,
+            "counts": [
+              1
+            ],
+            "parameters": 0
+          }
+        ],
+        "environment": {
+          "os": "Darwin",
+          "architecture": "arm64",
+          "swift": "Apple Swift version 6.4.2 (swiftlang-6.4.2.1.9 clang-2100.4.1.1)",
+          "sdk": "27.2",
+          "macos": "27.0.1",
+          "distribution": null,
+          "libc": null
+        }
+      },
+      {
+        "provider_artifact": "native-native",
+        "lane": "composition",
+        "execution_commit": "8557badef562cf2f059e964c113d4a7f60ecbe6c",
+        "status": "passed",
+        "commands": 9,
+        "root_populations": [
+          {
+            "functions": 12,
+            "counts": [
+              12
+            ],
+            "parameters": 0
+          },
+          {
+            "functions": 12,
+            "counts": [
+              12
+            ],
+            "parameters": 0
+          },
+          {
+            "functions": 5,
+            "counts": [
+              5
+            ],
+            "parameters": 0
+          },
+          {
+            "functions": 5,
+            "counts": [
+              5
+            ],
+            "parameters": 0
+          },
+          {
+            "functions": 5,
+            "counts": [
+              5
+            ],
+            "parameters": 0
+          }
+        ],
+        "environment": {
+          "os": "Darwin",
+          "architecture": "arm64",
+          "swift": "Apple Swift version 6.4.2 (swiftlang-6.4.2.1.9 clang-2100.4.1.1)",
+          "sdk": "27.2",
+          "macos": "27.0.1",
+          "distribution": null,
+          "libc": null
+        }
+      },
+      {
+        "provider_artifact": "native-native",
+        "lane": "native",
+        "execution_commit": "8557badef562cf2f059e964c113d4a7f60ecbe6c",
+        "status": "passed",
+        "commands": 58,
+        "root_populations": [
+          {
+            "functions": 975,
+            "counts": [
+              10,
+              16,
+              16,
+              23,
+              30,
+              34,
+              47,
+              57,
+              79,
+              88,
+              97,
+              98,
+              190,
+              190
+            ],
+            "parameters": 390
+          },
+          {
+            "functions": 975,
+            "counts": [
+              10,
+              16,
+              16,
+              23,
+              30,
+              34,
+              47,
+              57,
+              79,
+              88,
+              97,
+              98,
+              190,
+              190
+            ],
+            "parameters": 390
+          },
+          {
+            "functions": 3,
+            "counts": [
+              3
+            ],
+            "parameters": 0
+          },
+          {
+            "functions": 3,
+            "counts": [
+              3
+            ],
+            "parameters": 0
+          },
+          {
+            "functions": 1,
+            "counts": [
+              1
+            ],
+            "parameters": 0
+          }
+        ],
+        "environment": {
+          "os": "Darwin",
+          "architecture": "arm64",
+          "swift": "Apple Swift version 6.4.2 (swiftlang-6.4.2.1.9 clang-2100.4.1.1)",
+          "sdk": "27.2",
+          "macos": "27.0.1",
+          "distribution": null,
+          "libc": null
+        }
+      }
+    ]
+  },
+  "documentation": {
+    "status": "deployed_and_live_verified",
+    "run": 40638563689,
+    "artifact": 12794762778,
+    "artifact_sha256": "4d13feab94b1a06ba5ee370678bd25ba3391bfd2f4c1571bc3b51dad0c1a7af4",
+    "site_files": 5045,
+    "live_files_compared": 13,
+    "catalogs": 13,
+    "authored_declarations": 1500,
+    "documented_declarations": 1500,
+    "declaration_changes": 0,
+    "source_version": "1.7.0"
+  },
+  "docc_rebuild_comparison": {
+    "same_source_tree": true,
+    "same_files": 5027,
+    "changed_bytes_files": 2195,
+    "JSON_key_order_only": 2195,
+    "semantic_JSON_or_other_file_changes": 0,
+    "byte_reproducibility_claim": false
+  },
+  "platform_scopes": {
+    "WASI": {
+      "status": "PASS_SCOPED_REUSE_PLUS_AFFECTED_CODEGEN",
+      "fresh_full_refresh": "BLOCKED_ENOSPC; original failure retained",
+      "reused_runtime_or_sdk_scope": {
+        "execution_source": "a9e1c80cff29165d3ab7aa4115eff2174cce206c",
+        "source_manifest_sha256": "95158af952f7275285a570620164eabd0ba661be33db6232a0c22f73e73be6a2",
+        "receipt_sha256": "d2efc21208c340a9f005de3978b3e7e2392b41b4afbb5068ca0b3065c822c7ad",
+        "wasi_receipt_sha256": "36335ce5fa74b865bbc4f56e8bb740017ccaf79556df784dcfcd7baf4f83861d",
+        "commands": 82,
+        "scope": "Node871 functions/353 parameters Debug/Release, 49 caps, independent suites; WasmKit14 public functions, rooted20 vectors and selected command parity; old original execution only"
+      },
+      "library_inputs_verified": 209,
+      "test_policy_inputs_verified": 317,
+      "fresh_metadata_probe": {
+        "receipt_sha256": "d67d52f9490c56b2af3229db814e0eda4c41b53b597bb4074b1076ba386576f6",
+        "commands": 19,
+        "objects": 12,
+        "scope": "Exact two changed metadata files; Debug/Release full object code generation with strict memory/warnings-as-errors for iPhoneOS, simulator and pinned WASI SDK"
+      },
+      "whole_root_new_execution_claim": false,
+      "fresh_metadata_objects_for_this_target": 4
+    },
+    "Apple SDK": {
+      "status": "PASS_SCOPED_REUSE_PLUS_AFFECTED_CODEGEN",
+      "fresh_full_refresh": "BLOCKED_ENOSPC; original failure retained",
+      "reused_runtime_or_sdk_scope": {
+        "execution_source": "c94369fa53e6ada898dafbc9c548e9a5e1d97875",
+        "receipt_sha256": "9404bc613033a56bb4e97365e264306e30ac645ab2405fde3551c7845c6225c8",
+        "commands": 8,
+        "scope": "Release iPhoneOS/iPhoneSimulator builds of four newly admitted library roots and dependencies; SDK compilation only"
+      },
+      "library_inputs_verified": 209,
+      "test_policy_inputs_verified": 317,
+      "fresh_metadata_probe": {
+        "receipt_sha256": "d67d52f9490c56b2af3229db814e0eda4c41b53b597bb4074b1076ba386576f6",
+        "commands": 19,
+        "objects": 12,
+        "scope": "Exact two changed metadata files; Debug/Release full object code generation with strict memory/warnings-as-errors for iPhoneOS, simulator and pinned WASI SDK"
+      },
+      "whole_root_new_execution_claim": false,
+      "fresh_metadata_objects_for_both_sdks": 8,
+      "compiled_roots": [
+        "JSONInspection",
+        "JSONSchemaDSL",
+        "JSONTransform",
+        "JSONValueDSL"
+      ],
+      "compiled_dependency_closure": [
+        "JSON",
+        "JSONDSLCore",
+        "JSONFilterRuntime",
+        "JSONInspection",
+        "JSONNavigation",
+        "JSONRegexRuntime",
+        "JSONSchema",
+        "JSONSchemaDSL",
+        "JSONTransform",
+        "JSONValueDSL"
+      ],
+      "compiled_input_files": 157
+    }
+  },
+  "portable_reuse_boundary": "Original82 WASI/8 SDK runs for exact unchanged209 library/317 test-policy inputs; four SDK roots/ten dependencies/157 compiled inputs;19 new metadata-codegen commands/12 objects. No new full root/device/WASI sanitizer/CLI-runtime claim. Failed full-refresh ENOSPC remains failed.",
+  "resource_conformance_requirements": {
+    "expected_root_functions": {
+      "native": 975,
+      "linux": 959,
+      "wasi": 871
+    },
+    "expected_parameter_invocations": {
+      "native": 390,
+      "linux": 390,
+      "wasi": 353
+    },
+    "core_metric_witnesses": 49,
+    "cli_metrics": 16,
+    "maintenance_identities": 126,
+    "witness_completion": "See actual lane outcomes; requirements do not imply completion",
+    "policy_exclusions": "Reported separately from evaluated successes; ordinary validation false is distinct from operational failure",
+    "capacity_policy": "Finite initial policy and witnessed refusals; not a hard RSS/throughput or allocation guarantee"
+  },
+  "source_fixture_policy_hashes": {
+    "Documentation/Architecture/ResourceProfiles.json": "7d9533ddd2705e4ba8a82edd8e675c1a56d917902ea18f752902dc1f215eeeaa",
+    "Documentation/Architecture/UpstreamPins.json": "4ff48522f85011734b8f5a5368e5e1f5fcebd39fd29e633638df38b8820ab3d0",
+    "Documentation/Qualification/FixtureRegistry.json": "c917956af7f8f830b10cc1e2c6483c8a2a3f014fa2015f3385996ac0c487910e",
+    "Documentation/Qualification/LimitsMatrix.json": "afdfa0006c1fdfce488be464cb698c6e0a08b09cb907b75133aa6764e31c1b28",
+    "Documentation/Qualification/TestDiscovery.json": "8c7d32209de7b764688000f25fa9f94ab345b05fb57b74d100b6b704e815fc3a",
+    "Package.swift": "4e4415b9a631bf029c8994debccc0d09ec116347034f569ded32c7c241b343f4"
+  },
+  "native_conformance": {
+    "status": "passed",
+    "source": "32e9726fa97132fb7cf0439af3dcec972aea6666",
+    "suites": [
+      {
+        "repository": "nst/JSONTestSuite",
+        "observed_cases": 318,
+        "passed_cases": 287,
+        "policy_cases": 31,
+        "failed_cases": 0,
+        "unexpected_skips": 0
+      },
+      {
+        "repository": "json-schema-org/JSON-Schema-Test-Suite",
+        "observed_cases": 2337,
+        "passed_cases": 2300,
+        "policy_cases": 37,
+        "failed_cases": 0,
+        "unexpected_skips": 0
+      }
+    ],
+    "authored": [
+      {
+        "failed": 0,
+        "failures": [],
+        "input_sha256": "f4dade756a47d4f73d28d0657f2260e27670b27432c0d34af751e3df83dd8d65",
+        "name": "authored_public_semantics",
+        "observed": 82
+      },
+      {
+        "failed": 0,
+        "failures": [],
+        "name": "public_budget_and_counter_boundaries",
+        "observed": 9
+      },
+      {
+        "failed": 0,
+        "failures": [],
+        "name": "deterministic_malformed_utf8_replay",
+        "observed": 4396,
+        "seed": "0x53574946544a534f"
+      }
+    ],
+    "consumer": {
+      "status": "passed",
+      "positiveCases": 8,
+      "negativeCases": 12,
+      "operationalErrors": 2
+    },
+    "watchdog": {
+      "status": "passed",
+      "exit_code": 0
+    }
+  },
+  "performance": {
+    "G4": "HOLD zero accepted controlled timing samples",
+    "P4": "Exact-source owner-accepted exception, carried only by exact tree/source equality",
+    "speed_throughput_allocation_RSS_claim": false,
+    "review_trigger_percent": 10,
+    "partial_windows": "44/150 and119/150 separate, incomplete",
+    "historical_streaming_disposition": "Retained approximately11% regression"
+  },
+  "exact_version_consumer": {
+    "status": "passed",
+    "repository": "https://github.com/ThorFuchs/Swift-JSON.git",
+    "requirement": "exact1.7.0",
+    "Package.resolved": {
+      "originHash": "d956b9f43a10eada6425e7f0e0d345fc08434fe08415b7d03b7ebe9f5bca52db",
+      "pins": [
+        {
+          "identity": "swift-json",
+          "kind": "remoteSourceControl",
+          "location": "https://github.com/ThorFuchs/Swift-JSON.git",
+          "state": {
+            "revision": "8557badef562cf2f059e964c113d4a7f60ecbe6c",
+            "version": "1.7.0"
+          }
+        }
+      ],
+      "version": 3
+    },
+    "source_files_verified": 1507,
+    "root_external_dependencies": [],
+    "library_products": 12,
+    "executable": "swift-json",
+    "environment": {
+      "compiler": "Apple Swift version 6.4.2 (swiftlang-6.4.2.1.9 clang-2100.4.1.1)\nTarget: arm64-apple-macosx27.0.0",
+      "macos": "27.0",
+      "sdk": "27.2",
+      "language": "6"
+    },
+    "mirror_policy": "Fresh isolated SwiftPM configuration; effective Git URL equals canonical public HTTPS URL.",
+    "commands": [
+      {
+        "name": "compiler",
+        "exit_code": 0,
+        "status": "passed",
+        "log_sha256": "448e3f9c46706640fe62ea0140ecfccbb330baba2076b2916c0423af9642ee06"
+      },
+      {
+        "name": "resolve",
+        "exit_code": 0,
+        "status": "passed",
+        "log_sha256": "26bf0b8e02bdcbcbf87bd34c50279124ee89e279e0a5af7810cfedd83528b99c"
+      },
+      {
+        "name": "manifest",
+        "exit_code": 0,
+        "status": "passed",
+        "log_sha256": "4a7314c977fdb45fb44e2330ce36596924f8cf5948d70dfa6b43002296b7e577"
+      },
+      {
+        "name": "debug-NavigationConsumer",
+        "exit_code": 0,
+        "status": "passed",
+        "log_sha256": "89940783747cab3c646ef6d34daed4d3c828c9d885b99b7dc59327716c20b452"
+      },
+      {
+        "name": "debug-ExactProjectionConsumer",
+        "exit_code": 0,
+        "status": "passed",
+        "log_sha256": "20392899e610337a1171a0b819d5cd7d93f3d00c6bf774189b3b93f3572783fb"
+      },
+      {
+        "name": "debug-GraphPublicConsumer",
+        "exit_code": 0,
+        "status": "passed",
+        "log_sha256": "3b83de87e764ef503e847fe43d2acf9173ecce25e6624953c1ec7dafd7db34c1"
+      },
+      {
+        "name": "debug-TransformConsumer",
+        "exit_code": 0,
+        "status": "passed",
+        "log_sha256": "800dc4bce24cf7f1f5472e20eb761713dbf7eb9b13c62acc353117928ee6f82f"
+      },
+      {
+        "name": "debug-CombinedConsumer",
+        "exit_code": 0,
+        "status": "passed",
+        "log_sha256": "ff7f4a7dc19a9a55144ecf5d08eef72783ff128eb2fa5ace49076f1cb673cd1c"
+      },
+      {
+        "name": "debug-cli-build",
+        "exit_code": 0,
+        "status": "passed",
+        "log_sha256": "d9e9cfd8ed873dedf1ee204ff59e11e46a394bc04ec286257ed6b6837c1c8709"
+      },
+      {
+        "name": "debug-cli-version",
+        "exit_code": 0,
+        "status": "passed",
+        "log_sha256": "35657231e67abb1c20da192447131ecbc82996b744396910a9ff53f7a8474d03"
+      },
+      {
+        "name": "debug-cli-json",
+        "exit_code": 0,
+        "status": "passed",
+        "log_sha256": "7374bb3dd65107a0b604eb5ef68df9aba35d0216213d4136acfb276ff09282ed"
+      },
+      {
+        "name": "release-NavigationConsumer",
+        "exit_code": 0,
+        "status": "passed",
+        "log_sha256": "3a05e976c81197a42d99fd2d320914d93f0c0ea810e445848f48a1634f77cbaa"
+      },
+      {
+        "name": "release-ExactProjectionConsumer",
+        "exit_code": 0,
+        "status": "passed",
+        "log_sha256": "9c9e21ba6a7890804157a844bbd9fb5261c0566bcf50b71047335322715db770"
+      },
+      {
+        "name": "release-GraphPublicConsumer",
+        "exit_code": 0,
+        "status": "passed",
+        "log_sha256": "3151f57bedf0f3e738eaa410559be73ac5c0a75222d16923cb465a3037412ec9"
+      },
+      {
+        "name": "release-TransformConsumer",
+        "exit_code": 0,
+        "status": "passed",
+        "log_sha256": "82fbcc59778bc5c29c4d30bfa62202728241967cb33e1d10ddbacc161c644f29"
+      },
+      {
+        "name": "release-CombinedConsumer",
+        "exit_code": 0,
+        "status": "passed",
+        "log_sha256": "294621906c0fa7e89b1d2a88e5a46fae2bec8bc28d499b2a547e3fce34331294"
+      },
+      {
+        "name": "release-cli-build",
+        "exit_code": 0,
+        "status": "passed",
+        "log_sha256": "0af082b5c9a342a291ccc5ef20b1c97e0aaa7c097f1c526b9f6cae3917c693fa"
+      },
+      {
+        "name": "release-cli-text",
+        "exit_code": 0,
+        "status": "passed",
+        "log_sha256": "35657231e67abb1c20da192447131ecbc82996b744396910a9ff53f7a8474d03"
+      },
+      {
+        "name": "release-cli-json",
+        "exit_code": 0,
+        "status": "passed",
+        "log_sha256": "7374bb3dd65107a0b604eb5ef68df9aba35d0216213d4136acfb276ff09282ed"
+      },
+      {
+        "name": "tagged-cli-identity",
+        "exit_code": 0,
+        "status": "passed",
+        "log_sha256": "ceb91115c26e0733967365504b80006972adcf8f8d5ecf13f49511f116ca3455"
+      }
+    ],
+    "scenarios_each_debug_and_release": {
+      "Navigation": 18,
+      "ExactProjection": 20,
+      "Graph": 16,
+      "Transform": 12,
+      "combined_imported_libraries": 12,
+      "packaged_registry_documents": 9
+    },
+    "packaged_resource_checks": [
+      {
+        "configuration": "debug",
+        "bundle": "Swift-JSON_JSONSchema.bundle",
+        "files": [
+          {
+            "path": "Provenance.json",
+            "sha256": "6ce1ca706dd99ebea2cf129fcb836ab08965a4caac970cb7d5fc427ea3e3ce7b"
+          },
+          {
+            "path": "meta/applicator.json",
+            "sha256": "c4a6e4147b91fef7fea6dc058cb1bf93402f7414b76578a8b16aaf1dad6aacef"
+          },
+          {
+            "path": "meta/content.json",
+            "sha256": "08343747764e4a5814262793cf4d652057a7913863c5950d43297e8e1fdac5b6"
+          },
+          {
+            "path": "meta/core.json",
+            "sha256": "c2d12a8e4dd11d336dfc83a3f663aa4c69f0b49b3beb094ffeb25b5316f4803d"
+          },
+          {
+            "path": "meta/format-annotation.json",
+            "sha256": "abc775adfefd89d22358170d9bf93f4ebd2349563bbbedd60f02bef7c812bcc0"
+          },
+          {
+            "path": "meta/format-assertion.json",
+            "sha256": "c52242b9a1bb786b26c3e82c7add428c31f9c96e575dce99e56ea5feaa6da20c"
+          },
+          {
+            "path": "meta/meta-data.json",
+            "sha256": "8f76d6e14f41b9b92ef933b708cdc5144c8b5268651ad11918485fb1754f1c76"
+          },
+          {
+            "path": "meta/unevaluated.json",
+            "sha256": "2dbfbcb73994b670b0976492adee1fffb46c21682784d2f5a4ca561f9e2d0cb4"
+          },
+          {
+            "path": "meta/validation.json",
+            "sha256": "7010a31e541f32d2be721e2de348df75c9b36876a3ed304877fc0abda1d37a58"
+          },
+          {
+            "path": "schema.json",
+            "sha256": "41da76f5afb7ce062d248f762463a92f7ca47e4e0f905b224ba6afeef91ded0f"
+          }
+        ]
+      },
+      {
+        "configuration": "debug",
+        "bundle": "Swift-JSON_JSONSchema.bundle",
+        "files": [
+          {
+            "path": "Provenance.json",
+            "sha256": "6ce1ca706dd99ebea2cf129fcb836ab08965a4caac970cb7d5fc427ea3e3ce7b"
+          },
+          {
+            "path": "meta/applicator.json",
+            "sha256": "c4a6e4147b91fef7fea6dc058cb1bf93402f7414b76578a8b16aaf1dad6aacef"
+          },
+          {
+            "path": "meta/content.json",
+            "sha256": "08343747764e4a5814262793cf4d652057a7913863c5950d43297e8e1fdac5b6"
+          },
+          {
+            "path": "meta/core.json",
+            "sha256": "c2d12a8e4dd11d336dfc83a3f663aa4c69f0b49b3beb094ffeb25b5316f4803d"
+          },
+          {
+            "path": "meta/format-annotation.json",
+            "sha256": "abc775adfefd89d22358170d9bf93f4ebd2349563bbbedd60f02bef7c812bcc0"
+          },
+          {
+            "path": "meta/format-assertion.json",
+            "sha256": "c52242b9a1bb786b26c3e82c7add428c31f9c96e575dce99e56ea5feaa6da20c"
+          },
+          {
+            "path": "meta/meta-data.json",
+            "sha256": "8f76d6e14f41b9b92ef933b708cdc5144c8b5268651ad11918485fb1754f1c76"
+          },
+          {
+            "path": "meta/unevaluated.json",
+            "sha256": "2dbfbcb73994b670b0976492adee1fffb46c21682784d2f5a4ca561f9e2d0cb4"
+          },
+          {
+            "path": "meta/validation.json",
+            "sha256": "7010a31e541f32d2be721e2de348df75c9b36876a3ed304877fc0abda1d37a58"
+          },
+          {
+            "path": "schema.json",
+            "sha256": "41da76f5afb7ce062d248f762463a92f7ca47e4e0f905b224ba6afeef91ded0f"
+          }
+        ]
+      },
+      {
+        "configuration": "release",
+        "bundle": "Swift-JSON_JSONSchema.bundle",
+        "files": [
+          {
+            "path": "Provenance.json",
+            "sha256": "6ce1ca706dd99ebea2cf129fcb836ab08965a4caac970cb7d5fc427ea3e3ce7b"
+          },
+          {
+            "path": "meta/applicator.json",
+            "sha256": "c4a6e4147b91fef7fea6dc058cb1bf93402f7414b76578a8b16aaf1dad6aacef"
+          },
+          {
+            "path": "meta/content.json",
+            "sha256": "08343747764e4a5814262793cf4d652057a7913863c5950d43297e8e1fdac5b6"
+          },
+          {
+            "path": "meta/core.json",
+            "sha256": "c2d12a8e4dd11d336dfc83a3f663aa4c69f0b49b3beb094ffeb25b5316f4803d"
+          },
+          {
+            "path": "meta/format-annotation.json",
+            "sha256": "abc775adfefd89d22358170d9bf93f4ebd2349563bbbedd60f02bef7c812bcc0"
+          },
+          {
+            "path": "meta/format-assertion.json",
+            "sha256": "c52242b9a1bb786b26c3e82c7add428c31f9c96e575dce99e56ea5feaa6da20c"
+          },
+          {
+            "path": "meta/meta-data.json",
+            "sha256": "8f76d6e14f41b9b92ef933b708cdc5144c8b5268651ad11918485fb1754f1c76"
+          },
+          {
+            "path": "meta/unevaluated.json",
+            "sha256": "2dbfbcb73994b670b0976492adee1fffb46c21682784d2f5a4ca561f9e2d0cb4"
+          },
+          {
+            "path": "meta/validation.json",
+            "sha256": "7010a31e541f32d2be721e2de348df75c9b36876a3ed304877fc0abda1d37a58"
+          },
+          {
+            "path": "schema.json",
+            "sha256": "41da76f5afb7ce062d248f762463a92f7ca47e4e0f905b224ba6afeef91ded0f"
+          }
+        ]
+      },
+      {
+        "configuration": "release",
+        "bundle": "Swift-JSON_JSONSchema.bundle",
+        "files": [
+          {
+            "path": "Provenance.json",
+            "sha256": "6ce1ca706dd99ebea2cf129fcb836ab08965a4caac970cb7d5fc427ea3e3ce7b"
+          },
+          {
+            "path": "meta/applicator.json",
+            "sha256": "c4a6e4147b91fef7fea6dc058cb1bf93402f7414b76578a8b16aaf1dad6aacef"
+          },
+          {
+            "path": "meta/content.json",
+            "sha256": "08343747764e4a5814262793cf4d652057a7913863c5950d43297e8e1fdac5b6"
+          },
+          {
+            "path": "meta/core.json",
+            "sha256": "c2d12a8e4dd11d336dfc83a3f663aa4c69f0b49b3beb094ffeb25b5316f4803d"
+          },
+          {
+            "path": "meta/format-annotation.json",
+            "sha256": "abc775adfefd89d22358170d9bf93f4ebd2349563bbbedd60f02bef7c812bcc0"
+          },
+          {
+            "path": "meta/format-assertion.json",
+            "sha256": "c52242b9a1bb786b26c3e82c7add428c31f9c96e575dce99e56ea5feaa6da20c"
+          },
+          {
+            "path": "meta/meta-data.json",
+            "sha256": "8f76d6e14f41b9b92ef933b708cdc5144c8b5268651ad11918485fb1754f1c76"
+          },
+          {
+            "path": "meta/unevaluated.json",
+            "sha256": "2dbfbcb73994b670b0976492adee1fffb46c21682784d2f5a4ca561f9e2d0cb4"
+          },
+          {
+            "path": "meta/validation.json",
+            "sha256": "7010a31e541f32d2be721e2de348df75c9b36876a3ed304877fc0abda1d37a58"
+          },
+          {
+            "path": "schema.json",
+            "sha256": "41da76f5afb7ce062d248f762463a92f7ca47e4e0f905b224ba6afeef91ded0f"
+          }
+        ]
+      }
+    ],
+    "binary_hashes": [
+      {
+        "name": "NavigationConsumer",
+        "configuration": "debug",
+        "bytes": 1911152,
+        "sha256": "07c1afe6c19172286592813d870d825898915fdef8659103875341490a403491"
+      },
+      {
+        "name": "ExactProjectionConsumer",
+        "configuration": "debug",
+        "bytes": 2679344,
+        "sha256": "418c7e32d2787398413b23d305325e14c2f18d0f7f94f724e386506bd18bf61a"
+      },
+      {
+        "name": "GraphPublicConsumer",
+        "configuration": "debug",
+        "bytes": 2668640,
+        "sha256": "d2926c75297e66456dfe421d0983676ccbaac96f619da269f1045e8fbf24ce23"
+      },
+      {
+        "name": "TransformConsumer",
+        "configuration": "debug",
+        "bytes": 2977568,
+        "sha256": "b3fa6fe5c25a88057fa9277ba8535b6afbae797054668a724af3813fdd490b9a"
+      },
+      {
+        "name": "CombinedConsumer",
+        "configuration": "debug",
+        "bytes": 8947392,
+        "sha256": "f508776abd08c11385696b1f80278c17ec710db4fb90c57a79da57c225265111"
+      },
+      {
+        "name": "swift-json",
+        "configuration": "debug",
+        "bytes": 7825840,
+        "sha256": "160956d9f3aede71ce26bf5f1e4c1ec72590edadba73a4faf4a304810b5b5e8e"
+      },
+      {
+        "name": "NavigationConsumer",
+        "configuration": "release",
+        "bytes": 1417536,
+        "sha256": "ad635f8ac27ba557ad1b0eab065434f5f1f0f827084566a45da20bec231f78e8"
+      },
+      {
+        "name": "ExactProjectionConsumer",
+        "configuration": "release",
+        "bytes": 1865288,
+        "sha256": "3885254dc78deb83d059b54cdf848705cea9206465f5ceace347e8ea805adb1a"
+      },
+      {
+        "name": "GraphPublicConsumer",
+        "configuration": "release",
+        "bytes": 1867600,
+        "sha256": "d450855f3c5e1348afa49b0c06041175486c2e0b10e6962d6b1556c1bd8f6104"
+      },
+      {
+        "name": "TransformConsumer",
+        "configuration": "release",
+        "bytes": 2151056,
+        "sha256": "870f85b39339ddd79812b83360ceaf6af24f921a91551d85a80f5a75bf3d2900"
+      },
+      {
+        "name": "CombinedConsumer",
+        "configuration": "release",
+        "bytes": 5502512,
+        "sha256": "f944a7ec574d07b24d94d5c437a34496bd22dc8eb0155cc0498fea82837ee3df"
+      },
+      {
+        "name": "swift-json",
+        "configuration": "release",
+        "bytes": 4833608,
+        "sha256": "de28c41ccc74f84255e8b74878ef1900669cad5a9afc223f8072827651f411e5"
+      }
+    ],
+    "finished_utc": "2026-10-28T09:12:06.337975+00:00",
+    "verification_wrapper_corrections": [
+      "Plain CLI version text was initially decoded as JSON; corrected to documented --version --json.",
+      "Raw bundle enumerator was corrected to actual macOS Contents/Resources layout. Public integrity loader already passed.",
+      "Both failed wrapper receipts remain preserved; no product source or fixture changed and no library failure was waived."
+    ]
+  },
+  "original_preparation_snapshot": {
+    "source": "32e9726fa97132fb7cf0439af3dcec972aea6666",
+    "receipt_sha256": "d9a9c3a70f1ac25dc1bd98f5815419bd1d0f17be46b1ebe2f36b2e35e0230684",
+    "preserved": true,
+    "not_relabelled_as_postmerge": true
+  },
+  "assets": [
+    {
+      "name": "Swift-JSON-1.7.0-source.tar.gz",
+      "bytes": 2159435,
+      "sha256": "6878714a6ea728ebdf00e386ae062064345c634f0d4670eb9ef255fde4db519e"
+    },
+    {
+      "name": "Swift-JSON-1.7.0-DocC.tar.gz",
+      "bytes": 5185459,
+      "sha256": "fd2d8440525b2170d19360a70ffb1c7f0f9ff8cade1eb163267097994f2809d5"
+    },
+    {
+      "name": "Swift-JSON-1.7.0-DocC.MANIFEST.sha256",
+      "bytes": 770629,
+      "sha256": "5beb4f4f1f8910b2d93f1fcc4836fe68c0037c7bb96f2b0e3d06aa7a336d4cd7"
+    }
+  ],
+  "publication_boundary": {
+    "protected_merge": true,
+    "annotated_remote_tag_verified": true,
+    "GitHub_release_publication": "Pending at this timestamped asset assembly; see official release metadata for completed publication.",
+    "public_url": "https://github.com/ThorFuchs/Swift-JSON/releases/tag/1.7.0"
+  },
+  "limitations": [
+    "Local original SDK/WASI attempts hit ENOSPC and remain failed even if retried successfully",
+    "Historical source-bound receipts are not new executions",
+    "SDK compilation is not device runtime; physical-iPad deferral remains",
+    "Node full WASI and selected WasmKit scopes are distinct; no WASI sanitizer/full CLI/browser/Embedded guarantee",
+    "No public store/follow, aggregate batches, persistence or wider retrieval added",
+    "No source/package protection weakened",
+    "Original failed build/profiling attempts remain failures; partial profiles and explicit waiver are not measured passes.",
+    "Deployed documentation stable1.6.1 label is the verified prepublication observation; official GitHub release metadata is authoritative.",
+    "No public store/follow, persistence, aggregate batches or lower platform support is introduced."
+  ]
+}

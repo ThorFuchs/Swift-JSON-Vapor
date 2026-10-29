@@ -3,7 +3,7 @@
 1. Read `README.md`, `CODEX_KICKOFF.md`, `Documentation/Architecture/*` and `Documentation/Qualification/ACCEPTANCE.md` before editing.
 2. This ZIP is a **bootstrap candidate**, not an accepted release. Preserve accurate unqualified labels until native commands pass.
 3. Create a dedicated topic branch; preserve a clean `main`. Do not push, tag, publish, open upstream issues or modify Swift-JSON/Vapor upstream without explicit maintainer instruction.
-4. Pin Swift-JSON 1.5.1 and Vapor 5.0.0-beta.4. If a pin is incompatible, return a minimal reproducer and a proposed change; don't silently advance.
+4. Pin Swift-JSON 1.7.0 and Vapor 5.0.0-beta.4 (owner-approved RC1 rebaseline, 29 October 2026; see Documentation/Release/RC1/DECISIONS.md). If a pin is incompatible, return a minimal reproducer and a proposed change; don't silently advance.
 5. Keep the runtime root manifest to its two upstream packages and one shipping library product. YYJSON and NewCodable stay in `Tools/Benchmarks` only.
 6. Prefer real public APIs over reflection/private symbols. Do not introduce unsafe `Sendable` assertions or `@unchecked Sendable` to suppress errors.
 7. Preserve exact JSON decimal and Unicode key identity in direct paths. Model conversion must declare any narrowing.

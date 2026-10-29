@@ -56,7 +56,7 @@ func verifiedInputs(_ directory: URL) throws -> [String: Data] {
     return result
 }
 func verifyIdentity(_ identity: RunIdentity, root: URL) throws {
-    guard identity.files.count >= 6, identity.peers["Swift-JSON"] == "1.5.1@0dc4e1991e8320edcbc666d4f5bac1b13e181b01", identity.peers["YYJSON"] == "0.6.0@ecccc733f4817f483f79db348f34237c39a6bcce" else { throw BenchError.input("Incomplete source/peer identity") }
+    guard identity.files.count >= 6, identity.peers["Swift-JSON"] == "1.7.0@8557badef562cf2f059e964c113d4a7f60ecbe6c", identity.peers["YYJSON"] == "0.6.0@ecccc733f4817f483f79db348f34237c39a6bcce" else { throw BenchError.input("Incomplete source/peer identity") }
     for (path, hash) in identity.files {
         guard !path.hasPrefix("/"), !path.split(separator: "/").contains("..") else { throw BenchError.input("Unsafe identity path") }
         guard try sha256(Data(contentsOf: root.appendingPathComponent(path))) == hash else { throw BenchError.input("Frozen source/model/options/lock changed: " + path) }

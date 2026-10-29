@@ -8,7 +8,7 @@ let package = Package(
     name: "JSONVaporBenchmarks",
     platforms: [.macOS("27.0")],
     dependencies: [
-        .package(url: "https://github.com/ThorFuchs/Swift-JSON.git", exact: "1.5.1"),
+        .package(url: "https://github.com/ThorFuchs/Swift-JSON.git", exact: "1.7.0"),
         .package(url: "https://github.com/mattt/swift-yyjson.git", exact: "0.6.0"),
     ],
     targets: [

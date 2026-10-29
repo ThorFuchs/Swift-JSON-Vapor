@@ -1,6 +1,6 @@
 # Roadmap to RC1 — draft 1
 
-28 October 2026 · Discussion draft · No implementation commitment or release approval yet
+Draft started 28 October 2026 · Decisions updated 29 October 2026 · No implementation commitment or release approval yet
 
 **Build toward a small, qualified adapter rather than a larger feature set.** The runtime is already implemented. Our critical path is a trustworthy release contract and checks, adequate native execution capacity, Linux x86_64, safety and clean reproduction. Controlled benchmark timings proceed separately.
 
@@ -13,11 +13,18 @@ Read alongside [the repository audit](AUDIT_2026-10-28.md) and [the draft RC1 sp
 | Required platforms | Owner confirmed | macOS ARM64 and native Linux x86_64 |
 | Linux ARM64 | Owner confirmed | Deferred and unqualified for RC1 |
 | Comparative timings | Owner confirmed | Separate track; no unsupported performance claims |
-| Feature boundary | Proposed | Finish the implemented exact/typed/offline-schema product; no new framework features |
-| Dependency baseline | Proposed | Keep current exact pins and tool roles; review any rebaseline explicitly |
-| Safety policy | Open | Agree the ASan matrix and whether a narrowly documented upstream/compiler TSan exception can permit RC1 |
-| Candidate identity | Open | Proposed `0.1.0-rc.1`, tested against the named Vapor beta baseline |
-| Disclosure/publication | Open | Owner supplies disclosure route and later authorizes any remote/release operation |
+| Feature boundary | Owner confirmed | Freeze the implemented exact/typed/offline-schema product; permit defect fixes and qualification-driven clarifications, defer new framework capabilities |
+| Dependency/toolchain baseline | Owner confirmed | D10 rebaseline: Swift-JSON 1.7.0, Vapor 5.0.0-beta.4, Swift 6.4 release PM / Xcode 27.2 Swift 6.4.2 profile and macOS 27; retain benchmark-only swift-yyjson 0.6.0 |
+| TSan policy | Owner confirmed | Pursue a real runtime pass; allow only a separately reviewed exception for a proven external compiler blocker, never an automatic waiver |
+| ASan policy | Owner confirmed | Full shipping suites on both required platforms; instrumented demo/live TCP on at least one; actual instrumentation/execution proved separately |
+| Candidate identity | Owner confirmed | Planned `0.1.0-rc.1` against the frozen baseline; no tag/publication or completed qualification implied |
+| Private security contact | Owner confirmed | thorfuchs@outlook.com; local security policy updated, no response/resolution timeframe promised |
+| Published Swift-JSON handshake | Owner approved D10; conditional Mac qualification | Published 1.7.0 pinned with genuine locks; Mac suites/diagnostics/TCP passed; consumer build and Tools refresh capacity-blocked, required safety/Linux/CI open |
+| Publication workflow | Prepared draft | [Local candidate → exact evidence/owner review → explicit public-operation approval → publication verification](RELEASE_APPROVAL_WORKFLOW.md); no public operation authorized |
+
+Confirmed choices and their conditions are recorded in [the decision log](DECISIONS.md). The TSan policy does not grant an exception to the existing blocker; any particular exception still needs explicit owner acceptance before RC1 approval. An actual race finding blocks RC1 pending resolution.
+
+The requested [Swift-JSON 1.7.0 handshake](SWIFT_JSON_HANDSHAKE.md) is owner-approved by D10, superseding the earlier Swift-JSON/tool-role freeze; historical receipts do not transfer to a changed dependency or compiler build.
 
 ## Milestone 0 — Agree and adopt one RC1 contract
 
@@ -93,8 +100,8 @@ Critical path: **contract → viable hosts/checks → API/oracle closure → bot
 
 Use small reviewable local changes, attach receipts to the relevant work and maintain one current ledger. We do not need another handoff packet or a new ZIP for every task. Keep the final candidate artifact reproducible and the prior evidence intact. Avoid architectural rewrites, new evidence frameworks and broad test churn without a concrete problem.
 
-No honest calendar commitment is possible until host/storage access and the TSan policy are resolved. The first implementation batch, once we agree this roadmap, should adopt the current contract, close the strict HTTP-oracle gap, and prepare viable Mac/Linux x86_64 execution. It should not add product features or chase benchmark charts.
+No honest calendar commitment is possible until host/storage access is resolved and the remaining product/release decisions are agreed. The first implementation batch, once we agree this roadmap, should adopt the current contract, close the strict HTTP-oracle gap, and prepare viable Mac/Linux x86_64 execution. It should not add product features or chase benchmark charts.
 
 ## Suggested next discussion
 
-The two remaining choices with the largest effect are whether to keep the existing Vapor-beta baseline for this RC and what safety evidence/exception policy we require for TSan. With those agreed, we can turn Milestones 0–2 into the first committed implementation batch.
+Review the approved Swift-JSON 1.7.0 rebaseline receipts and remaining prerequisites, then agree the prepared release approval workflow. The private security contact, planned candidate identity, feature freeze, ASan matrix and TSan policy remain settled; approval of any particular TSan exception remains a separate future decision.

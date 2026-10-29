@@ -16,7 +16,7 @@ for item in state:
     assert not status,(identity,status)
     rows.append({'identity':identity,'revision':head,'version':pin['state'].get('version'),'checkout':str(checkout),'clean':True})
 assert {r['identity'] for r in rows}==set(by_id)
-for identity,version,revision in [('swift-json','1.5.1','0dc4e1991e8320edcbc666d4f5bac1b13e181b01'),('vapor','5.0.0-beta.4','88754c79b3bb298e2ff2765b092691aae8c757b1')]:
+for identity,version,revision in [('swift-json','1.7.0','8557badef562cf2f059e964c113d4a7f60ecbe6c'),('vapor','5.0.0-beta.4','88754c79b3bb298e2ff2765b092691aae8c757b1')]:
     if identity in by_id:
         assert by_id[identity]['state']=={'revision':revision,'version':version},identity
 assert not any('yyjson' in r['identity'].lower() or 'newcodable' in r['identity'].lower() for r in rows)

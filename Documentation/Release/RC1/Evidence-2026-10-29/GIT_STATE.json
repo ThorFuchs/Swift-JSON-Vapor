@@ -1,0 +1,30 @@
+{
+  "date": "2026-10-29T10:27:10.299092+00:00",
+  "branch": "codex/rc1-swift-json-handshake",
+  "head": "64fcf887bbe96dd0609e7ae145cd496dd6571a3f",
+  "main": "27d1b689ee3dab95c64eefb0faa32d29c5441c58",
+  "refs": "refs/heads/codex/rc1-audit-roadmap 64fcf887bbe96dd0609e7ae145cd496dd6571a3f\nrefs/heads/codex/rc1-swift-json-handshake 64fcf887bbe96dd0609e7ae145cd496dd6571a3f\nrefs/heads/codex/v0-5-graph-native-qualification 1f6bd787680e843e853cf44283dafdbf640ff74a\nrefs/heads/codex/v0-native-qualification-return 130e145ca7d1bf784f86059d192f00a12e4e8cea\nrefs/heads/codex/v1-portability-safety bd3434734590616fe59af78b8fca0389fd17418e\nrefs/heads/codex/v2-focused-benchmark 583f155c42ae8fa668777ffdde450395efa5f711\nrefs/heads/codex/v3-benchmark-evidence cf5a641b9b7beb28c070a0c5b2577f2334cc84ae\nrefs/heads/main 27d1b689ee3dab95c64eefb0faa32d29c5441c58\n",
+  "status": "## codex/rc1-swift-json-handshake\n M AGENTS.md\n M CHANGELOG.md\n M CODEX_KICKOFF.md\n M Documentation/Architecture/PLATFORMS.md\n M Documentation/Qualification/ACCEPTANCE.md\n M Documentation/Release/RC1/ROADMAP_DRAFT.md\n M Documentation/Release/RC1/SPEC_DRAFT.md\n M Examples/PublicConsumer/Package.swift\n M Examples/PublicConsumer/README.md\n M Examples/VaporServer/Package.resolved\n M Examples/VaporServer/Package.swift\n M Examples/VaporServer/README.md\n M MANIFEST.sha256\n M Package.resolved\n M Package.swift\n M README.md\n M SECURITY.md\n M Scripts/check_bootstrap.py\n M Scripts/ci_qualify.py\n M Scripts/http_witness.py\n M Scripts/verify_graph.py\n M Tools/Benchmarks/Package.resolved\n M Tools/Benchmarks/Package.swift\n M Tools/Benchmarks/README.md\n M Tools/Benchmarks/Scripts/prepare_run.py\n M Tools/Benchmarks/Sources/JSONVaporBench/Input.swift\n?? Documentation/Release/RC1/DECISIONS.md\n?? Documentation/Release/RC1/Evidence-2026-10-29/\n?? Documentation/Release/RC1/HANDSHAKE_BASELINE.json\n?? Documentation/Release/RC1/HANDSHAKE_PREAPPROVAL_STATUS.json\n?? Documentation/Release/RC1/HANDSHAKE_STATUS.json\n?? Documentation/Release/RC1/HANDSHAKE_VERIFICATION.json\n?? Documentation/Release/RC1/MACOS_PROFILE.json\n?? Documentation/Release/RC1/RELEASE_APPROVAL_RECORD.json\n?? Documentation/Release/RC1/RELEASE_APPROVAL_WORKFLOW.md\n?? Documentation/Release/RC1/SWIFT_JSON_1_7_0_HANDSHAKE.json\n?? Documentation/Release/RC1/SWIFT_JSON_1_7_0_PROPOSAL.patch\n?? Documentation/Release/RC1/SWIFT_JSON_HANDSHAKE.md\n?? Documentation/Release/RC1/Swift-JSON-1.7.0-qualification.json\n?? Documentation/Release/RC1/UPSTREAM_RELEASE_RECEIPT.json\n?? Documentation/Release/RC1/UPSTREAM_SHA256SUMS.txt\n?? Scripts/http_json_oracle.py\n?? Scripts/test_http_json_oracle.py\n",
+  "patch": "WORKTREE.patch",
+  "patch_scope": "Tracked diff from HEAD plus new source/docs, excluding MANIFEST.sha256 and this Evidence directory. Evidence files are supplied alongside; regenerate the outer manifest. No staged/committed candidate or publication implied.",
+  "new_files_in_patch": [
+    "Documentation/Release/RC1/DECISIONS.md",
+    "Documentation/Release/RC1/HANDSHAKE_BASELINE.json",
+    "Documentation/Release/RC1/HANDSHAKE_PREAPPROVAL_STATUS.json",
+    "Documentation/Release/RC1/HANDSHAKE_STATUS.json",
+    "Documentation/Release/RC1/HANDSHAKE_VERIFICATION.json",
+    "Documentation/Release/RC1/MACOS_PROFILE.json",
+    "Documentation/Release/RC1/RELEASE_APPROVAL_RECORD.json",
+    "Documentation/Release/RC1/RELEASE_APPROVAL_WORKFLOW.md",
+    "Documentation/Release/RC1/SWIFT_JSON_1_7_0_HANDSHAKE.json",
+    "Documentation/Release/RC1/SWIFT_JSON_1_7_0_PROPOSAL.patch",
+    "Documentation/Release/RC1/SWIFT_JSON_HANDSHAKE.md",
+    "Documentation/Release/RC1/Swift-JSON-1.7.0-qualification.json",
+    "Documentation/Release/RC1/UPSTREAM_RELEASE_RECEIPT.json",
+    "Documentation/Release/RC1/UPSTREAM_SHA256SUMS.txt",
+    "Scripts/http_json_oracle.py",
+    "Scripts/test_http_json_oracle.py"
+  ],
+  "git_bundle": "REBASELINE.bundle",
+  "git_bundle_scope": "All existing refs and committed history; apply WORKTREE.patch at the recorded HEAD for local edits, copy accompanying evidence separately."
+}

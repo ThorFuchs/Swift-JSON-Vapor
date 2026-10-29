@@ -1,5 +1,7 @@
 # V0 acceptance gate ledger — all PENDING until Codex receipts
 
+> Historical V0 brief/ledger. Current RC1 decisions and the owner-approved Swift-JSON 1.7.0/tool-role rebaseline are recorded in [the RC1 decision log](../Release/RC1/DECISIONS.md). Preserve this ledger's original scope; use the RC1 handshake for new execution evidence.
+
 The bootstrap is **not accepted merely because files and tests exist**. Every positive label must cite a compiler/run command, exit status, environment, source tree hash, package lock, and a stable count of executed tests. Incompatible or unavailable platforms stay unqualified.
 
 | Gate | Priority | Required work | Pass evidence |

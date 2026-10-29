@@ -1,0 +1,47 @@
+diff --git a/Examples/VaporServer/Package.swift b/Examples/VaporServer/Package.swift
+--- a/Examples/VaporServer/Package.swift
++++ b/Examples/VaporServer/Package.swift
+@@ -8,7 +8,7 @@
+     dependencies: [
+         .package(path: "../.."),
+         .package(url: "https://github.com/vapor/vapor.git", exact: "5.0.0-beta.4"),
+-        .package(url: "https://github.com/ThorFuchs/Swift-JSON.git", exact: "1.5.1"),
++        .package(url: "https://github.com/ThorFuchs/Swift-JSON.git", exact: "1.7.0"),
+     ],
+     targets: [
+         .executableTarget(name: "VaporJSONExample", dependencies: [
+diff --git a/Package.swift b/Package.swift
+--- a/Package.swift
++++ b/Package.swift
+@@ -2,8 +2,8 @@
+ // SPDX-License-Identifier: Apache-2.0
+ import PackageDescription
+ 
+-// Swift-JSON 1.5.1 and Vapor 5.0.0-beta.4 are the explicitly qualified candidates
+-// for this bootstrap. Update pins only after recording a fresh compatibility gate.
++// Proposed Swift-JSON 1.7.0 with Vapor 5.0.0-beta.4; qualification pending.
++// Apply only after baseline approval and record fresh compatibility evidence.
+ let package = Package(
+     name: "Swift-JSON-Vapor",
+     platforms: [.macOS("27.0")],
+@@ -11,7 +11,7 @@
+         .library(name: "JSONVapor", targets: ["JSONVapor"]),
+     ],
+     dependencies: [
+-        .package(url: "https://github.com/ThorFuchs/Swift-JSON.git", exact: "1.5.1"),
++        .package(url: "https://github.com/ThorFuchs/Swift-JSON.git", exact: "1.7.0"),
+         .package(url: "https://github.com/vapor/vapor.git", exact: "5.0.0-beta.4"),
+     ],
+     targets: [
+diff --git a/Tools/Benchmarks/Package.swift b/Tools/Benchmarks/Package.swift
+--- a/Tools/Benchmarks/Package.swift
++++ b/Tools/Benchmarks/Package.swift
+@@ -8,7 +8,7 @@
+     name: "JSONVaporBenchmarks",
+     platforms: [.macOS("27.0")],
+     dependencies: [
+-        .package(url: "https://github.com/ThorFuchs/Swift-JSON.git", exact: "1.5.1"),
++        .package(url: "https://github.com/ThorFuchs/Swift-JSON.git", exact: "1.7.0"),
+         .package(url: "https://github.com/mattt/swift-yyjson.git", exact: "0.6.0"),
+     ],
+     targets: [

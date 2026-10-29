@@ -1,0 +1,197 @@
+{
+  "status": "passed",
+  "scope": "TEST_ONLY synthetic strict JSON oracle controls; no HTTP/server execution",
+  "time_utc": "2026-10-29T09:56:43.530212+00:00",
+  "case_count": 37,
+  "cases": [
+    {
+      "case": "duplicate-literal",
+      "expectation": "rejected",
+      "status": "passed"
+    },
+    {
+      "case": "duplicate-escaped",
+      "expectation": "rejected",
+      "status": "passed"
+    },
+    {
+      "case": "duplicate-supplementary",
+      "expectation": "rejected",
+      "status": "passed"
+    },
+    {
+      "case": "nested-duplicate",
+      "expectation": "rejected",
+      "status": "passed"
+    },
+    {
+      "case": "nan",
+      "expectation": "rejected",
+      "status": "passed"
+    },
+    {
+      "case": "infinity",
+      "expectation": "rejected",
+      "status": "passed"
+    },
+    {
+      "case": "negative-infinity",
+      "expectation": "rejected",
+      "status": "passed"
+    },
+    {
+      "case": "nested-nan",
+      "expectation": "rejected",
+      "status": "passed"
+    },
+    {
+      "case": "invalid-utf8",
+      "expectation": "rejected",
+      "status": "passed"
+    },
+    {
+      "case": "unpaired-high",
+      "expectation": "rejected",
+      "status": "passed"
+    },
+    {
+      "case": "unpaired-low",
+      "expectation": "rejected",
+      "status": "passed"
+    },
+    {
+      "case": "unpaired-key",
+      "expectation": "rejected",
+      "status": "passed"
+    },
+    {
+      "case": "nested-unpaired",
+      "expectation": "rejected",
+      "status": "passed"
+    },
+    {
+      "case": "trailing-document",
+      "expectation": "rejected",
+      "status": "passed"
+    },
+    {
+      "case": "trailing-junk",
+      "expectation": "rejected",
+      "status": "passed"
+    },
+    {
+      "case": "leading-zero",
+      "expectation": "rejected",
+      "status": "passed"
+    },
+    {
+      "case": "leading-plus",
+      "expectation": "rejected",
+      "status": "passed"
+    },
+    {
+      "case": "missing-fraction",
+      "expectation": "rejected",
+      "status": "passed"
+    },
+    {
+      "case": "missing-exponent",
+      "expectation": "rejected",
+      "status": "passed"
+    },
+    {
+      "case": "trailing-comma",
+      "expectation": "rejected",
+      "status": "passed"
+    },
+    {
+      "case": "control-character",
+      "expectation": "rejected",
+      "status": "passed"
+    },
+    {
+      "case": "bom",
+      "expectation": "rejected",
+      "status": "passed"
+    },
+    {
+      "case": "false-versus-zero",
+      "expectation": "distinct",
+      "status": "passed"
+    },
+    {
+      "case": "true-versus-one",
+      "expectation": "distinct",
+      "status": "passed"
+    },
+    {
+      "case": "nested-kind-mismatch",
+      "expectation": "distinct",
+      "status": "passed"
+    },
+    {
+      "case": "null-versus-absent",
+      "expectation": "distinct",
+      "status": "passed"
+    },
+    {
+      "case": "string-versus-number",
+      "expectation": "distinct",
+      "status": "passed"
+    },
+    {
+      "case": "large-integer-neighbor",
+      "expectation": "distinct",
+      "status": "passed"
+    },
+    {
+      "case": "fraction-neighbor",
+      "expectation": "distinct",
+      "status": "passed"
+    },
+    {
+      "case": "array-order",
+      "expectation": "distinct",
+      "status": "passed"
+    },
+    {
+      "case": "scalar-distinct-keys",
+      "expectation": "distinct",
+      "status": "passed"
+    },
+    {
+      "case": "scalar-distinct-values",
+      "expectation": "distinct",
+      "status": "passed"
+    },
+    {
+      "case": "mathematical-zero",
+      "expectation": "equal",
+      "status": "passed"
+    },
+    {
+      "case": "exponent-equivalence",
+      "expectation": "equal",
+      "status": "passed"
+    },
+    {
+      "case": "object-order",
+      "expectation": "equal",
+      "status": "passed"
+    },
+    {
+      "case": "supplementary-escape",
+      "expectation": "equal",
+      "status": "passed"
+    },
+    {
+      "case": "coexisting-scalar-keys",
+      "expectation": "equal",
+      "status": "passed"
+    }
+  ],
+  "sources": {
+    "test_http_json_oracle.py": "2911dfbce0657225a77a8387a6f66918bbdd8dc17a35f30b3563264053c2265f",
+    "http_json_oracle.py": "26b35631a29d2d922a0cb71a8fbd1b7b4908e168bdbce0c2ad9be04ea726f76a"
+  }
+}

@@ -2,8 +2,8 @@
 // SPDX-License-Identifier: Apache-2.0
 import PackageDescription
 
-// Swift-JSON 1.5.1 and Vapor 5.0.0-beta.4 are the explicitly qualified candidates
-// for this bootstrap. Update pins only after recording a fresh compatibility gate.
+// Owner-approved RC1 baseline; native compatibility evidence is recorded separately.
+// Keep exact pins unless a new baseline is explicitly approved.
 let package = Package(
     name: "Swift-JSON-Vapor",
     platforms: [.macOS("27.0")],
@@ -11,7 +11,7 @@ let package = Package(
         .library(name: "JSONVapor", targets: ["JSONVapor"]),
     ],
     dependencies: [
-        .package(url: "https://github.com/ThorFuchs/Swift-JSON.git", exact: "1.5.1"),
+        .package(url: "https://github.com/ThorFuchs/Swift-JSON.git", exact: "1.7.0"),
         .package(url: "https://github.com/vapor/vapor.git", exact: "5.0.0-beta.4"),
     ],
     targets: [

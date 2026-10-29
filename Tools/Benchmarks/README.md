@@ -1,20 +1,20 @@
 # Independent correctness-gated benchmark
 
-This development-only package pins Swift-JSON 1.5.1 and swift-yyjson 0.6.0; Foundation comes from the selected native SDK. It never enters JSONVapor's shipping graph. V3 qualification and disposition are in `Documentation/Qualification/V3` at repository root. No timing is a result until correctness, frozen inputs, Release identity and quiet-host admission all pass.
+This development-only package now pins owner-approved Swift-JSON 1.7.0 and swift-yyjson 0.6.0; Foundation comes from the selected native SDK. It never enters JSONVapor's shipping graph. Fresh rebaseline evidence is tracked in `Documentation/Release/RC1/SWIFT_JSON_HANDSHAKE.md`; historical 1.5.1 V3 qualification and disposition are in `Documentation/Qualification/V3` at repository root. No timing is a result until correctness, frozen inputs, Release identity and quiet-host admission all pass.
 
 Explicit network preparation, from repository root:
 
 ```sh
 python3 Tools/Benchmarks/Scripts/fetch_fixtures.py
 python3 Tools/Benchmarks/Scripts/model_coverage.py
-python3 Scripts/qualify.py --wave V3 --label bench-resolve --lane bench-release --configuration release --package Tools/Benchmarks -- swift package resolve
-python3 Scripts/qualify.py --wave V3 --label bench-build --lane bench-release --package Tools/Benchmarks --timeout 600 --disk-floor-bytes 500000000 --verbose -- swift build -c release -j 1 -Xswiftc -j1 --disable-index-store --force-resolved-versions
-python3 Scripts/qualify.py --wave V3 --label bench-bin --lane bench-release --package Tools/Benchmarks -- swift build -c release --show-bin-path --force-resolved-versions
-python3 Scripts/discover_executable.py --query-receipt .qualification/V3/bench-bin.json --build-receipt .qualification/V3/bench-build.json --product JSONVaporBench --output .qualification/V3/bench-binary.json
-python3 Tools/Benchmarks/Scripts/prepare_run.py --build-receipt .qualification/V3/bench-build.json --discovery .qualification/V3/bench-binary.json --output .qualification/V3/RUN_INPUTS.json
+python3 Scripts/qualify.py --wave RC1-Benchmark --profile Documentation/Release/RC1/MACOS_PROFILE.json --label bench-resolve --lane bench-release --configuration release --package Tools/Benchmarks -- swift package resolve
+python3 Scripts/qualify.py --wave RC1-Benchmark --profile Documentation/Release/RC1/MACOS_PROFILE.json --label bench-build --lane bench-release --package Tools/Benchmarks --timeout 600 --disk-floor-bytes 500000000 --verbose -- swift build -c release -j 1 -Xswiftc -j1 --disable-index-store --force-resolved-versions
+python3 Scripts/qualify.py --wave RC1-Benchmark --profile Documentation/Release/RC1/MACOS_PROFILE.json --label bench-bin --lane bench-release --package Tools/Benchmarks -- swift build -c release --show-bin-path --force-resolved-versions
+python3 Scripts/discover_executable.py --query-receipt .qualification/RC1-Benchmark/bench-bin.json --build-receipt .qualification/RC1-Benchmark/bench-build.json --product JSONVaporBench --output .qualification/RC1-Benchmark/bench-binary.json
+python3 Tools/Benchmarks/Scripts/prepare_run.py --build-receipt .qualification/RC1-Benchmark/bench-build.json --discovery .qualification/RC1-Benchmark/bench-binary.json --output .qualification/RC1-Benchmark/RUN_INPUTS.json
 ```
 
-Use fresh labels/output paths and the accepted explicit four-role Mac profile. Native data hashing uses the selected SDK's CryptoKit; a host lacking it fails explicitly as unqualified, not silently switching a hashing implementation. Linux is unqualified and unavailable in this wave. No toolchain or dependency upgrade is part of reproduction.
+Use fresh labels/output paths and the accepted explicit four-role Mac profile. Native data hashing uses the selected SDK's CryptoKit; a host lacking it fails explicitly as unqualified, not silently switching a hashing implementation. Linux is unqualified and unavailable in this wave. The approved RC1 rebaseline changes Swift-JSON and the installed Mac profile; do not silently select another dependency or tool profile while reproducing it.
 
 Read the actual absolute `binary` from RUN_INPUTS.json. Invoke it directly with `--mode correctness --root /absolute/Tools/Benchmarks --fixtures /absolute/Tools/Benchmarks/Fixtures --identity /absolute/RUN_INPUTS.json --output /absolute/correctness.jsonl`. The executable itself verifies source/model/options/lock/binary identity and all three fixture lengths, pinned Git blob SHA-1, SHA-256 and provenance before decoding and at completion. There is no fetch in execution. `adverse_inputs.py --identity PATH --output NEW_DIRECTORY` runs missing/truncated/tampered/wrong-provenance checks under Mac OS network denial.
 

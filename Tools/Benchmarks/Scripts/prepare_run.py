@@ -15,7 +15,7 @@ def main():
  for phase in ['source_before','source_after']:
   source=json.loads((args.build_receipt.parent/build[phase]['map']).read_text())
   for name,digest in files.items():assert source['Tools/Benchmarks/'+name]==digest,(phase,name)
- peers={'Swift-JSON':'1.5.1@0dc4e1991e8320edcbc666d4f5bac1b13e181b01','YYJSON':'0.6.0@ecccc733f4817f483f79db348f34237c39a6bcce','Foundation':'selected SDK/compiler; '+build['toolchain']}
+ peers={'Swift-JSON':'1.7.0@8557badef562cf2f059e964c113d4a7f60ecbe6c','YYJSON':'0.6.0@ecccc733f4817f483f79db348f34237c39a6bcce','Foundation':'selected SDK/compiler; '+build['toolchain']}
  lock=json.loads((PACKAGE/'Package.resolved').read_text())['pins'];assert len(lock)==2
  for pin in lock:
   key={'swift-json':'Swift-JSON','swift-yyjson':'YYJSON'}[pin['identity']];assert pin['state']['version']+'@'+pin['state']['revision']==peers[key]

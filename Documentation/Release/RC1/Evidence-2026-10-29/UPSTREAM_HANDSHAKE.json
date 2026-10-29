@@ -1,0 +1,33 @@
+{
+  "release": {
+    "tag_name": "1.7.0",
+    "html_url": "https://github.com/ThorFuchs/Swift-JSON/releases/tag/1.7.0",
+    "published_at": "2026-10-28T09:20:26Z",
+    "draft": false,
+    "prerelease": false
+  },
+  "tag_object": "02da1a5bd857ead33f9d02129eed96d143e2abe0",
+  "commit": "8557badef562cf2f059e964c113d4a7f60ecbe6c",
+  "tree": "c914b8914c9130a3a07a3ed82fb41dde33c37402",
+  "checkout_clean": true,
+  "consumed_sources": {
+    "Package.swift": "4e4415b9a631bf029c8994debccc0d09ec116347034f569ded32c7c241b343f4",
+    "Sources/JSON/Codec/JSONParser.swift": "9cf5f49d6902d4b837249415a8981f1d9da16f9c6f1dc56e8f68821e1788fee9",
+    "Sources/JSON/Codec/JSONWriter.swift": "aab11e0c955428baaa171550d8623d7fe431375c140821faea88d3c45548344d",
+    "Sources/JSON/Coding/JSONCodingStrategies.swift": "8012bebfdde427cfe15e5a97e9ce1b5521201fe237e2aec1ecfb16a21b9921b8",
+    "Sources/JSON/Coding/JSONValueEncoder.swift": "6d055afca916c0fa1873213227dd54c03c949c07e0463bfe6abc47efd6a83923",
+    "Sources/JSON/Coding/JSONValueDecoder.swift": "7412f92ae9e7fb1a9915fe6fa9fa707ebaa9943f02c2aac142d8b7fc08434a63",
+    "Sources/JSONSchema/Compilation/JSONSchemaCompiler.swift": "35e778b77a0d19605720aaade9ebcbba50d19820bc71f5d24f977cfd7f4a6271",
+    "Sources/JSONSchema/Compilation/CompiledJSONSchema.swift": "2639c72c7b42cd4a0816dab710d0d7c6921cf009e91846eac933af8c83669fcd",
+    "Sources/JSONSchema/Document/JSONSchemaDocument.swift": "0561cec5d6265ef3d6225f0d76944a40ddcfccfa1f8074e693c101653c2a072e",
+    "Sources/JSONSchema/Limits/JSONSchemaOptions.swift": "6e85ae15308b9d547b6a876a7a931b17a3775083491453501ffd3c5a6bfe4ec1"
+  },
+  "consumed_api_diff": "diff --git a/Sources/JSONSchema/Compilation/JSONSchemaCompiler.swift b/Sources/JSONSchema/Compilation/JSONSchemaCompiler.swift\nindex f1afd60..b9487d8 100644\n--- a/Sources/JSONSchema/Compilation/JSONSchemaCompiler.swift\n+++ b/Sources/JSONSchema/Compilation/JSONSchemaCompiler.swift\n@@ -66,6 +66,12 @@ public struct JSONSchemaCompiler: Sendable {\n         var state = JSONSchemaCompilation(options: options)\n         return try state.compile(document, registry: registry, meter: &meter)\n     }\n+    /// Package composition preserves the admitted document and its source map.\n+    package func compile(_ document: JSONSchemaDocument, registry: JSONSchemaRegistry,\n+                         meter: inout JSONWorkMeter) throws -> CompiledJSONSchema {\n+        var state = JSONSchemaCompilation(options: options)\n+        return try state.compile(document, registry: registry, meter: &meter)\n+    }\n }\n \n /// Invocation-owned mutable graph builder. Every lookup remains exact and charged.",
+  "deployment": "macOS 27 unchanged",
+  "swift": "6.4 unchanged",
+  "adopter_products": [
+    "JSON",
+    "JSONSchema"
+  ],
+  "upstream_results_are_adapter_results": false
+}

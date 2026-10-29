@@ -1,14 +1,14 @@
 # RC1 product and acceptance specification — draft 1
 
-28 October 2026 · For owner discussion · Not a release approval
+Draft started 28 October 2026 · Decisions updated 29 October 2026 · Not a release approval
 
-This draft consolidates the implemented contract and lessons from V0–V3. It does not rewrite historical evidence or authorize execution/publication. The support-matrix and benchmark-gate decisions below are owner-confirmed; other changes remain proposals until we agree the roadmap.
+This draft consolidates the implemented contract and lessons from V0–V3. It does not rewrite historical evidence or authorize execution/publication. The support matrix, separate benchmark track, TSan exception policy, ASan coverage matrix, dependency/toolchain baseline, feature freeze, planned candidate identity and private security contact are owner-confirmed; other changes remain proposals until we agree the roadmap. See [the decision log](DECISIONS.md).
 
 ## Product promise
 
 An independently versioned, opt-in Vapor companion for exact JSON request/response values, explicitly narrowed typed Codable conversion and reusable offline JSON Schema admission. Its differentiators are decimal/scalar fidelity and visible validation/resource/error boundaries. No throughput advantage is part of the RC1 promise.
 
-One shipping library product, `JSONVapor`; two direct packages, Swift-JSON and Vapor. Keep the four implemented facades (`JSONVaporCodec`, `JSONVaporContentCoder`, `JSONVaporResponse`, `JSONVaporSchema`), the schema-invalid error and public registration/request extensions. No planned API expansion is needed to reach this candidate. Any API change requires a concrete audited use case and review before the freeze.
+One shipping library product, `JSONVapor`; two direct packages, Swift-JSON and Vapor. The owner-confirmed feature freeze retains the four implemented facades (`JSONVaporCodec`, `JSONVaporContentCoder`, `JSONVaporResponse`, `JSONVaporSchema`), the schema-invalid error and public registration/request extensions. Defect fixes, verification improvements, documentation, qualification work and necessary contract clarifications remain in scope. Any necessary public API change requires focused review and affected requalification; new framework capabilities are deferred beyond RC1.
 
 ## Baseline and support
 
@@ -17,13 +17,18 @@ One shipping library product, `JSONVapor`; two direct packages, Swift-JSON and V
 | Required Mac | Native ARM64, macOS 27, identified Swift 6.4 tool roles |
 | Required Linux | Native x86_64, initial Ubuntu 24.04 qualification, identified Swift 6.4 tools |
 | Linux ARM64 | Deferred by owner; no RC1 support claim |
-| Direct dependency baseline | Swift-JSON 1.5.1 and Vapor 5.0.0-beta.4, exact pins pending any separate compatibility decision |
+| Direct dependency baseline | Owner-approved D10 rebaseline: Swift-JSON 1.7.0 and Vapor 5.0.0-beta.4, exact pins |
+| Tool/deployment baseline | Owner-confirmed freeze: Swift 6.4, installed Swift 6.4 release PM / Xcode 27.2 Swift 6.4.2 profile and macOS 27 deployment; native Linux tool qualification still required |
+| Benchmark peer baseline | Existing swift-yyjson 0.6.0 pin, isolated in Tools/Benchmarks |
 | Reproducibility | Root reference lock retained; examples/tools keep genuine independent locks; fresh consumer resolves its own graph |
-| Version | Proposed `0.1.0-rc.1`; not chosen/tagged/published by this draft |
+| Version | Owner-confirmed planned identity: `0.1.0-rc.1`; not tagged or published, qualification/release approval still required |
 | Compatibility claim | The executed baseline and supported matrix; no blanket compatibility with all Vapor 5 versions |
 | Security maturity | Prerelease integration, with an agreed disclosure route and explicit limits; no blanket production-safety guarantee |
+| Private security contact | Owner-approved [thorfuchs@outlook.com](mailto:thorfuchs@outlook.com), documented in the security policy; no guaranteed response/resolution timeframe specified |
 
 Do not lower macOS deployment, upgrade tools/pins or modify upstream as an incidental fix. A selected version change opens a deliberate graph/API/platform requalification task. This draft makes no statement that the audited pins are the latest available releases.
+
+The [29 October publication handshake](SWIFT_JSON_HANDSHAKE.md) verifies Swift-JSON 1.7.0 and proposes exact adoption with an identified installed Mac profile. The owner approved adoption in D10, superseding D05 for Swift-JSON and the Mac compiler build. Genuine lock generation and affected native requalification are tracked in the handshake status. The [prepared release approval workflow](RELEASE_APPROVAL_WORKFLOW.md) makes baseline adoption, candidate readiness and public-operation authorization separate recorded decisions.
 
 ## Invariants
 
@@ -53,13 +58,17 @@ These are proposed acceptance requirements, not passes granted by the draft.
 | R2 | Trustworthy checks | Strict type-sensitive/scalar-exact HTTP oracle with synthetic negative controls; required tooling runs on a clean checkout with explicit supported scope |
 | R3 | Both required native platforms | Full Debug/Release suites; public consumer; separate runnable demo and real TCP exact/schema/resource/confidentiality/concurrency/cancellation/transport witnesses |
 | R4 | Consumer/graph isolation | Reference-lock verification plus genuine independent consumer lock; no benchmark peer in shipping reachability; no `@testable`/private shim in the consumer |
-| R5 | Runtime safety | Proposed default: full ASan suite on both required platforms; instrumented demo/TCP on at least one required native platform, reported separately; supported adapter diagnostics scoped accurately |
-| R6 | Thread safety decision | Actual relevant TSan runtime execution on a supported native lane, or a narrowly approved compiler-blocker exception with ordinary controls/reproducer and remaining runtime risk explicit |
+| R5 | ASan coverage — owner confirmed | Full shipping test suite under ASan on macOS ARM64 and native Linux x86_64; instrumented demo/live TCP on at least one of those platforms; instrumented binary/runtime and actual results identified separately |
+| R6 | Thread safety policy — owner confirmed | Pursue actual relevant TSan runtime execution on a supported native lane; an exception requires proof of an external compiler blocker and separate owner acceptance under the conditions below |
 | R7 | Clean repeatability | Actual clean automated execution on the required Mac/Linux targets; pinned and revalidated runner/tool resources, active capacity/runtime guards and retained failure receipts |
 | R8 | Release usability/ownership | Compiled public examples, current platform/limitations/error guides, accurate changelog, maintainer-controlled disclosure route and reviewed release-graph notices |
 | R9 | Candidate freeze | Source/locks/graph/tools/test counts/HTTP/safety/CI evidence tied to final relevant inputs; reproducible candidate archive/install check and explicit owner decision |
 
-R5's precise sanitizer matrix and R6's exception policy need discussion before implementation is committed. A compiler block is never a sanitizer pass. Missing native Linux x86_64 cannot be substituted by an exception for a platform we explicitly require. If a TSan exception is accepted, the public ledger must continue saying runtime checks are blocked, and the approval must identify the exception rather than claim every safety gate passed.
+R5's ASan matrix is agreed. An unresolved memory-safety finding blocks RC1; inadequate capacity leaves the requirement open. Ordinary tests do not substitute for instrumented execution. No ASan exception has been granted. Supported adapter diagnostics remain separately scoped and do not substitute for sanitizer runtime evidence.
+
+R6's policy is agreed: pursue a genuine TSan pass, with a narrow exception available only for a proven external compiler blocker. A particular exception requires an isolated reproducer and ordinary-build controls, all other agreed RC1 requirements passing, explicit disclosure that TSan runtime checks remain unqualified, and separate owner acceptance before RC1 approval. An actual race finding blocks RC1 pending resolution. Approving this policy does not waive the existing blocker.
+
+A compiler block is never a sanitizer pass. Missing native Linux x86_64 or inadequate capacity cannot be substituted by this compiler-blocker exception. If an exception is accepted, the public ledger must retain the blocked runtime status and identify the exception rather than claim every safety gate passed. Reassess any exception before a stable release.
 
 Use the full intended suites and explain any exclusions. Current counts (28 functions / 36 invocations, 60 TCP) are historical baseline observations, not permanent target numbers or permission to keep future missing cases green. Documentation-only changes need not reset unchanged native code evidence; relevant source, graph, compiler or harness changes require the corresponding checks again.
 

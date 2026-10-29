@@ -1,0 +1,24 @@
+{
+  "originHash" : "06e197440dfac7d7a9330d74913220444d4620c4ea56532fc7063a16c04f05ba",
+  "pins" : [
+    {
+      "identity" : "swift-json",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/ThorFuchs/Swift-JSON.git",
+      "state" : {
+        "revision" : "0dc4e1991e8320edcbc666d4f5bac1b13e181b01",
+        "version" : "1.5.1"
+      }
+    },
+    {
+      "identity" : "swift-yyjson",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/mattt/swift-yyjson.git",
+      "state" : {
+        "revision" : "ecccc733f4817f483f79db348f34237c39a6bcce",
+        "version" : "0.6.0"
+      }
+    }
+  ],
+  "version" : 3
+}

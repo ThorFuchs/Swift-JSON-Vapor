@@ -1,0 +1,43 @@
+{
+  "status": "completed",
+  "time_utc": "2026-10-29T10:16:23.792886+00:00",
+  "reason": "Preserve completed successful evidence and source graphs, then recover reproducible cache headroom after preflight refusal",
+  "exact_removed_paths": [
+    "/Users/thorfuchs/Projects/Swift-JSON-Vapor/.qualification/RC1-Handshake-2026-10-29/lanes/root-debug/modules",
+    "/Users/thorfuchs/Projects/Swift-JSON-Vapor/.qualification/RC1-Handshake-2026-10-29/lanes/root-debug/python",
+    "/Users/thorfuchs/Projects/Swift-JSON-Vapor/.qualification/RC1-Handshake-2026-10-29/lanes/root-release/modules",
+    "/Users/thorfuchs/Projects/Swift-JSON-Vapor/.qualification/RC1-Handshake-2026-10-29/lanes/root-release/python",
+    "/Users/thorfuchs/Projects/Swift-JSON-Vapor/.qualification/RC1-Handshake-2026-10-29/lanes/demo-debug/modules",
+    "/Users/thorfuchs/Projects/Swift-JSON-Vapor/.qualification/RC1-Handshake-2026-10-29/lanes/demo-debug/python",
+    "/Users/thorfuchs/Projects/Swift-JSON-Vapor/.qualification/RC1-Handshake-2026-10-29/DIAGNOSTIC_DEPENDENCIES",
+    "/Users/thorfuchs/Projects/Swift-JSON-Vapor/.qualification/RC1-Handshake-2026-10-29/DIAGNOSTICS/modules"
+  ],
+  "removed_file_count": 923,
+  "removed_hash_map": "reclaim-completed-caches-hashes.json",
+  "removed_hash_map_sha256": "0e84cdc1643e98d9d26796a1d16f90b62bafd76a7fc317bb9dc3dfa3ad54402c",
+  "successful_receipts": [
+    {
+      "path": "/Users/thorfuchs/Projects/Swift-JSON-Vapor/.qualification/RC1-Handshake-2026-10-29/root-debug-tests.json",
+      "sha256": "49e0fe808d74a9858725f408db0098051b055a9a3a459e33d746638d113ed58a"
+    },
+    {
+      "path": "/Users/thorfuchs/Projects/Swift-JSON-Vapor/.qualification/RC1-Handshake-2026-10-29/root-release-tests.json",
+      "sha256": "71fe602becd6233518187c21813e38ea26f20567393630a343dd29206dd24129"
+    },
+    {
+      "path": "/Users/thorfuchs/Projects/Swift-JSON-Vapor/.qualification/RC1-Handshake-2026-10-29/demo-http.json",
+      "sha256": "10b6dd2fd709820813cf6f026bcc9aaa9395296d28a8bc0bff8f138e67c8d152"
+    }
+  ],
+  "before": {
+    "total": 994662584320,
+    "used": 992815288320,
+    "free": 1847296000
+  },
+  "after": {
+    "total": 994662584320,
+    "used": 992557240320,
+    "free": 2105344000
+  },
+  "sources_locks_logs_and_other_projects_untouched": true
+}

@@ -1,0 +1,26 @@
+{
+  "status": "completed",
+  "time_utc": "2026-10-29T10:14:20.429162+00:00",
+  "reason": "Preserve successful separate demo build/discovery/graph and 60 real TCP witnesses, then free reproducible output for independent consumer qualification.",
+  "exact_removed_paths": [
+    "/Users/thorfuchs/Projects/Swift-JSON-Vapor/.qualification/RC1-Handshake-2026-10-29/lanes/demo-debug/scratch/out"
+  ],
+  "removed_file_count": 16828,
+  "removed_hash_map": ".qualification/RC1-Handshake-2026-10-29/reclaim-demo-hashes.json",
+  "removed_hash_map_sha256": "ca0039e5f44db055b94f4577fbe8b22fc372c20d5e16483d17450ea645bbe662",
+  "completed_receipt": ".qualification/RC1-Handshake-2026-10-29/demo-http.json",
+  "completed_receipt_sha256": "10b6dd2fd709820813cf6f026bcc9aaa9395296d28a8bc0bff8f138e67c8d152",
+  "preserved_capacity_failure": false,
+  "preserved_compiler_failure_reproducer": null,
+  "source_locks_checkouts_caches_and_other_projects_untouched": true,
+  "before": {
+    "total": 994662584320,
+    "used": 992397496320,
+    "free": 2265088000
+  },
+  "after": {
+    "total": 994662584320,
+    "used": 991389880320,
+    "free": 3272704000
+  }
+}

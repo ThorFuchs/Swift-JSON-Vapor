@@ -1,0 +1,225 @@
+Fetching https://github.com/apple/swift-log.git
+Fetching https://github.com/apple/swift-nio-extras.git
+Fetching https://github.com/apple/swift-algorithms.git
+Fetching https://github.com/apple/swift-nio-ssl.git
+Fetching https://github.com/vapor/multipart-kit.git
+Fetching https://github.com/apple/swift-system.git
+Fetching https://github.com/apple/swift-certificates.git
+[1/7607] Fetching swift-certificates
+[2/13766] Fetching swift-certificates, swift-algorithms
+[3/22147] Fetching swift-certificates, swift-algorithms, swift-log
+[163/26788] Fetching swift-certificates, swift-algorithms, swift-log, multipart-kit
+[1548/33498] Fetching swift-certificates, swift-algorithms, swift-log, multipart-kit, swift-nio-extras
+[1611/50392] Fetching swift-certificates, swift-algorithms, swift-log, multipart-kit, swift-nio-extras, swift-nio-ssl
+[13544/57786] Fetching swift-certificates, swift-algorithms, swift-log, multipart-kit, swift-nio-extras, swift-nio-ssl, swift-system
+Fetched https://github.com/apple/swift-nio-extras.git (1.32s)
+[31487/51076] Fetching swift-certificates, swift-algorithms, swift-log, multipart-kit, swift-nio-ssl, swift-system
+Fetching https://github.com/apple/swift-numerics.git
+[42719/57842] Fetching swift-certificates, swift-algorithms, swift-log, multipart-kit, swift-nio-ssl, swift-system, swift-numerics
+Fetched https://github.com/apple/swift-numerics.git (1.41s)
+Fetching https://github.com/apple/swift-crypto.git
+[48153/51076] Fetching swift-certificates, swift-algorithms, swift-log, multipart-kit, swift-nio-ssl, swift-system
+Fetched https://github.com/apple/swift-system.git (2.92s)
+Fetched https://github.com/apple/swift-algorithms.git (2.92s)
+Fetched https://github.com/vapor/multipart-kit.git (2.92s)
+Fetched https://github.com/apple/swift-log.git (2.93s)
+Fetched https://github.com/apple/swift-nio-ssl.git (2.92s)
+Fetched https://github.com/apple/swift-certificates.git (2.92s)
+Fetching https://github.com/vapor/routing-kit.git
+Fetching https://github.com/apple/swift-distributed-tracing.git
+Fetching https://github.com/swiftlang/swift-syntax.git
+Fetching https://github.com/apple/swift-async-algorithms.git
+Fetching https://github.com/swift-server/swift-http-server.git
+Fetching https://github.com/apple/swift-http-api-proposal.git
+[1/18859] Fetching swift-crypto
+[2/40498] Fetching swift-crypto, routing-kit
+[596/47195] Fetching swift-crypto, routing-kit, swift-distributed-tracing
+[1933/54020] Fetching swift-crypto, routing-kit, swift-distributed-tracing, swift-async-algorithms
+[26300/58058] Fetching swift-crypto, routing-kit, swift-distributed-tracing, swift-async-algorithms, swift-http-api-proposal
+[26341/63063] Fetching swift-crypto, routing-kit, swift-distributed-tracing, swift-async-algorithms, swift-http-api-proposal, swift-http-server
+Fetched https://github.com/apple/swift-distributed-tracing.git (1.43s)
+Fetched https://github.com/apple/swift-async-algorithms.git (1.43s)
+[21800/49541] Fetching swift-crypto, routing-kit, swift-http-api-proposal, swift-http-server
+Fetching https://github.com/ThorFuchs/Swift-JSON.git
+Fetching https://github.com/apple/swift-configuration.git
+[32795/130889] Fetching swift-crypto, routing-kit, swift-http-api-proposal, swift-http-server, swift-syntax
+[62522/135063] Fetching swift-crypto, routing-kit, swift-http-api-proposal, swift-http-server, swift-syntax, swift-configuration
+Fetched https://github.com/apple/swift-crypto.git (2.41s)
+[44526/116204] Fetching routing-kit, swift-http-api-proposal, swift-http-server, swift-syntax, swift-configuration
+Fetching https://github.com/vapor/console-kit.git
+[53746/122945] Fetching routing-kit, swift-http-api-proposal, swift-http-server, swift-syntax, swift-configuration, swift-json
+[112371/129893] Fetching routing-kit, swift-http-api-proposal, swift-http-server, swift-syntax, swift-configuration, swift-json, console-kit
+Fetched https://github.com/apple/swift-configuration.git (1.67s)
+Fetched https://github.com/ThorFuchs/Swift-JSON.git (1.67s)
+[105196/118978] Fetching routing-kit, swift-http-api-proposal, swift-http-server, swift-syntax, console-kit
+Fetching https://github.com/swift-server/async-http-client.git
+Fetching https://github.com/swift-server/swift-service-lifecycle.git
+Fetched https://github.com/vapor/console-kit.git (1.04s)
+Fetching https://github.com/apple/swift-metrics.git
+[1/2886] Fetching swift-service-lifecycle
+[1675/6501] Fetching swift-service-lifecycle, swift-metrics
+Fetched https://github.com/apple/swift-metrics.git (0.85s)
+[1/16517] Fetching async-http-client
+Fetching https://github.com/apple/swift-nio-transport-services.git
+Fetched https://github.com/swift-server/async-http-client.git (1.45s)
+Fetched https://github.com/swift-server/swift-service-lifecycle.git (1.45s)
+Fetching https://github.com/vapor/vapor.git
+Fetching https://github.com/apple/swift-asn1.git
+Fetched https://github.com/swiftlang/swift-syntax.git (4.64s)
+Fetched https://github.com/swift-server/swift-http-server.git (4.64s)
+Fetched https://github.com/apple/swift-http-api-proposal.git (4.64s)
+Fetched https://github.com/vapor/routing-kit.git (4.64s)
+Fetching https://github.com/apple/swift-collections
+Fetching https://github.com/apple/swift-http-types
+Fetching https://github.com/apple/swift-nio.git
+Fetching https://github.com/apple/swift-service-context.git
+[1/2867] Fetching swift-nio-transport-services
+Fetched https://github.com/apple/swift-nio-transport-services.git (0.89s)
+Fetching https://github.com/apple/swift-nio-http2.git
+[1/2051] Fetching swift-asn1
+[2052/4012] Fetching swift-asn1, swift-http-types
+[2464/5558] Fetching swift-asn1, swift-http-types, swift-service-context
+[5559/88980] Fetching swift-asn1, swift-http-types, swift-service-context, vapor
+[5560/118342] Fetching swift-asn1, swift-http-types, swift-service-context, vapor, swift-collections
+[32288/130661] Fetching swift-asn1, swift-http-types, swift-service-context, vapor, swift-collections, swift-nio-http2
+[36118/217348] Fetching swift-asn1, swift-http-types, swift-service-context, vapor, swift-collections, swift-nio-http2, swift-nio
+Fetched https://github.com/apple/swift-nio-http2.git (2.31s)
+[133750/205029] Fetching swift-asn1, swift-http-types, swift-service-context, vapor, swift-collections, swift-nio
+Fetching https://github.com/apple/swift-http-structured-headers.git
+Fetched https://github.com/apple/swift-asn1.git (3.06s)
+Fetched https://github.com/vapor/vapor.git (3.06s)
+Computing version for https://github.com/ThorFuchs/Swift-JSON.git
+[59295/119556] Fetching swift-http-types, swift-service-context, swift-collections, swift-nio
+Fetching https://github.com/apple/swift-atomics.git
+Computed https://github.com/ThorFuchs/Swift-JSON.git at 1.7.0 (11.29s)
+Computing version for https://github.com/vapor/vapor.git
+[88350/120840] Fetching swift-http-types, swift-service-context, swift-collections, swift-nio, swift-http-structured-headers
+Fetched https://github.com/apple/swift-http-structured-headers.git (0.91s)
+[89217/121449] Fetching swift-http-types, swift-service-context, swift-collections, swift-nio, swift-atomics
+Fetched https://github.com/apple/swift-atomics.git (0.86s)
+[90950/119556] Fetching swift-http-types, swift-service-context, swift-collections, swift-nio
+Computed https://github.com/vapor/vapor.git at 5.0.0-beta.4 (0.59s)
+Fetched https://github.com/apple/swift-http-types (8.23s)
+Fetched https://github.com/apple/swift-nio.git (8.23s)
+Fetched https://github.com/apple/swift-service-context.git (8.23s)
+Fetched https://github.com/apple/swift-collections (8.23s)
+Computing version for https://github.com/swift-server/swift-http-server.git
+Computed https://github.com/swift-server/swift-http-server.git at 0.3.0 (6.77s)
+Computing version for https://github.com/swiftlang/swift-syntax.git
+Computed https://github.com/swiftlang/swift-syntax.git at 602.0.0 (2.19s)
+Computing version for https://github.com/apple/swift-system.git
+Computed https://github.com/apple/swift-system.git at 1.8.1 (0.40s)
+Computing version for https://github.com/apple/swift-asn1.git
+Computed https://github.com/apple/swift-asn1.git at 1.7.3 (0.46s)
+Computing version for https://github.com/apple/swift-certificates.git
+Computed https://github.com/apple/swift-certificates.git at 1.21.0 (0.60s)
+Computing version for https://github.com/apple/swift-collections
+Computed https://github.com/apple/swift-collections at 1.6.0 (0.56s)
+Computing version for https://github.com/apple/swift-http-types
+Computed https://github.com/apple/swift-http-types at 1.8.0 (0.43s)
+Computing version for https://github.com/swift-server/swift-service-lifecycle.git
+Computed https://github.com/swift-server/swift-service-lifecycle.git at 2.13.0 (0.48s)
+Computing version for https://github.com/apple/swift-atomics.git
+Computed https://github.com/apple/swift-atomics.git at 1.3.1 (0.51s)
+Computing version for https://github.com/apple/swift-algorithms.git
+Computed https://github.com/apple/swift-algorithms.git at 1.2.1 (0.51s)
+Computing version for https://github.com/apple/swift-service-context.git
+Computed https://github.com/apple/swift-service-context.git at 1.3.0 (0.50s)
+Computing version for https://github.com/apple/swift-distributed-tracing.git
+Computed https://github.com/apple/swift-distributed-tracing.git at 1.5.0 (0.49s)
+Computing version for https://github.com/apple/swift-metrics.git
+Computed https://github.com/apple/swift-metrics.git at 2.12.0 (0.55s)
+Computing version for https://github.com/apple/swift-log.git
+Computed https://github.com/apple/swift-log.git at 1.16.1 (0.42s)
+Computing version for https://github.com/apple/swift-nio-extras.git
+Computed https://github.com/apple/swift-nio-extras.git at 1.35.1 (0.66s)
+Computing version for https://github.com/apple/swift-nio-ssl.git
+Computed https://github.com/apple/swift-nio-ssl.git at 2.37.5 (0.42s)
+Computing version for https://github.com/apple/swift-nio.git
+Computed https://github.com/apple/swift-nio.git at 2.104.0 (0.49s)
+Computing version for https://github.com/apple/swift-crypto.git
+Computed https://github.com/apple/swift-crypto.git at 5.0.1 (0.52s)
+Computing version for https://github.com/apple/swift-configuration.git
+Computed https://github.com/apple/swift-configuration.git at 1.2.2 (0.63s)
+Computing version for https://github.com/swift-server/async-http-client.git
+Computed https://github.com/swift-server/async-http-client.git at 1.35.0 (0.53s)
+Computing version for https://github.com/apple/swift-nio-http2.git
+Computed https://github.com/apple/swift-nio-http2.git at 1.46.0 (0.49s)
+Computing version for https://github.com/apple/swift-http-api-proposal.git
+Computed https://github.com/apple/swift-http-api-proposal.git at 0.2.1 (0.53s)
+Computing version for https://github.com/apple/swift-async-algorithms.git
+Computed https://github.com/apple/swift-async-algorithms.git at 1.1.5 (0.53s)
+Computing version for https://github.com/apple/swift-numerics.git
+Computed https://github.com/apple/swift-numerics.git at 1.1.1 (0.39s)
+Computing version for https://github.com/apple/swift-http-structured-headers.git
+Computed https://github.com/apple/swift-http-structured-headers.git at 1.7.0 (0.38s)
+Computing version for https://github.com/apple/swift-nio-transport-services.git
+Computed https://github.com/apple/swift-nio-transport-services.git at 1.28.0 (0.51s)
+Computing version for https://github.com/vapor/multipart-kit.git
+Computed https://github.com/vapor/multipart-kit.git at 5.0.0-beta.2 (0.48s)
+Computing version for https://github.com/vapor/routing-kit.git
+Computed https://github.com/vapor/routing-kit.git at 5.0.0-beta.3 (0.48s)
+Computing version for https://github.com/vapor/console-kit.git
+Computed https://github.com/vapor/console-kit.git at 5.0.0-beta.2 (0.52s)
+Creating working copy for https://github.com/swift-server/async-http-client.git
+Working copy of https://github.com/swift-server/async-http-client.git resolved at 1.35.0
+Creating working copy for https://github.com/swift-server/swift-http-server.git
+Working copy of https://github.com/swift-server/swift-http-server.git resolved at 0.3.0
+Creating working copy for https://github.com/apple/swift-metrics.git
+Working copy of https://github.com/apple/swift-metrics.git resolved at 2.12.0
+Creating working copy for https://github.com/apple/swift-nio-extras.git
+Working copy of https://github.com/apple/swift-nio-extras.git resolved at 1.35.1
+Creating working copy for https://github.com/apple/swift-nio-transport-services.git
+Working copy of https://github.com/apple/swift-nio-transport-services.git resolved at 1.28.0
+Creating working copy for https://github.com/apple/swift-asn1.git
+Working copy of https://github.com/apple/swift-asn1.git resolved at 1.7.3
+Creating working copy for https://github.com/apple/swift-crypto.git
+Working copy of https://github.com/apple/swift-crypto.git resolved at 5.0.1
+Creating working copy for https://github.com/apple/swift-nio.git
+Working copy of https://github.com/apple/swift-nio.git resolved at 2.104.0
+Creating working copy for https://github.com/apple/swift-nio-http2.git
+Working copy of https://github.com/apple/swift-nio-http2.git resolved at 1.46.0
+Creating working copy for https://github.com/vapor/multipart-kit.git
+Working copy of https://github.com/vapor/multipart-kit.git resolved at 5.0.0-beta.2
+Creating working copy for https://github.com/apple/swift-http-api-proposal.git
+Working copy of https://github.com/apple/swift-http-api-proposal.git resolved at 0.2.1
+Creating working copy for https://github.com/apple/swift-configuration.git
+Working copy of https://github.com/apple/swift-configuration.git resolved at 1.2.2
+Creating working copy for https://github.com/apple/swift-numerics.git
+Working copy of https://github.com/apple/swift-numerics.git resolved at 1.1.1
+Creating working copy for https://github.com/apple/swift-log.git
+Working copy of https://github.com/apple/swift-log.git resolved at 1.16.1
+Creating working copy for https://github.com/ThorFuchs/Swift-JSON.git
+Working copy of https://github.com/ThorFuchs/Swift-JSON.git resolved at 1.7.0
+Creating working copy for https://github.com/apple/swift-distributed-tracing.git
+Working copy of https://github.com/apple/swift-distributed-tracing.git resolved at 1.5.0
+Creating working copy for https://github.com/apple/swift-http-types
+Working copy of https://github.com/apple/swift-http-types resolved at 1.8.0
+Creating working copy for https://github.com/swiftlang/swift-syntax.git
+Working copy of https://github.com/swiftlang/swift-syntax.git resolved at 602.0.0
+Creating working copy for https://github.com/vapor/vapor.git
+Working copy of https://github.com/vapor/vapor.git resolved at 5.0.0-beta.4
+Creating working copy for https://github.com/apple/swift-system.git
+Working copy of https://github.com/apple/swift-system.git resolved at 1.8.1
+Creating working copy for https://github.com/apple/swift-http-structured-headers.git
+Working copy of https://github.com/apple/swift-http-structured-headers.git resolved at 1.7.0
+Creating working copy for https://github.com/apple/swift-atomics.git
+Working copy of https://github.com/apple/swift-atomics.git resolved at 1.3.1
+Creating working copy for https://github.com/apple/swift-nio-ssl.git
+Working copy of https://github.com/apple/swift-nio-ssl.git resolved at 2.37.5
+Creating working copy for https://github.com/vapor/console-kit.git
+Working copy of https://github.com/vapor/console-kit.git resolved at 5.0.0-beta.2
+Creating working copy for https://github.com/apple/swift-algorithms.git
+Working copy of https://github.com/apple/swift-algorithms.git resolved at 1.2.1
+Creating working copy for https://github.com/vapor/routing-kit.git
+Working copy of https://github.com/vapor/routing-kit.git resolved at 5.0.0-beta.3
+Creating working copy for https://github.com/apple/swift-certificates.git
+Working copy of https://github.com/apple/swift-certificates.git resolved at 1.21.0
+Creating working copy for https://github.com/apple/swift-collections
+Working copy of https://github.com/apple/swift-collections resolved at 1.6.0
+Creating working copy for https://github.com/apple/swift-service-context.git
+Working copy of https://github.com/apple/swift-service-context.git resolved at 1.3.0
+Creating working copy for https://github.com/apple/swift-async-algorithms.git
+Working copy of https://github.com/apple/swift-async-algorithms.git resolved at 1.1.5
+Creating working copy for https://github.com/swift-server/swift-service-lifecycle.git
+Working copy of https://github.com/swift-server/swift-service-lifecycle.git resolved at 2.13.0

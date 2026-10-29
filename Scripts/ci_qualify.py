@@ -12,7 +12,7 @@ import sys
 import tempfile
 
 ROOT=Path(__file__).absolute().parents[1]
-LOCK='39c1d6ce9303f163552975b79685861f0a95e165967e4413ba6c555e98faa1d6'
+LOCK='9f502d37661b9baeec99123e3804cd0a5683ecd71dd550a58008379d2db285cd'
 
 def main():
     ap=argparse.ArgumentParser(description=__doc__);ap.add_argument('--profile',type=Path,required=True)

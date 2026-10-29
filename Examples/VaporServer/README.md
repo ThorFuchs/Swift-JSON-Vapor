@@ -1,5 +1,7 @@
 # Vapor 5 qualification demo
 
+Current template pin: owner-approved Swift-JSON **1.7.0**, Vapor **5.0.0-beta.4**, macOS **27**. Fresh graph/build/TCP results are tracked in the [RC1 handshake](../../Documentation/Release/RC1/SWIFT_JSON_HANDSHAKE.md); the V0.5 paragraph below describes its original graph only.
+
 This separate SwiftPM executable compiled and ran on macOS 27 ARM64 with Swift 6.4 and the pinned Vapor 5.0.0-beta.4 / Swift-JSON 1.5.1 graph. Its own normally generated `Package.resolved` and checkout verification are retained. V0.5's successful TCP run started the binary in a temporary directory outside this repository and recorded 60 witnesses. This is an engineering demo, with synthetic failure and cancellation routes, not a production deployment configuration.
 
 From the repository root, with the installed tools selected in `Documentation/Qualification/V0_5/TOOLCHAIN_PROFILE.json`:

@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
 """Real localhost TCP witnesses for the independently built demo; no SwiftPM/fetch."""
-import argparse, concurrent.futures, datetime, decimal, hashlib, http.client, json, os, platform
+import argparse, concurrent.futures, datetime, hashlib, http.client, json, os, platform
 from pathlib import Path
 import signal, socket, subprocess, tempfile, threading, time
+from http_json_oracle import exact, equivalent
 
 SENTINELS=[b'BODY-SENTINEL',b'HEADER-SENTINEL',b'SCHEMA-SENTINEL',b'USERINFO-SENTINEL']
 
 def sha(data): return hashlib.sha256(data).hexdigest()
-def exact(data): return json.loads(data.decode('utf-8'),parse_float=decimal.Decimal)
 
 def main():
     global ROOT, OUT, BINARY
@@ -67,7 +67,7 @@ def main():
                 '/model-failure':'model-operation', '/context-failure':'model-operation',
                 '/cancel-before':'cancelled', '/cancel-work':'cancelled'
             }[path]
-            assert exact(data)=={'error':category},label+' incorrect failure category'
+            assert equivalent(exact(data),{'error':category}),label+' incorrect failure category'
         if path!='/health' and not cancellation_abort:
             assert any(k.lower()=='content-type' and v.startswith('application/json') for k,v in pairs),label+' media type'
         assert not any(k.lower()=='authorization' for k,v in pairs),label+' secret response header'
@@ -89,11 +89,11 @@ def main():
                 else: raise AssertionError('Demo startup timeout')
                 assert request('health','GET','/health')==b'ok'
                 doc=exact(request('exact','GET','/exact'))
-                assert doc['large']==9007199254740993 and doc['precise']==decimal.Decimal('0.1') and doc['exponent']==decimal.Decimal('1e400') and doc['zero']==0
+                assert equivalent(doc, exact(b'{"large":9007199254740993,"precise":0.1,"exponent":1e400,"zero":0}'))
                 raw='{"large":9007199254740993,"fraction":0.1,"exp":1e400,"zero":-0,"é":1,"e\\u0301":2,"astral":"🧪","present":null}'.encode()
-                echoed=exact(request('exact-unicode-echo','POST','/echo',raw)); assert echoed==exact(raw) and len(echoed)==8
+                echoed=exact(request('exact-unicode-echo','POST','/echo',raw)); assert equivalent(echoed,exact(raw)) and len(echoed)==8
                 valid=b'{"name":"accepted","price":0.1}'
-                assert exact(request('validated','POST','/validated',valid))==exact(valid)
+                assert equivalent(exact(request('validated','POST','/validated',valid)),exact(valid))
                 for label,raw in [('malformed',b'{"secret":"BODY-SENTINEL"} trailing'),('duplicate',b'{"a":1,"\\u0061":2}'),('bad-utf8',b'"\xff"'),('surrogate',b'"\\uD800"'),('second-document',b'{} {}'),('nonfinite',b'NaN')]:
                     request(label,'POST','/echo',raw,400)
                 request('schema-invalid','POST','/validated',b'{"name":"BODY-SENTINEL","price":-1}',422)
@@ -104,13 +104,13 @@ def main():
                 request('schema-operational','POST','/schema-operation',b'null',500)
                 request('schema-evaluation-resource','POST','/schema-resource',b'"'+b'x'*4097+b'"',500)
                 for path in ['output-budget','model-failure','config-failure','context-failure']: request(path,'GET','/'+path,expected=500)
-                assert exact(request('default-context','GET','/context'))=='default'
+                assert equivalent(exact(request('default-context','GET','/context')),'default')
                 barrier=threading.Barrier(17)
                 def success(i):
                     raw=('{"large":'+str(9007199254740993+i)+',"owner":"request-'+str(i)+'"}').encode()
                     barrier.wait()
-                    assert exact(request('concurrent-success-'+str(i),'POST','/echo',raw))==exact(raw)
-                    assert exact(request('concurrent-context-'+str(i),'GET','/context',context='ctx-'+str(i)))=='ctx-'+str(i)
+                    assert equivalent(exact(request('concurrent-success-'+str(i),'POST','/echo',raw)),exact(raw))
+                    assert equivalent(exact(request('concurrent-context-'+str(i),'GET','/context',context='ctx-'+str(i))),'ctx-'+str(i))
                 def failure():
                     barrier.wait(); request('concurrent-independent-failure','POST','/validated',b'{"name":"BODY-SENTINEL","price":-1}',422)
                 with concurrent.futures.ThreadPoolExecutor(max_workers=17) as pool:
@@ -151,6 +151,7 @@ def main():
                 'instrumentation':discovery['lane_context']['instrumentation'],
                 'runtime_environment':{k:env.get(k) for k in ['ASAN_OPTIONS','TSAN_OPTIONS','DYLD_PRINT_LIBRARIES','LD_DEBUG']},
                 'binary_sha256':sha(BINARY.read_bytes()),'port':port,'server_exit_status':process.returncode,
+                'oracle_sources':{p.name:sha(p.read_bytes()) for p in [Path(__file__),Path(__file__).with_name('http_json_oracle.py')]},
                 'server_log':log_path.name,'journal':journal.name,'server_log_sha256':sha(logs),'server_logs_confidential':True,
                 'transport_failure_category_verified':True,'cancellation_categories_verified':2,
                 'owned_encoding_elements_before_cancellation':512,'concurrent_successes':16,'concurrent_context_checks':16,'independent_failure':True,

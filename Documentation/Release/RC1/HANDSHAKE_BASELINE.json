@@ -1,0 +1,23 @@
+{
+  "date": "2026-10-29",
+  "head": "64fcf887bbe96dd0609e7ae145cd496dd6571a3f",
+  "branch": "codex/rc1-swift-json-handshake",
+  "preexisting_diff": " Documentation/Release/RC1/ROADMAP_DRAFT.md | 20 ++++++++++++--------\n Documentation/Release/RC1/SPEC_DRAFT.md    | 23 +++++++++++++++--------\n MANIFEST.sha256                            |  7 ++++---\n SECURITY.md                                |  4 ++--\n 4 files changed, 33 insertions(+), 21 deletions(-)\n",
+  "preserved_files": {
+    "Package.swift": "446ad88fd3aed47a38d59d87087d6e3816e9935ba843d216ad638aed5ffea542",
+    "Package.resolved": "39c1d6ce9303f163552975b79685861f0a95e165967e4413ba6c555e98faa1d6",
+    "Examples/VaporServer/Package.swift": "bc9efc8d607b41f382b0dbc14ccffbfb678bb021a08ffe8a9b30ca7ebadd0a60",
+    "Examples/VaporServer/Package.resolved": "880a97e32a2749fc619062e2ae038d439ae30af3ba8657390e9eef55f03008e2",
+    "Tools/Benchmarks/Package.swift": "001c221b3a7a978f6db422cf488a5bae4668dad089720104c5e8a70b1f0d33b6",
+    "Tools/Benchmarks/Package.resolved": "bdb17dd374d3a363247e115a79ec08c2c2057f752f09b7a8959f396ed66a1711"
+  },
+  "compiler": "Apple Swift version 6.4.2 (swiftlang-6.4.2.1.9 clang-2100.4.1.1)\nTarget: arm64-apple-macosx27.0.0\n",
+  "xcode": "Xcode 27.2\nBuild version 27B48\n",
+  "sdk": "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk",
+  "historical_profile_untouched": true,
+  "disk": {
+    "total": 994662584320,
+    "used": 987904184320,
+    "free": 6758400000
+  }
+}

@@ -1,5 +1,7 @@
 # Codex launch — Swift-JSON-Vapor V0 / world-class Vapor adapter
 
+> Historical V0 brief/ledger. Current RC1 decisions and the owner-approved Swift-JSON 1.7.0/tool-role rebaseline are recorded in [Documentation/Release/RC1/DECISIONS.md](Documentation/Release/RC1/DECISIONS.md). Preserve this ledger's original scope; use the RC1 handshake for new execution evidence.
+
 **Date:** 2026-10-16. **Mission:** Qualify and harden this scaffold into a polished, opt-in `JSONVapor` SwiftPM package + executable Vapor 5 reference server + reproducible, correctness-gated small JSON peer benchmark. Remain a separate sibling to Swift-JSON, Swift-Liquid and Swift-Liquid-Vapor. No remote publication is authorized.
 
 ## Binding baseline

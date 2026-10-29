@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "status": "pending",
+  "planned_version": "0.1.0-rc.1",
+  "candidate_commit": null,
+  "candidate_tree": null,
+  "source_archive_sha256": null,
+  "evidence_index_sha256": null,
+  "baseline_decision_reference": "DECISIONS.md#rc1-d10--approved-swift-json-170-rebaseline",
+  "required_gate_matrix_reference": null,
+  "disposition": null,
+  "tsan_specific_exception_acceptance_reference": null,
+  "owner_readiness_instruction_reference": null,
+  "public_operations_approval": {
+    "status": "not-authorized",
+    "owner_instruction_reference": null,
+    "approved_at": null,
+    "destination_repository": null,
+    "operations": [],
+    "candidate_commit": null,
+    "source_archive_sha256": null,
+    "evidence_index_sha256": null
+  },
+  "publication_receipts": [],
+  "postpublication_consumer_receipt": null
+}

@@ -1,0 +1,170 @@
+{
+  "date": "2026-10-29T10:23:25.644877+00:00",
+  "disposition": "CONDITIONAL",
+  "scope": "Owner-approved Swift-JSON 1.7.0 rebaseline: Mac ordinary adapter/demo qualified; not RC1 release approval",
+  "branch": "codex/rc1-swift-json-handshake",
+  "head": "64fcf887bbe96dd0609e7ae145cd496dd6571a3f",
+  "shipping_source_and_tests_changed": false,
+  "native_performance_measurement_rows": 0,
+  "rows": [
+    {
+      "lane": "root resolution / reference graph",
+      "status": "passed",
+      "evidence": [
+        "root-resolve.json",
+        "ROOT_LOCK_CHANGE.json",
+        "graph-root-debug.json",
+        "graph-root-release.json"
+      ],
+      "scope": "31 real pins; only Swift-JSON changes from 1.5.1 to 1.7.0"
+    },
+    {
+      "lane": "native Mac ARM64 Debug",
+      "status": "passed",
+      "functions": 28,
+      "invocations": 36,
+      "evidence": [
+        "root-debug-tests.json",
+        "DEBUG_EXECUTED_CASES.json"
+      ]
+    },
+    {
+      "lane": "native Mac ARM64 Release",
+      "status": "passed",
+      "functions": 28,
+      "invocations": 36,
+      "evidence": [
+        "root-release-tests.json",
+        "RELEASE_EXECUTED_CASES.json"
+      ]
+    },
+    {
+      "lane": "adapter diagnostics",
+      "status": "passed",
+      "files": 5,
+      "evidence": [
+        "DIAGNOSTICS/RESULT.json",
+        "DIAGNOSTIC_PROVENANCE.json"
+      ],
+      "scope": "warnings-as-errors and strict memory safety; ordinary modules; not sanitizer execution"
+    },
+    {
+      "lane": "shipping linkage",
+      "status": "passed",
+      "evidence": [
+        "SHIPPING_GRAPH.json"
+      ],
+      "scope": "90 actual linked targets; no YYJSON/NewCodable in shipping reachability"
+    },
+    {
+      "lane": "synthetic HTTP oracle controls",
+      "status": "passed",
+      "test_only": true,
+      "cases": 37,
+      "evidence": [
+        "HTTP_ORACLE_TESTS.json"
+      ]
+    },
+    {
+      "lane": "separate demo / real TCP",
+      "status": "passed",
+      "http_witnesses": 60,
+      "concurrent_successes": 16,
+      "independent_failure": true,
+      "evidence": [
+        "demo-build.json",
+        "demo-binary.json",
+        "demo-http.json",
+        "HTTP/HTTP_RECEIPTS.json",
+        "graph-demo.json",
+        "DEMO_LOCK_CHANGE.json"
+      ],
+      "scope": "Ordinary Debug instrument-none Mac demo launched outside repository"
+    },
+    {
+      "lane": "independent public consumer resolve / graph",
+      "status": "passed",
+      "evidence": [
+        "CONSUMER_PREPARATION.json",
+        "consumer-resolve.json",
+        "graph-consumer.json",
+        "NativePublicConsumer/Package.resolved"
+      ],
+      "scope": "Own genuine lock, 31 pins, no lock or compiled-product seed; source-only warm caches disclosed"
+    },
+    {
+      "lane": "independent public consumer build / execution",
+      "status": "blocked",
+      "executed_native_builds": 0,
+      "executed_consumer_runs": 0,
+      "evidence": [
+        "CONSUMER_PREFLIGHT.json",
+        "reclaim-completed-caches.json"
+      ],
+      "reason": "Two reserve refusals before native execution, including after evidence-preserving cache reclamation; no unchanged retry"
+    },
+    {
+      "lane": "independent Tools graph / fixture and model audit",
+      "status": "passed",
+      "evidence": [
+        "bench-resolve.json",
+        "graph-bench.json",
+        "fixture-verification.log",
+        "model-coverage.log"
+      ],
+      "scope": "Genuine two-peer lock; only Swift-JSON moved; pinned original bytes verified and model audit unchanged"
+    },
+    {
+      "lane": "Tools Release build / refreshed correctness",
+      "status": "blocked",
+      "evidence": [
+        "bench-build.json",
+        "reclaim-bench-capacity.json"
+      ],
+      "reason": "Build stopped by 1,500,000,000-byte floor at 1,386,676,224 bytes sampled free; exit125. No successful new binary or refreshed correctness/schedule identity"
+    },
+    {
+      "lane": "benchmark measurement / raw-to-summary",
+      "status": "not-run",
+      "native_timing_rows": 0,
+      "reason": "Separate RC1 evidence track; no measurement admission attempted; old 13/15 eligibility remains historical 1.5.1 evidence"
+    },
+    {
+      "lane": "ASan",
+      "status": "open",
+      "reason": "Historical V1 capacity-blocked; current graph/profile instrumentation not-run; no waiver or unchanged retry"
+    },
+    {
+      "lane": "TSan",
+      "status": "open",
+      "reason": "Historical external compiler blocker retained; current graph/profile instrumentation not-run; no specific owner exception accepted"
+    },
+    {
+      "lane": "native Linux x86_64",
+      "status": "unavailable",
+      "reason": "Owner confirmed no host; required for RC1; no new probe or extrapolation"
+    },
+    {
+      "lane": "native Linux ARM64",
+      "status": "deferred",
+      "reason": "Owner scope decision; unqualified"
+    },
+    {
+      "lane": "CI / clean automation",
+      "status": "disabled/unexecuted",
+      "reason": "Workflows unchanged and disabled. Prepared recipe lock identity refreshed only; hosted execution needs separate authorization"
+    },
+    {
+      "lane": "release readiness / public operations",
+      "status": "not-approved",
+      "reason": "Required qualification gates remain open; workflow is prepared draft, approval record pending; no remote writes"
+    }
+  ],
+  "remaining_benchmark_validator_issue": "Audit Boolean-false exit_status acceptance remains open before timing publication; no new measured qualification consumed",
+  "remaining_tooling_issue": "Historical maintenance tests depend on missing V1 paths; not counted as passing current tooling tests",
+  "disk_now": {
+    "total": 994662584320,
+    "used": 991893688320,
+    "free": 2768896000
+  }
+}

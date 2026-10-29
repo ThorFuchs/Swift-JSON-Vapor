@@ -1,0 +1,50 @@
+{
+  "date": "2026-10-29T09:58:26.859654+00:00",
+  "system": "Darwin",
+  "machine": "arm64",
+  "probes": [
+    {
+      "argv": [
+        "uname",
+        "-a"
+      ],
+      "exit_status": 0,
+      "stdout": "Darwin Thorstens-MacBook-Pro.fritz.box 27.0.0 Darwin Kernel Version 27.0.0: Tue Aug 11 22:18:52 PDT 2026; root:xnu-13432.1.9~3/RELEASE_ARM64_T6000 arm64\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "sw_vers"
+      ],
+      "exit_status": 0,
+      "stdout": "ProductName:\t\tmacOS\nProductVersion:\t\t27.0\nBuildVersion:\t\t26A5416b\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "sysctl",
+        "-n",
+        "hw.model",
+        "hw.machine",
+        "hw.ncpu",
+        "hw.memsize",
+        "machdep.cpu.brand_string"
+      ],
+      "exit_status": 1,
+      "stdout": "",
+      "stderr": "sysctl: sysctl fmt -1 1024 1: Operation not permitted\n"
+    },
+    {
+      "argv": [
+        "sysctl",
+        "-n",
+        "sysctl.proc_translated"
+      ],
+      "exit_status": 1,
+      "stdout": "",
+      "stderr": "sysctl: sysctl fmt -1 1024 1: Operation not permitted\n"
+    }
+  ],
+  "scope": "Local Mac host and tool-target evidence; no Linux/emulation claim",
+  "profile_sha256": "55bb09eeeff3f98bce95ec7aa2f0b2d57f1dc49d54f702428b671257b27bb51c"
+}
