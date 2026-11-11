@@ -1,0 +1,26 @@
+{
+  "status": "completed",
+  "time_utc": "2026-10-30T20:10:21.758734+00:00",
+  "reason": "Preserve successful diagnostics, provenance and native output hashes",
+  "exact_removed_paths": [
+    "/src/.qualification/Codespace-Linux-Diagnostics/lanes/root-debug/scratch/out"
+  ],
+  "removed_file_count": 13886,
+  "removed_hash_map": "/src/.qualification/Codespace-Linux-Diagnostics/reclaim-retry-hashes.json",
+  "removed_hash_map_sha256": "eeed619365586c3acb81b5e6318678e0a02c79c5b783e89ba9335860887c1d6d",
+  "completed_receipt": "/src/.qualification/Codespace-Linux-Diagnostics/linux-diagnostics-deps-retry.json",
+  "completed_receipt_sha256": "0e1fec4c30be4f24a256803364f7d32a0078c7889149fdfe634a8f39e6a93cca",
+  "preserved_capacity_failure": false,
+  "preserved_compiler_failure_reproducer": null,
+  "source_locks_checkouts_caches_and_other_projects_untouched": true,
+  "before": {
+    "total": 33636024320,
+    "used": 28908863488,
+    "free": 2992406528
+  },
+  "after": {
+    "total": 33636024320,
+    "used": 27906281472,
+    "free": 3994988544
+  }
+}

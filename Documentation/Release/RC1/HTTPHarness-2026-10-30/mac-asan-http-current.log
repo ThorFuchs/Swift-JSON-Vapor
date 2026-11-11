@@ -1,0 +1,6 @@
+Traceback (most recent call last):
+  File "/Users/thorfuchs/Projects/Swift-JSON-Vapor/.qualification/RC1-HTTP-Refresh-2026-10-30/Harness/http_witness.py", line 174, in <module>
+    if __name__=='__main__': main()
+  File "/Users/thorfuchs/Projects/Swift-JSON-Vapor/.qualification/RC1-HTTP-Refresh-2026-10-30/Harness/http_witness.py", line 39, in main
+    probe=socket.socket(); probe.bind(('127.0.0.1',0)); port=probe.getsockname()[1]; probe.close()
+PermissionError: [Errno 1] Operation not permitted

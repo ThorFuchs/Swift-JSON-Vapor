@@ -1,0 +1,25 @@
+{
+  "status": "conditional",
+  "scope": "Native GitHub Codespace Linux x86_64, Swift 6.4.0, frozen working-tree snapshot, Debug ASan; not clean CI",
+  "codespace": "jsonvapor-rc1-linux-asan-p6gg6qvj74j2r467",
+  "machine": "basicLinux32gb",
+  "github_observed_state_after_stop": "ShuttingDown",
+  "archive_sha256": "03c58dcf82222b86025d46e4fd8f01f534ee975fd9515c5ab4c4e3723aef0e42",
+  "shipping_suite": {
+    "swift_testing_cases": 28,
+    "suites": 6,
+    "test_only_xctest_cases": 0,
+    "supported_runner_selection": "--disable-xctest",
+    "leak_detection_disabled": false,
+    "runtime_initialization_and_objects": "Evidence/asan-artifact.json",
+    "exit_status": 0
+  },
+  "unresolved_finding": "Default SwiftPM command exits 1: empty XCTest runner reports 432 bytes in 7 allocations. Independent empty XCTest control reproduces 432 bytes in 7 allocations; retain and review; no suppression.",
+  "checkout_count": 31,
+  "qualification_limitations": [
+    "Original unspecialized command failed; do not call it a pass",
+    "Not a clean committed checkout; future candidate must match exact working-tree snapshot",
+    "Linux ordinary Debug/Release, public consumer/demo TCP, TSan and clean CI not run here",
+    "CodeSpace stop requested; delayed billing may not be reflected yet"
+  ]
+}

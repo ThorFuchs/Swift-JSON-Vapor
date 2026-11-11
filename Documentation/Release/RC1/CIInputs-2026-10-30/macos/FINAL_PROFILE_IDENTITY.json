@@ -1,0 +1,7 @@
+{
+  "status": "passed",
+  "profile_sha256": "d82c5c0c79feb79f832c4d2c096b11710cfdd3163edb8666beedc8b1efc49f54",
+  "profile_checker_sha256": "ae4dab275ec1badc044ecd9796cd6ff85891ca7a045527409f980fbc3cb72d97",
+  "identity_input_sha256": "f36c1f39f9802ab0212391d921489bc934553673f09d8974afb510e77c0549a5",
+  "scope": "Local approved tool identities; no hosted runner or installer execution"
+}

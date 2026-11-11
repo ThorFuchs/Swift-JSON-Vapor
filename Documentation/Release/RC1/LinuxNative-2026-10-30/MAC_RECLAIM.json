@@ -1,0 +1,26 @@
+{
+  "status": "completed",
+  "time_utc": "2026-10-30T19:38:05.783188+00:00",
+  "reason": "Preserve completed ASan evidence and recover space for Linux qualification receipts",
+  "exact_removed_paths": [
+    "/Users/thorfuchs/Projects/Swift-JSON-Vapor/.qualification/RC1-ASan-2026-10-30/lanes/root-asan/scratch/out"
+  ],
+  "removed_file_count": 17230,
+  "removed_hash_map": ".qualification/RC1-ASan-2026-10-30/reclaim-root-2026-10-30-hashes.json",
+  "removed_hash_map_sha256": "ce22b579807f40f6ad3e81432651d0d644210bdd7b29a1365e86c6e8f44087f2",
+  "completed_receipt": ".qualification/RC1-ASan-2026-10-30/root-asan-tests.json",
+  "completed_receipt_sha256": "a7a6b4cd1899029b8c21893c3042e34966df8aa9be62893fdd7f1aba1bc76003",
+  "preserved_capacity_failure": false,
+  "preserved_compiler_failure_reproducer": null,
+  "source_locks_checkouts_caches_and_other_projects_untouched": true,
+  "before": {
+    "total": 994662584320,
+    "used": 994383646720,
+    "free": 278937600
+  },
+  "after": {
+    "total": 994662584320,
+    "used": 993081528320,
+    "free": 1581056000
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "scope": "Frozen isolated Content candidate 1f4ce6c8; macOS arm64 Debug; diagnostic graph only",
+  "portable": {
+    "executed_cases": [
+      "-[ContentCorePortableChecks.PublicCoreTests testPUB_001_presencePreservesNullAndEmpty]",
+      "-[ContentCorePortableChecks.PublicCoreTests testPUB_002_exactLogicalIdentities]",
+      "-[ContentCorePortableChecks.PublicCoreTests testPUB_003_typedPathsDoNotAlias]",
+      "-[ContentCorePortableChecks.PublicCoreTests testPUB_004_completeDefaultPolicies]",
+      "-[ContentCorePortableChecks.PublicCoreTests testPUB_005_invalidPolicyIsTypedConfigurationFailure]",
+      "-[ContentCorePortableChecks.PublicCoreTests testPUB_006_zeroAndCapacityWidths]",
+      "-[ContentCorePortableChecks.PublicCoreTests testPUB_007_quantumAndDeadlineBounds]",
+      "-[ContentCorePortableChecks.PublicCoreTests testPUB_008_metricAndErrorVocabulary]",
+      "-[ContentCorePortableChecks.PublicCoreTests testPUB_009_capabilityRecordsRemainObservations]",
+      "-[ContentCorePortableChecks.PublicCoreTests testPUB_010_tighteningNeverRaisesParentPolicy]",
+      "-[ContentCorePortableChecks.PublicCoreTests testPUB_011_exposureLimitsAreCompleteFiniteAndTightened]",
+      "-[ContentCorePortableChecks.PublicCoreTests testPUB_012_tabularAbsenceAndExactHeaders]",
+      "-[ContentCorePortableChecks.PublicCoreTests testPUB_013_tabularHeaderFormulaAndControlAdmission]",
+      "-[ContentCorePortableChecks.PublicCoreTests testPUB_014_runtimeEvidenceNeedsActualCheckReference]"
+    ],
+    "count": 14,
+    "failures": 0
+  },
+  "public_consumer": {
+    "markers": [
+      "EXT_CORE_001",
+      "EXT_CORE_002",
+      "EXT_CORE_003",
+      "EXT_CORE_004",
+      "EXT_CORE_005",
+      "EXT_CORE_006",
+      "EXT_CORE_007",
+      "EXT_CORE_008"
+    ],
+    "negative_probes_passed": 75,
+    "positive_control_passed": true
+  },
+  "graph": "Portable and public consumer independently resolved the same nine states as candidate; clean checkouts verified",
+  "limitations": [
+    "No full-stack runtime or Content release qualification",
+    "swift-collections 1.7.5 drift remains under review",
+    "T15, rich exposure, Linux, sanitizers and CI remain open"
+  ]
+}

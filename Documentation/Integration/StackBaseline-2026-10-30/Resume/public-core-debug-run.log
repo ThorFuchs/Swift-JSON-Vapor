@@ -1,0 +1,62 @@
+Building for debugging...
+[Constructing description]
+[Planning deferred tasks]
+[8 / 52]
+[29 / 52]
+[30 / 53] JSON
+[33 / 98]
+[37 / 98]
+[39 / 98]
+[40 / 98]
+[42 / 98]
+[45 / 98]
+[47 / 98]
+[48 / 98]
+[49 / 98]
+[52 / 98]
+[53 / 98]
+[55 / 98]
+[56 / 98]
+[58 / 98]
+[61 / 98]
+[62 / 98]
+[63 / 98]
+[64 / 98]
+[67 / 98] JSON
+[68 / 98] JSON
+[69 / 98] JSON
+[71 / 98] JSON
+[76 / 98] JSON
+[77 / 98] JSON-product
+[78 / 98] JSON-product
+[79 / 98] JSON-product
+[81 / 98] JSON
+[81 / 98] ContentCollectionsCore
+[82 / 99]
+[84 / 110] ContentCollectionsCore
+[85 / 110] JSON
+[88 / 110] ContentCollectionsCore
+[93 / 110] ContentCollectionsCore
+[94 / 110] ContentCollectionsCore-product
+[96 / 110] ContentCollectionsCore
+[97 / 110] ContentCollectionsCore
+[99 / 110] ContentCollectionsCore
+[100 / 110] ContentCollectionsCore
+[101 / 110] ContentCollectionsCore
+[101 / 110]
+[104 / 111]
+[106 / 111]
+[106 / 111] PublicCoreConsumer-product
+[109 / 115] PublicCoreConsumer-product
+[111 / 115] PublicCoreConsumer-product
+[113 / 115] PublicCoreConsumer-product
+[115 / 115] PublicCoreConsumer-product
+Build complete! (30,34 sec)
+EXT_CORE_001 missing and present null
+EXT_CORE_002 exact scalar identities
+EXT_CORE_003 typed concrete and evidence paths
+EXT_CORE_004 complete finite policies and typed failure
+EXT_CORE_005 metric kinds
+EXT_CORE_006 all 95 public owner names compiled; accepted handle behavior deferred
+EXT_CORE_007 finite exposure and explicit tabular declaration runtime
+EXT_CORE_008 evidence completeness and policy tightening runtime

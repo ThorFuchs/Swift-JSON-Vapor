@@ -88,4 +88,4 @@ If a postpublication check fails, preserve the evidence and report the failure; 
 
 ## Current readiness
 
-This is a prepared workflow, not an RC1 readiness claim. Baseline adoption is approved; see the handshake and [later documentation evidence](NativeDocumentation-2026-10-29/README.md) for actual 1.7.0 adapter execution. Mac ordinary suites/diagnostics/demo/TCP and the independent Debug consumer passed. Native DocC, executable examples and local site/browser checks passed; public Pages deployment and release-metadata integration remain open. Tools refresh remains capacity-blocked. The V1 safety, native Linux x86_64 and clean automation gates remain open. Historical evidence retains its original inputs and scope. No remote writes or CI changes were performed.
+This is a prepared workflow, not an RC1 readiness claim. The [current qualification ledger](CURRENT_QUALIFICATION.md) identifies the later macOS and Linux results, the remaining ASan review and TSan blocker, and the unexecuted clean CI and publication gates. Historical evidence retains its original inputs and scope. No candidate or public operation has been approved.

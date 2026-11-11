@@ -1,0 +1,28 @@
+{
+  "scope": "Receipts and genuine locks; no new test pass implied",
+  "files": {
+    "dependency-provenance-retry.json": "0baa4f4141de474e8b552bd9417d01df3ae01ffd3a7da73825c1fcb24d0504ab",
+    "dependency-provenance.json": "c4796930be10721202ecdc8b1fb74ed554ac73a64666ca130e3942d32233d086",
+    "diagnostics-invocation.log": "a879ae5fcd1110fdf322754ee7c467ce2fae783a91879585154bcb106bb904f5",
+    "diagnostics-retry-invocation.log": "8dee9db175d1e0091e2c3e4d5d9e9458782a0cee7b0f428195059bf187bc9dbe",
+    "graph.json": "a33a67c781190ac144641feb2b5823cc71958190addd8bb1eab4c2547e40c269",
+    "graph.log": "eb5916ff49dce26cb107a2fa4bb5656a5ed8b0d40b4013c79e0a34624344dd3d",
+    "linux-diagnostics-deps-build.json": "7ef7819bd6ac63e96af30e00797a8da410f8837931e778907ded7b0ce129bf67",
+    "linux-diagnostics-deps-build.log": "5aaf4a163cb92ea35137efe740a4ae82092e046922e01e11d7fa71264d66e6d8",
+    "linux-diagnostics-deps-retry.json": "0e1fec4c30be4f24a256803364f7d32a0078c7889149fdfe634a8f39e6a93cca",
+    "linux-diagnostics-deps-retry.log": "a28f8bddedf856c847180dedf23adcbb7c51da69e3bc456c2775075675e3e2c7",
+    "reclaim-hashes.json": "f572d3b8947b5a95833e8b8a536a0a2fd9efab611c284ec7abc2c81219bc8c36",
+    "reclaim-retry-hashes.json": "eeed619365586c3acb81b5e6318678e0a02c79c5b783e89ba9335860887c1d6d",
+    "reclaim-retry.json": "89085e9059fe0e95edcb8610264fc0ff5d2ca0f790f6de489f0f0b248cd8be7b",
+    "reclaim.json": "055cdf893820d34b1466de98e2d4d225ccb3a497220cf5d901cee22658391956",
+    "sources-f17d5f176e73ef96f06c0a71f629bcd71d89d32629127d1ad1cd1259d2acf131.json": "85bc2603c3eb383df95cf855055f6f067a10b4866e335d23f18a0d8ab68fe7d8",
+    "toolchain-52db529ccdd1cd4ca3aed43023c260a182302a1139dad451b91aec5b70f4a714.json": "db8377bd0ee8ce7da9c23d1a0e02411e01e92db3987847a607046fc249aa18b0",
+    "toolchain-897a5e1fb32d232b8e15c6e050d66f0f9516a6472bd2efd1c5743e05e9136ac9.json": "be875887edcef6db24c2eafa302ade1b18bdebc5bc04ae7eee484c9a065281f5",
+    "ADAPTER-DIAGNOSTICS/RESULT.json": "42fe2a3b52be84227c306bd5fb6d2ec36814e9267feed131e7242a3de4402ee7",
+    "ADAPTER-DIAGNOSTICS/adapter.log": "e320a388bae121b59c4fe107a113b7d6a69bf66f4c3d47eafced83481dd19e7e",
+    "ADAPTER-DIAGNOSTICS-RETRY/RESULT.json": "0ba3df9c1b10115789da5509f518dc05d755415325e324a3aef8eee3611bd5f3",
+    "ADAPTER-DIAGNOSTICS-RETRY/adapter.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "Locks/Package.resolved": "9f502d37661b9baeec99123e3804cd0a5683ecd71dd550a58008379d2db285cd",
+    "Locks/Examples/VaporServer/Package.resolved": "1fca224f2b1758475adcc09011a6a5242c9984f2e70bec5e660fd20296a2fdd0"
+  }
+}

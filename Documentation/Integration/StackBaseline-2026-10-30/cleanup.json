@@ -1,0 +1,7 @@
+{
+  "date": "2026-10-30T10:29:32.472717+00:00",
+  "removed": ".qualification/ServerStack-2026-10-29/lanes",
+  "scope": "Completed audit reproducible SwiftPM caches/checkouts only; evidence index and both genuine locks verified first",
+  "free_before": 4505600000,
+  "free_after": 5447680000
+}

@@ -1,0 +1,6 @@
+{
+  "instrumentation": "none",
+  "source_build_receipt_sha256": "7ef7819bd6ac63e96af30e00797a8da410f8837931e778907ded7b0ce129bf67",
+  "copied_files": {},
+  "scope": "Ordinary Linux dependency modules only, JSONVapor module excluded; generated from recorded build"
+}

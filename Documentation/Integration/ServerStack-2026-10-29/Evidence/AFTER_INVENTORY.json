@@ -1,0 +1,838 @@
+{
+  "date": "2026-10-29T20:58:57.406171+00:00",
+  "scope": "Read-only committed manifest/lock identity comparison; dirty state recorded separately. Lock differences are not alone proof of incompatible constraints. No resolver/build/runtime qualification.",
+  "repositories": {
+    "JSONVapor": {
+      "path": "/Users/thorfuchs/Projects/Swift-JSON-Vapor",
+      "commit": "5f1c2d65a2b0ade42d2983c2a98ebb3a5dfb17d3",
+      "tree": "31ce848b9f50f6b582a74f2bfbdad141def92bfa",
+      "branch": "codex/server-stack-integration-audit",
+      "working_tree_status": " M Documentation/README.md\n?? Documentation/Integration/\n?? Scripts/audit_server_stack.py\n",
+      "manifest_sha256": "fdf3612c16cc33fbb9971bd2bea6ff9f50464284d879955d09a711c8830333f6",
+      "working_manifest_matches_commit": true,
+      "manifest_requirements": [
+        {
+          "url": "https://github.com/ThorFuchs/Swift-JSON.git",
+          "kind": "exact",
+          "value": "1.7.0"
+        },
+        {
+          "url": "https://github.com/vapor/vapor.git",
+          "kind": "exact",
+          "value": "5.0.0-beta.4"
+        }
+      ],
+      "lock_sha256": "9f502d37661b9baeec99123e3804cd0a5683ecd71dd550a58008379d2db285cd",
+      "lock_pin_count": 31,
+      "pins": {
+        "async-http-client": {
+          "location": "https://github.com/swift-server/async-http-client.git",
+          "state": {
+            "revision": "4603a8036d921ea999fadb742931546c341f4bd7",
+            "version": "1.35.0"
+          }
+        },
+        "console-kit": {
+          "location": "https://github.com/vapor/console-kit.git",
+          "state": {
+            "revision": "27a3a13fcbc16295f7010d1c119a1c7990291aa7",
+            "version": "5.0.0-beta.2"
+          }
+        },
+        "multipart-kit": {
+          "location": "https://github.com/vapor/multipart-kit.git",
+          "state": {
+            "revision": "a97308911fec948fd47a3d464465114b648e96b2",
+            "version": "5.0.0-beta.2"
+          }
+        },
+        "routing-kit": {
+          "location": "https://github.com/vapor/routing-kit.git",
+          "state": {
+            "revision": "96f0fa9b25a870ec5920ee2eaf69e41a6a610a20",
+            "version": "5.0.0-beta.3"
+          }
+        },
+        "swift-algorithms": {
+          "location": "https://github.com/apple/swift-algorithms.git",
+          "state": {
+            "revision": "87e50f483c54e6efd60e885f7f5aa946cee68023",
+            "version": "1.2.1"
+          }
+        },
+        "swift-asn1": {
+          "location": "https://github.com/apple/swift-asn1.git",
+          "state": {
+            "revision": "3b6410f7dee09eb33cdd26260c5fd47fda19b0e2",
+            "version": "1.7.3"
+          }
+        },
+        "swift-async-algorithms": {
+          "location": "https://github.com/apple/swift-async-algorithms.git",
+          "state": {
+            "revision": "3da39bbc4e687d4192af7c9cf4eab805745a0b9c",
+            "version": "1.1.5"
+          }
+        },
+        "swift-atomics": {
+          "location": "https://github.com/apple/swift-atomics.git",
+          "state": {
+            "revision": "0442cb5a3f98ab802acb777929fdb446bda11a34",
+            "version": "1.3.1"
+          }
+        },
+        "swift-certificates": {
+          "location": "https://github.com/apple/swift-certificates.git",
+          "state": {
+            "revision": "ff86b924ead66f853b8baf91f3c41926a8f36177",
+            "version": "1.21.0"
+          }
+        },
+        "swift-collections": {
+          "location": "https://github.com/apple/swift-collections",
+          "state": {
+            "revision": "a0cb0954ecb21e4e31b0070e6ed5674e8556685a",
+            "version": "1.6.0"
+          }
+        },
+        "swift-configuration": {
+          "location": "https://github.com/apple/swift-configuration.git",
+          "state": {
+            "revision": "8bae88f79dbddec793390c5bf3e2abb4ac2ece42",
+            "version": "1.2.2"
+          }
+        },
+        "swift-crypto": {
+          "location": "https://github.com/apple/swift-crypto.git",
+          "state": {
+            "revision": "1c80d3aff53fedc445b60692980cb4f19a618657",
+            "version": "5.0.1"
+          }
+        },
+        "swift-distributed-tracing": {
+          "location": "https://github.com/apple/swift-distributed-tracing.git",
+          "state": {
+            "revision": "cc504a45f6ce73ce6067837d7ac19fa67b229a56",
+            "version": "1.5.0"
+          }
+        },
+        "swift-http-api-proposal": {
+          "location": "https://github.com/apple/swift-http-api-proposal.git",
+          "state": {
+            "revision": "87932ba04479c080ff63e0cd7834e093afcf017a",
+            "version": "0.2.1"
+          }
+        },
+        "swift-http-server": {
+          "location": "https://github.com/swift-server/swift-http-server.git",
+          "state": {
+            "revision": "cc494f5ceebd06727c6e250bb502c405f912836b",
+            "version": "0.3.0"
+          }
+        },
+        "swift-http-structured-headers": {
+          "location": "https://github.com/apple/swift-http-structured-headers.git",
+          "state": {
+            "revision": "933538faa42c432d385f02e07df0ace7c5ecfc47",
+            "version": "1.7.0"
+          }
+        },
+        "swift-http-types": {
+          "location": "https://github.com/apple/swift-http-types",
+          "state": {
+            "revision": "bff4b6903cdc99dda49649dd52f46c11cfd3ed50",
+            "version": "1.8.0"
+          }
+        },
+        "swift-json": {
+          "location": "https://github.com/ThorFuchs/Swift-JSON.git",
+          "state": {
+            "revision": "8557badef562cf2f059e964c113d4a7f60ecbe6c",
+            "version": "1.7.0"
+          }
+        },
+        "swift-log": {
+          "location": "https://github.com/apple/swift-log.git",
+          "state": {
+            "revision": "4038b6a4f74a1426f47eb1dd5b4bb5628a15d597",
+            "version": "1.16.1"
+          }
+        },
+        "swift-metrics": {
+          "location": "https://github.com/apple/swift-metrics.git",
+          "state": {
+            "revision": "9467f9cc3c32b4386fad1ecc4618328887ef5758",
+            "version": "2.12.0"
+          }
+        },
+        "swift-nio": {
+          "location": "https://github.com/apple/swift-nio.git",
+          "state": {
+            "revision": "6db9d9abd92ad7399b8a564cafbb87d3507245fa",
+            "version": "2.104.0"
+          }
+        },
+        "swift-nio-extras": {
+          "location": "https://github.com/apple/swift-nio-extras.git",
+          "state": {
+            "revision": "41449336c8ecfadac6b4b5be75f9c3c306e61ced",
+            "version": "1.35.1"
+          }
+        },
+        "swift-nio-http2": {
+          "location": "https://github.com/apple/swift-nio-http2.git",
+          "state": {
+            "revision": "0f3e54e29c944c2e835ad52159da7d9e1c94ac69",
+            "version": "1.46.0"
+          }
+        },
+        "swift-nio-ssl": {
+          "location": "https://github.com/apple/swift-nio-ssl.git",
+          "state": {
+            "revision": "322f3c2a4a21df31c84ca416bf65ee5e9059e440",
+            "version": "2.37.5"
+          }
+        },
+        "swift-nio-transport-services": {
+          "location": "https://github.com/apple/swift-nio-transport-services.git",
+          "state": {
+            "revision": "67787bb645a5e67d2edcdfbe48a216cc549222d5",
+            "version": "1.28.0"
+          }
+        },
+        "swift-numerics": {
+          "location": "https://github.com/apple/swift-numerics.git",
+          "state": {
+            "revision": "0c0290ff6b24942dadb83a929ffaaa1481df04a2",
+            "version": "1.1.1"
+          }
+        },
+        "swift-service-context": {
+          "location": "https://github.com/apple/swift-service-context.git",
+          "state": {
+            "revision": "d0997351b0c7779017f88e7a93bc30a1878d7f29",
+            "version": "1.3.0"
+          }
+        },
+        "swift-service-lifecycle": {
+          "location": "https://github.com/swift-server/swift-service-lifecycle.git",
+          "state": {
+            "revision": "a18ee16b8039866fd919bdb4e8e906882d4ecc75",
+            "version": "2.13.0"
+          }
+        },
+        "swift-syntax": {
+          "location": "https://github.com/swiftlang/swift-syntax.git",
+          "state": {
+            "revision": "4799286537280063c85a32f09884cfbca301b1a1",
+            "version": "602.0.0"
+          }
+        },
+        "swift-system": {
+          "location": "https://github.com/apple/swift-system.git",
+          "state": {
+            "revision": "869129b7bf4ecc57b97d0193ad29690ca2134750",
+            "version": "1.8.1"
+          }
+        },
+        "vapor": {
+          "location": "https://github.com/vapor/vapor.git",
+          "state": {
+            "revision": "88754c79b3bb298e2ff2765b092691aae8c757b1",
+            "version": "5.0.0-beta.4"
+          }
+        }
+      },
+      "working_lock_matches_commit": true
+    },
+    "LiquidVapor": {
+      "path": "/Users/thorfuchs/Projects/Swift-Liquid-Vapor",
+      "commit": "d64691cc8625c0599cc614ab849894815ca85782",
+      "tree": "9f9b2d81e10216380ac4407d0460d0eb7a82b6de",
+      "branch": "main",
+      "working_tree_status": "?? Documentation/Interfaces/ContentCollections/2026-10-29/\n",
+      "manifest_sha256": "528d76f08a1da88fd57371a9872e441684d36ffff89ce3bbd6f551d22f0e308f",
+      "working_manifest_matches_commit": true,
+      "manifest_requirements": [
+        {
+          "url": "https://github.com/ThorFuchs/Swift-Liquid.git",
+          "kind": "revision",
+          "value": "fb81cf4ff01f1bf098ceb5fff65638b1271294e0"
+        },
+        {
+          "url": "https://github.com/vapor/vapor.git",
+          "kind": "revision",
+          "value": "88754c79b3bb298e2ff2765b092691aae8c757b1"
+        }
+      ],
+      "lock_sha256": "96607a33c9927fbc73932604c86343a667dd5c5aabb6783778f93566cc39394e",
+      "lock_pin_count": 31,
+      "pins": {
+        "async-http-client": {
+          "location": "https://github.com/swift-server/async-http-client.git",
+          "state": {
+            "revision": "4603a8036d921ea999fadb742931546c341f4bd7",
+            "version": "1.35.0"
+          }
+        },
+        "console-kit": {
+          "location": "https://github.com/vapor/console-kit.git",
+          "state": {
+            "revision": "27a3a13fcbc16295f7010d1c119a1c7990291aa7",
+            "version": "5.0.0-beta.2"
+          }
+        },
+        "multipart-kit": {
+          "location": "https://github.com/vapor/multipart-kit.git",
+          "state": {
+            "revision": "a97308911fec948fd47a3d464465114b648e96b2",
+            "version": "5.0.0-beta.2"
+          }
+        },
+        "routing-kit": {
+          "location": "https://github.com/vapor/routing-kit.git",
+          "state": {
+            "revision": "96f0fa9b25a870ec5920ee2eaf69e41a6a610a20",
+            "version": "5.0.0-beta.3"
+          }
+        },
+        "swift-algorithms": {
+          "location": "https://github.com/apple/swift-algorithms.git",
+          "state": {
+            "revision": "87e50f483c54e6efd60e885f7f5aa946cee68023",
+            "version": "1.2.1"
+          }
+        },
+        "swift-asn1": {
+          "location": "https://github.com/apple/swift-asn1.git",
+          "state": {
+            "revision": "3b6410f7dee09eb33cdd26260c5fd47fda19b0e2",
+            "version": "1.7.3"
+          }
+        },
+        "swift-async-algorithms": {
+          "location": "https://github.com/apple/swift-async-algorithms.git",
+          "state": {
+            "revision": "3da39bbc4e687d4192af7c9cf4eab805745a0b9c",
+            "version": "1.1.5"
+          }
+        },
+        "swift-atomics": {
+          "location": "https://github.com/apple/swift-atomics.git",
+          "state": {
+            "revision": "0442cb5a3f98ab802acb777929fdb446bda11a34",
+            "version": "1.3.1"
+          }
+        },
+        "swift-certificates": {
+          "location": "https://github.com/apple/swift-certificates.git",
+          "state": {
+            "revision": "ff86b924ead66f853b8baf91f3c41926a8f36177",
+            "version": "1.21.0"
+          }
+        },
+        "swift-collections": {
+          "location": "https://github.com/apple/swift-collections",
+          "state": {
+            "revision": "a0cb0954ecb21e4e31b0070e6ed5674e8556685a",
+            "version": "1.6.0"
+          }
+        },
+        "swift-configuration": {
+          "location": "https://github.com/apple/swift-configuration.git",
+          "state": {
+            "revision": "8bae88f79dbddec793390c5bf3e2abb4ac2ece42",
+            "version": "1.2.2"
+          }
+        },
+        "swift-crypto": {
+          "location": "https://github.com/apple/swift-crypto.git",
+          "state": {
+            "revision": "1c80d3aff53fedc445b60692980cb4f19a618657",
+            "version": "5.0.1"
+          }
+        },
+        "swift-distributed-tracing": {
+          "location": "https://github.com/apple/swift-distributed-tracing.git",
+          "state": {
+            "revision": "cc504a45f6ce73ce6067837d7ac19fa67b229a56",
+            "version": "1.5.0"
+          }
+        },
+        "swift-http-api-proposal": {
+          "location": "https://github.com/apple/swift-http-api-proposal.git",
+          "state": {
+            "revision": "87932ba04479c080ff63e0cd7834e093afcf017a",
+            "version": "0.2.1"
+          }
+        },
+        "swift-http-server": {
+          "location": "https://github.com/swift-server/swift-http-server.git",
+          "state": {
+            "revision": "cc494f5ceebd06727c6e250bb502c405f912836b",
+            "version": "0.3.0"
+          }
+        },
+        "swift-http-structured-headers": {
+          "location": "https://github.com/apple/swift-http-structured-headers.git",
+          "state": {
+            "revision": "933538faa42c432d385f02e07df0ace7c5ecfc47",
+            "version": "1.7.0"
+          }
+        },
+        "swift-http-types": {
+          "location": "https://github.com/apple/swift-http-types",
+          "state": {
+            "revision": "bff4b6903cdc99dda49649dd52f46c11cfd3ed50",
+            "version": "1.8.0"
+          }
+        },
+        "swift-liquid": {
+          "location": "https://github.com/ThorFuchs/Swift-Liquid.git",
+          "state": {
+            "revision": "fb81cf4ff01f1bf098ceb5fff65638b1271294e0"
+          }
+        },
+        "swift-log": {
+          "location": "https://github.com/apple/swift-log.git",
+          "state": {
+            "revision": "4038b6a4f74a1426f47eb1dd5b4bb5628a15d597",
+            "version": "1.16.1"
+          }
+        },
+        "swift-metrics": {
+          "location": "https://github.com/apple/swift-metrics.git",
+          "state": {
+            "revision": "9467f9cc3c32b4386fad1ecc4618328887ef5758",
+            "version": "2.12.0"
+          }
+        },
+        "swift-nio": {
+          "location": "https://github.com/apple/swift-nio.git",
+          "state": {
+            "revision": "6db9d9abd92ad7399b8a564cafbb87d3507245fa",
+            "version": "2.104.0"
+          }
+        },
+        "swift-nio-extras": {
+          "location": "https://github.com/apple/swift-nio-extras.git",
+          "state": {
+            "revision": "41449336c8ecfadac6b4b5be75f9c3c306e61ced",
+            "version": "1.35.1"
+          }
+        },
+        "swift-nio-http2": {
+          "location": "https://github.com/apple/swift-nio-http2.git",
+          "state": {
+            "revision": "0f3e54e29c944c2e835ad52159da7d9e1c94ac69",
+            "version": "1.46.0"
+          }
+        },
+        "swift-nio-ssl": {
+          "location": "https://github.com/apple/swift-nio-ssl.git",
+          "state": {
+            "revision": "322f3c2a4a21df31c84ca416bf65ee5e9059e440",
+            "version": "2.37.5"
+          }
+        },
+        "swift-nio-transport-services": {
+          "location": "https://github.com/apple/swift-nio-transport-services.git",
+          "state": {
+            "revision": "67787bb645a5e67d2edcdfbe48a216cc549222d5",
+            "version": "1.28.0"
+          }
+        },
+        "swift-numerics": {
+          "location": "https://github.com/apple/swift-numerics.git",
+          "state": {
+            "revision": "0c0290ff6b24942dadb83a929ffaaa1481df04a2",
+            "version": "1.1.1"
+          }
+        },
+        "swift-service-context": {
+          "location": "https://github.com/apple/swift-service-context.git",
+          "state": {
+            "revision": "d0997351b0c7779017f88e7a93bc30a1878d7f29",
+            "version": "1.3.0"
+          }
+        },
+        "swift-service-lifecycle": {
+          "location": "https://github.com/swift-server/swift-service-lifecycle.git",
+          "state": {
+            "revision": "a18ee16b8039866fd919bdb4e8e906882d4ecc75",
+            "version": "2.13.0"
+          }
+        },
+        "swift-syntax": {
+          "location": "https://github.com/swiftlang/swift-syntax.git",
+          "state": {
+            "revision": "4799286537280063c85a32f09884cfbca301b1a1",
+            "version": "602.0.0"
+          }
+        },
+        "swift-system": {
+          "location": "https://github.com/apple/swift-system.git",
+          "state": {
+            "revision": "869129b7bf4ecc57b97d0193ad29690ca2134750",
+            "version": "1.8.1"
+          }
+        },
+        "vapor": {
+          "location": "https://github.com/vapor/vapor.git",
+          "state": {
+            "revision": "88754c79b3bb298e2ff2765b092691aae8c757b1"
+          }
+        }
+      },
+      "working_lock_matches_commit": true
+    },
+    "LiquidMain": {
+      "path": "/Users/thorfuchs/Projects/Swift-Liquid",
+      "commit": "4890596053f0489d0f3715e42636c5b7614efd85",
+      "tree": "a478831f05fb972785e2208e3ee0d29d00410d2b",
+      "branch": "codex/local-conformance-console",
+      "working_tree_status": "",
+      "manifest_sha256": "80db8ae2799f10a12c7d6d0c4fab8799c3ad1d73b1e9c3b9e2972ee086a14e63",
+      "working_manifest_matches_commit": true,
+      "manifest_requirements": [],
+      "lock_sha256": null,
+      "lock_pin_count": 0,
+      "pins": {},
+      "working_lock_matches_commit": null
+    },
+    "LiquidCandidate": {
+      "path": "/private/tmp/swift-liquid-rich-handshake-yqgx1pzl/source",
+      "commit": "902ecadadf9bca20adc5b496ddec47f058e016a3",
+      "tree": "52f2e8555464996ab616be71038661837375a1c2",
+      "branch": "codex/rich-system-environment",
+      "working_tree_status": "",
+      "manifest_sha256": "80db8ae2799f10a12c7d6d0c4fab8799c3ad1d73b1e9c3b9e2972ee086a14e63",
+      "working_manifest_matches_commit": true,
+      "manifest_requirements": [],
+      "lock_sha256": null,
+      "lock_pin_count": 0,
+      "pins": {},
+      "working_lock_matches_commit": null
+    },
+    "Content": {
+      "path": "/Users/thorfuchs/Projects/Swift-Content-Collections",
+      "commit": "4df69ee2a7f5f9cf92d12dff1fde4c83a2d0a0f7",
+      "tree": "d6cd8544acad6b99304c218de6237e32101e1fae",
+      "branch": "codex/exposure-request-admission",
+      "working_tree_status": "?? Documentation/Planning/\n?? Documentation/Specification/S15.zip\n",
+      "manifest_sha256": "051da6365519c385ac39b3ef77a9de5d84fe0ccbc8a56297bbd80a3fbffa4c15",
+      "working_manifest_matches_commit": true,
+      "manifest_requirements": [
+        {
+          "url": "https://github.com/ThorFuchs/Swift-JSON.git",
+          "kind": "revision",
+          "value": "1a0306d076a08c8c43281f91412a11cd744ff3f6"
+        },
+        {
+          "url": "https://github.com/apple/swift-nio.git",
+          "kind": "exact",
+          "value": "2.104.0"
+        },
+        {
+          "url": "https://github.com/apple/swift-nio-ssl.git",
+          "kind": "revision",
+          "value": "15e0b9e495786807272dd4891fa4bac76aa43034"
+        },
+        {
+          "url": "https://github.com/apple/swift-crypto.git",
+          "kind": "exact",
+          "value": "5.0.1"
+        },
+        {
+          "url": "https://github.com/karwa/swift-url.git",
+          "kind": "revision",
+          "value": "9306a962396a50d7d88e924afcd7ec67226763db"
+        }
+      ],
+      "lock_sha256": "be3f36fcff415a00ff71e6044abf26f7676dfaa5b0a39c0831154848aae10152",
+      "lock_pin_count": 9,
+      "pins": {
+        "swift-asn1": {
+          "location": "https://github.com/apple/swift-asn1.git",
+          "state": {
+            "revision": "3b6410f7dee09eb33cdd26260c5fd47fda19b0e2",
+            "version": "1.7.3"
+          }
+        },
+        "swift-atomics": {
+          "location": "https://github.com/apple/swift-atomics.git",
+          "state": {
+            "revision": "0442cb5a3f98ab802acb777929fdb446bda11a34",
+            "version": "1.3.1"
+          }
+        },
+        "swift-collections": {
+          "location": "https://github.com/apple/swift-collections.git",
+          "state": {
+            "revision": "35a1edcb8ebd2bfe251d587f0b69e62af28f508c",
+            "version": "1.7.3"
+          }
+        },
+        "swift-crypto": {
+          "location": "https://github.com/apple/swift-crypto.git",
+          "state": {
+            "revision": "1c80d3aff53fedc445b60692980cb4f19a618657",
+            "version": "5.0.1"
+          }
+        },
+        "swift-json": {
+          "location": "https://github.com/ThorFuchs/Swift-JSON.git",
+          "state": {
+            "revision": "1a0306d076a08c8c43281f91412a11cd744ff3f6"
+          }
+        },
+        "swift-nio": {
+          "location": "https://github.com/apple/swift-nio.git",
+          "state": {
+            "revision": "6db9d9abd92ad7399b8a564cafbb87d3507245fa",
+            "version": "2.104.0"
+          }
+        },
+        "swift-nio-ssl": {
+          "location": "https://github.com/apple/swift-nio-ssl.git",
+          "state": {
+            "revision": "15e0b9e495786807272dd4891fa4bac76aa43034"
+          }
+        },
+        "swift-system": {
+          "location": "https://github.com/apple/swift-system.git",
+          "state": {
+            "revision": "869129b7bf4ecc57b97d0193ad29690ca2134750",
+            "version": "1.8.1"
+          }
+        },
+        "swift-url": {
+          "location": "https://github.com/karwa/swift-url.git",
+          "state": {
+            "revision": "9306a962396a50d7d88e924afcd7ec67226763db"
+          }
+        }
+      },
+      "working_lock_matches_commit": true
+    }
+  },
+  "comparisons": [
+    {
+      "repositories": [
+        "JSONVapor",
+        "LiquidVapor"
+      ],
+      "shared_lock_identities": 30,
+      "same_selected_revision": [
+        "async-http-client",
+        "console-kit",
+        "multipart-kit",
+        "routing-kit",
+        "swift-algorithms",
+        "swift-asn1",
+        "swift-async-algorithms",
+        "swift-atomics",
+        "swift-certificates",
+        "swift-collections",
+        "swift-configuration",
+        "swift-crypto",
+        "swift-distributed-tracing",
+        "swift-http-api-proposal",
+        "swift-http-server",
+        "swift-http-structured-headers",
+        "swift-http-types",
+        "swift-log",
+        "swift-metrics",
+        "swift-nio",
+        "swift-nio-extras",
+        "swift-nio-http2",
+        "swift-nio-ssl",
+        "swift-nio-transport-services",
+        "swift-numerics",
+        "swift-service-context",
+        "swift-service-lifecycle",
+        "swift-syntax",
+        "swift-system",
+        "vapor"
+      ],
+      "different_selected_revision": []
+    },
+    {
+      "repositories": [
+        "JSONVapor",
+        "LiquidMain"
+      ],
+      "shared_lock_identities": 0,
+      "same_selected_revision": [],
+      "different_selected_revision": []
+    },
+    {
+      "repositories": [
+        "JSONVapor",
+        "LiquidCandidate"
+      ],
+      "shared_lock_identities": 0,
+      "same_selected_revision": [],
+      "different_selected_revision": []
+    },
+    {
+      "repositories": [
+        "JSONVapor",
+        "Content"
+      ],
+      "shared_lock_identities": 8,
+      "same_selected_revision": [
+        "swift-asn1",
+        "swift-atomics",
+        "swift-crypto",
+        "swift-nio",
+        "swift-system"
+      ],
+      "different_selected_revision": [
+        {
+          "identity": "swift-collections",
+          "left": {
+            "location": "https://github.com/apple/swift-collections",
+            "state": {
+              "revision": "a0cb0954ecb21e4e31b0070e6ed5674e8556685a",
+              "version": "1.6.0"
+            }
+          },
+          "right": {
+            "location": "https://github.com/apple/swift-collections.git",
+            "state": {
+              "revision": "35a1edcb8ebd2bfe251d587f0b69e62af28f508c",
+              "version": "1.7.3"
+            }
+          }
+        },
+        {
+          "identity": "swift-json",
+          "left": {
+            "location": "https://github.com/ThorFuchs/Swift-JSON.git",
+            "state": {
+              "revision": "8557badef562cf2f059e964c113d4a7f60ecbe6c",
+              "version": "1.7.0"
+            }
+          },
+          "right": {
+            "location": "https://github.com/ThorFuchs/Swift-JSON.git",
+            "state": {
+              "revision": "1a0306d076a08c8c43281f91412a11cd744ff3f6"
+            }
+          }
+        },
+        {
+          "identity": "swift-nio-ssl",
+          "left": {
+            "location": "https://github.com/apple/swift-nio-ssl.git",
+            "state": {
+              "revision": "322f3c2a4a21df31c84ca416bf65ee5e9059e440",
+              "version": "2.37.5"
+            }
+          },
+          "right": {
+            "location": "https://github.com/apple/swift-nio-ssl.git",
+            "state": {
+              "revision": "15e0b9e495786807272dd4891fa4bac76aa43034"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "repositories": [
+        "LiquidVapor",
+        "LiquidMain"
+      ],
+      "shared_lock_identities": 0,
+      "same_selected_revision": [],
+      "different_selected_revision": []
+    },
+    {
+      "repositories": [
+        "LiquidVapor",
+        "LiquidCandidate"
+      ],
+      "shared_lock_identities": 0,
+      "same_selected_revision": [],
+      "different_selected_revision": []
+    },
+    {
+      "repositories": [
+        "LiquidVapor",
+        "Content"
+      ],
+      "shared_lock_identities": 7,
+      "same_selected_revision": [
+        "swift-asn1",
+        "swift-atomics",
+        "swift-crypto",
+        "swift-nio",
+        "swift-system"
+      ],
+      "different_selected_revision": [
+        {
+          "identity": "swift-collections",
+          "left": {
+            "location": "https://github.com/apple/swift-collections",
+            "state": {
+              "revision": "a0cb0954ecb21e4e31b0070e6ed5674e8556685a",
+              "version": "1.6.0"
+            }
+          },
+          "right": {
+            "location": "https://github.com/apple/swift-collections.git",
+            "state": {
+              "revision": "35a1edcb8ebd2bfe251d587f0b69e62af28f508c",
+              "version": "1.7.3"
+            }
+          }
+        },
+        {
+          "identity": "swift-nio-ssl",
+          "left": {
+            "location": "https://github.com/apple/swift-nio-ssl.git",
+            "state": {
+              "revision": "322f3c2a4a21df31c84ca416bf65ee5e9059e440",
+              "version": "2.37.5"
+            }
+          },
+          "right": {
+            "location": "https://github.com/apple/swift-nio-ssl.git",
+            "state": {
+              "revision": "15e0b9e495786807272dd4891fa4bac76aa43034"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "repositories": [
+        "LiquidMain",
+        "LiquidCandidate"
+      ],
+      "shared_lock_identities": 0,
+      "same_selected_revision": [],
+      "different_selected_revision": []
+    },
+    {
+      "repositories": [
+        "LiquidMain",
+        "Content"
+      ],
+      "shared_lock_identities": 0,
+      "same_selected_revision": [],
+      "different_selected_revision": []
+    },
+    {
+      "repositories": [
+        "LiquidCandidate",
+        "Content"
+      ],
+      "shared_lock_identities": 0,
+      "same_selected_revision": [],
+      "different_selected_revision": []
+    }
+  ]
+}

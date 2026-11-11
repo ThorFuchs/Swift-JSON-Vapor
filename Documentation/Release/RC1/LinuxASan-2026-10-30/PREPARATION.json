@@ -1,0 +1,13 @@
+{
+  "scope": "Working tree snapshot, not a clean commit; includes tracked and nonignored untracked files; excludes git metadata, ignored caches/builds and external user files",
+  "base_commit": "5f1c2d65a2b0ade42d2983c2a98ebb3a5dfb17d3",
+  "git_status": "## codex/server-stack-integration-audit\n M Documentation/README.md\n M Documentation/Release/RC1/ROADMAP_DRAFT.md\n M MANIFEST.sha256\n M Scripts/qualify.py\n M Scripts/test_qualification_tools.py\n?? Documentation/Integration/\n?? Documentation/Release/RC1/ASan-2026-10-30/\n?? Documentation/Release/RC1/Codespaces-2026-10-30/\n?? Documentation/Release/RC1/Recorder-2026-10-30/\n?? Scripts/audit_server_stack.py\n",
+  "source_file_count": 960,
+  "source_map_sha256": "04e61e1a2fddfd18bb6f6019092bb0a5c2912b0b687ad93b47da86e9d57ce24a",
+  "tracked_patch_sha256": "91e5e87ec8cd488f95c1d01df9bcc0c3b0ec7402664d2d95d18f382c916d1741",
+  "archive": "Swift-JSON-Vapor-Codespace-Source-2026-10-30.tar.gz",
+  "archive_sha256": "cf623ac51f8e76b6650d36a5d23aee0d7275a6842f2c7a4fce04f27babab24d2",
+  "root_lock_sha256": "9f502d37661b9baeec99123e3804cd0a5683ecd71dd550a58008379d2db285cd",
+  "roundtrip_archive_member_verification": "passed",
+  "remote_execution": "not-run"
+}

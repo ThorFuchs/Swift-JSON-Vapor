@@ -134,7 +134,7 @@ h1{{font-size:clamp(36px,5.8vw,62px);line-height:1.1;letter-spacing:-.045em;max-
 <a href="{esc(base, quote=True)}/{esc(path, quote=True)}/documentation/jsonvapor/">API reference</a><a href="#guides">Guides</a></nav></header>
 <main id="content" tabindex="-1" class="wrap"><div class="eyebrow">{label}</div><h1>Exact JSON.<br>Explicit boundaries.</h1>
 <p class="lead">An opt-in Vapor companion for exact decimal values, scalar-distinct keys, deliberate Codable models and reusable offline schema validation.</p>
-<p>Swift-JSON 1.7.0 · Vapor 5.0.0-beta.4 · macOS 27</p>
+<p>Swift-JSON 1.9.0 · Vapor 5.0.0-beta.4 · macOS 27</p>
 <div class="status"><strong>RC1 engineering preview — release not approved.</strong><br>
 No published adapter release metadata is configured for this local preview. Native DocC and {examples} public examples passed for the recorded inputs; sanitizer, native Linux and release gates remain separate.</div>
 <a class="reference" href="{esc(base, quote=True)}/{esc(path, quote=True)}/documentation/jsonvapor/">Explore the API reference →</a>

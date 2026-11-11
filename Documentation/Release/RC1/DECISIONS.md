@@ -1,5 +1,7 @@
 # RC1 decision log
 
+> The Swift-JSON 1.7.0 dependency decision below was superseded by the owner-approved [1.9.0 rebaseline](../../../Docs/ADR/0002-swift-json-1.9.0.md) on 11 November 2026. Other decisions remain in force.
+
 Owner-confirmed decisions from the roadmap discussion. Confirmation of a policy is distinct from satisfying its checks, granting a specific exception or approving publication. Other specification proposals remain drafts.
 
 ## RC1-D01 — Required platforms

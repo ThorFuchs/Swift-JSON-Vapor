@@ -14,7 +14,7 @@ Start with [README.md](README.md) for the product, exact baseline and actual qua
 | Review licensing or release changes | [License](LICENSE), [notices](THIRD_PARTY_NOTICES.md), [changelog](CHANGELOG.md) |
 | Build and qualify documentation | [Documentation tooling](Documentation/DocumentationTooling.md) |
 | Review RC1 documentation/hygiene criteria | [Public readiness](Documentation/Release/RC1/PUBLIC_READINESS.md) |
-| Review current native receipts and blockers | [1.7.0 handshake](Documentation/Release/RC1/SWIFT_JSON_HANDSHAKE.md) |
+| Review current native receipts and blockers | [Current RC1 assessment](Documentation/Release/RC1/CURRENT_QUALIFICATION.md) |
 | Review the release contract | [RC1 decisions](Documentation/Release/RC1/DECISIONS.md), [specification](Documentation/Release/RC1/SPEC_DRAFT.md), [roadmap](Documentation/Release/RC1/ROADMAP_DRAFT.md), [approval workflow](Documentation/Release/RC1/RELEASE_APPROVAL_WORKFLOW.md) |
 | Inspect separate peer benchmark work | [Tools/Benchmarks](Tools/Benchmarks/README.md) |
 

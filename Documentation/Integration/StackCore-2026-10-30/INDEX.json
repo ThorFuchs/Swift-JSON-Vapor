@@ -1,0 +1,69 @@
+{
+  "scope": "Combined graph Content Core portable Debug and Release",
+  "files": {
+    "DEBUG_GRAPH.json": {
+      "sha256": "25b3c621388ef10c49941f64b500f0acdb8b07d8860dcf7ed2e272b79abcfd95",
+      "bytes": 13278
+    },
+    "EXECUTED.json": {
+      "sha256": "76dea961f2a4f662f8ad3ae236ae98b9364de02c4ba5e84180027a3a5b5b0948",
+      "bytes": 2923
+    },
+    "Host/Package.resolved": {
+      "sha256": "65cb5eb52fc3afab0dcd632a01c5731cc9244577947c402a3ed61c323865d12e",
+      "bytes": 9140
+    },
+    "Host/Package.swift": {
+      "sha256": "b323539ead64543e03432494d486d12fefb5b7ef8c62c807be611ece66450b6a",
+      "bytes": 1293
+    },
+    "Host/Sources/StackHost/DemoHost.swift": {
+      "sha256": "fe342a7309581c6fb17b989384545b160b528b5c7dc16ee3cd3439dd16f38430",
+      "bytes": 6436
+    },
+    "Host/Sources/StackHost/main.swift": {
+      "sha256": "69dee55a3b7bef9df7e4de55d29773307948bee6813861149c027520f3487a32",
+      "bytes": 2593
+    },
+    "Host/Tests/ContentCorePortableChecks/PublicCoreTests.swift": {
+      "sha256": "f781c033f58a0ab47f12a385722623fee1d64dc16d571c84a2a1fcc345ba2e55",
+      "bytes": 7459
+    },
+    "README.md": {
+      "sha256": "3c661bd8cd89847a5646ce96e1699e8f8dbb47bb138d7605617ed3e4231118af",
+      "bytes": 1035
+    },
+    "RELEASE_GRAPH.json": {
+      "sha256": "d96d648e1bcfea466e51a0ce21c52286a5e973029580648f7cffdd93430a9843",
+      "bytes": 13154
+    },
+    "SOURCE_HASHES.json": {
+      "sha256": "496ee7e3c4fac1667ec6451900e04f61fb1c56f7541153c1e1cd7d53d00efdb8",
+      "bytes": 817
+    },
+    "combined-core-debug-tests.json": {
+      "sha256": "4161ec9ea82b4e31e688028888c1a340c776ca1da4ca2f7987ec680d8561dc80",
+      "bytes": 51500
+    },
+    "combined-core-debug-tests.log": {
+      "sha256": "6a80a78e5bbda5b65f9f78815861d94fb609fb6089c9143c9275f8e18ea402bb",
+      "bytes": 4807
+    },
+    "combined-core-release-tests.json": {
+      "sha256": "8a3f17d30bdd7e87f5848356d09105361539153d5711dd3f517307c39681bc98",
+      "bytes": 54122
+    },
+    "combined-core-release-tests.log": {
+      "sha256": "57feb1925e1248e4d25e9c1d58757d53049a4f3fdd228819e8043d77b0b77da8",
+      "bytes": 8762
+    },
+    "sources-c0ae265976a2fdb774620d1e0510b4b4d79829048a6febd8320d0aa37d940870.json": {
+      "sha256": "166396dddb513ad8733a94dd3f5a6142fef57ebdaf9759b48dfcf048923c9954",
+      "bytes": 130844
+    },
+    "toolchain-a4bfe076460278ad34d1224b03a4bf74ab1e9cb1840335442b47b52b22c6feca.json": {
+      "sha256": "541fd821c0a59e91d7e7d70f0933097360479ba14a3d739abdf00a477ffbd870",
+      "bytes": 6184
+    }
+  }
+}

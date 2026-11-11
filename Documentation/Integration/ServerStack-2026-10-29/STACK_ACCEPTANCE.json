@@ -1,0 +1,159 @@
+{
+  "date": "2026-10-29",
+  "status": "proposed acceptance plan, not adopted baseline or test pass",
+  "disposition": "HOLD for complete current pinned stack",
+  "scope": "Application composition of independent libraries; no shipping API/dependency changes authorized by this plan",
+  "gates": [
+    {
+      "id": "STACK-01",
+      "gate": "Common dependency baseline",
+      "owners": [
+        "Content owner",
+        "JSONVapor owner",
+        "LiquidVapor owner"
+      ],
+      "required_assertions": [
+        "One selected Swift-JSON revision and actual report/transform capability crosswalk",
+        "One compatible Vapor/NIO/NIO SSL closure, deliberate version/revision constraints",
+        "Fresh combined consumer resolves its own genuine lock; every managed checkout matches",
+        "Review transitive changes and source/pin/SDK identities"
+      ],
+      "observed_status": "Two-adapter 32-pin resolution/checkouts passed; full 33-pin resolution exited 0 but approved JSON identity check failed. Seven newer transitive revisions in adapter graph not native-qualified.",
+      "boundary": "approval required before any shipping pin migration"
+    },
+    {
+      "id": "STACK-02",
+      "gate": "Ordinary shared Vapor application",
+      "owners": [
+        "Application host",
+        "JSONVapor",
+        "LiquidVapor"
+      ],
+      "required_assertions": [
+        "Public external consumer imports both adapters with one resolved graph",
+        "Configure JSON content and viewRenderer together at initialization",
+        "Exact JSON route, deliberately typed Codable route and ordinary HTML route return correct media/body bytes",
+        "Other content media mappings survive; Application boot/shutdown complete"
+      ],
+      "observed_status": "not-run",
+      "boundary": "No rich environment or accepted Content handles invented"
+    },
+    {
+      "id": "STACK-03",
+      "gate": "JSON to Liquid projection",
+      "owners": [
+        "ContentCollectionsLiquid"
+      ],
+      "required_assertions": [
+        "Direct exact JSON cases and ordered entries, no Codable/Foundation or JSON text roundtrip",
+        "exact-native: Int 9007199254740993 and binary64 0.5 pass; 0.1 refuses",
+        "decimal-text applies uniformly to all numbers; rounded mode has explicit fidelity reports",
+        "Huge exponent, negative-zero mathematical policy, null/missing, exact duplicate and composed/decomposed keys",
+        "Only typed inexact conversion advances branch; resource/cancellation/config errors remain terminal",
+        "Real ancestor budget and per-public-call finite allowance accounting"
+      ],
+      "observed_status": "not-run; adapter scaffold guarded",
+      "boundary": "Explicit named numeric policy; no arbitrary-decimal Liquid arithmetic guarantee"
+    },
+    {
+      "id": "STACK-04",
+      "gate": "Accepted exact/rich Liquid service",
+      "owners": [
+        "Swift-Liquid",
+        "LiquidVapor"
+      ],
+      "required_assertions": [
+        "Full fixed-candidate qualification plus public consumers across declared parser/extension profiles",
+        "Approved immutable core pin before additive exact bundle/renderer/rich migration",
+        "Root and nested partial lookup use same exact registry, bounded suffix lookup only on genuine miss",
+        "Preflight every root and supplied partial, including unused entries; dynamic/missing/cyclic policy enforced",
+        "Descriptor none versus admitted-empty; selected child preservation; recursive stripping at value/filter boundaries",
+        "Existing ordinary APIs and generic Encodable renderer remain compatible"
+      ],
+      "observed_status": "candidate 902ecad sibling 22-case evidence observed; final owner qualification and migration pending",
+      "boundary": "Exact registry and opaque identities are not source authorization or placement proof"
+    },
+    {
+      "id": "STACK-05",
+      "gate": "Actual Content exposure and ownership",
+      "owners": [
+        "Content Schema/Compiler/Storage/Core",
+        "ContentCollectionsLiquid"
+      ],
+      "required_assertions": [
+        "Actual semantic generation, read/pin/continuation and trusted PreparedContentExposure issuance",
+        "Complete required descriptors, representations, membership, reports and policy identity",
+        "Only actual owning gateways construct accepted facts, receipts and lifetime owners",
+        "No ambient source grant/reader/compiler/resolver or arbitrary I/O callback reaches Liquid",
+        "Retained aliases survive parent close, last alias releases actual leases; cancellation and zero/exact/one-short caps"
+      ],
+      "observed_status": "blocked on incomplete real owners",
+      "boundary": "Request-shape admission is not accepted exposure; no fake consumer capabilities"
+    },
+    {
+      "id": "STACK-06",
+      "gate": "Complete buffered host and resources",
+      "owners": [
+        "Application host",
+        "LiquidVapor",
+        "Content publication/storage"
+      ],
+      "required_assertions": [
+        "One reviewed concrete middleware order and all logging sinks",
+        "Typed syntax/schema false/resource/operational/cancel/transport mapping with fixed redacted public fields",
+        "Host-reviewed HTML sites and exact-once safe representation output; no attribute/JS/CSS trust laundering",
+        "Fixed reference time and full render identity; no implicit wall-clock/cache identity",
+        "One captured generation for a request; real publication retention for later resource requests",
+        "GET/HEAD verify actual admitted bytes/media/length/partition; deny unsupported range/streaming/active-content profiles",
+        "Output ownership and delivery/disconnect failure retain truthful commit/output/cleanup facts"
+      ],
+      "observed_status": "not-run",
+      "boundary": "Logical meters do not establish hard RSS/CPU bounds; actual HTTP wire cancellation recorded"
+    },
+    {
+      "id": "STACK-07",
+      "gate": "Mixed concurrency and failure isolation",
+      "owners": [
+        "Application host"
+      ],
+      "required_assertions": [
+        "16 concurrent distinct successful JSON/HTML requests plus independent failing requests",
+        "No request secrets, userInfo, system decoration, access partition, generation or partial selection leaks",
+        "One failure does not corrupt peers; body/status/framing and healthy recovery verified",
+        "Actual task cancellation and socket disconnect tested separately; no partial successful output"
+      ],
+      "observed_status": "not-run",
+      "boundary": "Use real localhost TCP with discovered source-bound binaries"
+    },
+    {
+      "id": "STACK-08",
+      "gate": "Integrated native release tuple",
+      "owners": [
+        "All owners"
+      ],
+      "required_assertions": [
+        "Full relevant Debug/Release, public-consumer and demo/TCP on macOS ARM64 and native Linux x86_64",
+        "Separate ASan/TSan outcomes with actual instrumentation identity; exception only per specifically accepted policy",
+        "Clean repeatable CI/resources explicitly reviewed and authorized",
+        "Documentation version/support labels reflect actual final graph and independent release status"
+      ],
+      "observed_status": "open; existing platform/safety/CI holds retained",
+      "boundary": "No result extrapolated from upstream, another repo, manifest, emulation or historical graph"
+    }
+  ],
+  "required_representative_fixtures": [
+    "9007199254740993",
+    "0.1",
+    "0.5",
+    "huge exponent",
+    "negative zero",
+    "composed and decomposed Unicode keys",
+    "duplicate decoded keys",
+    "present-null and missing",
+    "unadmitted and admitted-empty descriptors",
+    "exact root/partial alias and suffix collision",
+    "withheld/unavailable representation",
+    "failed/cancelled output and independent healthy recovery"
+  ],
+  "remote_operations": "not authorized in this audit; prior main push was a separate completed request"
+}

@@ -1,0 +1,11 @@
+{
+  "installer_sha256": "8fd03185b98fe27f54a54631c2449decf75d5b466ce8e34abbd414141063c6aa",
+  "swift_driver_extracted_sha256": "79ae5c26645489fb783ae980f0f1bdae810f90fb180c9ac39808807b65e9fd69",
+  "swift_package_extracted_sha256": "dcfa941b8ffec3aa150e016db96581b6856c69c0ba8a8d843f4bc8224bd238a3",
+  "swift_driver_installed_sha256": "79ae5c26645489fb783ae980f0f1bdae810f90fb180c9ac39808807b65e9fd69",
+  "swift_package_installed_sha256": "dcfa941b8ffec3aa150e016db96581b6856c69c0ba8a8d843f4bc8224bd238a3",
+  "sandbox_signature_check_exit": 1,
+  "trusted_signature_check_exit": 0,
+  "installed_during_this_check": false,
+  "scope": "Installer signature and selected payload binaries verified; no clean hosted installation"
+}

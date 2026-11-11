@@ -1,0 +1,81 @@
+{
+  "scope": "Read-only exact-commit reference excerpts, not active sibling edits or new qualification",
+  "files": {
+    "LiquidVapor/Sources/LiquidVapor/LiquidVaporRenderer.swift": {
+      "commit": "d64691cc8625c0599cc614ab849894815ca85782",
+      "sha256": "315692bf6e7e1f8735e2c996020de2e76dfc992c1ffebb39089e86fd8421e755"
+    },
+    "LiquidVapor/Sources/LiquidVapor/LiquidVaporTemplates.swift": {
+      "commit": "d64691cc8625c0599cc614ab849894815ca85782",
+      "sha256": "1d100947b85d939117f689bce9a59ef954177dbc42edbd71b55f3f9e904226aa"
+    },
+    "LiquidVapor/Sources/LiquidVapor/LiquidVaporContextEncoder.swift": {
+      "commit": "d64691cc8625c0599cc614ab849894815ca85782",
+      "sha256": "f8e82b1833dbf356f057c1ba054c0e403a735497b44fb529da8adfdf36d5a31f"
+    },
+    "LiquidVapor/Documentation/Interfaces/ContentCollections/2026-10-23/API-ADR.md": {
+      "commit": "d64691cc8625c0599cc614ab849894815ca85782",
+      "sha256": "6a01c061ad91330d1d447f38ea55090a28461b9dddb74f6c4dad07d8101f8a6c"
+    },
+    "LiquidVapor/Documentation/Interfaces/ContentCollections/2026-10-23/HOST_COMPOSITION_AND_RESOURCES.md": {
+      "commit": "d64691cc8625c0599cc614ab849894815ca85782",
+      "sha256": "6abef5d7646dbbd4f80705c91a3c13dc901729f6094ed3561e5e35d152f4018f"
+    },
+    "LiquidVapor/Documentation/Interfaces/ContentCollections/2026-10-23/IMPLEMENTATION_AND_MIGRATION_PLAN.md": {
+      "commit": "d64691cc8625c0599cc614ab849894815ca85782",
+      "sha256": "5f768882ee4e5af92ba8b9eedda53d28cc4302662d45916877e3b130a07a5378"
+    },
+    "Content/Integrations/Swift-Content-Collections-Liquid/Package.swift": {
+      "commit": "aefd2f945d72c88e1449b3c3bfd8ed613d4511f6",
+      "sha256": "27ba1527c4b44f6c7f3e2740099b5c2f579ec87a576cd83f8bd24db79c74869f"
+    },
+    "Content/Integrations/Swift-Content-Collections-Liquid/README.md": {
+      "commit": "aefd2f945d72c88e1449b3c3bfd8ed613d4511f6",
+      "sha256": "ef1992f7d7e75c4f6fb10098129b908db91bea3742998aac2bbd268c95283862"
+    },
+    "Content/Integrations/Swift-Content-Collections-Liquid/Sources/ContentCollectionsLiquid/Scaffold.swift": {
+      "commit": "aefd2f945d72c88e1449b3c3bfd8ed613d4511f6",
+      "sha256": "6f19d752b762fa95e044c20e25010c796f1487eb764f28c8a79a6e035823175e"
+    },
+    "Content/Documentation/Specification/S12/specification/S12-LIQUID-PROJECTION.md": {
+      "commit": "aefd2f945d72c88e1449b3c3bfd8ed613d4511f6",
+      "sha256": "99909a56c9a7860ab3f6281587d7129ec4b14bf03e9a6141499e27574545beaf"
+    },
+    "Content/Documentation/Specification/S12/specification/S12-RENDER-BOUNDARY.md": {
+      "commit": "aefd2f945d72c88e1449b3c3bfd8ed613d4511f6",
+      "sha256": "502fe97d3bb86a9efc216eb7c7a64dbcc36c59faee1203b5b4376b99e99d6306"
+    },
+    "Content/Documentation/Specification/S12/specification/S12-NATIVE-AND-EXPOSURE.md": {
+      "commit": "aefd2f945d72c88e1449b3c3bfd8ed613d4511f6",
+      "sha256": "ee25ae59800437a2632531d69a8567f7467cea0a48bbeac49461d424c928b57d"
+    },
+    "Content/Documentation/Implementation/descriptor-prerequisites-status-v1.json": {
+      "commit": "aefd2f945d72c88e1449b3c3bfd8ed613d4511f6",
+      "sha256": "bfc02b54fe4aa9dc9018843c5f01595e71831088e4a97101844352859b20787e"
+    },
+    "LiquidCandidate/Documentation/SystemEnvironment.md": {
+      "commit": "902ecadadf9bca20adc5b496ddec47f058e016a3",
+      "sha256": "247852e517f7c2cad2ca66544e798e74dd8dc390a81258526dab450d1852a976"
+    },
+    "LiquidCandidate/Sources/Liquid/LiquidSystemEnvironment.swift": {
+      "commit": "902ecadadf9bca20adc5b496ddec47f058e016a3",
+      "sha256": "fc43b0e3fe0b570ee4778242da7149d2e87cf255491d818c67293da8eed2dc2e"
+    },
+    "LiquidCandidate/Sources/Liquid/LiquidSystemPolicyIdentity.swift": {
+      "commit": "902ecadadf9bca20adc5b496ddec47f058e016a3",
+      "sha256": "0319729f1a325c084b88cbc2014acde88504f25c1d5e0c23b297d8c296650bb5"
+    },
+    "LiquidCandidate/Sources/Liquid/LiquidEngine.swift": {
+      "commit": "902ecadadf9bca20adc5b496ddec47f058e016a3",
+      "sha256": "f7b8eb2322d86cefb09873580fa0d18099a246f9ff1a9f170576d6131625dde3"
+    },
+    "Swift-JSON/1a0306d076a08c8c43281f91412a11cd744ff3f6/Package.swift": {
+      "commit": "1a0306d076a08c8c43281f91412a11cd744ff3f6",
+      "sha256": "2b47b7fedc62d7b2c7e30b93b89b062fbf24e242d678090b76dfec7a4f05a7b3"
+    },
+    "Swift-JSON/8557badef562cf2f059e964c113d4a7f60ecbe6c/Package.swift": {
+      "commit": "8557badef562cf2f059e964c113d4a7f60ecbe6c",
+      "sha256": "4e4415b9a631bf029c8994debccc0d09ec116347034f569ded32c7c241b343f4"
+    }
+  }
+}

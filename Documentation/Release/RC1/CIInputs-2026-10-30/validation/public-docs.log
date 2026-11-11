@@ -1,0 +1,9 @@
+{
+  "status": "passed",
+  "scope": "Offline allowlisted source/file-link/fence checks only; fragments not compiled, compiler symbols/anchors/external URLs not resolved",
+  "files": 20,
+  "local_links": 114,
+  "swift_fences_inventoried_not_compiled": 9,
+  "native_docc": "not-run",
+  "pages_deployment": "not-run"
+}

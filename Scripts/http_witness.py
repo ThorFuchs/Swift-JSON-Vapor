@@ -9,6 +9,16 @@ SENTINELS=[b'BODY-SENTINEL',b'HEADER-SENTINEL',b'SCHEMA-SENTINEL',b'USERINFO-SEN
 
 def sha(data): return hashlib.sha256(data).hexdigest()
 
+def demo_environment(inherited, port):
+    # Vapor's configuration reader consumes generic address environment keys.
+    # Containers commonly supply HOSTNAME, which otherwise overrides loopback.
+    env = inherited.copy()
+    for key in ('PORT', 'BIND', 'UNIX_SOCKET'):
+        env.pop(key, None)
+    env['HOSTNAME'] = '127.0.0.1'
+    env['JSONVAPOR_PORT'] = str(port)
+    return env
+
 def main():
     global ROOT, OUT, BINARY
     ap=argparse.ArgumentParser(description=__doc__)
@@ -74,7 +84,7 @@ def main():
         return data
     started=datetime.datetime.now(datetime.timezone.utc).isoformat()
     with tempfile.TemporaryDirectory(prefix='jsonvapor-demo-cwd-') as cwd:
-        env=os.environ.copy(); env['JSONVAPOR_PORT']=str(port)
+        env=demo_environment(os.environ, port)
         log_path=OUT/('http-server-'+str(os.getpid())+'.log')
         with log_path.open('wb') as log:
             process=subprocess.Popen([str(BINARY)],cwd=cwd,env=env,stdout=log,stderr=subprocess.STDOUT,start_new_session=True)

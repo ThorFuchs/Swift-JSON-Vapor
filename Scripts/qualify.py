@@ -28,7 +28,7 @@ APPLE_ENV = {'DEVELOPER_DIR','SDKROOT','SWIFT_EXEC','SWIFTPM_CUSTOM_LIBS_DIR','T
              'MACOSX_DEPLOYMENT_TARGET','IPHONEOS_DEPLOYMENT_TARGET','TVOS_DEPLOYMENT_TARGET',
              'WATCHOS_DEPLOYMENT_TARGET','DYLD_LIBRARY_PATH','DYLD_FRAMEWORK_PATH','DYLD_INSERT_LIBRARIES',
              'DYLD_PRINT_LIBRARIES','DYLD_FALLBACK_LIBRARY_PATH','DYLD_FALLBACK_FRAMEWORK_PATH'}
-RUNTIME_ENV = {'ASAN_OPTIONS','TSAN_OPTIONS','UBSAN_OPTIONS','DYLD_PRINT_LIBRARIES','LD_DEBUG'}
+RUNTIME_ENV = {'ASAN_OPTIONS','LSAN_OPTIONS','TSAN_OPTIONS','UBSAN_OPTIONS','DYLD_PRINT_LIBRARIES','LD_DEBUG'}
 
 
 def architecture(name):
@@ -139,7 +139,11 @@ def swift_processes():
 
 def save_sources(package=ROOT):
     hashes = source_hashes()
-    if not package.is_relative_to(ROOT):
+    # Packages outside the root, or inside a directory excluded from the root
+    # walk, need their own namespace in the source map.
+    if (not package.is_relative_to(ROOT) or package.is_relative_to(EVIDENCE)
+        or package.is_relative_to(ARTIFACTS)
+        or any(part in EXCLUDED for part in package.relative_to(ROOT).parts)):
         hashes.update({'@package/' + key:value for key,value in source_hashes(package).items()})
     encoded = json.dumps(hashes, sort_keys=True, separators=(',', ':')).encode()
     identity = hashlib.sha256(encoded).hexdigest()

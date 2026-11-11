@@ -1,0 +1,71 @@
+Building for debugging...
+[Computing dependencies]
+[Provisioning 1 / 160]
+[Constructing description]
+[Pre-planning 1 / 3069]
+[Planning 1 / 3069]
+[Planning 2048 / 3069]
+[Planning deferred tasks]
+[Constructing 24 / 7721]
+[Constructing 3081 / 7721]
+[Starting]
+[16 / 262]
+[16 / 124] BitCollections
+[16 / 51] CNIOBoringSSL
+[23 / 34] ContentCorePortableChecks-product
+[27 / 68]
+[30 / 68]
+[33 / 68]
+[38 / 68]
+[39 / 68]
+[43 / 68]
+[47 / 68]
+[49 / 68]
+[50 / 68]
+[53 / 68]
+[54 / 68]
+[57 / 68] ContentCorePortableChecks-product
+[64 / 68] ContentCorePortableChecks-product
+[67 / 68] ContentCorePortableChecks-product
+Build complete! (9,33 sec)
+Test Suite 'All tests' started at 2026-10-30 14:12:13.539.
+Test Suite 'ContentCorePortableChecks.xctest' started at 2026-10-30 14:12:13.547.
+Test Suite 'PublicCoreTests' started at 2026-10-30 14:12:13.547.
+Test Case '-[ContentCorePortableChecks.PublicCoreTests testPUB_001_presencePreservesNullAndEmpty]' started.
+Test Case '-[ContentCorePortableChecks.PublicCoreTests testPUB_001_presencePreservesNullAndEmpty]' passed (0.001 seconds).
+Test Case '-[ContentCorePortableChecks.PublicCoreTests testPUB_002_exactLogicalIdentities]' started.
+Test Case '-[ContentCorePortableChecks.PublicCoreTests testPUB_002_exactLogicalIdentities]' passed (0.000 seconds).
+Test Case '-[ContentCorePortableChecks.PublicCoreTests testPUB_003_typedPathsDoNotAlias]' started.
+Test Case '-[ContentCorePortableChecks.PublicCoreTests testPUB_003_typedPathsDoNotAlias]' passed (0.000 seconds).
+Test Case '-[ContentCorePortableChecks.PublicCoreTests testPUB_004_completeDefaultPolicies]' started.
+Test Case '-[ContentCorePortableChecks.PublicCoreTests testPUB_004_completeDefaultPolicies]' passed (0.000 seconds).
+Test Case '-[ContentCorePortableChecks.PublicCoreTests testPUB_005_invalidPolicyIsTypedConfigurationFailure]' started.
+Test Case '-[ContentCorePortableChecks.PublicCoreTests testPUB_005_invalidPolicyIsTypedConfigurationFailure]' passed (0.000 seconds).
+Test Case '-[ContentCorePortableChecks.PublicCoreTests testPUB_006_zeroAndCapacityWidths]' started.
+Test Case '-[ContentCorePortableChecks.PublicCoreTests testPUB_006_zeroAndCapacityWidths]' passed (0.000 seconds).
+Test Case '-[ContentCorePortableChecks.PublicCoreTests testPUB_007_quantumAndDeadlineBounds]' started.
+Test Case '-[ContentCorePortableChecks.PublicCoreTests testPUB_007_quantumAndDeadlineBounds]' passed (0.000 seconds).
+Test Case '-[ContentCorePortableChecks.PublicCoreTests testPUB_008_metricAndErrorVocabulary]' started.
+Test Case '-[ContentCorePortableChecks.PublicCoreTests testPUB_008_metricAndErrorVocabulary]' passed (0.000 seconds).
+Test Case '-[ContentCorePortableChecks.PublicCoreTests testPUB_009_capabilityRecordsRemainObservations]' started.
+Test Case '-[ContentCorePortableChecks.PublicCoreTests testPUB_009_capabilityRecordsRemainObservations]' passed (0.000 seconds).
+Test Case '-[ContentCorePortableChecks.PublicCoreTests testPUB_010_tighteningNeverRaisesParentPolicy]' started.
+Test Case '-[ContentCorePortableChecks.PublicCoreTests testPUB_010_tighteningNeverRaisesParentPolicy]' passed (0.000 seconds).
+Test Case '-[ContentCorePortableChecks.PublicCoreTests testPUB_011_exposureLimitsAreCompleteFiniteAndTightened]' started.
+Test Case '-[ContentCorePortableChecks.PublicCoreTests testPUB_011_exposureLimitsAreCompleteFiniteAndTightened]' passed (0.000 seconds).
+Test Case '-[ContentCorePortableChecks.PublicCoreTests testPUB_012_tabularAbsenceAndExactHeaders]' started.
+Test Case '-[ContentCorePortableChecks.PublicCoreTests testPUB_012_tabularAbsenceAndExactHeaders]' passed (0.000 seconds).
+Test Case '-[ContentCorePortableChecks.PublicCoreTests testPUB_013_tabularHeaderFormulaAndControlAdmission]' started.
+Test Case '-[ContentCorePortableChecks.PublicCoreTests testPUB_013_tabularHeaderFormulaAndControlAdmission]' passed (0.000 seconds).
+Test Case '-[ContentCorePortableChecks.PublicCoreTests testPUB_014_runtimeEvidenceNeedsActualCheckReference]' started.
+Test Case '-[ContentCorePortableChecks.PublicCoreTests testPUB_014_runtimeEvidenceNeedsActualCheckReference]' passed (0.000 seconds).
+Test Suite 'PublicCoreTests' passed at 2026-10-30 14:12:13.551.
+	 Executed 14 tests, with 0 failures (0 unexpected) in 0.003 (0.005) seconds
+Test Suite 'ContentCorePortableChecks.xctest' passed at 2026-10-30 14:12:13.551.
+	 Executed 14 tests, with 0 failures (0 unexpected) in 0.003 (0.005) seconds
+Test Suite 'All tests' passed at 2026-10-30 14:12:13.552.
+	 Executed 14 tests, with 0 failures (0 unexpected) in 0.003 (0.012) seconds
+􀟈  Test run started.
+􀄵  Testing Library Version: 2403
+􀄵  Target Platform: arm64e-apple-macos14.0
+􁁛  Test run with 0 tests in 0 suites passed after 0.001 seconds.

@@ -1,0 +1,1359 @@
+{
+  "status": "passed",
+  "started_utc": "2026-10-30T19:46:22.802958+00:00",
+  "ended_utc": "2026-10-30T19:46:24.486418+00:00",
+  "server_argv": [
+    "/Swift-JSON-Vapor/.qualification/Codespace-Linux-RC1/lanes/demo2/scratch/out/Products/Debug-linux-x86_64/VaporJSONExample"
+  ],
+  "server_cwd": "/tmp/jsonvapor-demo-cwd-_mhoc0_7",
+  "outside_repository": true,
+  "source_root": "/Swift-JSON-Vapor",
+  "host_system": "Linux",
+  "host_machine": "x86_64",
+  "discovery_receipt": "/Swift-JSON-Vapor/.qualification/Codespace-Linux-RC1/demo3-binary.json",
+  "discovery_sha256": "998b2efb71afa0dc594ccb1079853b3b510805fb44a3f5b5f82ab4ec2508c0f8",
+  "instrumentation": "none",
+  "runtime_environment": {
+    "ASAN_OPTIONS": null,
+    "TSAN_OPTIONS": null,
+    "DYLD_PRINT_LIBRARIES": null,
+    "LD_DEBUG": null
+  },
+  "binary_sha256": "3978ceda742d5e8a13bc44f524935c98d876e27ef981fd49c389320365711fab",
+  "port": 41689,
+  "server_exit_status": -15,
+  "oracle_sources": {
+    "http_witness.py": "b2835f5be8bae4e6b36f4ce59db216ef1ecca55b194003802ef80e7c2a4efe6d",
+    "http_json_oracle.py": "26b35631a29d2d922a0cb71a8fbd1b7b4908e168bdbce0c2ad9be04ea726f76a"
+  },
+  "server_log": "http-server-5202.log",
+  "journal": "http-5202.jsonl",
+  "server_log_sha256": "667db46ef1cfb9c94f2e123a180ba46cfcc61ff9372c24be78258737800b3521",
+  "server_logs_confidential": true,
+  "transport_failure_category_verified": true,
+  "cancellation_categories_verified": 2,
+  "owned_encoding_elements_before_cancellation": 512,
+  "concurrent_successes": 16,
+  "concurrent_context_checks": 16,
+  "independent_failure": true,
+  "negative_zero_policy": "mathematical zero; source spelling/sign not promised",
+  "receipts": [
+    {
+      "case": "health",
+      "method": "GET",
+      "path": "/health",
+      "status": 200,
+      "headers": [
+        [
+          "Content-Type",
+          "text/plain; charset=utf-8"
+        ],
+        [
+          "Content-Length",
+          "2"
+        ]
+      ],
+      "response_bytes": 2,
+      "response_sha256": "2689367b205c16ce32ed4200942b8b8b1e262dfc70d9bc9fbc77c49699a4f1df",
+      "request_sha256": null,
+      "chunked_request": false,
+      "framing_verified": true,
+      "safe_public_error": true
+    },
+    {
+      "case": "exact",
+      "method": "GET",
+      "path": "/exact",
+      "status": 200,
+      "headers": [
+        [
+          "Content-Length",
+          "67"
+        ],
+        [
+          "Content-Type",
+          "application/json; charset=utf-8"
+        ]
+      ],
+      "response_bytes": 67,
+      "response_sha256": "9a26b39530f812914cadb00b36ef99b1e12070e62d01d70811c755bd5ac50c79",
+      "request_sha256": null,
+      "chunked_request": false,
+      "framing_verified": true,
+      "safe_public_error": true
+    },
+    {
+      "case": "exact-unicode-echo",
+      "method": "POST",
+      "path": "/echo",
+      "status": 200,
+      "headers": [
+        [
+          "Content-Length",
+          "109"
+        ],
+        [
+          "Content-Type",
+          "application/json; charset=utf-8"
+        ]
+      ],
+      "response_bytes": 109,
+      "response_sha256": "db1efbd53c0a0481d17f577da3869cd8a8703a39c10478cd48da4488e99726ec",
+      "request_sha256": "8ff067cbf73f815435ecb4589c490bd36ff935b9c12e9e6745299307576cbef0",
+      "chunked_request": false,
+      "framing_verified": true,
+      "safe_public_error": true
+    },
+    {
+      "case": "validated",
+      "method": "POST",
+      "path": "/validated",
+      "status": 200,
+      "headers": [
+        [
+          "Content-Length",
+          "32"
+        ],
+        [
+          "Content-Type",
+          "application/json; charset=utf-8"
+        ]
+      ],
+      "response_bytes": 32,
+      "response_sha256": "d26261521d42ecf1db3a279104509c4e2fbef90919f01708386ce7e1ab451dbd",
+      "request_sha256": "89fd4037e69d547b6bfc4e793b33e5b399d15676ba6ef576298bae3493d4a783",
+      "chunked_request": false,
+      "framing_verified": true,
+      "safe_public_error": true
+    },
+    {
+      "case": "malformed",
+      "method": "POST",
+      "path": "/echo",
+      "status": 400,
+      "headers": [
+        [
+          "Content-Length",
+          "18"
+        ],
+        [
+          "Content-Type",
+          "application/json; charset=utf-8"
+        ]
+      ],
+      "response_bytes": 18,
+      "response_sha256": "e82e9b99fdcaedf6f4252f009276949ad2056d9dae8f70de4a5d2bfe848f1337",
+      "request_sha256": "0fc0193fade5501e334ff124be81dde33ba60d71fca34b0cd60420e941e29114",
+      "chunked_request": false,
+      "framing_verified": true,
+      "safe_public_error": true
+    },
+    {
+      "case": "duplicate",
+      "method": "POST",
+      "path": "/echo",
+      "status": 400,
+      "headers": [
+        [
+          "Content-Length",
+          "18"
+        ],
+        [
+          "Content-Type",
+          "application/json; charset=utf-8"
+        ]
+      ],
+      "response_bytes": 18,
+      "response_sha256": "e82e9b99fdcaedf6f4252f009276949ad2056d9dae8f70de4a5d2bfe848f1337",
+      "request_sha256": "c95ba945b310a34906bbfc28ce1346b87741d5a2b3066d1d3ecfa0acbd86392c",
+      "chunked_request": false,
+      "framing_verified": true,
+      "safe_public_error": true
+    },
+    {
+      "case": "bad-utf8",
+      "method": "POST",
+      "path": "/echo",
+      "status": 400,
+      "headers": [
+        [
+          "Content-Length",
+          "18"
+        ],
+        [
+          "Content-Type",
+          "application/json; charset=utf-8"
+        ]
+      ],
+      "response_bytes": 18,
+      "response_sha256": "e82e9b99fdcaedf6f4252f009276949ad2056d9dae8f70de4a5d2bfe848f1337",
+      "request_sha256": "2c1ba6ac713bfc21e74f3429be952fca3e7a796734394fd18a48eb6713880d89",
+      "chunked_request": false,
+      "framing_verified": true,
+      "safe_public_error": true
+    },
+    {
+      "case": "surrogate",
+      "method": "POST",
+      "path": "/echo",
+      "status": 400,
+      "headers": [
+        [
+          "Content-Length",
+          "18"
+        ],
+        [
+          "Content-Type",
+          "application/json; charset=utf-8"
+        ]
+      ],
+      "response_bytes": 18,
+      "response_sha256": "e82e9b99fdcaedf6f4252f009276949ad2056d9dae8f70de4a5d2bfe848f1337",
+      "request_sha256": "e2abb8b90faadf0e98d5e6382fa5f354e814aaa72ce1155de80231de88c7724d",
+      "chunked_request": false,
+      "framing_verified": true,
+      "safe_public_error": true
+    },
+    {
+      "case": "second-document",
+      "method": "POST",
+      "path": "/echo",
+      "status": 400,
+      "headers": [
+        [
+          "Content-Length",
+          "18"
+        ],
+        [
+          "Content-Type",
+          "application/json; charset=utf-8"
+        ]
+      ],
+      "response_bytes": 18,
+      "response_sha256": "e82e9b99fdcaedf6f4252f009276949ad2056d9dae8f70de4a5d2bfe848f1337",
+      "request_sha256": "2cec2bbf1a64ea5249e8a7ab9ecc782fa48be13f0b35ad5f52bdea741841a230",
+      "chunked_request": false,
+      "framing_verified": true,
+      "safe_public_error": true
+    },
+    {
+      "case": "nonfinite",
+      "method": "POST",
+      "path": "/echo",
+      "status": 400,
+      "headers": [
+        [
+          "Content-Length",
+          "18"
+        ],
+        [
+          "Content-Type",
+          "application/json; charset=utf-8"
+        ]
+      ],
+      "response_bytes": 18,
+      "response_sha256": "e82e9b99fdcaedf6f4252f009276949ad2056d9dae8f70de4a5d2bfe848f1337",
+      "request_sha256": "d5b592c05dc25b5032553f1b27f4139be95e881f73db33b02b05ab20c3f9981e",
+      "chunked_request": false,
+      "framing_verified": true,
+      "safe_public_error": true
+    },
+    {
+      "case": "schema-invalid",
+      "method": "POST",
+      "path": "/validated",
+      "status": 422,
+      "headers": [
+        [
+          "Content-Length",
+          "26"
+        ],
+        [
+          "Content-Type",
+          "application/json; charset=utf-8"
+        ]
+      ],
+      "response_bytes": 26,
+      "response_sha256": "9367812d6668a151897c4e820135b80befce0cc6dd7a734e30f4f23ea16c5432",
+      "request_sha256": "ded3bb30429fb27087145e8c3f92a50be06eb5bb1e5f933ca568cc23d6e613b2",
+      "chunked_request": false,
+      "framing_verified": true,
+      "safe_public_error": true
+    },
+    {
+      "case": "parser-input-budget",
+      "method": "POST",
+      "path": "/input-budget",
+      "status": 413,
+      "headers": [
+        [
+          "Content-Length",
+          "24"
+        ],
+        [
+          "Content-Type",
+          "application/json; charset=utf-8"
+        ],
+        [
+          "Connection",
+          "close"
+        ]
+      ],
+      "response_bytes": 24,
+      "response_sha256": "24b2eabffd4898f904f8e994cf16cfc3174250b32945a076ad4f12a2cdc2e086",
+      "request_sha256": "ae6e94b419edc17f93b5ef9b6e67d8dff6adc2d67ee406ddda698803e7797106",
+      "chunked_request": false,
+      "framing_verified": true,
+      "safe_public_error": true
+    },
+    {
+      "case": "transport-known-length",
+      "method": "POST",
+      "path": "/echo",
+      "status": 413,
+      "headers": [
+        [
+          "Content-Length",
+          "28"
+        ],
+        [
+          "Content-Type",
+          "application/json; charset=utf-8"
+        ],
+        [
+          "Connection",
+          "close"
+        ]
+      ],
+      "response_bytes": 28,
+      "response_sha256": "a13769da3ace86fe352f8d683ee5615f6566ce86fee4ddb003ea9adbb45ed283",
+      "request_sha256": "e03d9e85eec7bdc57d99d7347dc8df60e467ba0bcf8d242db601ce4c6c01798a",
+      "chunked_request": false,
+      "framing_verified": true,
+      "safe_public_error": true
+    },
+    {
+      "case": "transport-chunked",
+      "method": "POST",
+      "path": "/echo",
+      "status": 413,
+      "headers": [
+        [
+          "Content-Length",
+          "28"
+        ],
+        [
+          "Content-Type",
+          "application/json; charset=utf-8"
+        ],
+        [
+          "Connection",
+          "close"
+        ]
+      ],
+      "response_bytes": 28,
+      "response_sha256": "a13769da3ace86fe352f8d683ee5615f6566ce86fee4ddb003ea9adbb45ed283",
+      "request_sha256": "e03d9e85eec7bdc57d99d7347dc8df60e467ba0bcf8d242db601ce4c6c01798a",
+      "chunked_request": true,
+      "framing_verified": true,
+      "safe_public_error": true
+    },
+    {
+      "case": "schema-operational",
+      "method": "POST",
+      "path": "/schema-operation",
+      "status": 500,
+      "headers": [
+        [
+          "Content-Length",
+          "28"
+        ],
+        [
+          "Content-Type",
+          "application/json; charset=utf-8"
+        ]
+      ],
+      "response_bytes": 28,
+      "response_sha256": "f9da51ae9583e5d66b65cc20387bab115b7e7e238d0104d13c566f5e30a80c7a",
+      "request_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+      "chunked_request": false,
+      "framing_verified": true,
+      "safe_public_error": true
+    },
+    {
+      "case": "schema-evaluation-resource",
+      "method": "POST",
+      "path": "/schema-resource",
+      "status": 500,
+      "headers": [
+        [
+          "Content-Length",
+          "26"
+        ],
+        [
+          "Content-Type",
+          "application/json; charset=utf-8"
+        ]
+      ],
+      "response_bytes": 26,
+      "response_sha256": "c2bfe46d95e2fdd27fc804f51fe186070c35095860828875347a629103bfadbe",
+      "request_sha256": "15f173777a4d217f60e005304417b112d047f046b4e4c99f6f25b179c5f60cfc",
+      "chunked_request": false,
+      "framing_verified": true,
+      "safe_public_error": true
+    },
+    {
+      "case": "output-budget",
+      "method": "GET",
+      "path": "/output-budget",
+      "status": 500,
+      "headers": [
+        [
+          "Content-Length",
+          "26"
+        ],
+        [
+          "Content-Type",
+          "application/json; charset=utf-8"
+        ]
+      ],
+      "response_bytes": 26,
+      "response_sha256": "c2bfe46d95e2fdd27fc804f51fe186070c35095860828875347a629103bfadbe",
+      "request_sha256": null,
+      "chunked_request": false,
+      "framing_verified": true,
+      "safe_public_error": true
+    },
+    {
+      "case": "model-failure",
+      "method": "GET",
+      "path": "/model-failure",
+      "status": 500,
+      "headers": [
+        [
+          "Content-Length",
+          "27"
+        ],
+        [
+          "Content-Type",
+          "application/json; charset=utf-8"
+        ]
+      ],
+      "response_bytes": 27,
+      "response_sha256": "98da63079ea56c1dded6fe8e0f8a405db3c650bcc4ab59043693bbcafeda9839",
+      "request_sha256": null,
+      "chunked_request": false,
+      "framing_verified": true,
+      "safe_public_error": true
+    },
+    {
+      "case": "config-failure",
+      "method": "GET",
+      "path": "/config-failure",
+      "status": 500,
+      "headers": [
+        [
+          "Content-Length",
+          "26"
+        ],
+        [
+          "Content-Type",
+          "application/json; charset=utf-8"
+        ]
+      ],
+      "response_bytes": 26,
+      "response_sha256": "c2bfe46d95e2fdd27fc804f51fe186070c35095860828875347a629103bfadbe",
+      "request_sha256": null,
+      "chunked_request": false,
+      "framing_verified": true,
+      "safe_public_error": true
+    },
+    {
+      "case": "context-failure",
+      "method": "GET",
+      "path": "/context-failure",
+      "status": 500,
+      "headers": [
+        [
+          "Content-Length",
+          "27"
+        ],
+        [
+          "Content-Type",
+          "application/json; charset=utf-8"
+        ]
+      ],
+      "response_bytes": 27,
+      "response_sha256": "98da63079ea56c1dded6fe8e0f8a405db3c650bcc4ab59043693bbcafeda9839",
+      "request_sha256": null,
+      "chunked_request": false,
+      "framing_verified": true,
+      "safe_public_error": true
+    },
+    {
+      "case": "default-context",
+      "method": "GET",
+      "path": "/context",
+      "status": 200,
+      "headers": [
+        [
+          "Content-Length",
+          "9"
+        ],
+        [
+          "Content-Type",
+          "application/json; charset=utf-8"
+        ]
+      ],
+      "response_bytes": 9,
+      "response_sha256": "1080a60800d9e5bddc69f51489c636a776bacaadb5368f46db4aa0947c67e3ba",
+      "request_sha256": null,
+      "chunked_request": false,
+      "framing_verified": true,
+      "safe_public_error": true
+    },
+    {
+      "case": "concurrent-success-4",
+      "method": "POST",
+      "path": "/echo",
+      "status": 200,
+      "headers": [
+        [
+          "Content-Length",
+          "46"
+        ],
+        [
+          "Content-Type",
+          "application/json; charset=utf-8"
+        ]
+      ],
+      "response_bytes": 46,
+      "response_sha256": "ee56b0f206d889f7771ebad35121231761d83b122a92d31036af8f4ec7a33e25",
+      "request_sha256": "ee56b0f206d889f7771ebad35121231761d83b122a92d31036af8f4ec7a33e25",
+      "chunked_request": false,
+      "framing_verified": true,
+      "safe_public_error": true
+    },
+    {
+      "case": "concurrent-success-8",
+      "method": "POST",
+      "path": "/echo",
+      "status": 200,
+      "headers": [
+        [
+          "Content-Length",
+          "46"
+        ],
+        [
+          "Content-Type",
+          "application/json; charset=utf-8"
+        ]
+      ],
+      "response_bytes": 46,
+      "response_sha256": "5e5fd2b07ceb8aff1b1d2538e89a4a53e67e3731cf0f1c70f3acc7b3d7163cd7",
+      "request_sha256": "5e5fd2b07ceb8aff1b1d2538e89a4a53e67e3731cf0f1c70f3acc7b3d7163cd7",
+      "chunked_request": false,
+      "framing_verified": true,
+      "safe_public_error": true
+    },
+    {
+      "case": "concurrent-success-6",
+      "method": "POST",
+      "path": "/echo",
+      "status": 200,
+      "headers": [
+        [
+          "Content-Length",
+          "46"
+        ],
+        [
+          "Content-Type",
+          "application/json; charset=utf-8"
+        ]
+      ],
+      "response_bytes": 46,
+      "response_sha256": "ae74b42cbb37c931d5006366ce94001ecfed533cda7c5515f31c42afb5097d33",
+      "request_sha256": "ae74b42cbb37c931d5006366ce94001ecfed533cda7c5515f31c42afb5097d33",
+      "chunked_request": false,
+      "framing_verified": true,
+      "safe_public_error": true
+    },
+    {
+      "case": "concurrent-success-1",
+      "method": "POST",
+      "path": "/echo",
+      "status": 200,
+      "headers": [
+        [
+          "Content-Length",
+          "46"
+        ],
+        [
+          "Content-Type",
+          "application/json; charset=utf-8"
+        ]
+      ],
+      "response_bytes": 46,
+      "response_sha256": "979005393c316f0e9ec77448d272455e4ceb379aec3b52894e5d923efec7d540",
+      "request_sha256": "979005393c316f0e9ec77448d272455e4ceb379aec3b52894e5d923efec7d540",
+      "chunked_request": false,
+      "framing_verified": true,
+      "safe_public_error": true
+    },
+    {
+      "case": "concurrent-success-0",
+      "method": "POST",
+      "path": "/echo",
+      "status": 200,
+      "headers": [
+        [
+          "Content-Length",
+          "46"
+        ],
+        [
+          "Content-Type",
+          "application/json; charset=utf-8"
+        ]
+      ],
+      "response_bytes": 46,
+      "response_sha256": "7422e1c2e639417f893b29910d610ed057673c4c08cab166483e94199dc032ad",
+      "request_sha256": "7422e1c2e639417f893b29910d610ed057673c4c08cab166483e94199dc032ad",
+      "chunked_request": false,
+      "framing_verified": true,
+      "safe_public_error": true
+    },
+    {
+      "case": "concurrent-success-5",
+      "method": "POST",
+      "path": "/echo",
+      "status": 200,
+      "headers": [
+        [
+          "Content-Length",
+          "46"
+        ],
+        [
+          "Content-Type",
+          "application/json; charset=utf-8"
+        ]
+      ],
+      "response_bytes": 46,
+      "response_sha256": "c451b8dbd8e1c14df45b2d9c10f8b760e9c459fca8477884a0e95acc8a8579fb",
+      "request_sha256": "c451b8dbd8e1c14df45b2d9c10f8b760e9c459fca8477884a0e95acc8a8579fb",
+      "chunked_request": false,
+      "framing_verified": true,
+      "safe_public_error": true
+    },
+    {
+      "case": "concurrent-success-7",
+      "method": "POST",
+      "path": "/echo",
+      "status": 200,
+      "headers": [
+        [
+          "Content-Length",
+          "45"
+        ],
+        [
+          "Content-Type",
+          "application/json; charset=utf-8"
+        ]
+      ],
+      "response_bytes": 45,
+      "response_sha256": "98b3044047ccf94fed3c6e61f9cf12a7330efc2bf0d3c1b71a903c63fdaf6cbf",
+      "request_sha256": "9644b6228a816e59355ba520c88e076f80952ad5b1de82c4913f11cac37c0c87",
+      "chunked_request": false,
+      "framing_verified": true,
+      "safe_public_error": true
+    },
+    {
+      "case": "concurrent-success-15",
+      "method": "POST",
+      "path": "/echo",
+      "status": 200,
+      "headers": [
+        [
+          "Content-Length",
+          "47"
+        ],
+        [
+          "Content-Type",
+          "application/json; charset=utf-8"
+        ]
+      ],
+      "response_bytes": 47,
+      "response_sha256": "a0613f60de1db8b1ee473cb99faf48d628ac6e9b7fb39652db4bbea0838ef08b",
+      "request_sha256": "a0613f60de1db8b1ee473cb99faf48d628ac6e9b7fb39652db4bbea0838ef08b",
+      "chunked_request": false,
+      "framing_verified": true,
+      "safe_public_error": true
+    },
+    {
+      "case": "concurrent-independent-failure",
+      "method": "POST",
+      "path": "/validated",
+      "status": 422,
+      "headers": [
+        [
+          "Content-Length",
+          "26"
+        ],
+        [
+          "Content-Type",
+          "application/json; charset=utf-8"
+        ]
+      ],
+      "response_bytes": 26,
+      "response_sha256": "9367812d6668a151897c4e820135b80befce0cc6dd7a734e30f4f23ea16c5432",
+      "request_sha256": "ded3bb30429fb27087145e8c3f92a50be06eb5bb1e5f933ca568cc23d6e613b2",
+      "chunked_request": false,
+      "framing_verified": true,
+      "safe_public_error": true
+    },
+    {
+      "case": "concurrent-success-9",
+      "method": "POST",
+      "path": "/echo",
+      "status": 200,
+      "headers": [
+        [
+          "Content-Length",
+          "46"
+        ],
+        [
+          "Content-Type",
+          "application/json; charset=utf-8"
+        ]
+      ],
+      "response_bytes": 46,
+      "response_sha256": "42f11c0fa6fd28d91a4cd71ea3e74d7e35963da81e9a5b2577322d11f89c096f",
+      "request_sha256": "42f11c0fa6fd28d91a4cd71ea3e74d7e35963da81e9a5b2577322d11f89c096f",
+      "chunked_request": false,
+      "framing_verified": true,
+      "safe_public_error": true
+    },
+    {
+      "case": "concurrent-success-2",
+      "method": "POST",
+      "path": "/echo",
+      "status": 200,
+      "headers": [
+        [
+          "Content-Length",
+          "46"
+        ],
+        [
+          "Content-Type",
+          "application/json; charset=utf-8"
+        ]
+      ],
+      "response_bytes": 46,
+      "response_sha256": "b4cc2edb4cdcbe98c0805f181f96382f7d0ee5f232195434ee5d9430cd70a04c",
+      "request_sha256": "b4cc2edb4cdcbe98c0805f181f96382f7d0ee5f232195434ee5d9430cd70a04c",
+      "chunked_request": false,
+      "framing_verified": true,
+      "safe_public_error": true
+    },
+    {
+      "case": "concurrent-success-13",
+      "method": "POST",
+      "path": "/echo",
+      "status": 200,
+      "headers": [
+        [
+          "Content-Length",
+          "47"
+        ],
+        [
+          "Content-Type",
+          "application/json; charset=utf-8"
+        ]
+      ],
+      "response_bytes": 47,
+      "response_sha256": "92aa16ab433178e78d6c066a381ff03337a9a5ef200ac48f962e05d6084a5d48",
+      "request_sha256": "92aa16ab433178e78d6c066a381ff03337a9a5ef200ac48f962e05d6084a5d48",
+      "chunked_request": false,
+      "framing_verified": true,
+      "safe_public_error": true
+    },
+    {
+      "case": "concurrent-success-10",
+      "method": "POST",
+      "path": "/echo",
+      "status": 200,
+      "headers": [
+        [
+          "Content-Length",
+          "47"
+        ],
+        [
+          "Content-Type",
+          "application/json; charset=utf-8"
+        ]
+      ],
+      "response_bytes": 47,
+      "response_sha256": "1dcbd9c39c58211db3f66edc6839d0277ae2fe4676cc9563cd4665557d24a8df",
+      "request_sha256": "1dcbd9c39c58211db3f66edc6839d0277ae2fe4676cc9563cd4665557d24a8df",
+      "chunked_request": false,
+      "framing_verified": true,
+      "safe_public_error": true
+    },
+    {
+      "case": "concurrent-success-11",
+      "method": "POST",
+      "path": "/echo",
+      "status": 200,
+      "headers": [
+        [
+          "Content-Length",
+          "47"
+        ],
+        [
+          "Content-Type",
+          "application/json; charset=utf-8"
+        ]
+      ],
+      "response_bytes": 47,
+      "response_sha256": "e2cf3c855f3a97fb12b995f6bb6e7e7992ba91cca38913cb2077396189eed962",
+      "request_sha256": "e2cf3c855f3a97fb12b995f6bb6e7e7992ba91cca38913cb2077396189eed962",
+      "chunked_request": false,
+      "framing_verified": true,
+      "safe_public_error": true
+    },
+    {
+      "case": "concurrent-success-12",
+      "method": "POST",
+      "path": "/echo",
+      "status": 200,
+      "headers": [
+        [
+          "Content-Length",
+          "47"
+        ],
+        [
+          "Content-Type",
+          "application/json; charset=utf-8"
+        ]
+      ],
+      "response_bytes": 47,
+      "response_sha256": "877d33c3a38aa847568922535c3e9d1ddf832f540ff459c009306a408d1254b4",
+      "request_sha256": "877d33c3a38aa847568922535c3e9d1ddf832f540ff459c009306a408d1254b4",
+      "chunked_request": false,
+      "framing_verified": true,
+      "safe_public_error": true
+    },
+    {
+      "case": "concurrent-success-14",
+      "method": "POST",
+      "path": "/echo",
+      "status": 200,
+      "headers": [
+        [
+          "Content-Length",
+          "47"
+        ],
+        [
+          "Content-Type",
+          "application/json; charset=utf-8"
+        ]
+      ],
+      "response_bytes": 47,
+      "response_sha256": "6bf229e6b0c8ec0901f4a6515843b18eef92e9aa1ebad8b14e5ff1a3492f5ced",
+      "request_sha256": "6bf229e6b0c8ec0901f4a6515843b18eef92e9aa1ebad8b14e5ff1a3492f5ced",
+      "chunked_request": false,
+      "framing_verified": true,
+      "safe_public_error": true
+    },
+    {
+      "case": "concurrent-context-6",
+      "method": "GET",
+      "path": "/context",
+      "status": 200,
+      "headers": [
+        [
+          "Content-Length",
+          "7"
+        ],
+        [
+          "Content-Type",
+          "application/json; charset=utf-8"
+        ]
+      ],
+      "response_bytes": 7,
+      "response_sha256": "2cd7576e205cf942fe3bd9b08aeabaaf81ebe9025bed7cd56bc05db72118b0ee",
+      "request_sha256": null,
+      "chunked_request": false,
+      "framing_verified": true,
+      "safe_public_error": true
+    },
+    {
+      "case": "concurrent-context-0",
+      "method": "GET",
+      "path": "/context",
+      "status": 200,
+      "headers": [
+        [
+          "Content-Length",
+          "7"
+        ],
+        [
+          "Content-Type",
+          "application/json; charset=utf-8"
+        ]
+      ],
+      "response_bytes": 7,
+      "response_sha256": "7089895a13b94abbf7e0a538adc446fc676bb2f8832f10e1b6c4d919c2675442",
+      "request_sha256": null,
+      "chunked_request": false,
+      "framing_verified": true,
+      "safe_public_error": true
+    },
+    {
+      "case": "concurrent-success-3",
+      "method": "POST",
+      "path": "/echo",
+      "status": 200,
+      "headers": [
+        [
+          "Content-Length",
+          "46"
+        ],
+        [
+          "Content-Type",
+          "application/json; charset=utf-8"
+        ]
+      ],
+      "response_bytes": 46,
+      "response_sha256": "641abdadfa56c20d57474e0481d7059c5ad712fce3211c6a6c88ea43ee225451",
+      "request_sha256": "641abdadfa56c20d57474e0481d7059c5ad712fce3211c6a6c88ea43ee225451",
+      "chunked_request": false,
+      "framing_verified": true,
+      "safe_public_error": true
+    },
+    {
+      "case": "concurrent-context-4",
+      "method": "GET",
+      "path": "/context",
+      "status": 200,
+      "headers": [
+        [
+          "Content-Length",
+          "7"
+        ],
+        [
+          "Content-Type",
+          "application/json; charset=utf-8"
+        ]
+      ],
+      "response_bytes": 7,
+      "response_sha256": "417c29001331139148e9bc8fefc49d90c06f59e26666a93e11fe4fce093df4c9",
+      "request_sha256": null,
+      "chunked_request": false,
+      "framing_verified": true,
+      "safe_public_error": true
+    },
+    {
+      "case": "concurrent-context-9",
+      "method": "GET",
+      "path": "/context",
+      "status": 200,
+      "headers": [
+        [
+          "Content-Length",
+          "7"
+        ],
+        [
+          "Content-Type",
+          "application/json; charset=utf-8"
+        ]
+      ],
+      "response_bytes": 7,
+      "response_sha256": "e59841600d64935199a79aef0b90229c79edd2ea89d82382b9ad7e3b5746fafd",
+      "request_sha256": null,
+      "chunked_request": false,
+      "framing_verified": true,
+      "safe_public_error": true
+    },
+    {
+      "case": "concurrent-context-13",
+      "method": "GET",
+      "path": "/context",
+      "status": 200,
+      "headers": [
+        [
+          "Content-Length",
+          "8"
+        ],
+        [
+          "Content-Type",
+          "application/json; charset=utf-8"
+        ]
+      ],
+      "response_bytes": 8,
+      "response_sha256": "fca202ae291d945b50eb4a0ccee8bd65cc187102d28c09ca6e36668432eeebbd",
+      "request_sha256": null,
+      "chunked_request": false,
+      "framing_verified": true,
+      "safe_public_error": true
+    },
+    {
+      "case": "concurrent-context-7",
+      "method": "GET",
+      "path": "/context",
+      "status": 200,
+      "headers": [
+        [
+          "Content-Length",
+          "7"
+        ],
+        [
+          "Content-Type",
+          "application/json; charset=utf-8"
+        ]
+      ],
+      "response_bytes": 7,
+      "response_sha256": "51819fbdf8122f50eadda28fb41ccafcf706ccc7443798bb9908b0476eb2bd75",
+      "request_sha256": null,
+      "chunked_request": false,
+      "framing_verified": true,
+      "safe_public_error": true
+    },
+    {
+      "case": "concurrent-context-11",
+      "method": "GET",
+      "path": "/context",
+      "status": 200,
+      "headers": [
+        [
+          "Content-Length",
+          "8"
+        ],
+        [
+          "Content-Type",
+          "application/json; charset=utf-8"
+        ]
+      ],
+      "response_bytes": 8,
+      "response_sha256": "0e4ecafe2be8e33251011a328f787e6337c94daa7e80df7a23c9fefb93eaf98a",
+      "request_sha256": null,
+      "chunked_request": false,
+      "framing_verified": true,
+      "safe_public_error": true
+    },
+    {
+      "case": "concurrent-context-1",
+      "method": "GET",
+      "path": "/context",
+      "status": 200,
+      "headers": [
+        [
+          "Content-Length",
+          "7"
+        ],
+        [
+          "Content-Type",
+          "application/json; charset=utf-8"
+        ]
+      ],
+      "response_bytes": 7,
+      "response_sha256": "ee3a9e649afb368d4472404adab23f42896e84be6f7b2a500ff15c66c0701703",
+      "request_sha256": null,
+      "chunked_request": false,
+      "framing_verified": true,
+      "safe_public_error": true
+    },
+    {
+      "case": "concurrent-context-5",
+      "method": "GET",
+      "path": "/context",
+      "status": 200,
+      "headers": [
+        [
+          "Content-Length",
+          "7"
+        ],
+        [
+          "Content-Type",
+          "application/json; charset=utf-8"
+        ]
+      ],
+      "response_bytes": 7,
+      "response_sha256": "31f25519c102788c707f8286662f6887e0ca1715e132af1c85b5ef191338953f",
+      "request_sha256": null,
+      "chunked_request": false,
+      "framing_verified": true,
+      "safe_public_error": true
+    },
+    {
+      "case": "concurrent-context-8",
+      "method": "GET",
+      "path": "/context",
+      "status": 200,
+      "headers": [
+        [
+          "Content-Length",
+          "7"
+        ],
+        [
+          "Content-Type",
+          "application/json; charset=utf-8"
+        ]
+      ],
+      "response_bytes": 7,
+      "response_sha256": "7cce1566a5a4ccf6c3bc9585a1f672daded2856d643e1c235fa7076ef362f2b5",
+      "request_sha256": null,
+      "chunked_request": false,
+      "framing_verified": true,
+      "safe_public_error": true
+    },
+    {
+      "case": "concurrent-context-15",
+      "method": "GET",
+      "path": "/context",
+      "status": 200,
+      "headers": [
+        [
+          "Content-Length",
+          "8"
+        ],
+        [
+          "Content-Type",
+          "application/json; charset=utf-8"
+        ]
+      ],
+      "response_bytes": 8,
+      "response_sha256": "6fb87b8f3660981903d479e46997b36c68e651d744c1f9b4912afa3f18d59c8e",
+      "request_sha256": null,
+      "chunked_request": false,
+      "framing_verified": true,
+      "safe_public_error": true
+    },
+    {
+      "case": "concurrent-context-2",
+      "method": "GET",
+      "path": "/context",
+      "status": 200,
+      "headers": [
+        [
+          "Content-Length",
+          "7"
+        ],
+        [
+          "Content-Type",
+          "application/json; charset=utf-8"
+        ]
+      ],
+      "response_bytes": 7,
+      "response_sha256": "f043bc59bbff5e44ad396d4368ff7eaaf117d2459f3e633e71a0ebbdc1f6ce55",
+      "request_sha256": null,
+      "chunked_request": false,
+      "framing_verified": true,
+      "safe_public_error": true
+    },
+    {
+      "case": "concurrent-context-14",
+      "method": "GET",
+      "path": "/context",
+      "status": 200,
+      "headers": [
+        [
+          "Content-Length",
+          "8"
+        ],
+        [
+          "Content-Type",
+          "application/json; charset=utf-8"
+        ]
+      ],
+      "response_bytes": 8,
+      "response_sha256": "899aa9df9efdec1dd44c0a510f5d60579466e8b632d64d0ace7c632406347ed9",
+      "request_sha256": null,
+      "chunked_request": false,
+      "framing_verified": true,
+      "safe_public_error": true
+    },
+    {
+      "case": "concurrent-context-10",
+      "method": "GET",
+      "path": "/context",
+      "status": 200,
+      "headers": [
+        [
+          "Content-Length",
+          "8"
+        ],
+        [
+          "Content-Type",
+          "application/json; charset=utf-8"
+        ]
+      ],
+      "response_bytes": 8,
+      "response_sha256": "46b71704dbb6858af5345ad181efa41f5c5753f579ccff44266d42cd971d384c",
+      "request_sha256": null,
+      "chunked_request": false,
+      "framing_verified": true,
+      "safe_public_error": true
+    },
+    {
+      "case": "concurrent-context-12",
+      "method": "GET",
+      "path": "/context",
+      "status": 200,
+      "headers": [
+        [
+          "Content-Length",
+          "8"
+        ],
+        [
+          "Content-Type",
+          "application/json; charset=utf-8"
+        ]
+      ],
+      "response_bytes": 8,
+      "response_sha256": "9b91ec1837bad9484c301e3819bf0b53b521d3086ccc137011a20e2a679d0de8",
+      "request_sha256": null,
+      "chunked_request": false,
+      "framing_verified": true,
+      "safe_public_error": true
+    },
+    {
+      "case": "concurrent-context-3",
+      "method": "GET",
+      "path": "/context",
+      "status": 200,
+      "headers": [
+        [
+          "Content-Length",
+          "7"
+        ],
+        [
+          "Content-Type",
+          "application/json; charset=utf-8"
+        ]
+      ],
+      "response_bytes": 7,
+      "response_sha256": "f132ebfabd0d2d9261a2019f3e829799aba45ff054a95d6405e1b1fffcefa8fc",
+      "request_sha256": null,
+      "chunked_request": false,
+      "framing_verified": true,
+      "safe_public_error": true
+    },
+    {
+      "case": "cancel-before",
+      "method": "GET",
+      "path": "/cancel-before",
+      "status": 500,
+      "headers": [
+        [
+          "Content-Length",
+          "0"
+        ],
+        [
+          "Connection",
+          "close"
+        ]
+      ],
+      "response_bytes": 0,
+      "response_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "request_sha256": null,
+      "chunked_request": false,
+      "framing_verified": true,
+      "safe_public_error": true
+    },
+    {
+      "case": "healthy-after-cancel-before",
+      "method": "GET",
+      "path": "/health",
+      "status": 200,
+      "headers": [
+        [
+          "Content-Type",
+          "text/plain; charset=utf-8"
+        ],
+        [
+          "Content-Length",
+          "2"
+        ]
+      ],
+      "response_bytes": 2,
+      "response_sha256": "2689367b205c16ce32ed4200942b8b8b1e262dfc70d9bc9fbc77c49699a4f1df",
+      "request_sha256": null,
+      "chunked_request": false,
+      "framing_verified": true,
+      "safe_public_error": true
+    },
+    {
+      "case": "cancel-work",
+      "method": "GET",
+      "path": "/cancel-work",
+      "status": 500,
+      "headers": [
+        [
+          "Content-Length",
+          "0"
+        ],
+        [
+          "Connection",
+          "close"
+        ]
+      ],
+      "response_bytes": 0,
+      "response_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "request_sha256": null,
+      "chunked_request": false,
+      "framing_verified": true,
+      "safe_public_error": true
+    },
+    {
+      "case": "healthy-after-cancel-work",
+      "method": "GET",
+      "path": "/health",
+      "status": 200,
+      "headers": [
+        [
+          "Content-Type",
+          "text/plain; charset=utf-8"
+        ],
+        [
+          "Content-Length",
+          "2"
+        ]
+      ],
+      "response_bytes": 2,
+      "response_sha256": "2689367b205c16ce32ed4200942b8b8b1e262dfc70d9bc9fbc77c49699a4f1df",
+      "request_sha256": null,
+      "chunked_request": false,
+      "framing_verified": true,
+      "safe_public_error": true
+    },
+    {
+      "case": "truncated-transport",
+      "response_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "response_bytes": 0,
+      "terminal": true,
+      "status_line": ""
+    },
+    {
+      "case": "healthy-after-transport",
+      "method": "GET",
+      "path": "/health",
+      "status": 200,
+      "headers": [
+        [
+          "Content-Type",
+          "text/plain; charset=utf-8"
+        ],
+        [
+          "Content-Length",
+          "2"
+        ]
+      ],
+      "response_bytes": 2,
+      "response_sha256": "2689367b205c16ce32ed4200942b8b8b1e262dfc70d9bc9fbc77c49699a4f1df",
+      "request_sha256": null,
+      "chunked_request": false,
+      "framing_verified": true,
+      "safe_public_error": true
+    }
+  ]
+}

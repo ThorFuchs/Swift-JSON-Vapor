@@ -1,0 +1,62 @@
+Get:1 https://snapshot.ubuntu.com/ubuntu/20261030T175000Z noble InRelease [256 kB]
+Get:2 https://snapshot.ubuntu.com/ubuntu/20261030T175000Z noble-updates InRelease [126 kB]
+Get:3 https://snapshot.ubuntu.com/ubuntu/20261030T175000Z noble-security InRelease [126 kB]
+Get:4 https://snapshot.ubuntu.com/ubuntu/20261030T175000Z noble/main amd64 Packages [1808 kB]
+Get:5 https://snapshot.ubuntu.com/ubuntu/20261030T175000Z noble-updates/main amd64 Packages [1741 kB]
+Get:6 https://snapshot.ubuntu.com/ubuntu/20261030T175000Z noble-security/main amd64 Packages [1412 kB]
+Fetched 5470 kB in 2s (2566 kB/s)
+Reading package lists...
+Reading package lists...
+Building dependency tree...
+Reading state information...
+Suggested packages:
+  python3-doc python3-tk python3-venv python3.12-venv python3.12-doc
+  binfmt-support
+The following NEW packages will be installed:
+  libpython3-stdlib python3 python3-minimal python3.12 python3.12-minimal
+0 upgraded, 5 newly installed, 0 to remove and 23 not upgraded.
+Need to get 3046 kB of archives.
+After this operation, 9100 kB of additional disk space will be used.
+Get:1 https://snapshot.ubuntu.com/ubuntu/20261030T175000Z noble-updates/main amd64 python3.12-minimal amd64 3.12.3-1ubuntu0.17 [2335 kB]
+Get:2 https://snapshot.ubuntu.com/ubuntu/20261030T175000Z noble-updates/main amd64 python3-minimal amd64 3.12.3-0ubuntu2.1 [27.4 kB]
+Get:3 https://snapshot.ubuntu.com/ubuntu/20261030T175000Z noble-updates/main amd64 python3.12 amd64 3.12.3-1ubuntu0.17 [651 kB]
+Get:4 https://snapshot.ubuntu.com/ubuntu/20261030T175000Z noble-updates/main amd64 libpython3-stdlib amd64 3.12.3-0ubuntu2.1 [10.1 kB]
+Get:5 https://snapshot.ubuntu.com/ubuntu/20261030T175000Z noble-updates/main amd64 python3 amd64 3.12.3-0ubuntu2.1 [23.0 kB]
+Fetched 3046 kB in 2s (1271 kB/s)
+Download complete and in download only mode
+W: Download is performed unsandboxed as root as file '/tmp/tmp.i1Yeqxoxic/archives/partial/python3.12-minimal_3.12.3-1ubuntu0.17_amd64.deb' couldn't be accessed by user '_apt'. - pkgAcquire::Run (13: Permission denied)
+Reading package lists...
+Building dependency tree...
+Reading state information...
+Suggested packages:
+  python3-doc python3-tk python3-venv python3.12-venv python3.12-doc
+  binfmt-support
+The following NEW packages will be installed:
+  libpython3-stdlib python3 python3-minimal python3.12 python3.12-minimal
+debconf: delaying package configuration, since apt-utils is not installed
+0 upgraded, 5 newly installed, 0 to remove and 23 not upgraded.
+After this operation, 9100 kB of additional disk space will be used.
+Selecting previously unselected package python3.12-minimal.
+(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 16750 files and directories currently installed.)
+Preparing to unpack .../python3.12-minimal_3.12.3-1ubuntu0.17_amd64.deb ...
+Unpacking python3.12-minimal (3.12.3-1ubuntu0.17) ...
+Setting up python3.12-minimal (3.12.3-1ubuntu0.17) ...
+Selecting previously unselected package python3-minimal.
+(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 16761 files and directories currently installed.)
+Preparing to unpack .../python3-minimal_3.12.3-0ubuntu2.1_amd64.deb ...
+Unpacking python3-minimal (3.12.3-0ubuntu2.1) ...
+Selecting previously unselected package python3.12.
+Preparing to unpack .../python3.12_3.12.3-1ubuntu0.17_amd64.deb ...
+Unpacking python3.12 (3.12.3-1ubuntu0.17) ...
+Selecting previously unselected package libpython3-stdlib:amd64.
+Preparing to unpack .../libpython3-stdlib_3.12.3-0ubuntu2.1_amd64.deb ...
+Unpacking libpython3-stdlib:amd64 (3.12.3-0ubuntu2.1) ...
+Setting up python3-minimal (3.12.3-0ubuntu2.1) ...
+Selecting previously unselected package python3.
+(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 16808 files and directories currently installed.)
+Preparing to unpack .../python3_3.12.3-0ubuntu2.1_amd64.deb ...
+Unpacking python3 (3.12.3-0ubuntu2.1) ...
+Setting up python3.12 (3.12.3-1ubuntu0.17) ...
+Setting up libpython3-stdlib:amd64 (3.12.3-0ubuntu2.1) ...
+Setting up python3 (3.12.3-0ubuntu2.1) ...
+Python 3.12.3

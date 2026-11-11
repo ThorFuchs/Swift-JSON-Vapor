@@ -12,7 +12,12 @@ import sys
 import tempfile
 
 ROOT=Path(__file__).absolute().parents[1]
-LOCK='9f502d37661b9baeec99123e3804cd0a5683ecd71dd550a58008379d2db285cd'
+LOCK='034b92905444af435174213bad3d62813bd5fd656e687c7402779465938c865c'
+
+def preserve_consumer(consumer, out):
+    """Keep independent inputs and any actual lock, including after a failed lane."""
+    if consumer.is_dir():
+        shutil.copytree(consumer,out/'NativePublicConsumer',ignore=shutil.ignore_patterns('.build','.swiftpm'))
 
 def main():
     ap=argparse.ArgumentParser(description=__doc__);ap.add_argument('--profile',type=Path,required=True)
@@ -32,10 +37,12 @@ def main():
     def qualify(label,lane,package,command,configuration='debug',cwd=None):
         argv=[sys.executable,str(ROOT/'Scripts/qualify.py'),'--wave','V1','--profile',str(profile),'--label',label,
               '--evidence-dir',str(out),'--host-evidence',str(host),'--lane',lane,'--package',str(package),
-              '--configuration',configuration,'--timeout','1800','--min-free-bytes','1500000000']
+              '--configuration',configuration,'--timeout','1800','--min-free-bytes','4500000000',
+              '--disk-floor-bytes','2500000000']
         if cwd:argv+=['--cwd',str(cwd)]
         run(argv+['--',*command])
-        if not args.plan_only: assert hashlib.sha256((ROOT/'Package.resolved').read_bytes()).hexdigest()==LOCK
+        if not args.plan_only and hashlib.sha256((ROOT/'Package.resolved').read_bytes()).hexdigest()!=LOCK:
+            raise ValueError('Root lock changed during CI qualification')
     for config in ['debug','release']:
         lane=kind+'-'+config
         qualify('ci-'+config,lane,ROOT,['swift','test','-c',config,'-j','4','--force-resolved-versions'],config)
@@ -47,17 +54,19 @@ def main():
         if not args.plan_only:
             shutil.copytree(ROOT/'Examples/PublicConsumer',consumer)
             manifest=consumer/'Package.swift';manifest.write_text(manifest.read_text().replace('.package(path:"../..")','.package(path:"'+str(ROOT)+'")'))
-        qualify('ci-consumer-resolve','consumer',consumer,['swift','package','resolve'])
-        qualify('ci-consumer-build','consumer',consumer,['swift','build','-c','debug','-j','4','--force-resolved-versions'])
-        qualify('ci-consumer-bin-path','consumer',consumer,['swift','build','-c','debug','--show-bin-path','--force-resolved-versions'])
-        discovery=out/'consumer-binary.json'
-        run([sys.executable,str(ROOT/'Scripts/discover_executable.py'),'--query-receipt',str(out/'ci-consumer-bin-path.json'),
-             '--build-receipt',str(out/'ci-consumer-build.json'),'--product','PublicConsumer','--output',str(discovery)])
-        binary='<discovered PublicConsumer>' if args.plan_only else json.loads(discovery.read_text())['binary']
-        qualify('ci-consumer-run','consumer',consumer,[binary],cwd=consumer)
-        qualify('ci-consumer-graph','consumer',consumer,[sys.executable,str(ROOT/'Scripts/verify_graph.py'),
-            '--scratch-path',str(out/'lanes/consumer/scratch'),'--package',str(consumer),'--output',str(out/'graph-consumer.json')])
-        if not args.plan_only:shutil.copytree(consumer,out/'NativePublicConsumer')
+        try:
+            qualify('ci-consumer-resolve','consumer',consumer,['swift','package','resolve'])
+            qualify('ci-consumer-build','consumer',consumer,['swift','build','-c','debug','-j','4','--force-resolved-versions'])
+            qualify('ci-consumer-bin-path','consumer',consumer,['swift','build','-c','debug','--show-bin-path','--force-resolved-versions'])
+            discovery=out/'consumer-binary.json'
+            run([sys.executable,str(ROOT/'Scripts/discover_executable.py'),'--query-receipt',str(out/'ci-consumer-bin-path.json'),
+                 '--build-receipt',str(out/'ci-consumer-build.json'),'--product','PublicConsumer','--output',str(discovery)])
+            binary='<discovered PublicConsumer>' if args.plan_only else json.loads(discovery.read_text())['binary']
+            qualify('ci-consumer-run','consumer',consumer,[binary],cwd=consumer)
+            qualify('ci-consumer-graph','consumer',consumer,[sys.executable,str(ROOT/'Scripts/verify_graph.py'),
+                '--scratch-path',str(out/'lanes/consumer/scratch'),'--package',str(consumer),'--output',str(out/'graph-consumer.json')])
+        finally:
+            if not args.plan_only:preserve_consumer(consumer,out)
     example=ROOT/'Examples/VaporServer'
     qualify('ci-demo-build','demo',example,['swift','build','-c','debug','-j','4','--force-resolved-versions'])
     qualify('ci-demo-bin-path','demo',example,['swift','build','-c','debug','--show-bin-path','--force-resolved-versions'])

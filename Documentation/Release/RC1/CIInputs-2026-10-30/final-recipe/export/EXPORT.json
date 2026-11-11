@@ -1,0 +1,15 @@
+{
+  "scope": "Receipts and genuine locks; no new test pass implied",
+  "files": {
+    "profile-run.log": "1408d9c9c5f9db229372a18563793caa2e35702089884fc3621328d77b89df4e",
+    "profile.json": "1408d9c9c5f9db229372a18563793caa2e35702089884fc3621328d77b89df4e",
+    "CI-BOOTSTRAP/bootstrap.log": "14457474489a8b877b69b693e52b50e5d9cb5a6cb555f3af5fadab795af7e94d",
+    "CI-BOOTSTRAP/installed-packages.txt": "9506c6abee0643a2e2bbfc1f3fc3e12896f58b9fa3634047d0fb8f9e550fb0ac",
+    "CI-BOOTSTRAP/packages.sha256.txt": "483d346577e71d546d4ce08c8a10ba6cf3212ce83b61c1ba56180b6aa6a63c97",
+    "CI-BOOTSTRAP/python-binary.sha256.txt": "74a2bf284a5116d43270762ab1766fe74421da338fa0889fcd2c188202eae773",
+    "CI-BOOTSTRAP/signed-indexes.sha256.txt": "8b83bbfe0e279d93a04683cb40456f81f6507318f85fe58343c9278dff5edc9c",
+    "CI-BOOTSTRAP/ubuntu.sources.txt": "08c90fd73945edf13c30a850b8a56abe548c790d857b047451340764717734d2",
+    "Locks/Package.resolved": "9f502d37661b9baeec99123e3804cd0a5683ecd71dd550a58008379d2db285cd",
+    "Locks/Examples/VaporServer/Package.resolved": "1fca224f2b1758475adcc09011a6a5242c9984f2e70bec5e660fd20296a2fdd0"
+  }
+}

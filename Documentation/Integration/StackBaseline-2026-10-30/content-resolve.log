@@ -1,0 +1,49 @@
+Fetching https://github.com/ThorFuchs/Swift-JSON.git from cache
+Fetched https://github.com/ThorFuchs/Swift-JSON.git from cache (0.95s)
+Fetching https://github.com/apple/swift-nio-ssl.git from cache
+Fetched https://github.com/apple/swift-nio-ssl.git from cache (0.61s)
+Fetching https://github.com/karwa/swift-url.git
+[1/11746] Fetching swift-url
+Fetched https://github.com/karwa/swift-url.git (1.99s)
+Fetching https://github.com/apple/swift-system.git from cache
+Fetching https://github.com/apple/swift-nio.git from cache
+Fetching https://github.com/apple/swift-crypto.git from cache
+Fetched https://github.com/apple/swift-crypto.git from cache (0.62s)
+Fetched https://github.com/apple/swift-system.git from cache (0.63s)
+Fetched https://github.com/apple/swift-nio.git from cache (2.93s)
+Computing version for https://github.com/apple/swift-nio.git
+Computed https://github.com/apple/swift-nio.git at 2.104.0 (3.83s)
+Fetching https://github.com/apple/swift-collections.git from cache
+Fetching https://github.com/apple/swift-atomics.git from cache
+Fetched https://github.com/apple/swift-collections.git from cache (0.92s)
+Fetched https://github.com/apple/swift-atomics.git from cache (0.98s)
+Computing version for https://github.com/apple/swift-crypto.git
+Computed https://github.com/apple/swift-crypto.git at 5.0.1 (4.05s)
+Fetching https://github.com/apple/swift-asn1.git from cache
+Fetched https://github.com/apple/swift-asn1.git from cache (0.53s)
+Computing version for https://github.com/apple/swift-atomics.git
+Computed https://github.com/apple/swift-atomics.git at 1.3.1 (1.14s)
+Computing version for https://github.com/apple/swift-asn1.git
+Computed https://github.com/apple/swift-asn1.git at 1.7.3 (0.73s)
+Computing version for https://github.com/apple/swift-system.git
+Computed https://github.com/apple/swift-system.git at 1.8.1 (0.73s)
+Computing version for https://github.com/apple/swift-collections.git
+Computed https://github.com/apple/swift-collections.git at 1.7.5 (0.58s)
+Creating working copy for https://github.com/apple/swift-crypto.git
+Working copy of https://github.com/apple/swift-crypto.git resolved at 5.0.1
+Creating working copy for https://github.com/apple/swift-nio.git
+Working copy of https://github.com/apple/swift-nio.git resolved at 2.104.0
+Creating working copy for https://github.com/apple/swift-atomics.git
+Working copy of https://github.com/apple/swift-atomics.git resolved at 1.3.1
+Creating working copy for https://github.com/apple/swift-collections.git
+Working copy of https://github.com/apple/swift-collections.git resolved at 1.7.5
+Creating working copy for https://github.com/apple/swift-system.git
+Working copy of https://github.com/apple/swift-system.git resolved at 1.8.1
+Creating working copy for https://github.com/apple/swift-asn1.git
+Working copy of https://github.com/apple/swift-asn1.git resolved at 1.7.3
+Creating working copy for https://github.com/karwa/swift-url.git
+Working copy of https://github.com/karwa/swift-url.git resolved at 9306a962396a50d7d88e924afcd7ec67226763db
+Creating working copy for https://github.com/apple/swift-nio-ssl.git
+Working copy of https://github.com/apple/swift-nio-ssl.git resolved at 15e0b9e495786807272dd4891fa4bac76aa43034
+Creating working copy for https://github.com/ThorFuchs/Swift-JSON.git
+Working copy of https://github.com/ThorFuchs/Swift-JSON.git resolved at 8557badef562cf2f059e964c113d4a7f60ecbe6c

@@ -1,0 +1,11 @@
+test_capacity_abort_is_recorded_separately_from_test_failure (__main__.PortableToolTests) ... ok
+test_configuration_and_instrumentation_cannot_be_mixed (__main__.PortableToolTests) ... ok
+test_explicit_native_profile_schema_and_rejection (__main__.PortableToolTests) ... ok
+test_ignored_package_is_bound_to_source_identity (__main__.PortableToolTests) ... ok
+test_linux_child_environment_removes_apple_overrides (__main__.PortableToolTests) ... ok
+test_recorder_cli_keeps_paths_receipts_and_serialization (__main__.PortableToolTests) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 4.854s
+
+OK

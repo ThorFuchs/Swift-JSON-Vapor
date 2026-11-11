@@ -1,0 +1,26 @@
+{
+  "status": "completed",
+  "time_utc": "2026-10-30T19:46:30.195022+00:00",
+  "reason": "Preserve successful demo evidence and recover native build capacity",
+  "exact_removed_paths": [
+    "/Swift-JSON-Vapor/.qualification/Codespace-Linux-RC1/lanes/demo2/scratch/out"
+  ],
+  "removed_file_count": 13910,
+  "removed_hash_map": "/Swift-JSON-Vapor/.qualification/Codespace-Linux-RC1/demo3-build-reclaim-hashes.json",
+  "removed_hash_map_sha256": "799375bdcb4cb36163f16c7ba2550b1c562bfd89d13e0b9dfe90713259f8bdf1",
+  "completed_receipt": "/Swift-JSON-Vapor/.qualification/Codespace-Linux-RC1/demo3-build.json",
+  "completed_receipt_sha256": "9bbde54efe6338ecbbc6f2bc018bc9c0c647e3aaf1739de8250c2816cd9871fa",
+  "preserved_capacity_failure": false,
+  "preserved_compiler_failure_reproducer": null,
+  "source_locks_checkouts_caches_and_other_projects_untouched": true,
+  "before": {
+    "total": 33636024320,
+    "used": 28150366208,
+    "free": 3750903808
+  },
+  "after": {
+    "total": 33636024320,
+    "used": 27219038208,
+    "free": 4682231808
+  }
+}

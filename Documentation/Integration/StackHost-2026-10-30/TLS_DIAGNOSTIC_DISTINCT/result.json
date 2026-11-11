@@ -1,0 +1,30 @@
+{
+  "status": "failed",
+  "binary_sha256": "08e06e9e4a1747a910a4f1875160022982a073280b859692d89ab0614a890359",
+  "certificate_sha256": "6389ee516cab3d927b8b0e78327e633a406706f2b2752099c988bb3e437a2c2d",
+  "certificate_generation_argv": [
+    "openssl",
+    "req",
+    "-x509",
+    "-newkey",
+    "rsa:2048",
+    "-nodes",
+    "-keyout",
+    "/var/folders/t2/vw4ysz8s5h12hnkbvfr2n5t40000gn/T/stack-tls-9s_8gb4m/key.pem",
+    "-out",
+    "/var/folders/t2/vw4ysz8s5h12hnkbvfr2n5t40000gn/T/stack-tls-9s_8gb4m/cert.pem",
+    "-days",
+    "1",
+    "-config",
+    "/var/folders/t2/vw4ysz8s5h12hnkbvfr2n5t40000gn/T/stack-tls-9s_8gb4m/openssl.cnf"
+  ],
+  "python_ssl": "LibreSSL 2.8.3",
+  "cases": [],
+  "failure": "AssertionError('TLS startup timeout')",
+  "startup_errors": [
+    "ConnectionRefusedError(61, 'Connection refused')",
+    "RemoteDisconnected('Remote end closed connection without response')"
+  ],
+  "server_exit": -15,
+  "scope": "macOS localhost HTTP/1.1 TLS only; temporary self-signed credential. Does not establish production PKI, mTLS, exhaustive closed-channel handling, Linux or sanitizer qualification."
+}

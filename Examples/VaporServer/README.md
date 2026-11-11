@@ -1,6 +1,6 @@
 # Vapor qualification demo
 
-This separate executable uses the exact root product with its own genuine lock, Swift-JSON **1.7.0**, Vapor **5.0.0-beta.4** and macOS **27**. The [RC1 handshake](../../Documentation/Release/RC1/SWIFT_JSON_HANDSHAKE.md) records its fresh Mac build and 60 real TCP witnesses. Linux, sanitizer and throughput results remain separate and unqualified.
+This separate executable uses the exact root product with its own lock, Swift-JSON **1.9.0**, Vapor **5.0.0-beta.4** and macOS **27**. The [prior RC1 handshake](../../Documentation/Release/RC1/SWIFT_JSON_HANDSHAKE.md) records historical Swift-JSON 1.7.0 results; this new graph still requires qualification.
 
 ## Build and discover the executable
 

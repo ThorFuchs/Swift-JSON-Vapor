@@ -1,0 +1,6 @@
+{
+  "status": "passed-direct-identities",
+  "scope": "Actual composite lock, every clean managed checkout and unchanged frozen package input; no compile/runtime qualification or transitive acceptance",
+  "pin_count": 32,
+  "lock_sha256": "07348ddb3d65ff777c71d14adf5b8092878363035d4c373216f8c4cef9bf1ce7"
+}

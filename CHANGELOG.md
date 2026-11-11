@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- Select released Swift-JSON 1.9.0 for the runtime and examples; qualification on the new graph is in progress.
+- Adopt a lean ADR and CI-based development workflow, preserving prior qualification as historical evidence.
+
 ## Unreleased — RC1 preparation (2026-10-29)
 
 - Require public README/contributor/index/support documentation, native DocC and compiled examples, repository hygiene and verified GitHub Pages documentation for RC1; source drafts and offline navigation checks do not close those gates.

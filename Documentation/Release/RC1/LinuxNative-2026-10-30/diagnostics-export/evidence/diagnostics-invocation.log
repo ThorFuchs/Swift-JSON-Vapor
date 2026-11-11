@@ -1,0 +1,13 @@
+/src/Sources/JSONVapor/JSONVaporCodec.swift:3:8: error: no such module 'JSON'
+ 1 | // SPDX-License-Identifier: Apache-2.0
+ 2 | import Foundation
+ 3 | import JSON
+   |        `- error: no such module 'JSON'
+ 4 | 
+ 5 | /// Exact JSON parsing and writing plus explicitly typed native Codable conversion.
+
+{
+  "status": "failed",
+  "exit_status": 1,
+  "scope": "All five adapter Swift sources typechecked with warnings-as-errors and strict memory safety; upstream and foreign-language implementations excluded from these flags, using identified ordinary native modules"
+}

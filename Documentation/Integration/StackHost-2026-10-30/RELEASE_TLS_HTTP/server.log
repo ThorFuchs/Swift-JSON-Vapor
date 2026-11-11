@@ -1,0 +1,2 @@
+2026-10-30T14:10:50+0100 notice: host=127.0.0.1 port=54388 [Vapor] Server started
+2026-10-30T14:10:50+0100 warning: category=cancelled request-id=561BC74E-7471-4F7B-B1EC-9B2BC06A1DAB [StackHost] JSON host failure

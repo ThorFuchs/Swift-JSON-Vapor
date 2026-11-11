@@ -1,0 +1,25 @@
+
+=================================================================
+==33==ERROR: LeakSanitizer: detected memory leaks
+
+Indirect leak of 96 byte(s) in 1 object(s) allocated from:
+    #0 0x63f1f4b43944 in malloc /home/build-user/llvm-project/compiler-rt/lib/asan/asan_malloc_linux.cpp:67:3
+    #1 0x7a2778c7d4f3 in swift_slowAlloc (/usr/lib/swift/linux/libswiftCore.so+0x4744f3) (BuildId: f70852ee81d96aac072c6c1bc001ed36c6b555b9)
+    #2 0x7a2778c7d876 in swift_allocObject (/usr/lib/swift/linux/libswiftCore.so+0x474876) (BuildId: f70852ee81d96aac072c6c1bc001ed36c6b555b9)
+    #3 0x7a27775ef175 in $s6XCTest0A8SuiteRunC4testAc2AC_tcfC (/usr/lib/swift/linux/libXCTest.so+0x35175) (BuildId: c8772242a6ba8b49d7b61eac2e43fe756edd3536)
+    #4 0x63f1f4b83bd8 in main (/src/.qualification/Codespace-Linux-RC1/XCTest-control/run-unobserved+0x125bd8) (BuildId: 8c02c70039ea813d6489d156d94a09a16cffc559)
+    #5 0x7a27772a31c9  (/lib/x86_64-linux-gnu/libc.so.6+0x2a1c9) (BuildId: a4a7992a8e66555c8141ab2a08a8465ff6e0ea65)
+    #6 0x7a27772a328a in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x2a28a) (BuildId: a4a7992a8e66555c8141ab2a08a8465ff6e0ea65)
+    #7 0x63f1f4ab78f4 in _start (/src/.qualification/Codespace-Linux-RC1/XCTest-control/run-unobserved+0x598f4) (BuildId: 8c02c70039ea813d6489d156d94a09a16cffc559)
+
+Indirect leak of 48 byte(s) in 1 object(s) allocated from:
+    #0 0x63f1f4b43944 in malloc /home/build-user/llvm-project/compiler-rt/lib/asan/asan_malloc_linux.cpp:67:3
+    #1 0x7a2778c7d4f3 in swift_slowAlloc (/usr/lib/swift/linux/libswiftCore.so+0x4744f3) (BuildId: f70852ee81d96aac072c6c1bc001ed36c6b555b9)
+    #2 0x7a2778c7d876 in swift_allocObject (/usr/lib/swift/linux/libswiftCore.so+0x474876) (BuildId: f70852ee81d96aac072c6c1bc001ed36c6b555b9)
+    #3 0x7a27775eebfb in $s6XCTest0A5SuiteC4nameACSS_tcfC (/usr/lib/swift/linux/libXCTest.so+0x34bfb) (BuildId: c8772242a6ba8b49d7b61eac2e43fe756edd3536)
+    #4 0x63f1f4b83bd8 in main (/src/.qualification/Codespace-Linux-RC1/XCTest-control/run-unobserved+0x125bd8) (BuildId: 8c02c70039ea813d6489d156d94a09a16cffc559)
+    #5 0x7a27772a31c9  (/lib/x86_64-linux-gnu/libc.so.6+0x2a1c9) (BuildId: a4a7992a8e66555c8141ab2a08a8465ff6e0ea65)
+    #6 0x7a27772a328a in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x2a28a) (BuildId: a4a7992a8e66555c8141ab2a08a8465ff6e0ea65)
+    #7 0x63f1f4ab78f4 in _start (/src/.qualification/Codespace-Linux-RC1/XCTest-control/run-unobserved+0x598f4) (BuildId: 8c02c70039ea813d6489d156d94a09a16cffc559)
+
+SUMMARY: AddressSanitizer: 144 byte(s) leaked in 2 allocation(s).

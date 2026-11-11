@@ -1,0 +1,11 @@
+{
+  "scope": "Existing frozen Content portable tests added to diagnostic host; same graph and no shipping source changes; binaries/build caches retained from prior host runs",
+  "files": {
+    "Package.resolved": "65cb5eb52fc3afab0dcd632a01c5731cc9244577947c402a3ed61c323865d12e",
+    "Package.swift": "b323539ead64543e03432494d486d12fefb5b7ef8c62c807be611ece66450b6a",
+    "Sources/StackHost/DemoHost.swift": "fe342a7309581c6fb17b989384545b160b528b5c7dc16ee3cd3439dd16f38430",
+    "Sources/StackHost/main.swift": "69dee55a3b7bef9df7e4de55d29773307948bee6813861149c027520f3487a32",
+    "Tests/ContentCorePortableChecks/PublicCoreTests.swift": "f781c033f58a0ab47f12a385722623fee1d64dc16d571c84a2a1fcc345ba2e55"
+  },
+  "test_source": ".qualification/StackBaseline-2026-10-30/Portable/Tests/ContentCorePortableChecks"
+}

@@ -1,0 +1,50 @@
+[
+  {
+    "name": "no-run",
+    "source_sha256": "0ea68ca15e333ce41543f196bdafb6e1115bd2ecc34059f30951ca87636f1bea",
+    "compile_argv": [
+      "/usr/bin/swiftc",
+      "-sanitize=address",
+      "/src/.qualification/Codespace-Linux-RC1/XCTest-control/no-run.swift",
+      "-o",
+      "/src/.qualification/Codespace-Linux-RC1/XCTest-control/no-run"
+    ],
+    "compile_exit": 0,
+    "run_exit": 0,
+    "binary_sha256": "b1ce5890bc350b3562d412b2c123a010676e15f646d83f751c10e6ef8c357a5b",
+    "stdout": "suite-released=true\n",
+    "lsan": false
+  },
+  {
+    "name": "run",
+    "source_sha256": "310d0f65ebed8b9abd8dee7438e3fc40bcfcab00e9ffd32c55a0c401e240c7c6",
+    "compile_argv": [
+      "/usr/bin/swiftc",
+      "-sanitize=address",
+      "/src/.qualification/Codespace-Linux-RC1/XCTest-control/run.swift",
+      "-o",
+      "/src/.qualification/Codespace-Linux-RC1/XCTest-control/run"
+    ],
+    "compile_exit": 0,
+    "run_exit": 0,
+    "binary_sha256": "f3e7b3d2c95afe566b22454693f2e9c5eafc14eb7498bbc0eeccfd3335732205",
+    "stdout": "suite-released=false\n",
+    "lsan": false
+  },
+  {
+    "name": "import-only",
+    "source_sha256": "726b7f5a48ba29cc35c126f010a900ecb9dea7c1ba8b1f2e14a5f36110798d36",
+    "compile_argv": [
+      "/usr/bin/swiftc",
+      "-sanitize=address",
+      "/src/.qualification/Codespace-Linux-RC1/XCTest-control/import-only.swift",
+      "-o",
+      "/src/.qualification/Codespace-Linux-RC1/XCTest-control/import-only"
+    ],
+    "compile_exit": 0,
+    "run_exit": 0,
+    "binary_sha256": "f5707f2d01c58ad9a695eb425ff021c9befced92b36792bb9827579cda0e2811",
+    "stdout": "import-only\n",
+    "lsan": false
+  }
+]

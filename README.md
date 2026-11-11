@@ -8,24 +8,17 @@
 
 ## Release and qualification status
 
-**RC1 engineering preview: CONDITIONAL. No adapter release is approved.** The planned candidate is `0.1.0-rc.1`; it is not an available installation tag. Native API documentation, executable examples and a local static preview passed their scoped checks; public GitHub Pages deployment remains open. See [documentation evidence](Documentation/Release/RC1/NativeDocumentation-2026-10-29/README.md).
+**RC1 engineering preview: HOLD. Swift-JSON 1.9.0 compatibility is being qualified; no adapter release is approved.** The planned candidate is `0.1.0-rc.1`; it is not an available installation tag. Native API documentation, executable examples and a local static preview passed their scoped checks; public GitHub Pages deployment remains open. See [documentation evidence](Documentation/Release/RC1/NativeDocumentation-2026-10-29/README.md).
 
-| Area | Current evidence |
-|---|---|
-| macOS ARM64 ordinary checks | Debug and Release each passed 28 functions / 36 invocations; scoped diagnostics and 60 real TCP witnesses passed |
-| Independent public consumer | Outside-root Debug build/run passed with its own verified 31-pin lock; all seven executable documentation examples passed |
-| Native Linux x86_64 | Required for RC1; unavailable and unqualified |
-| ASan / TSan / clean CI | Required gates remain open; CI is disabled |
-| Linux ARM64 | Deferred and unqualified |
-| Benchmarks | Separate Tools package; refreshed Release correctness capacity-blocked; zero accepted timing results |
+The 1.9.0 graph passed 28 tests in both Debug and Release on macOS ARM64 using Swift 6.4.2 and Xcode 27.2. The previous 1.7.0 graph has additional scoped native, public-consumer and TCP evidence on macOS and Linux; those results do not qualify 1.9.0. Consumer and live TCP checks, Linux, ASan and TSan disposition, enabled CI, and public documentation publication remain release work. Linux ARM64 is deferred; benchmarks are separate and carry no performance claim.
 
-See the [current handshake and raw evidence](Documentation/Release/RC1/SWIFT_JSON_HANDSHAKE.md), [release decisions](Documentation/Release/RC1/DECISIONS.md) and [public-readiness gate](Documentation/Release/RC1/PUBLIC_READINESS.md). Historical V0–V3 results keep their original dependency and tool identities; an upstream test pass does not qualify this adapter.
+See the [current RC1 assessment](Documentation/Release/RC1/CURRENT_QUALIFICATION.md), [lean workflow](Docs/ADR/0001-lean-process.md), and [1.9.0 baseline decision](Docs/ADR/0002-swift-json-1.9.0.md). Historical results retain their original dependency and tool identities.
 
 ## Requirements and package boundary
 
 | Component | Exact baseline |
 |---|---|
-| Swift-JSON | Released `1.7.0` |
+| Swift-JSON | Released `1.9.0` |
 | Vapor | `5.0.0-beta.4` |
 | Swift | Tools manifest 6.4; strict Swift 6 language mode |
 | Qualified Mac tool roles | Swift 6.4 release package manager; Xcode 27.2 Apple Swift 6.4.2 compiler and SDK 27.2 |
@@ -40,7 +33,7 @@ Until a public adapter release is approved, use a sibling checkout. These are ma
 
 ```swift
 .package(path: "../Swift-JSON-Vapor"),
-.package(url: "https://github.com/ThorFuchs/Swift-JSON.git", exact: "1.7.0"),
+.package(url: "https://github.com/ThorFuchs/Swift-JSON.git", exact: "1.9.0"),
 .package(url: "https://github.com/vapor/vapor.git", exact: "5.0.0-beta.4"),
 ```
 

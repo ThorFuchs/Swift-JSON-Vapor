@@ -1,0 +1,1186 @@
+{
+  "requested_argv": [
+    "swift",
+    "build",
+    "-c",
+    "debug",
+    "-j",
+    "2",
+    "-Xswiftc",
+    "-j2",
+    "-Xswiftc",
+    "-gnone",
+    "-Xcc",
+    "-g0",
+    "--disable-index-store",
+    "--force-resolved-versions"
+  ],
+  "argv": [
+    "/usr/bin/swift",
+    "build",
+    "--package-path",
+    "/src",
+    "--scratch-path",
+    "/src/.qualification/Codespace-Linux-Diagnostics/lanes/root-debug/scratch",
+    "--cache-path",
+    "/src/.qualification/Codespace-Linux-Diagnostics/lanes/root-debug/cache",
+    "--config-path",
+    "/src/.qualification/Codespace-Linux-Diagnostics/lanes/root-debug/configuration",
+    "--security-path",
+    "/src/.qualification/Codespace-Linux-Diagnostics/lanes/root-debug/security",
+    "--manifest-cache",
+    "local",
+    "-c",
+    "debug",
+    "-j",
+    "2",
+    "-Xswiftc",
+    "-j2",
+    "-Xswiftc",
+    "-gnone",
+    "-Xcc",
+    "-g0",
+    "--disable-index-store",
+    "--force-resolved-versions"
+  ],
+  "cwd": "/src",
+  "package_path": "/src",
+  "wave": "Codespace-Linux-Diagnostics",
+  "source_root": "/src",
+  "evidence_dir": "/src/.qualification/Codespace-Linux-Diagnostics",
+  "lane_context": {
+    "platform": "linux",
+    "architecture": "x86_64",
+    "package": "/src",
+    "instrumentation": "none",
+    "configuration": "debug",
+    "profile": {
+      "name": "discovered-native-ci-linux",
+      "platform": "linux",
+      "architecture": "x86_64",
+      "package_manager": "/usr/bin/swift",
+      "compiler": "/usr/bin/swiftc"
+    }
+  },
+  "toolchain": "toolchain-897a5e1fb32d232b8e15c6e050d66f0f9516a6472bd2efd1c5743e05e9136ac9.json",
+  "environment": {
+    "ASAN_OPTIONS": null,
+    "CLANG_MODULE_CACHE_PATH": "/src/.qualification/Codespace-Linux-Diagnostics/lanes/root-debug/modules",
+    "DEVELOPER_DIR": null,
+    "DYLD_FALLBACK_FRAMEWORK_PATH": null,
+    "DYLD_FALLBACK_LIBRARY_PATH": null,
+    "DYLD_FRAMEWORK_PATH": null,
+    "DYLD_INSERT_LIBRARIES": null,
+    "DYLD_LIBRARY_PATH": null,
+    "DYLD_PRINT_LIBRARIES": null,
+    "IPHONEOS_DEPLOYMENT_TARGET": null,
+    "LD_DEBUG": null,
+    "MACOSX_DEPLOYMENT_TARGET": null,
+    "PATH": "/usr/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/sbin:/bin",
+    "PYTHONPYCACHEPREFIX": "/src/.qualification/Codespace-Linux-Diagnostics/lanes/root-debug/python",
+    "SDKROOT": null,
+    "SWIFTPM_CUSTOM_LIBS_DIR": null,
+    "SWIFTPM_MODULECACHE_OVERRIDE": "/src/.qualification/Codespace-Linux-Diagnostics/lanes/root-debug/modules",
+    "SWIFT_EXEC": "/usr/bin/swiftc",
+    "TOOLCHAINS": null,
+    "TSAN_OPTIONS": null,
+    "TVOS_DEPLOYMENT_TARGET": null,
+    "UBSAN_OPTIONS": null,
+    "WATCHOS_DEPLOYMENT_TARGET": null
+  },
+  "removed_inherited_apple_keys": [],
+  "lane_paths": {
+    "scratch": "/src/.qualification/Codespace-Linux-Diagnostics/lanes/root-debug/scratch",
+    "cache": "/src/.qualification/Codespace-Linux-Diagnostics/lanes/root-debug/cache",
+    "configuration": "/src/.qualification/Codespace-Linux-Diagnostics/lanes/root-debug/configuration",
+    "security": "/src/.qualification/Codespace-Linux-Diagnostics/lanes/root-debug/security",
+    "modules": "/src/.qualification/Codespace-Linux-Diagnostics/lanes/root-debug/modules",
+    "python": "/src/.qualification/Codespace-Linux-Diagnostics/lanes/root-debug/python"
+  },
+  "lane_paths_existed_before": {
+    "scratch": false,
+    "cache": false,
+    "configuration": false,
+    "security": false,
+    "modules": false,
+    "python": false
+  },
+  "cache_seeding": "none by recorder; see explicit cache-provenance receipts if present",
+  "source_before": {
+    "identity_sha256": "f17d5f176e73ef96f06c0a71f629bcd71d89d32629127d1ad1cd1259d2acf131",
+    "map": "sources-f17d5f176e73ef96f06c0a71f629bcd71d89d32629127d1ad1cd1259d2acf131.json"
+  },
+  "locks_before": {
+    "/src/Package.resolved": {
+      "exists": true,
+      "sha256": "9f502d37661b9baeec99123e3804cd0a5683ecd71dd550a58008379d2db285cd",
+      "contents": {
+        "originHash": "fdf3612c16cc33fbb9971bd2bea6ff9f50464284d879955d09a711c8830333f6",
+        "pins": [
+          {
+            "identity": "async-http-client",
+            "kind": "remoteSourceControl",
+            "location": "https://github.com/swift-server/async-http-client.git",
+            "state": {
+              "revision": "4603a8036d921ea999fadb742931546c341f4bd7",
+              "version": "1.35.0"
+            }
+          },
+          {
+            "identity": "console-kit",
+            "kind": "remoteSourceControl",
+            "location": "https://github.com/vapor/console-kit.git",
+            "state": {
+              "revision": "27a3a13fcbc16295f7010d1c119a1c7990291aa7",
+              "version": "5.0.0-beta.2"
+            }
+          },
+          {
+            "identity": "multipart-kit",
+            "kind": "remoteSourceControl",
+            "location": "https://github.com/vapor/multipart-kit.git",
+            "state": {
+              "revision": "a97308911fec948fd47a3d464465114b648e96b2",
+              "version": "5.0.0-beta.2"
+            }
+          },
+          {
+            "identity": "routing-kit",
+            "kind": "remoteSourceControl",
+            "location": "https://github.com/vapor/routing-kit.git",
+            "state": {
+              "revision": "96f0fa9b25a870ec5920ee2eaf69e41a6a610a20",
+              "version": "5.0.0-beta.3"
+            }
+          },
+          {
+            "identity": "swift-algorithms",
+            "kind": "remoteSourceControl",
+            "location": "https://github.com/apple/swift-algorithms.git",
+            "state": {
+              "revision": "87e50f483c54e6efd60e885f7f5aa946cee68023",
+              "version": "1.2.1"
+            }
+          },
+          {
+            "identity": "swift-asn1",
+            "kind": "remoteSourceControl",
+            "location": "https://github.com/apple/swift-asn1.git",
+            "state": {
+              "revision": "3b6410f7dee09eb33cdd26260c5fd47fda19b0e2",
+              "version": "1.7.3"
+            }
+          },
+          {
+            "identity": "swift-async-algorithms",
+            "kind": "remoteSourceControl",
+            "location": "https://github.com/apple/swift-async-algorithms.git",
+            "state": {
+              "revision": "3da39bbc4e687d4192af7c9cf4eab805745a0b9c",
+              "version": "1.1.5"
+            }
+          },
+          {
+            "identity": "swift-atomics",
+            "kind": "remoteSourceControl",
+            "location": "https://github.com/apple/swift-atomics.git",
+            "state": {
+              "revision": "0442cb5a3f98ab802acb777929fdb446bda11a34",
+              "version": "1.3.1"
+            }
+          },
+          {
+            "identity": "swift-certificates",
+            "kind": "remoteSourceControl",
+            "location": "https://github.com/apple/swift-certificates.git",
+            "state": {
+              "revision": "ff86b924ead66f853b8baf91f3c41926a8f36177",
+              "version": "1.21.0"
+            }
+          },
+          {
+            "identity": "swift-collections",
+            "kind": "remoteSourceControl",
+            "location": "https://github.com/apple/swift-collections",
+            "state": {
+              "revision": "a0cb0954ecb21e4e31b0070e6ed5674e8556685a",
+              "version": "1.6.0"
+            }
+          },
+          {
+            "identity": "swift-configuration",
+            "kind": "remoteSourceControl",
+            "location": "https://github.com/apple/swift-configuration.git",
+            "state": {
+              "revision": "8bae88f79dbddec793390c5bf3e2abb4ac2ece42",
+              "version": "1.2.2"
+            }
+          },
+          {
+            "identity": "swift-crypto",
+            "kind": "remoteSourceControl",
+            "location": "https://github.com/apple/swift-crypto.git",
+            "state": {
+              "revision": "1c80d3aff53fedc445b60692980cb4f19a618657",
+              "version": "5.0.1"
+            }
+          },
+          {
+            "identity": "swift-distributed-tracing",
+            "kind": "remoteSourceControl",
+            "location": "https://github.com/apple/swift-distributed-tracing.git",
+            "state": {
+              "revision": "cc504a45f6ce73ce6067837d7ac19fa67b229a56",
+              "version": "1.5.0"
+            }
+          },
+          {
+            "identity": "swift-http-api-proposal",
+            "kind": "remoteSourceControl",
+            "location": "https://github.com/apple/swift-http-api-proposal.git",
+            "state": {
+              "revision": "87932ba04479c080ff63e0cd7834e093afcf017a",
+              "version": "0.2.1"
+            }
+          },
+          {
+            "identity": "swift-http-server",
+            "kind": "remoteSourceControl",
+            "location": "https://github.com/swift-server/swift-http-server.git",
+            "state": {
+              "revision": "cc494f5ceebd06727c6e250bb502c405f912836b",
+              "version": "0.3.0"
+            }
+          },
+          {
+            "identity": "swift-http-structured-headers",
+            "kind": "remoteSourceControl",
+            "location": "https://github.com/apple/swift-http-structured-headers.git",
+            "state": {
+              "revision": "933538faa42c432d385f02e07df0ace7c5ecfc47",
+              "version": "1.7.0"
+            }
+          },
+          {
+            "identity": "swift-http-types",
+            "kind": "remoteSourceControl",
+            "location": "https://github.com/apple/swift-http-types",
+            "state": {
+              "revision": "bff4b6903cdc99dda49649dd52f46c11cfd3ed50",
+              "version": "1.8.0"
+            }
+          },
+          {
+            "identity": "swift-json",
+            "kind": "remoteSourceControl",
+            "location": "https://github.com/ThorFuchs/Swift-JSON.git",
+            "state": {
+              "revision": "8557badef562cf2f059e964c113d4a7f60ecbe6c",
+              "version": "1.7.0"
+            }
+          },
+          {
+            "identity": "swift-log",
+            "kind": "remoteSourceControl",
+            "location": "https://github.com/apple/swift-log.git",
+            "state": {
+              "revision": "4038b6a4f74a1426f47eb1dd5b4bb5628a15d597",
+              "version": "1.16.1"
+            }
+          },
+          {
+            "identity": "swift-metrics",
+            "kind": "remoteSourceControl",
+            "location": "https://github.com/apple/swift-metrics.git",
+            "state": {
+              "revision": "9467f9cc3c32b4386fad1ecc4618328887ef5758",
+              "version": "2.12.0"
+            }
+          },
+          {
+            "identity": "swift-nio",
+            "kind": "remoteSourceControl",
+            "location": "https://github.com/apple/swift-nio.git",
+            "state": {
+              "revision": "6db9d9abd92ad7399b8a564cafbb87d3507245fa",
+              "version": "2.104.0"
+            }
+          },
+          {
+            "identity": "swift-nio-extras",
+            "kind": "remoteSourceControl",
+            "location": "https://github.com/apple/swift-nio-extras.git",
+            "state": {
+              "revision": "41449336c8ecfadac6b4b5be75f9c3c306e61ced",
+              "version": "1.35.1"
+            }
+          },
+          {
+            "identity": "swift-nio-http2",
+            "kind": "remoteSourceControl",
+            "location": "https://github.com/apple/swift-nio-http2.git",
+            "state": {
+              "revision": "0f3e54e29c944c2e835ad52159da7d9e1c94ac69",
+              "version": "1.46.0"
+            }
+          },
+          {
+            "identity": "swift-nio-ssl",
+            "kind": "remoteSourceControl",
+            "location": "https://github.com/apple/swift-nio-ssl.git",
+            "state": {
+              "revision": "322f3c2a4a21df31c84ca416bf65ee5e9059e440",
+              "version": "2.37.5"
+            }
+          },
+          {
+            "identity": "swift-nio-transport-services",
+            "kind": "remoteSourceControl",
+            "location": "https://github.com/apple/swift-nio-transport-services.git",
+            "state": {
+              "revision": "67787bb645a5e67d2edcdfbe48a216cc549222d5",
+              "version": "1.28.0"
+            }
+          },
+          {
+            "identity": "swift-numerics",
+            "kind": "remoteSourceControl",
+            "location": "https://github.com/apple/swift-numerics.git",
+            "state": {
+              "revision": "0c0290ff6b24942dadb83a929ffaaa1481df04a2",
+              "version": "1.1.1"
+            }
+          },
+          {
+            "identity": "swift-service-context",
+            "kind": "remoteSourceControl",
+            "location": "https://github.com/apple/swift-service-context.git",
+            "state": {
+              "revision": "d0997351b0c7779017f88e7a93bc30a1878d7f29",
+              "version": "1.3.0"
+            }
+          },
+          {
+            "identity": "swift-service-lifecycle",
+            "kind": "remoteSourceControl",
+            "location": "https://github.com/swift-server/swift-service-lifecycle.git",
+            "state": {
+              "revision": "a18ee16b8039866fd919bdb4e8e906882d4ecc75",
+              "version": "2.13.0"
+            }
+          },
+          {
+            "identity": "swift-syntax",
+            "kind": "remoteSourceControl",
+            "location": "https://github.com/swiftlang/swift-syntax.git",
+            "state": {
+              "revision": "4799286537280063c85a32f09884cfbca301b1a1",
+              "version": "602.0.0"
+            }
+          },
+          {
+            "identity": "swift-system",
+            "kind": "remoteSourceControl",
+            "location": "https://github.com/apple/swift-system.git",
+            "state": {
+              "revision": "869129b7bf4ecc57b97d0193ad29690ca2134750",
+              "version": "1.8.1"
+            }
+          },
+          {
+            "identity": "vapor",
+            "kind": "remoteSourceControl",
+            "location": "https://github.com/vapor/vapor.git",
+            "state": {
+              "revision": "88754c79b3bb298e2ff2765b092691aae8c757b1",
+              "version": "5.0.0-beta.4"
+            }
+          }
+        ],
+        "version": 3
+      }
+    }
+  },
+  "git_before": {
+    "argv": [
+      "git",
+      "status",
+      "--short",
+      "--branch"
+    ],
+    "exit_status": 128,
+    "stdout": "",
+    "stderr": "fatal: not a git repository (or any parent up to mount point /)\nStopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).\n"
+  },
+  "disk_before": {
+    "total": 33636024320,
+    "used": 26879164416,
+    "free": 5022105600
+  },
+  "observed_processes_before": {
+    "argv": [
+      "ps",
+      "-axo",
+      "pid,ppid,etime,pcpu,comm"
+    ],
+    "exit_status": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "started_utc": "2026-10-30T19:52:40.196640+00:00",
+  "timeout_seconds": 3600,
+  "wave_serialization": "exclusive flock; no whole-host exclusivity claim",
+  "pid": 22,
+  "exit_status": 0,
+  "timed_out": false,
+  "capacity_exhausted": false,
+  "disk_floor_bytes": 2500000000,
+  "capacity_samples": [
+    {
+      "elapsed_seconds": 5.001,
+      "free_bytes": 5021753344
+    },
+    {
+      "elapsed_seconds": 10.001,
+      "free_bytes": 5021753344
+    },
+    {
+      "elapsed_seconds": 15.001,
+      "free_bytes": 4994514944
+    },
+    {
+      "elapsed_seconds": 20.001,
+      "free_bytes": 4879601664
+    },
+    {
+      "elapsed_seconds": 25.001,
+      "free_bytes": 4844335104
+    },
+    {
+      "elapsed_seconds": 30.001,
+      "free_bytes": 4816207872
+    },
+    {
+      "elapsed_seconds": 35.004,
+      "free_bytes": 4753457152
+    },
+    {
+      "elapsed_seconds": 40.004,
+      "free_bytes": 4723671040
+    },
+    {
+      "elapsed_seconds": 45.004,
+      "free_bytes": 4633853952
+    },
+    {
+      "elapsed_seconds": 50.004,
+      "free_bytes": 4591431680
+    },
+    {
+      "elapsed_seconds": 55.005,
+      "free_bytes": 4588822528
+    },
+    {
+      "elapsed_seconds": 60.005,
+      "free_bytes": 4530429952
+    },
+    {
+      "elapsed_seconds": 65.005,
+      "free_bytes": 4466978816
+    },
+    {
+      "elapsed_seconds": 70.005,
+      "free_bytes": 4205875200
+    },
+    {
+      "elapsed_seconds": 75.006,
+      "free_bytes": 4185108480
+    },
+    {
+      "elapsed_seconds": 80.006,
+      "free_bytes": 4176822272
+    },
+    {
+      "elapsed_seconds": 85.006,
+      "free_bytes": 4150464512
+    },
+    {
+      "elapsed_seconds": 90.006,
+      "free_bytes": 4150816768
+    },
+    {
+      "elapsed_seconds": 95.006,
+      "free_bytes": 4141580288
+    },
+    {
+      "elapsed_seconds": 100.009,
+      "free_bytes": 4141355008
+    },
+    {
+      "elapsed_seconds": 105.009,
+      "free_bytes": 4093415424
+    },
+    {
+      "elapsed_seconds": 110.009,
+      "free_bytes": 4090007552
+    },
+    {
+      "elapsed_seconds": 115.009,
+      "free_bytes": 4081590272
+    },
+    {
+      "elapsed_seconds": 120.01,
+      "free_bytes": 4064239616
+    },
+    {
+      "elapsed_seconds": 125.01,
+      "free_bytes": 4054081536
+    },
+    {
+      "elapsed_seconds": 130.016,
+      "free_bytes": 4031819776
+    },
+    {
+      "elapsed_seconds": 135.016,
+      "free_bytes": 4026425344
+    },
+    {
+      "elapsed_seconds": 140.016,
+      "free_bytes": 4018700288
+    },
+    {
+      "elapsed_seconds": 145.017,
+      "free_bytes": 3996807168
+    },
+    {
+      "elapsed_seconds": 150.017,
+      "free_bytes": 3990831104
+    },
+    {
+      "elapsed_seconds": 155.017,
+      "free_bytes": 3980046336
+    },
+    {
+      "elapsed_seconds": 160.017,
+      "free_bytes": 3979534336
+    },
+    {
+      "elapsed_seconds": 165.017,
+      "free_bytes": 3979145216
+    },
+    {
+      "elapsed_seconds": 170.017,
+      "free_bytes": 3978555392
+    },
+    {
+      "elapsed_seconds": 175.018,
+      "free_bytes": 3978166272
+    },
+    {
+      "elapsed_seconds": 180.018,
+      "free_bytes": 3977211904
+    },
+    {
+      "elapsed_seconds": 185.02,
+      "free_bytes": 3976536064
+    },
+    {
+      "elapsed_seconds": 190.021,
+      "free_bytes": 3975397376
+    },
+    {
+      "elapsed_seconds": 195.021,
+      "free_bytes": 3974365184
+    },
+    {
+      "elapsed_seconds": 200.021,
+      "free_bytes": 3973357568
+    },
+    {
+      "elapsed_seconds": 205.021,
+      "free_bytes": 3972706304
+    },
+    {
+      "elapsed_seconds": 210.021,
+      "free_bytes": 3971977216
+    },
+    {
+      "elapsed_seconds": 215.022,
+      "free_bytes": 3970834432
+    },
+    {
+      "elapsed_seconds": 220.022,
+      "free_bytes": 3969269760
+    },
+    {
+      "elapsed_seconds": 225.022,
+      "free_bytes": 3968389120
+    },
+    {
+      "elapsed_seconds": 230.022,
+      "free_bytes": 3967594496
+    },
+    {
+      "elapsed_seconds": 235.022,
+      "free_bytes": 3966894080
+    },
+    {
+      "elapsed_seconds": 240.023,
+      "free_bytes": 3965038592
+    },
+    {
+      "elapsed_seconds": 245.023,
+      "free_bytes": 3958497280
+    },
+    {
+      "elapsed_seconds": 250.023,
+      "free_bytes": 3957825536
+    },
+    {
+      "elapsed_seconds": 255.023,
+      "free_bytes": 3957428224
+    },
+    {
+      "elapsed_seconds": 260.023,
+      "free_bytes": 3956854784
+    },
+    {
+      "elapsed_seconds": 265.025,
+      "free_bytes": 3956301824
+    },
+    {
+      "elapsed_seconds": 270.025,
+      "free_bytes": 3955732480
+    },
+    {
+      "elapsed_seconds": 275.025,
+      "free_bytes": 3954577408
+    },
+    {
+      "elapsed_seconds": 280.025,
+      "free_bytes": 3953987584
+    },
+    {
+      "elapsed_seconds": 285.026,
+      "free_bytes": 3952934912
+    },
+    {
+      "elapsed_seconds": 290.026,
+      "free_bytes": 3951976448
+    },
+    {
+      "elapsed_seconds": 295.026,
+      "free_bytes": 3950899200
+    },
+    {
+      "elapsed_seconds": 300.026,
+      "free_bytes": 3949936640
+    },
+    {
+      "elapsed_seconds": 305.026,
+      "free_bytes": 3949416448
+    },
+    {
+      "elapsed_seconds": 310.027,
+      "free_bytes": 3948863488
+    },
+    {
+      "elapsed_seconds": 315.029,
+      "free_bytes": 3938881536
+    },
+    {
+      "elapsed_seconds": 320.029,
+      "free_bytes": 3933224960
+    },
+    {
+      "elapsed_seconds": 325.029,
+      "free_bytes": 3927154688
+    },
+    {
+      "elapsed_seconds": 330.029,
+      "free_bytes": 3921760256
+    },
+    {
+      "elapsed_seconds": 335.03,
+      "free_bytes": 3913809920
+    },
+    {
+      "elapsed_seconds": 340.03,
+      "free_bytes": 3903012864
+    },
+    {
+      "elapsed_seconds": 345.031,
+      "free_bytes": 3892838400
+    },
+    {
+      "elapsed_seconds": 350.031,
+      "free_bytes": 3881504768
+    },
+    {
+      "elapsed_seconds": 355.031,
+      "free_bytes": 3871940608
+    },
+    {
+      "elapsed_seconds": 360.031,
+      "free_bytes": 3845591040
+    },
+    {
+      "elapsed_seconds": 365.032,
+      "free_bytes": 3833778176
+    },
+    {
+      "elapsed_seconds": 370.032,
+      "free_bytes": 3828871168
+    },
+    {
+      "elapsed_seconds": 375.032,
+      "free_bytes": 3820986368
+    },
+    {
+      "elapsed_seconds": 380.032,
+      "free_bytes": 3800907776
+    },
+    {
+      "elapsed_seconds": 385.032,
+      "free_bytes": 3777671168
+    },
+    {
+      "elapsed_seconds": 390.033,
+      "free_bytes": 3774791680
+    },
+    {
+      "elapsed_seconds": 395.033,
+      "free_bytes": 3761385472
+    },
+    {
+      "elapsed_seconds": 400.033,
+      "free_bytes": 3752484864
+    },
+    {
+      "elapsed_seconds": 405.033,
+      "free_bytes": 3745943552
+    },
+    {
+      "elapsed_seconds": 410.033,
+      "free_bytes": 3732369408
+    },
+    {
+      "elapsed_seconds": 415.034,
+      "free_bytes": 3724197888
+    },
+    {
+      "elapsed_seconds": 420.034,
+      "free_bytes": 3711160320
+    },
+    {
+      "elapsed_seconds": 425.034,
+      "free_bytes": 3701735424
+    },
+    {
+      "elapsed_seconds": 430.034,
+      "free_bytes": 3693039616
+    },
+    {
+      "elapsed_seconds": 435.034,
+      "free_bytes": 3673505792
+    },
+    {
+      "elapsed_seconds": 440.035,
+      "free_bytes": 3667849216
+    },
+    {
+      "elapsed_seconds": 445.035,
+      "free_bytes": 3661688832
+    },
+    {
+      "elapsed_seconds": 450.035,
+      "free_bytes": 3647508480
+    },
+    {
+      "elapsed_seconds": 455.035,
+      "free_bytes": 3641774080
+    },
+    {
+      "elapsed_seconds": 460.035,
+      "free_bytes": 3622707200
+    },
+    {
+      "elapsed_seconds": 465.035,
+      "free_bytes": 3579756544
+    },
+    {
+      "elapsed_seconds": 470.036,
+      "free_bytes": 3573338112
+    },
+    {
+      "elapsed_seconds": 475.036,
+      "free_bytes": 3560427520
+    },
+    {
+      "elapsed_seconds": 480.036,
+      "free_bytes": 3546767360
+    },
+    {
+      "elapsed_seconds": 485.037,
+      "free_bytes": 3540787200
+    },
+    {
+      "elapsed_seconds": 490.037,
+      "free_bytes": 3503575040
+    },
+    {
+      "elapsed_seconds": 495.037,
+      "free_bytes": 3496050688
+    },
+    {
+      "elapsed_seconds": 500.041,
+      "free_bytes": 3483373568
+    },
+    {
+      "elapsed_seconds": 505.041,
+      "free_bytes": 3460739072
+    },
+    {
+      "elapsed_seconds": 510.041,
+      "free_bytes": 3451916288
+    },
+    {
+      "elapsed_seconds": 515.041,
+      "free_bytes": 3437764608
+    },
+    {
+      "elapsed_seconds": 520.042,
+      "free_bytes": 3414671360
+    },
+    {
+      "elapsed_seconds": 525.042,
+      "free_bytes": 3135721472
+    }
+  ],
+  "termination_signals": [],
+  "ended_utc": "2026-10-30T20:01:25.703024+00:00",
+  "elapsed_seconds": 525.506,
+  "output": "linux-diagnostics-deps-build.log",
+  "output_sha256": "5aaf4a163cb92ea35137efe740a4ae82092e046922e01e11d7fa71264d66e6d8",
+  "source_after": {
+    "identity_sha256": "f17d5f176e73ef96f06c0a71f629bcd71d89d32629127d1ad1cd1259d2acf131",
+    "map": "sources-f17d5f176e73ef96f06c0a71f629bcd71d89d32629127d1ad1cd1259d2acf131.json"
+  },
+  "locks_after": {
+    "/src/Package.resolved": {
+      "exists": true,
+      "sha256": "9f502d37661b9baeec99123e3804cd0a5683ecd71dd550a58008379d2db285cd",
+      "contents": {
+        "originHash": "fdf3612c16cc33fbb9971bd2bea6ff9f50464284d879955d09a711c8830333f6",
+        "pins": [
+          {
+            "identity": "async-http-client",
+            "kind": "remoteSourceControl",
+            "location": "https://github.com/swift-server/async-http-client.git",
+            "state": {
+              "revision": "4603a8036d921ea999fadb742931546c341f4bd7",
+              "version": "1.35.0"
+            }
+          },
+          {
+            "identity": "console-kit",
+            "kind": "remoteSourceControl",
+            "location": "https://github.com/vapor/console-kit.git",
+            "state": {
+              "revision": "27a3a13fcbc16295f7010d1c119a1c7990291aa7",
+              "version": "5.0.0-beta.2"
+            }
+          },
+          {
+            "identity": "multipart-kit",
+            "kind": "remoteSourceControl",
+            "location": "https://github.com/vapor/multipart-kit.git",
+            "state": {
+              "revision": "a97308911fec948fd47a3d464465114b648e96b2",
+              "version": "5.0.0-beta.2"
+            }
+          },
+          {
+            "identity": "routing-kit",
+            "kind": "remoteSourceControl",
+            "location": "https://github.com/vapor/routing-kit.git",
+            "state": {
+              "revision": "96f0fa9b25a870ec5920ee2eaf69e41a6a610a20",
+              "version": "5.0.0-beta.3"
+            }
+          },
+          {
+            "identity": "swift-algorithms",
+            "kind": "remoteSourceControl",
+            "location": "https://github.com/apple/swift-algorithms.git",
+            "state": {
+              "revision": "87e50f483c54e6efd60e885f7f5aa946cee68023",
+              "version": "1.2.1"
+            }
+          },
+          {
+            "identity": "swift-asn1",
+            "kind": "remoteSourceControl",
+            "location": "https://github.com/apple/swift-asn1.git",
+            "state": {
+              "revision": "3b6410f7dee09eb33cdd26260c5fd47fda19b0e2",
+              "version": "1.7.3"
+            }
+          },
+          {
+            "identity": "swift-async-algorithms",
+            "kind": "remoteSourceControl",
+            "location": "https://github.com/apple/swift-async-algorithms.git",
+            "state": {
+              "revision": "3da39bbc4e687d4192af7c9cf4eab805745a0b9c",
+              "version": "1.1.5"
+            }
+          },
+          {
+            "identity": "swift-atomics",
+            "kind": "remoteSourceControl",
+            "location": "https://github.com/apple/swift-atomics.git",
+            "state": {
+              "revision": "0442cb5a3f98ab802acb777929fdb446bda11a34",
+              "version": "1.3.1"
+            }
+          },
+          {
+            "identity": "swift-certificates",
+            "kind": "remoteSourceControl",
+            "location": "https://github.com/apple/swift-certificates.git",
+            "state": {
+              "revision": "ff86b924ead66f853b8baf91f3c41926a8f36177",
+              "version": "1.21.0"
+            }
+          },
+          {
+            "identity": "swift-collections",
+            "kind": "remoteSourceControl",
+            "location": "https://github.com/apple/swift-collections",
+            "state": {
+              "revision": "a0cb0954ecb21e4e31b0070e6ed5674e8556685a",
+              "version": "1.6.0"
+            }
+          },
+          {
+            "identity": "swift-configuration",
+            "kind": "remoteSourceControl",
+            "location": "https://github.com/apple/swift-configuration.git",
+            "state": {
+              "revision": "8bae88f79dbddec793390c5bf3e2abb4ac2ece42",
+              "version": "1.2.2"
+            }
+          },
+          {
+            "identity": "swift-crypto",
+            "kind": "remoteSourceControl",
+            "location": "https://github.com/apple/swift-crypto.git",
+            "state": {
+              "revision": "1c80d3aff53fedc445b60692980cb4f19a618657",
+              "version": "5.0.1"
+            }
+          },
+          {
+            "identity": "swift-distributed-tracing",
+            "kind": "remoteSourceControl",
+            "location": "https://github.com/apple/swift-distributed-tracing.git",
+            "state": {
+              "revision": "cc504a45f6ce73ce6067837d7ac19fa67b229a56",
+              "version": "1.5.0"
+            }
+          },
+          {
+            "identity": "swift-http-api-proposal",
+            "kind": "remoteSourceControl",
+            "location": "https://github.com/apple/swift-http-api-proposal.git",
+            "state": {
+              "revision": "87932ba04479c080ff63e0cd7834e093afcf017a",
+              "version": "0.2.1"
+            }
+          },
+          {
+            "identity": "swift-http-server",
+            "kind": "remoteSourceControl",
+            "location": "https://github.com/swift-server/swift-http-server.git",
+            "state": {
+              "revision": "cc494f5ceebd06727c6e250bb502c405f912836b",
+              "version": "0.3.0"
+            }
+          },
+          {
+            "identity": "swift-http-structured-headers",
+            "kind": "remoteSourceControl",
+            "location": "https://github.com/apple/swift-http-structured-headers.git",
+            "state": {
+              "revision": "933538faa42c432d385f02e07df0ace7c5ecfc47",
+              "version": "1.7.0"
+            }
+          },
+          {
+            "identity": "swift-http-types",
+            "kind": "remoteSourceControl",
+            "location": "https://github.com/apple/swift-http-types",
+            "state": {
+              "revision": "bff4b6903cdc99dda49649dd52f46c11cfd3ed50",
+              "version": "1.8.0"
+            }
+          },
+          {
+            "identity": "swift-json",
+            "kind": "remoteSourceControl",
+            "location": "https://github.com/ThorFuchs/Swift-JSON.git",
+            "state": {
+              "revision": "8557badef562cf2f059e964c113d4a7f60ecbe6c",
+              "version": "1.7.0"
+            }
+          },
+          {
+            "identity": "swift-log",
+            "kind": "remoteSourceControl",
+            "location": "https://github.com/apple/swift-log.git",
+            "state": {
+              "revision": "4038b6a4f74a1426f47eb1dd5b4bb5628a15d597",
+              "version": "1.16.1"
+            }
+          },
+          {
+            "identity": "swift-metrics",
+            "kind": "remoteSourceControl",
+            "location": "https://github.com/apple/swift-metrics.git",
+            "state": {
+              "revision": "9467f9cc3c32b4386fad1ecc4618328887ef5758",
+              "version": "2.12.0"
+            }
+          },
+          {
+            "identity": "swift-nio",
+            "kind": "remoteSourceControl",
+            "location": "https://github.com/apple/swift-nio.git",
+            "state": {
+              "revision": "6db9d9abd92ad7399b8a564cafbb87d3507245fa",
+              "version": "2.104.0"
+            }
+          },
+          {
+            "identity": "swift-nio-extras",
+            "kind": "remoteSourceControl",
+            "location": "https://github.com/apple/swift-nio-extras.git",
+            "state": {
+              "revision": "41449336c8ecfadac6b4b5be75f9c3c306e61ced",
+              "version": "1.35.1"
+            }
+          },
+          {
+            "identity": "swift-nio-http2",
+            "kind": "remoteSourceControl",
+            "location": "https://github.com/apple/swift-nio-http2.git",
+            "state": {
+              "revision": "0f3e54e29c944c2e835ad52159da7d9e1c94ac69",
+              "version": "1.46.0"
+            }
+          },
+          {
+            "identity": "swift-nio-ssl",
+            "kind": "remoteSourceControl",
+            "location": "https://github.com/apple/swift-nio-ssl.git",
+            "state": {
+              "revision": "322f3c2a4a21df31c84ca416bf65ee5e9059e440",
+              "version": "2.37.5"
+            }
+          },
+          {
+            "identity": "swift-nio-transport-services",
+            "kind": "remoteSourceControl",
+            "location": "https://github.com/apple/swift-nio-transport-services.git",
+            "state": {
+              "revision": "67787bb645a5e67d2edcdfbe48a216cc549222d5",
+              "version": "1.28.0"
+            }
+          },
+          {
+            "identity": "swift-numerics",
+            "kind": "remoteSourceControl",
+            "location": "https://github.com/apple/swift-numerics.git",
+            "state": {
+              "revision": "0c0290ff6b24942dadb83a929ffaaa1481df04a2",
+              "version": "1.1.1"
+            }
+          },
+          {
+            "identity": "swift-service-context",
+            "kind": "remoteSourceControl",
+            "location": "https://github.com/apple/swift-service-context.git",
+            "state": {
+              "revision": "d0997351b0c7779017f88e7a93bc30a1878d7f29",
+              "version": "1.3.0"
+            }
+          },
+          {
+            "identity": "swift-service-lifecycle",
+            "kind": "remoteSourceControl",
+            "location": "https://github.com/swift-server/swift-service-lifecycle.git",
+            "state": {
+              "revision": "a18ee16b8039866fd919bdb4e8e906882d4ecc75",
+              "version": "2.13.0"
+            }
+          },
+          {
+            "identity": "swift-syntax",
+            "kind": "remoteSourceControl",
+            "location": "https://github.com/swiftlang/swift-syntax.git",
+            "state": {
+              "revision": "4799286537280063c85a32f09884cfbca301b1a1",
+              "version": "602.0.0"
+            }
+          },
+          {
+            "identity": "swift-system",
+            "kind": "remoteSourceControl",
+            "location": "https://github.com/apple/swift-system.git",
+            "state": {
+              "revision": "869129b7bf4ecc57b97d0193ad29690ca2134750",
+              "version": "1.8.1"
+            }
+          },
+          {
+            "identity": "vapor",
+            "kind": "remoteSourceControl",
+            "location": "https://github.com/vapor/vapor.git",
+            "state": {
+              "revision": "88754c79b3bb298e2ff2765b092691aae8c757b1",
+              "version": "5.0.0-beta.4"
+            }
+          }
+        ],
+        "version": 3
+      }
+    }
+  },
+  "disk_after": {
+    "total": 33636024320,
+    "used": 28765552640,
+    "free": 3135717376
+  },
+  "git_after": {
+    "argv": [
+      "git",
+      "status",
+      "--short",
+      "--branch"
+    ],
+    "exit_status": 128,
+    "stdout": "",
+    "stderr": "fatal: not a git repository (or any parent up to mount point /)\nStopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).\n"
+  },
+  "observed_processes_after": {
+    "argv": [
+      "ps",
+      "-axo",
+      "pid,ppid,etime,pcpu,comm"
+    ],
+    "exit_status": 0,
+    "stdout": "",
+    "stderr": ""
+  }
+}

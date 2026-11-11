@@ -1,0 +1,14 @@
+{
+  "status": "passed-scoped",
+  "tests": 6,
+  "ignored_package_files": {
+    "@package/Package.resolved": "65cb5eb52fc3afab0dcd632a01c5731cc9244577947c402a3ed61c323865d12e",
+    "@package/Package.swift": "b323539ead64543e03432494d486d12fefb5b7ef8c62c807be611ece66450b6a",
+    "@package/Sources/StackHost/DemoHost.swift": "fe342a7309581c6fb17b989384545b160b528b5c7dc16ee3cd3439dd16f38430",
+    "@package/Sources/StackHost/main.swift": "69dee55a3b7bef9df7e4de55d29773307948bee6813861149c027520f3487a32",
+    "@package/Tests/ContentCorePortableChecks/PublicCoreTests.swift": "f781c033f58a0ab47f12a385722623fee1d64dc16d571c84a2a1fcc345ba2e55"
+  },
+  "control": "actual recorder CLI against isolated host, /usr/bin/true; not a native build",
+  "initial_failure": "The old qualification test script produced two failures and one error under the obsolete Xcode-beta profile; output was observed interactively, not retained as a standalone raw file.",
+  "scope": "Current recorder and synthetic platform-profile controls, not clean CI or native Linux evidence"
+}

@@ -6,7 +6,7 @@ Integrate exact JSON values, explicit native Codable conversion and reusable off
 
 Choose the exact path when decimal mathematics and decoded Unicode scalar member identity matter. Choose the typed content coder when the requested Swift model intentionally narrows that domain. Registration is opt-in and configured before application construction; the library does not replace Vapor's defaults automatically.
 
-This source catalog belongs to an unapproved RC1 engineering preview. The accepted dependency baseline is Swift-JSON 1.7.0 with Vapor 5.0.0-beta.4 and macOS 27. Qualification is bound to actual source/tool/command receipts; catalog presence alone proves neither native compilation, public-example execution nor hosted-site acceptance. Mac ordinary results do not establish sanitizer or native Linux support.
+This source catalog belongs to an unapproved RC1 engineering preview. The new dependency baseline is Swift-JSON 1.9.0 with Vapor 5.0.0-beta.4 and macOS 27. Qualification is bound to actual source/tool/command receipts; catalog presence alone proves neither native compilation, public-example execution nor hosted-site acceptance. Historical results for 1.7.0 do not qualify this new graph.
 
 The host owns transport admission, status codes, authentication and confidential logging. Parsing, writing, coding and schema operations have separate finite limits; the adapter makes no combined CPU/RSS/time guarantee.
 

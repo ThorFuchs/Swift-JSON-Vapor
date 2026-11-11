@@ -1,0 +1,45 @@
+{
+  "scope": "Recorder source identity and portable maintenance controls",
+  "files": {
+    "EXECUTED.json": {
+      "sha256": "50fa2981c179094bd54d7245555c9b4fd74ef702600d35ceb0b34c90326d3408",
+      "bytes": 1056
+    },
+    "README.md": {
+      "sha256": "2f0fb3b2b0b9f84a5810065d88f622ec2dc8ff194608d1c8d265e5aca4200ad4",
+      "bytes": 1106
+    },
+    "ignored-package-map.json": {
+      "sha256": "5976e85d5924fc829c95ab31466d777df5add3ddf84445d61f39303f6848c116",
+      "bytes": 50640
+    },
+    "ignored-package-map.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "maintenance-tests.log": {
+      "sha256": "4ae205e0b861186bc5dae9270a0fe8d3c2112b633efcc3dcae37e3550db96020",
+      "bytes": 639
+    },
+    "qualify.py": {
+      "sha256": "8d08abba019f9057bd2fc7603f49fed23673ae7853f528d624a7b9d80900b08a",
+      "bytes": 19367
+    },
+    "sources-782e983e7c3a52048e9d65e4cf6e28977a13a8e7131f8b54fdca3bc7fbecce21.json": {
+      "sha256": "6fc6475ec22ad8abf0f98cb85c6a5d4820a141086232671280bb156e8fd2aa4b",
+      "bytes": 140217
+    },
+    "test_qualification_tools.py": {
+      "sha256": "031a9fd597f774281135f161d645e4dcae16f498e495a4672ba6797c0140f0e1",
+      "bytes": 7734
+    },
+    "toolchain-a4bfe076460278ad34d1224b03a4bf74ab1e9cb1840335442b47b52b22c6feca.json": {
+      "sha256": "541fd821c0a59e91d7e7d70f0933097360479ba14a3d739abdf00a477ffbd870",
+      "bytes": 6184
+    },
+    "wave.lock": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    }
+  }
+}

@@ -98,7 +98,7 @@ def check():
     for identity in ['swift-json', 'vapor']:
         if pins[identity] not in readme:
             raise ValueError('README omits actual pin: ' + identity)
-    if 'CONDITIONAL' not in readme:
+    if not any(label in readme for label in ('CONDITIONAL', 'HOLD')):
         raise ValueError('Current unapproved maturity label missing')
     return {'status': 'passed', 'scope': 'Offline allowlisted source/file-link/fence checks only; fragments not compiled, compiler symbols/anchors/external URLs not resolved',
             'date': datetime.datetime.now(datetime.timezone.utc).isoformat(),

@@ -1,0 +1,12 @@
+{
+  "status": "source-reviewed-not-compiled",
+  "revision": "8557badef562cf2f059e964c113d4a7f60ecbe6c",
+  "files": {
+    "Sources/JSONTransform/JSONTransformProgram.swift": "9678d33c6ed56a30e5dfb1a1ea62c3ac5950a04a69d76f08bc41800cbef965fa",
+    "Sources/JSONTransform/JSONTransformExecution.swift": "2d8f9c5bd01639c3146d20085a3a3db1a505ef1bdf98beeb05696253be0b1c86",
+    "Sources/JSON/Number/JSONNumberConversions.swift": "da3f8a64315704a9fd565a0b4de57c742a527dd9069fb03597e4aa2b29f53f33"
+  },
+  "content_commit": "4df69ee2a7f5f9cf92d12dff1fde4c83a2d0a0f7",
+  "native_or_resolver": "not-run: 4 GB admission reserve unavailable",
+  "baseline_migration": "proposed, not adopted"
+}

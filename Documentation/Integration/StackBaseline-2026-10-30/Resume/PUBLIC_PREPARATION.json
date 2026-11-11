@@ -1,0 +1,6 @@
+{
+  "source_commit": "1f4ce6c8fdc126c3598ee0ab21ac90063027cbe9",
+  "path": "/private/tmp/sjv-stack-public-core-20261030/Examples/PublicCoreConsumer",
+  "scope": "Frozen public consumer outside both repositories; JSON revision changed in isolated manifest; no lock or build seeded; manifest root points to isolated ContentCandidate; recorder rejected SCC_ROOT_CHECKOUT environment override before launch",
+  "manifest_sha256": "99c5f90730c478c8a6746fae18970931113146fc8bd8ae4c4878130bf4b4e10c"
+}

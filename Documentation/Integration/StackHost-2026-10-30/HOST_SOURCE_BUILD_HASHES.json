@@ -1,0 +1,6 @@
+{
+  "Package.resolved": "65cb5eb52fc3afab0dcd632a01c5731cc9244577947c402a3ed61c323865d12e",
+  "Package.swift": "b20d419ca932ca3cff3ca2c31635a161c3fa06114e90248c1b6d6a998f13f046",
+  "Sources/StackHost/DemoHost.swift": "fe342a7309581c6fb17b989384545b160b528b5c7dc16ee3cd3439dd16f38430",
+  "Sources/StackHost/main.swift": "0d130e8b6958fe46f5e659fb89706ef2dff5761edbc62f99229e0adee788c301"
+}

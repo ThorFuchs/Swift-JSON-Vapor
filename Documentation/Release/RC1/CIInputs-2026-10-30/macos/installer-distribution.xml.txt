@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<installer-gui-script minSpecVersion="1">
+    <pkg-ref id="org.swift.640202609131a">
+        <bundle-version>
+            <bundle id="swift-build.SWBWebAssemblyPlatform.resources" path="usr/share/pm/SwiftBuild_SWBWebAssemblyPlatform.bundle"/>
+            <bundle id="swift-build.SWBUniversalPlatform.resources" path="usr/share/pm/SwiftBuild_SWBUniversalPlatform.bundle"/>
+            <bundle CFBundleShortVersionString="1.0" id="org.swift.PlaygroundLogger" path="Developer/Platforms/MacOSX.platform/Developer/Library/PrivateFrameworks/PlaygroundLogger.framework"/>
+            <bundle id="swift-crypto.CCryptoBoringSSL.resources" path="usr/share/pm/swift-crypto_CCryptoBoringSSL.bundle"/>
+            <bundle CFBundleShortVersionString="21.0.0" CFBundleVersion="21.0.0" id="com.apple.LLDB.framework" path="System/Library/PrivateFrameworks/LLDB.framework"/>
+            <bundle id="swift-crypto.Crypto.resources" path="usr/share/pm/swift-crypto_Crypto.bundle"/>
+            <bundle CFBundleShortVersionString="1.0" CFBundleVersion="6.4.20260913101" id="org.swift.sourcekitdInProc" path="usr/lib/sourcekitdInProc.framework"/>
+            <bundle id="swift-build.SWBGenericUnixPlatform.resources" path="usr/share/pm/SwiftBuild_SWBGenericUnixPlatform.bundle"/>
+            <bundle id="swift-crypto.-CryptoExtras.resources" path="usr/share/pm/swift-crypto__CryptoExtras.bundle"/>
+            <bundle id="swift-build.SWBWindowsPlatform.resources" path="usr/share/pm/SwiftBuild_SWBWindowsPlatform.bundle"/>
+            <bundle CFBundleShortVersionString="1.0" id="com.apple.dt.PlaygroundSupport" path="Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks/PlaygroundSupport.framework"/>
+            <bundle CFBundleShortVersionString="1.0" CFBundleVersion="6.4.20260913101" id="org.swift.sourcekitd" path="usr/lib/sourcekitd.framework"/>
+            <bundle CFBundleShortVersionString="1.0" CFBundleVersion="6.4.20260913101" id="org.swift.SourceKitService.6.4.20260913101_default" path="usr/lib/sourcekitd.framework/Versions/A/XPCServices/SourceKitService.xpc"/>
+            <bundle id="swiftpm.SBOMModel.resources" path="usr/share/pm/SwiftPM_SBOMModel.bundle"/>
+            <bundle id="swift-crypto.CCryptoBoringSSLShims.resources" path="usr/share/pm/swift-crypto_CCryptoBoringSSLShims.bundle"/>
+            <bundle id="swift-build.SWBAndroidPlatform.resources" path="usr/share/pm/SwiftBuild_SWBAndroidPlatform.bundle"/>
+            <bundle id="swift-build.SWBQNXPlatform.resources" path="usr/share/pm/SwiftBuild_SWBQNXPlatform.bundle"/>
+            <bundle id="swift-build.SWBCore.resources" path="usr/share/pm/SwiftBuild_SWBCore.bundle"/>
+            <bundle id="swiftpm.SBOMModelTests.resources" path="usr/share/pm/SwiftPM_SBOMModelTests.bundle"/>
+            <bundle id="swift-build.SWBApplePlatform.resources" path="usr/share/pm/SwiftBuild_SWBApplePlatform.bundle"/>
+            <bundle id="swift-crypto.CryptoBoringWrapper.resources" path="usr/share/pm/swift-crypto_CryptoBoringWrapper.bundle"/>
+            <bundle CFBundleShortVersionString="1.0" id="com.apple.dt.XCPlayground" path="Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks/XCPlayground.framework"/>
+        </bundle-version>
+    </pkg-ref>
+    <options customize="never" require-scripts="false" hostArchitectures="x86_64,arm64"/>
+    <title>Swift Open Source Xcode Toolchain</title>
+    <domains enable_anywhere="false" enable_currentUserHome="true" enable_localSystem="true"/>
+    <allowed-os-versions>
+        <os-version min="10.11"/>
+    </allowed-os-versions>
+    <choices-outline>
+        <line choice="default">
+            <line choice="org.swift.640202609131a"/>
+        </line>
+    </choices-outline>
+    <choice id="default"/>
+    <choice id="org.swift.640202609131a" visible="false">
+        <pkg-ref id="org.swift.640202609131a"/>
+    </choice>
+    <pkg-ref id="org.swift.640202609131a" version="6.4.20260913101" onConclusion="none" installKBytes="5077967">#swift-6.4.0-RELEASE-osx-package.pkg</pkg-ref>
+</installer-gui-script>

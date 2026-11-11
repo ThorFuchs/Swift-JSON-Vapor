@@ -1,0 +1,30 @@
+{
+  "scope": "Receipts and genuine locks; no new test pass implied",
+  "files": {
+    "Dockerfile.txt": "d8e9862464eaaeb04c8a1b5d708528bafaaf28f895a845444c1641299245dd3a",
+    "asan-artifact.json": "7c1a08d9e5d6c5d334b3eef2a37cc6fe4d731ef98ab95425739158f73a01147e",
+    "derived-image.json": "a90754a2980b7faf8cffe1304433f810eedff34acb4638993ce29a01af975b90",
+    "empty-xctest-compile.log": "917932ff285cbb062ee6709d2c1caec2043202e79f592a6ecfd756eb1fb1457d",
+    "empty-xctest-control.json": "f0fce3a5397fe7612f3b7d16236c078f5b489b51314044f9db3cd5e80f712474",
+    "empty-xctest-control.swift": "52100a9bb558ce8555b261061db1698bfd86723664ad92af9cdf46a5bd5c702f",
+    "empty-xctest-run.log": "f6c5183aafbc5e885128d90aa948a49e6ff78e7422cadb821cfa6fe94d0313e1",
+    "graph.json": "5cd3d6db8c419478722249927bbcbc75b31e9be6ddfe67290457575a6902d594",
+    "graph.log": "5cd3d6db8c419478722249927bbcbc75b31e9be6ddfe67290457575a6902d594",
+    "host.json": "6022a027c98f6e36f95bb1d31721218a9b32ff794f4e3f495a55ef3bc5e41e55",
+    "image-build.log": "2d6b8947a8f312653ec3b7635cfe4f9a024b8ff6dc573775a4a49b8196ca5a5d",
+    "image-index.json": "31d14d727f4451f25e29bac9c42563a098c39ac66415e8bad970f48038e38aca",
+    "linux-x64-asan-runtime-proof.json": "cea566454877382bc0e9e9b8cb0745c99accbe68643908a34912edd1a842f51e",
+    "linux-x64-asan-runtime-proof.log": "e29ad8d68e312debb7963b9ee302d6d15c078125e231db0cfd633349f5239995",
+    "linux-x64-asan-swift-testing.json": "e21e54b65b815a63c4de7150f365781e362244079579d77c8123f87d1be4622b",
+    "linux-x64-asan-swift-testing.log": "8ef694b94936972c9d264399e711f13d439c15ca09a4df0e893099b4c0c75d2d",
+    "linux-x64-asan.json": "301ff911baef08d071ff00751efdc5bc49f4d80477cae578e6908ccd9ad11e22",
+    "linux-x64-asan.log": "632314d263c0439ca337d852dc562886b8b83209c6a0e0bcec08237acbef73ba",
+    "profile.json": "1408d9c9c5f9db229372a18563793caa2e35702089884fc3621328d77b89df4e",
+    "sources-f17d5f176e73ef96f06c0a71f629bcd71d89d32629127d1ad1cd1259d2acf131.json": "85bc2603c3eb383df95cf855055f6f067a10b4866e335d23f18a0d8ab68fe7d8",
+    "toolchain-16c762a2a3a159448f86325c6cce1fcb424475f62c43e68e4e355c018c9257ce.json": "21acd3ec40b56d7d1f12f2c2c354614c2e07cbd0dc94ce54f0bb797863cdf0dc",
+    "toolchain-87df57f4017c39e2e4f54ddb52799eb57e6a227b5dd7c5bac3d4cd2a0aaa345c.json": "09e5451659c398ad9f9559a606ce0527e7c2bcfd1c1a6e1a350ee8fd58b80ec5",
+    "toolchain-bf2f20db080d3815175042ab487c0e43803c16361647db577ac7ca444d37b13a.json": "85720111c144a56f72ea51ef94c575368f724424c84b29537aa2470407b42377",
+    "Locks/Package.resolved": "9f502d37661b9baeec99123e3804cd0a5683ecd71dd550a58008379d2db285cd",
+    "Locks/Examples/VaporServer/Package.resolved": "1fca224f2b1758475adcc09011a6a5242c9984f2e70bec5e660fd20296a2fdd0"
+  }
+}

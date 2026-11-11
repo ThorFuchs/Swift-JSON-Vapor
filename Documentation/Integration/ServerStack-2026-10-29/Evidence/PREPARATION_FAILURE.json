@@ -1,0 +1,5 @@
+{
+  "scope": "Snapshot preparation failed before extraction; not native execution",
+  "error": "Python 3.9 tarfile.extractall does not accept filter",
+  "correction": "Validate every archive member as relative regular file/directory without parent traversal, then extract; no symlinks accepted"
+}

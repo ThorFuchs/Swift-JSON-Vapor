@@ -6,6 +6,10 @@ Draft started 28 October 2026 · Decisions updated 29 October 2026 · No impleme
 
 Read alongside [the repository audit](AUDIT_2026-10-28.md) and [the draft RC1 specification](SPEC_DRAFT.md). This is our maintained product roadmap; V0–V3 remain historical evidence, not the next control-tower handoff.
 
+**Progress update, 30 October 2026:** the [macOS ARM64 ASan suite and instrumented TCP demo](ASan-2026-10-30/README.md) and scoped native Linux x86_64 ASan suite have passed; the default Linux XCTest runner leak remains recorded for release review. TSan is compile-blocked on both platforms without an accepted exception. The separate [server-stack integration ledger](../../Integration/README.md) records scoped combined-host results; Content issuance and rich integration remain open. These results do not approve an RC or publication.
+The [recorder maintenance controls](Recorder-2026-10-30/README.md) now use test-only profiles and bind isolated packages under excluded directories; broader clean automation remains unqualified.
+The [Linux x86_64 Codespace ASan run](LinuxASan-2026-10-30/README.md) passed all 28 Swift Testing cases with ASan and leak detection, but the default command failed on a separately reproducible empty-XCTest leak. The [follow-up](LinuxNative-2026-10-30/README.md) identifies an XCTest ownership cycle and records passing Linux Debug/Release, scoped compiler diagnostics, independent consumer and 60 TCP witnesses, plus an isolated TSan compiler blocker. Exact candidate binding, release review and clean CI remain open.
+
 ## Decisions made and still needed
 
 | Decision | State | Draft position |

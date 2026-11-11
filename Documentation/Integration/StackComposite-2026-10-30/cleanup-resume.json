@@ -1,0 +1,10 @@
+{
+  "time_utc": "2026-10-30T11:18:52.851787+00:00",
+  "removed": [
+    ".qualification/StackBaseline-2026-10-30/lanes/portable",
+    ".qualification/StackBaseline-2026-10-30/lanes/public-core"
+  ],
+  "scope": "Completed isolated reproducible caches/build/checkouts only; source, locks, logs, diagnostics, graph and indexed receipts preserved. Content lane retained.",
+  "free_bytes_before": 7004160000,
+  "free_bytes_after": 7577600000
+}

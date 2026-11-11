@@ -1,0 +1,16 @@
+{
+  "source_sha256": "52100a9bb558ce8555b261061db1698bfd86723664ad92af9cdf46a5bd5c702f",
+  "compile_argv": [
+    "/usr/bin/swiftc",
+    "-sanitize=address",
+    "/src/.qualification/Codespace-ASan/empty-xctest-control.swift",
+    "-o",
+    "/src/.qualification/Codespace-ASan/empty-xctest-control"
+  ],
+  "compile_exit": 0,
+  "scope": "Independent empty XCTest control, not shipping suite; default leak detection",
+  "run_exit": 1,
+  "binary_sha256": "3dc71b8f49c198017aed0fa2520c71c45b54caa90563186e16a543c1ee33e900",
+  "leak_report": true,
+  "empty_suite": true
+}

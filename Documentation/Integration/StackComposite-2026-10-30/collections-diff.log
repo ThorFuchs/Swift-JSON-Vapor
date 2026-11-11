@@ -1,0 +1,64 @@
+ .github/workflows/pull_request.yml                 |  14 +-
+ Package.swift                                      |   1 +
+ README.md                                          |   2 +
+ .../RigidArray+ContainerOperations.swift           |  54 ++-
+ .../RigidArray/RigidArray+Deprecated.swift         |  50 ++
+ .../RigidArray/RigidArray+Replacements.swift       |   6 +-
+ .../BasicContainers/RigidArray/RigidArray.swift    |  95 ----
+ .../RigidSet/RigidSet+Hashable.swift               |   1 +
+ .../RigidSet/RigidSet+Insertions.swift             |   5 +
+ .../UniqueArray/UniqueArray+Append.swift           |   3 +-
+ .../UniqueArray+ContainerOperations.swift          |  25 +
+ .../UniqueArray/UniqueArray+Deprecated.swift       |  33 ++
+ .../BasicContainers/UniqueArray/UniqueArray.swift  |  78 ---
+ .../BitCollections/BitArray/BitArray+Shifts.swift  |  16 +-
+ .../BitSet+SetAlgebra formIntersection.swift       |   2 +-
+ .../BitSet/BitSet+SetAlgebra intersection.swift    |   2 +-
+ Sources/BitCollections/BitSet/BitSet.Counted.swift |   4 +-
+ Sources/ContainersPreview/CMakeLists.txt           |   1 +
+ .../Conformances/UniqueDeque+Container.swift       |   8 +-
+ .../Conformances/UniqueSet+Container.swift         |   2 +-
+ .../Container/BidirectionalContainer.swift         |  21 +-
+ .../Protocols/Container/MutableContainer.swift     |   1 +
+ .../Iterable/BorrowingIteratorProtocol+Map.swift   |   1 +
+ .../Protocols/Producer/Producer+Filter.swift       |   8 +-
+ .../Protocols/Producer/Producer+Map.swift          |  23 +-
+ .../Protocols/Producer/Producer.swift              |  20 +-
+ Sources/DequeModule/Deque/Deque+Collection.swift   |   4 +-
+ Sources/DequeModule/Deque/Deque+Extras.swift       |   2 +-
+ .../RigidDeque/RigidDeque+Prepend.swift            |  11 +-
+ .../RigidDeque/RigidDeque+Testing.swift            |   9 +-
+ .../UniqueDeque/UniqueDeque+Prepend.swift          |  12 +-
+ Sources/DequeModule/_UnsafeDequeHandle.swift       |   4 +-
+ .../Strideable+LimitHelpers.swift                  |   4 +-
+ Sources/OrderedCollections/CMakeLists.txt          |   2 +-
+ .../{_UnsafeBitset.swift => UnsafeBitset.swift}    |   0
+ .../Operations/BigString+RemoveSubrange.swift      |   7 +-
+ .../SortedSet/SortedSet+SetAlgebra.swift           |   4 +-
+ Sources/SpanPreview/InputSpan.swift                |   9 +-
+ .../SpanPreview/OutputSpan+InputSpanHelpers.swift  |   3 +-
+ Tests/BasicContainersTests/RigidArrayTests.swift   | 188 ++++++--
+ Tests/BasicContainersTests/RigidSetTests.swift     |  72 +++
+ Tests/BasicContainersTests/UniqueArrayTests.swift  |  57 ++-
+ Tests/BasicContainersTests/UniqueSetTests.swift    |  33 ++
+ Tests/BitCollectionsTests/BitArrayTests.swift      |  81 ++++
+ .../BitCollectionsTests/BitSet.Counted Tests.swift |  26 +
+ .../SetAlgebraMemberIdentityTests.swift            |  26 +
+ .../MutableContainer_Update_Tests.swift            | 141 +-----
+ Tests/ContainersTests/ProducerTests.swift          | 100 ++++
+ Tests/DequeTests/DequeInternals.swift              |  68 +--
+ Tests/DequeTests/RigidDequeTests.swift             | 249 ++++++++--
+ Tests/DequeTests/UniqueDequeTests.swift            | 529 +++++++++++++++++++++
+ Tests/HashTreeCollectionsTests/TreeSet Tests.swift |   7 +
+ .../OrderedDictionary+Values Tests.swift           |  16 +
+ .../OrderedSet.UnorderedView Tests.swift           |  24 +
+ .../OrderedSet/OrderedSetTests.swift               |  20 +
+ Tests/RopeModuleTests/TestBigString.swift          |  50 ++
+ .../SortedSet/SortedSet Tests.swift                |  42 ++
+ Tests/SpanPreviewTests/InputSpanTests.swift        |  34 ++
+ .../OutputSpanInputSpanHelpersTests.swift          |  90 ++++
+ .../ConformanceCheckers/CheckSetAlgebra.swift      |  95 +++-
+ .../CheckSetAlgebraMemberIdentity.swift            | 105 ++++
+ .../MinimalTypes/StaccatoContainer.swift           |  39 +-
+ .../Utilities/DequeLayout.swift                    | 151 ++++++
+ 63 files changed, 2256 insertions(+), 534 deletions(-)

@@ -1,0 +1,16 @@
+/src/.qualification/Codespace-Linux-RC1/lanes/root-tsan/scratch/checkouts/swift-collections/Sources/DequeModule/RigidDeque/RigidDeque+Consumption.swift:207:5: [1;31merror: [1;39mlifetime-dependent variable 'self' escapes its scope[0;0m
+[0;36m205 |[0;0m 
+[0;36m206 |[0;0m     @inlinable
+[0;36m207 |[0;0m     deinit {
+    [0;36m|[0;0m     |- [1;31merror: [1;39mlifetime-dependent variable 'self' escapes its scope[0;0m
+    [0;36m|[0;0m     |- [1;39mnote: [1;39merror in compiler-generated 'deinit'[0;0m
+    [0;36m|[0;0m     `- [1;39mnote: [1;39mit depends on the lifetime of argument 'self'[0;0m
+[0;36m208 |[0;0m       self._buffer1.deinitialize()
+[0;36m209 |[0;0m       self._buffer2.deinitialize()
+    [0;36m:[0;0m
+[0;36m213 |[0;0m       // Inout's dereferencing operation is necessarily declared mutating
+[0;36m214 |[0;0m       // to avoid exclusivity violations.
+[0;36m215 |[0;0m       self._base._pointer.pointee._handle.closeGap(offsets: self._offsetRange)
+    [0;36m|[0;0m       `- [1;39mnote: [1;39mthis use causes the lifetime-dependent value to escape[0;0m
+[0;36m216 |[0;0m     }
+[0;36m217 |[0;0m   }

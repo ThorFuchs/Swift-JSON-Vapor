@@ -1,0 +1,8 @@
+{
+  "commit": "1f4ce6c8fdc126c3598ee0ab21ac90063027cbe9",
+  "archive_file_count_except_manifest": 292,
+  "mismatches": [],
+  "manifest_is_only_intended_revision_replacement": true,
+  "candidate_manifest_sha256": "73a74be9648bc257121fb3e5c935115990b11ffdbf57a6fa64cbf192448c6adf",
+  "scope": "Git archive regular files in Package.swift, Sources and Tests checked; does not attest extra files or full git working tree"
+}

@@ -1,0 +1,731 @@
+Fetching https://github.com/apple/swift-configuration.git from cache
+Fetching https://github.com/apple/swift-nio.git from cache
+Fetching https://github.com/apple/swift-nio-http2.git from cache
+Fetching https://github.com/apple/swift-system.git from cache
+Fetching https://github.com/apple/swift-nio-transport-services.git from cache
+Fetching https://github.com/vapor/vapor.git from cache
+Fetching https://github.com/apple/swift-atomics.git from cache
+Fetched https://github.com/apple/swift-nio-http2.git from cache (0.03s)
+Fetched https://github.com/apple/swift-system.git from cache (0.03s)
+Fetched https://github.com/apple/swift-configuration.git from cache (0.04s)
+Fetched https://github.com/apple/swift-nio.git from cache (0.04s)
+Fetched https://github.com/vapor/vapor.git from cache (0.03s)
+Fetched https://github.com/apple/swift-nio-transport-services.git from cache (0.03s)
+Fetched https://github.com/apple/swift-atomics.git from cache (0.03s)
+Fetching https://github.com/apple/swift-metrics.git from cache
+Fetching https://github.com/vapor/routing-kit.git from cache
+Fetching https://github.com/apple/swift-algorithms.git from cache
+Fetching https://github.com/apple/swift-nio-ssl.git from cache
+Fetching https://github.com/apple/swift-distributed-tracing.git from cache
+Fetching https://github.com/apple/swift-certificates.git from cache
+Fetching https://github.com/swift-server/async-http-client.git from cache
+Fetched https://github.com/vapor/routing-kit.git from cache (0.03s)
+Fetched https://github.com/apple/swift-metrics.git from cache (0.03s)
+Fetched https://github.com/apple/swift-algorithms.git from cache (0.03s)
+Fetched https://github.com/apple/swift-distributed-tracing.git from cache (0.03s)
+Fetched https://github.com/apple/swift-nio-ssl.git from cache (0.03s)
+Fetched https://github.com/apple/swift-certificates.git from cache (0.03s)
+Fetched https://github.com/swift-server/async-http-client.git from cache (0.05s)
+Fetching https://github.com/karwa/swift-url.git from cache
+Fetching https://github.com/apple/swift-crypto.git from cache
+Fetching https://github.com/apple/swift-http-api-proposal.git from cache
+Fetching https://github.com/vapor/multipart-kit.git from cache
+Fetching https://github.com/apple/swift-numerics.git from cache
+Fetching https://github.com/swift-server/swift-service-lifecycle.git from cache
+Fetching https://github.com/apple/swift-nio-extras.git from cache
+Fetched https://github.com/karwa/swift-url.git from cache (0.03s)
+Fetched https://github.com/apple/swift-numerics.git from cache (0.03s)
+Fetched https://github.com/apple/swift-crypto.git from cache (0.03s)
+Fetched https://github.com/apple/swift-http-api-proposal.git from cache (0.03s)
+Fetched https://github.com/vapor/multipart-kit.git from cache (0.03s)
+Fetched https://github.com/swift-server/swift-service-lifecycle.git from cache (0.04s)
+Fetched https://github.com/apple/swift-nio-extras.git from cache (0.03s)
+Fetching https://github.com/ThorFuchs/Swift-Liquid.git from cache
+Fetching https://github.com/apple/swift-log.git from cache
+Fetching https://github.com/vapor/console-kit.git from cache
+Fetching https://github.com/ThorFuchs/Swift-JSON.git from cache
+Fetching https://github.com/apple/swift-async-algorithms.git from cache
+Fetching https://github.com/apple/swift-collections from cache
+Fetching https://github.com/swift-server/swift-http-server.git from cache
+Fetched https://github.com/vapor/console-kit.git from cache (0.03s)
+Fetched https://github.com/ThorFuchs/Swift-Liquid.git from cache (0.04s)
+Fetched https://github.com/apple/swift-log.git from cache (0.04s)
+Fetched https://github.com/ThorFuchs/Swift-JSON.git from cache (0.04s)
+Fetched https://github.com/apple/swift-async-algorithms.git from cache (0.04s)
+Fetched https://github.com/swift-server/swift-http-server.git from cache (0.04s)
+Fetched https://github.com/apple/swift-collections from cache (0.04s)
+Fetching https://github.com/swiftlang/swift-syntax.git from cache
+Fetching https://github.com/apple/swift-service-context.git from cache
+Fetching https://github.com/apple/swift-http-types from cache
+Fetching https://github.com/apple/swift-http-structured-headers.git from cache
+Fetching https://github.com/apple/swift-asn1.git from cache
+Fetched https://github.com/apple/swift-service-context.git from cache (0.03s)
+Fetched https://github.com/apple/swift-http-types from cache (0.03s)
+Fetched https://github.com/apple/swift-http-structured-headers.git from cache (0.03s)
+Fetched https://github.com/apple/swift-asn1.git from cache (0.03s)
+Fetched https://github.com/swiftlang/swift-syntax.git from cache (0.04s)
+Creating working copy for https://github.com/apple/swift-distributed-tracing.git
+Creating working copy for https://github.com/apple/swift-nio-http2.git
+Creating working copy for https://github.com/apple/swift-nio.git
+Creating working copy for https://github.com/apple/swift-metrics.git
+Creating working copy for https://github.com/apple/swift-system.git
+Creating working copy for https://github.com/apple/swift-atomics.git
+Creating working copy for https://github.com/apple/swift-nio-transport-services.git
+Creating working copy for https://github.com/vapor/vapor.git
+Creating working copy for https://github.com/swift-server/async-http-client.git
+Working copy of https://github.com/apple/swift-distributed-tracing.git resolved at 1.5.0
+Creating working copy for https://github.com/vapor/routing-kit.git
+Creating working copy for https://github.com/apple/swift-certificates.git
+Working copy of https://github.com/apple/swift-nio-transport-services.git resolved at 1.28.0
+Creating working copy for https://github.com/apple/swift-nio-ssl.git
+Working copy of https://github.com/swift-server/async-http-client.git resolved at 1.35.0
+Creating working copy for https://github.com/karwa/swift-url.git
+Working copy of https://github.com/vapor/routing-kit.git resolved at 5.0.0-beta.3
+Creating working copy for https://github.com/apple/swift-http-api-proposal.git
+Working copy of https://github.com/apple/swift-certificates.git resolved at 1.21.1
+Working copy of https://github.com/apple/swift-nio.git resolved at 2.104.0
+Working copy of https://github.com/vapor/vapor.git resolved at 88754c79b3bb298e2ff2765b092691aae8c757b1
+Creating working copy for https://github.com/vapor/multipart-kit.git
+Creating working copy for https://github.com/apple/swift-algorithms.git
+Working copy of https://github.com/apple/swift-system.git resolved at 1.8.1
+Working copy of https://github.com/apple/swift-metrics.git resolved at 2.13.0
+Creating working copy for https://github.com/apple/swift-numerics.git
+Working copy of https://github.com/apple/swift-atomics.git resolved at 1.3.1
+Creating working copy for https://github.com/apple/swift-crypto.git
+Creating working copy for https://github.com/ThorFuchs/Swift-Liquid.git
+Working copy of https://github.com/karwa/swift-url.git resolved at 9306a962396a50d7d88e924afcd7ec67226763db
+Creating working copy for https://github.com/apple/swift-configuration.git
+Creating working copy for https://github.com/apple/swift-log.git
+Working copy of https://github.com/apple/swift-nio-http2.git resolved at 1.46.0
+Creating working copy for https://github.com/vapor/console-kit.git
+Working copy of https://github.com/vapor/multipart-kit.git resolved at 5.0.0-beta.2
+Creating working copy for https://github.com/swift-server/swift-service-lifecycle.git
+Working copy of https://github.com/apple/swift-algorithms.git resolved at 1.2.1
+Working copy of https://github.com/ThorFuchs/Swift-Liquid.git resolved at fb81cf4ff01f1bf098ceb5fff65638b1271294e0
+Creating working copy for https://github.com/apple/swift-nio-extras.git
+Creating working copy for https://github.com/swift-server/swift-http-server.git
+Working copy of https://github.com/apple/swift-log.git resolved at 1.16.2
+Working copy of https://github.com/apple/swift-configuration.git resolved at 1.4.0
+Creating working copy for https://github.com/ThorFuchs/Swift-JSON.git
+Working copy of https://github.com/apple/swift-nio-ssl.git resolved at 15e0b9e495786807272dd4891fa4bac76aa43034
+Working copy of https://github.com/swift-server/swift-service-lifecycle.git resolved at 2.13.0
+Working copy of https://github.com/vapor/console-kit.git resolved at 5.0.0-beta.3
+Creating working copy for https://github.com/apple/swift-async-algorithms.git
+Creating working copy for https://github.com/swiftlang/swift-syntax.git
+Creating working copy for https://github.com/apple/swift-collections
+Working copy of https://github.com/swift-server/swift-http-server.git resolved at 0.3.0
+Working copy of https://github.com/apple/swift-nio-extras.git resolved at 1.35.2
+Creating working copy for https://github.com/apple/swift-service-context.git
+Creating working copy for https://github.com/apple/swift-http-types
+Working copy of https://github.com/apple/swift-async-algorithms.git resolved at 1.1.5
+Creating working copy for https://github.com/apple/swift-http-structured-headers.git
+Working copy of https://github.com/apple/swift-service-context.git resolved at 1.3.0
+Working copy of https://github.com/apple/swift-http-structured-headers.git resolved at 1.7.0
+Working copy of https://github.com/apple/swift-numerics.git resolved at 1.1.1
+Working copy of https://github.com/apple/swift-http-types resolved at 1.8.0
+Creating working copy for https://github.com/apple/swift-asn1.git
+Working copy of https://github.com/apple/swift-crypto.git resolved at 5.0.1
+Working copy of https://github.com/apple/swift-asn1.git resolved at 1.7.3
+Working copy of https://github.com/apple/swift-collections resolved at 1.6.0
+Working copy of https://github.com/swiftlang/swift-syntax.git resolved at 602.0.0
+Working copy of https://github.com/ThorFuchs/Swift-JSON.git resolved at 8557badef562cf2f059e964c113d4a7f60ecbe6c
+Working copy of https://github.com/apple/swift-http-api-proposal.git resolved at 0.2.1
+Building for production...
+[Computing dependencies]
+[Provisioning 6 / 159]
+[Constructing description]
+[Pre-planning 1 / 3040]
+[Planning 1 / 3040]
+[Planning 1285 / 3040]
+[Planning 1957 / 3040]
+[Planning 2923 / 3040]
+[Creating build graph]
+[Constructing 1036 / 7539]
+[Starting]
+[88 / 1975] X509
+[235 / 1975] NIOHTTPCompression
+[404 / 1975] DequeModule
+[569 / 1975]
+[586 / 1975] swift-crypto_Crypto
+[599 / 1975]
+[602 / 1994] _NIODataStructures
+[606 / 1998] SwiftASN1
+[609 / 2016] NetworkTypes
+[611 / 2023] Logging
+[613 / 2044] JSON
+[614 / 2045] InternalCollectionsUtilities
+[616 / 2081] CryptoBoringWrapper
+[617 / 2116] Crypto
+[619 / 2119] ConcurrencyHelpers
+[620 / 2120] Atomics
+[623 / 2136]
+[627 / 2136]
+[631 / 2136]
+[635 / 2136]
+[639 / 2136]
+[643 / 2136]
+[645 / 2136] NetworkTypes
+[648 / 2136]
+[652 / 2136] ServiceContextModule
+[671 / 2136] ServiceContextModule
+[674 / 2136]
+[681 / 2136]
+[684 / 2136]
+[694 / 2136]
+[698 / 2136]
+[702 / 2136]
+[706 / 2136]
+[709 / 2136]
+[711 / 2136]
+[714 / 2136]
+[718 / 2136]
+[721 / 2136]
+[725 / 2136]
+[726 / 2136]
+[728 / 2136]
+[731 / 2136] NIOConcurrencyHelpers
+[732 / 2136] Logging
+[732 / 2136] NIOConcurrencyHelpers
+[735 / 2136] CoreMetrics
+[745 / 2136] ConcurrencyHelpers
+[757 / 2136]
+[758 / 2136]
+[767 / 2136]
+[770 / 2136] SystemPackage
+[771 / 2136]
+[774 / 2136]
+[776 / 2136]
+[778 / 2136]
+[779 / 2136] Liquid
+[780 / 2136]
+[783 / 2136] SystemPackage
+[789 / 2136]
+[791 / 2136]
+[793 / 2136]
+[794 / 2136]
+[797 / 2136]
+[798 / 2136] SwiftASN1
+[799 / 2136] HTTPTypes
+[810 / 2136] CryptoBoringWrapper
+[811 / 2136] Atomics
+[819 / 2136] Crypto
+[831 / 2136]
+[833 / 2136]
+[835 / 2136]
+[836 / 2136]
+[839 / 2136]
+[841 / 2136]
+[843 / 2136]
+[845 / 2136] CNIOBoringSSL
+[847 / 2136]
+[848 / 2136]
+[850 / 2136]
+[851 / 2136] CNIOBoringSSL
+[852 / 2136]
+[854 / 2136]
+[855 / 2136] CNIOBoringSSL
+[856 / 2136] JSON
+[856 / 2136] Liquid
+[857 / 2136] CNIOBoringSSL
+[860 / 2136] Liquid
+[865 / 2136] CNIOBoringSSL
+[866 / 2136] CNIOBoringSSL
+[871 / 2136] CNIOBoringSSL
+[873 / 2136] CNIOBoringSSL
+[875 / 2136] CNIOBoringSSL
+[876 / 2136] CNIOBoringSSL
+[877 / 2136] CNIOBoringSSL
+[878 / 2136] CNIOBoringSSL
+[879 / 2136] CNIOBoringSSL
+[880 / 2136] CNIOBoringSSL
+[881 / 2136] CNIOBoringSSL
+[882 / 2136] CNIOBoringSSL
+[883 / 2136] CNIOBoringSSL
+[884 / 2136] CNIOBoringSSL
+[885 / 2136] CNIOBoringSSL
+[886 / 2136] CNIOBoringSSL
+[887 / 2136] CNIOBoringSSL
+[888 / 2136] CNIOBoringSSL
+[889 / 2136] CNIOBoringSSL
+[890 / 2136] CNIOBoringSSL
+[891 / 2136] CNIOBoringSSL
+[892 / 2136] CNIOBoringSSL
+[894 / 2136] CNIOBoringSSL
+[897 / 2136] CNIOBoringSSL
+[900 / 2136] CNIOBoringSSL
+[903 / 2136] CNIOBoringSSL
+[905 / 2136] CNIOBoringSSL
+[906 / 2136] JSON
+[912 / 2136] CNIOBoringSSL
+[913 / 2136] CNIOBoringSSL
+[915 / 2136] CNIOBoringSSL
+[916 / 2136] CNIOBoringSSL
+[918 / 2136] CNIOBoringSSL
+[919 / 2136] CNIOBoringSSL
+[921 / 2136] CNIOBoringSSL
+[924 / 2136] CNIOBoringSSL
+[925 / 2136] CNIOBoringSSL
+[926 / 2136] CNIOBoringSSL
+[928 / 2136] CNIOBoringSSL
+[930 / 2136] CNIOBoringSSL
+[932 / 2136] CNIOBoringSSL
+[933 / 2136] CNIOBoringSSL
+[936 / 2136] CNIOBoringSSL
+[937 / 2136] CNIOBoringSSL
+[938 / 2136] CNIOBoringSSL
+[940 / 2136] CNIOBoringSSL
+[942 / 2136] CNIOBoringSSL
+[944 / 2136] CNIOBoringSSL
+[946 / 2136] CNIOBoringSSL
+[948 / 2136] CNIOBoringSSL
+[950 / 2136] CNIOBoringSSL
+[952 / 2136] CNIOBoringSSL
+[953 / 2136] CNIOBoringSSL
+[955 / 2136] CNIOBoringSSL
+[958 / 2136] CNIOBoringSSL
+[960 / 2136] CNIOBoringSSL
+[962 / 2136] CNIOBoringSSL
+[964 / 2136] CNIOBoringSSL
+[966 / 2136] CNIOBoringSSL
+[969 / 2136] CNIOBoringSSL
+[971 / 2136] CNIOBoringSSL
+[972 / 2136] CNIOBoringSSL
+[974 / 2136] CNIOBoringSSL
+[975 / 2136] CNIOBoringSSL
+[976 / 2136] CNIOBoringSSL
+[977 / 2136] CNIOBoringSSL
+[978 / 2136] CNIOBoringSSL
+[979 / 2136] CNIOBoringSSL
+[980 / 2136] CNIOBoringSSL
+[986 / 2136] CNIOBoringSSL
+[992 / 2136] CNIOBoringSSL
+[996 / 2136] CNIOBoringSSL
+[1001 / 2136] CNIOBoringSSL
+[1005 / 2136] CNIOBoringSSL
+[1007 / 2136] CNIOBoringSSL
+[1009 / 2136] CNIOBoringSSL
+[1010 / 2136] CNIOBoringSSL
+[1013 / 2136] CNIOBoringSSL
+[1014 / 2136] CNIOBoringSSL
+[1016 / 2136] CNIOBoringSSL
+[1017 / 2136] CNIOBoringSSL
+[1018 / 2136] CNIOBoringSSL
+[1021 / 2136] CNIOBoringSSL
+[1024 / 2136] CNIOBoringSSL
+[1026 / 2136] CNIOBoringSSL
+[1028 / 2136] CNIOBoringSSL
+[1030 / 2136] CNIOBoringSSL
+[1031 / 2136] CNIOBoringSSL
+[1033 / 2136] CNIOBoringSSL
+[1034 / 2136] CNIOBoringSSL
+[1037 / 2136] CNIOBoringSSL
+[1039 / 2136] CNIOBoringSSL
+[1041 / 2136] CNIOBoringSSL
+[1043 / 2136] CNIOBoringSSL
+[1045 / 2136] CNIOBoringSSL
+[1046 / 2136] CNIOBoringSSL
+[1048 / 2136] CNIOBoringSSL
+[1051 / 2136] CNIOBoringSSL
+[1053 / 2136] CNIOBoringSSL
+[1055 / 2136] CNIOBoringSSL
+[1057 / 2136] CNIOBoringSSL
+[1059 / 2136] CNIOBoringSSL
+[1063 / 2136] CNIOBoringSSL
+[1067 / 2136] CNIOBoringSSL
+[1072 / 2136] CNIOBoringSSL
+[1074 / 2136] CNIOBoringSSL
+[1076 / 2136] CNIOBoringSSL
+[1079 / 2136] CNIOBoringSSL
+[1082 / 2136] CNIOBoringSSL
+[1083 / 2136] CNIOBoringSSL
+[1085 / 2136] CNIOBoringSSL
+[1087 / 2136] CNIOBoringSSL
+[1089 / 2136] CNIOBoringSSL
+[1091 / 2136] CNIOBoringSSL
+[1093 / 2136] CNIOBoringSSL
+[1097 / 2136] CNIOBoringSSL
+[1104 / 2136] CNIOBoringSSL
+[1111 / 2136] CNIOBoringSSL
+[1113 / 2136] CNIOBoringSSL
+[1116 / 2136] CNIOBoringSSL
+[1121 / 2136] CNIOBoringSSL
+[1122 / 2136] CNIOBoringSSL
+[1123 / 2136] CNIOBoringSSL
+[1124 / 2136] CNIOBoringSSL
+[1126 / 2136] CNIOBoringSSL
+[1128 / 2136] CNIOBoringSSL
+[1130 / 2136] CNIOBoringSSL
+[1131 / 2136] CNIOBoringSSL
+[1133 / 2136] CNIOBoringSSL
+[1134 / 2136] CNIOBoringSSL
+[1136 / 2136] CNIOBoringSSL
+[1137 / 2136] CNIOBoringSSL
+[1139 / 2136] CNIOBoringSSL
+[1141 / 2136] CNIOBoringSSL
+[1142 / 2136] CNIOBoringSSL
+[1143 / 2136] CNIOBoringSSL
+[1146 / 2136] CNIOBoringSSL
+[1148 / 2136] CNIOBoringSSL
+[1149 / 2136] CNIOBoringSSL
+[1151 / 2136] CNIOBoringSSL
+[1152 / 2136] CNIOBoringSSL
+[1154 / 2136] CNIOBoringSSL
+[1156 / 2136] CNIOBoringSSL
+[1158 / 2136] CNIOBoringSSL
+[1159 / 2136] CNIOBoringSSL
+[1161 / 2136] CNIOBoringSSL
+[1163 / 2136] CNIOBoringSSL
+[1164 / 2136] CNIOBoringSSL
+[1166 / 2136] CNIOBoringSSL
+[1167 / 2136] CNIOBoringSSL
+[1169 / 2136] CNIOBoringSSL
+[1171 / 2136] CNIOBoringSSL
+[1173 / 2136] CNIOBoringSSL
+[1174 / 2136] CNIOBoringSSL
+[1176 / 2136] CNIOBoringSSL
+[1177 / 2136] CNIOBoringSSL
+[1178 / 2136] CNIOBoringSSL
+[1181 / 2136] CNIOBoringSSL
+[1185 / 2136] CNIOBoringSSL
+[1187 / 2136] CNIOBoringSSL
+[1191 / 2136] CNIOBoringSSL
+[1195 / 2136] CNIOBoringSSL
+[1197 / 2136] CNIOBoringSSL
+[1199 / 2136] CNIOBoringSSL
+[1200 / 2136] CNIOBoringSSL
+[1205 / 2136] CNIOBoringSSL
+[1208 / 2136] CNIOBoringSSL
+[1209 / 2136] CNIOBoringSSL
+[1210 / 2136] CNIOBoringSSL
+[1211 / 2136] CNIOBoringSSL
+[1212 / 2136] CNIOBoringSSL
+[1214 / 2136] CNIOBoringSSL
+[1215 / 2136] CNIOBoringSSL
+[1217 / 2136] CNIOBoringSSL
+[1218 / 2136] CNIOBoringSSL
+[1219 / 2136] CNIOBoringSSL
+[1223 / 2136] CNIOBoringSSL
+[1224 / 2136] CNIOBoringSSL
+[1228 / 2136] CNIOBoringSSL
+[1232 / 2136] CNIOBoringSSL
+[1237 / 2136] CNIOBoringSSL
+[1240 / 2136] CNIOBoringSSL
+[1245 / 2136] CNIOBoringSSL
+[1246 / 2136] CNIOBoringSSL
+[1247 / 2136] CNIOBoringSSL
+[1248 / 2136] CNIOBoringSSL
+[1249 / 2136] CNIOBoringSSL
+[1250 / 2136] CNIOBoringSSL
+[1252 / 2136] CNIOBoringSSL
+[1253 / 2136] CNIOBoringSSL
+[1255 / 2136] CNIOBoringSSL
+[1256 / 2136] CNIOBoringSSL
+[1257 / 2136] CNIOBoringSSL
+[1258 / 2136] CNIOBoringSSL
+[1261 / 2136] CNIOBoringSSL
+[1262 / 2136] CCryptoBoringSSL
+[1263 / 2136] CCryptoBoringSSL
+[1264 / 2136] CNIOBoringSSL
+[1266 / 2136] CCryptoBoringSSL
+[1267 / 2136] CCryptoBoringSSL
+[1269 / 2136] CCryptoBoringSSL
+[1270 / 2136] CCryptoBoringSSL
+[1273 / 2136] CCryptoBoringSSL
+[1274 / 2136] CCryptoBoringSSL
+[1275 / 2136] CCryptoBoringSSL
+[1276 / 2136] CCryptoBoringSSL
+[1280 / 2136] CCryptoBoringSSL
+[1284 / 2136] CCryptoBoringSSL
+[1285 / 2136] CCryptoBoringSSL
+[1288 / 2136] CCryptoBoringSSL
+[1290 / 2136] CCryptoBoringSSL
+[1292 / 2136] CCryptoBoringSSL
+[1294 / 2136] CCryptoBoringSSL
+[1296 / 2136] CCryptoBoringSSL
+[1298 / 2136] CCryptoBoringSSL
+[1300 / 2136] CCryptoBoringSSL
+[1302 / 2136] CCryptoBoringSSL
+[1311 / 2136] CCryptoBoringSSL
+[1313 / 2136] CCryptoBoringSSL
+[1315 / 2136] CCryptoBoringSSL
+[1317 / 2136] CCryptoBoringSSL
+[1319 / 2136] CCryptoBoringSSL
+[1321 / 2136] CCryptoBoringSSL
+[1323 / 2136] CCryptoBoringSSL
+[1325 / 2136] CCryptoBoringSSL
+[1327 / 2136] CCryptoBoringSSL
+[1329 / 2136] CCryptoBoringSSL
+[1331 / 2136] CCryptoBoringSSL
+[1333 / 2136] CCryptoBoringSSL
+[1335 / 2136] CCryptoBoringSSL
+[1337 / 2136] CCryptoBoringSSL
+[1338 / 2136] CCryptoBoringSSL
+[1340 / 2136] CCryptoBoringSSL
+[1342 / 2136] CCryptoBoringSSL
+[1344 / 2136] CCryptoBoringSSL
+[1346 / 2136] CCryptoBoringSSL
+[1348 / 2136] CCryptoBoringSSL
+[1350 / 2136] CCryptoBoringSSL
+[1352 / 2136] CCryptoBoringSSL
+[1353 / 2136] CCryptoBoringSSL
+[1354 / 2136] CCryptoBoringSSL
+[1355 / 2136] CCryptoBoringSSL
+[1356 / 2136] CCryptoBoringSSL
+[1358 / 2136] CCryptoBoringSSL
+[1360 / 2136] CCryptoBoringSSL
+[1362 / 2136] CCryptoBoringSSL
+[1368 / 2136] CCryptoBoringSSL
+[1374 / 2136] CCryptoBoringSSL
+[1378 / 2136] CCryptoBoringSSL
+[1384 / 2136] CCryptoBoringSSL
+[1390 / 2136] CCryptoBoringSSL
+[1392 / 2136] CCryptoBoringSSL
+[1393 / 2136] CCryptoBoringSSL
+[1395 / 2136] CCryptoBoringSSL
+[1397 / 2136] CCryptoBoringSSL
+[1401 / 2136] CCryptoBoringSSL
+[1403 / 2136] CCryptoBoringSSL
+[1405 / 2136] CCryptoBoringSSL
+[1409 / 2136] CCryptoBoringSSL
+[1411 / 2136] CCryptoBoringSSL
+[1412 / 2136] CCryptoBoringSSL
+[1413 / 2136] CCryptoBoringSSL
+[1414 / 2136] CCryptoBoringSSL
+[1416 / 2136] CCryptoBoringSSL
+[1418 / 2136] CCryptoBoringSSL
+[1419 / 2136] CCryptoBoringSSL
+[1422 / 2136] CCryptoBoringSSL
+[1423 / 2136] CCryptoBoringSSL
+[1425 / 2136] CCryptoBoringSSL
+[1427 / 2136] CCryptoBoringSSL
+[1428 / 2136] CCryptoBoringSSL
+[1431 / 2136] CCryptoBoringSSL
+[1432 / 2136] CCryptoBoringSSL
+[1433 / 2136] CCryptoBoringSSL
+[1434 / 2136] CCryptoBoringSSL
+[1437 / 2136] CCryptoBoringSSL
+[1438 / 2136] CCryptoBoringSSL
+[1441 / 2136] CCryptoBoringSSL
+[1448 / 2136] CCryptoBoringSSL
+[1453 / 2136] CCryptoBoringSSL
+[1455 / 2136] CCryptoBoringSSL
+[1457 / 2136] CCryptoBoringSSL
+[1462 / 2136] CCryptoBoringSSL
+[1463 / 2136] CCryptoBoringSSL
+[1464 / 2136] CCryptoBoringSSL
+[1466 / 2136] CCryptoBoringSSL
+[1467 / 2136] CCryptoBoringSSL
+[1469 / 2136] CCryptoBoringSSL
+[1471 / 2136] CCryptoBoringSSL
+[1475 / 2136] CCryptoBoringSSL
+[1482 / 2136] CCryptoBoringSSL
+[1487 / 2136] CCryptoBoringSSL
+[1489 / 2136] CCryptoBoringSSL
+[1491 / 2136] CCryptoBoringSSL
+[1494 / 2136] CCryptoBoringSSL
+[1499 / 2136] CCryptoBoringSSL
+[1502 / 2136] CCryptoBoringSSL
+[1503 / 2136] CCryptoBoringSSL
+[1505 / 2136] CCryptoBoringSSL
+[1508 / 2136] CCryptoBoringSSL
+[1510 / 2136] CCryptoBoringSSL
+[1512 / 2136] CCryptoBoringSSL
+[1514 / 2136] CCryptoBoringSSL
+[1515 / 2136] CCryptoBoringSSL
+[1516 / 2136] CCryptoBoringSSL
+[1518 / 2136] CCryptoBoringSSL
+[1520 / 2136] CCryptoBoringSSL
+[1522 / 2136] CCryptoBoringSSL
+[1524 / 2136] CCryptoBoringSSL
+[1526 / 2136] CCryptoBoringSSL
+[1527 / 2136] CCryptoBoringSSL
+[1528 / 2136] CCryptoBoringSSL
+[1529 / 2136] CCryptoBoringSSL
+[1532 / 2136] CCryptoBoringSSL
+[1533 / 2136] CCryptoBoringSSL
+[1535 / 2136] CCryptoBoringSSL
+[1536 / 2136] CCryptoBoringSSL
+[1537 / 2136] CCryptoBoringSSL
+[1539 / 2136] CCryptoBoringSSL
+[1541 / 2136] CCryptoBoringSSL
+[1544 / 2136] CCryptoBoringSSL
+[1546 / 2136] CCryptoBoringSSL
+[1550 / 2136] CCryptoBoringSSL
+[1554 / 2136] CCryptoBoringSSL
+[1556 / 2136] CCryptoBoringSSL
+[1563 / 2136] CCryptoBoringSSL
+[1565 / 2136] CCryptoBoringSSL
+[1567 / 2136] CCryptoBoringSSL
+[1570 / 2136] CCryptoBoringSSL
+[1573 / 2136] CCryptoBoringSSL
+[1577 / 2136] CCryptoBoringSSL
+[1579 / 2136] CCryptoBoringSSL
+[1581 / 2136] CCryptoBoringSSL
+[1582 / 2136] CCryptoBoringSSL
+[1583 / 2136] CCryptoBoringSSL
+[1585 / 2136] CCryptoBoringSSL
+[1588 / 2136] CCryptoBoringSSL
+[1591 / 2136] CCryptoBoringSSL
+[1593 / 2136] CCryptoBoringSSL
+[1596 / 2136] CCryptoBoringSSL
+[1599 / 2136] CCryptoBoringSSL
+[1602 / 2136] CCryptoBoringSSL
+[1604 / 2136] CCryptoBoringSSL
+[1607 / 2136] CCryptoBoringSSL
+[1611 / 2136] CCryptoBoringSSL
+[1612 / 2136] CCryptoBoringSSL
+[1613 / 2136] CCryptoBoringSSL
+[1614 / 2136] CCryptoBoringSSL
+[1615 / 2136] CCryptoBoringSSL
+[1616 / 2136] CCryptoBoringSSL
+[1617 / 2136] CCryptoBoringSSL
+[1619 / 2136] CCryptoBoringSSL
+[1620 / 2136] CCryptoBoringSSL
+[1622 / 2136] CCryptoBoringSSL
+[1624 / 2136] CCryptoBoringSSL
+[1626 / 2136] CCryptoBoringSSL
+[1628 / 2136] CCryptoBoringSSL
+[1636 / 2136] SystemPackage
+[1655 / 2145] HashTreeCollections
+[1671 / 2146] _AtomicsShims
+[1676 / 2146] CNIOPosix
+[1692 / 2156] CNIOLinux
+[1698 / 2164]
+[1710 / 2166]
+[1715 / 2166]
+[1719 / 2179]
+[1726 / 2179]
+[1732 / 2179] CNIOExtrasZlib
+[1740 / 2179] CNIOExtrasZlib
+[1747 / 2179] CNIOExtrasZlib
+[1750 / 2179] CNIOExtrasZlib
+[1756 / 2192]
+[1764 / 2196] CNIOAtomics
+[1770 / 2197]
+[1771 / 2197] CNIODarwin
+[1776 / 2197] CNIOAtomics
+[1777 / 2198]
+[1782 / 2198] _NIODataStructures
+[1785 / 2200] CNIOAtomics
+[1791 / 2200] JSON
+[1795 / 2200] CoreMetrics
+[1800 / 2201]
+[1802 / 2202] UnixSignals
+[1809 / 2203] ServiceContextModule-product
+[1811 / 2204] OrderedCollections
+[1814 / 2205] Metrics
+[1818 / 2206] OrderedCollections
+[1825 / 2207] CNIOOpenBSD
+[1828 / 2212] Instrumentation
+[1830 / 2213] Instrumentation
+[1842 / 2214] HashTreeCollections
+[1844 / 2215] HashTreeCollections
+[1851 / 2215] HashTreeCollections
+[1857 / 2217] Instrumentation
+[1867 / 2218]
+[1870 / 2221] ContentCollectionsCore
+[1872 / 2222] CryptoExtras
+[1883 / 2223] ContainersPreview
+[1891 / 2224] JSONRegexRuntime
+[1894 / 2226] _CryptoExtras
+[1897 / 2227] ContentCollectionsCore
+[1909 / 2227] JSON-product
+[1913 / 2228] X509
+[1915 / 2229] JSONSchema
+[1923 / 2229] OrderedCollections-product
+[1925 / 2231] Tracing
+[1934 / 2233] BitCollections
+[1934 / 2236] BitCollections
+[1936 / 2237] X509
+[1939 / 2237] BitCollections
+[1953 / 2239] Configuration
+[1956 / 2240] BitCollections
+[1963 / 2241] DequeModule
+[1972 / 2242] Algorithms
+[1975 / 2244] DequeModule
+[1981 / 2245] NIOCore
+[1982 / 2246] NIOPosix
+[1989 / 2247]
+[1992 / 2249] NIOPosix
+[1997 / 2254]
+[2000 / 2256] AsyncAlgorithms
+[2000 / 2256] NIOHTTPTypes
+[2004 / 2256] NIOHTTPTypes
+[2005 / 2256] AsyncAlgorithms
+[2021 / 2259] NIOFoundationEssentialsCompat
+[2022 / 2260] ConsoleLogger
+[2023 / 2261] NIOFoundationEssentialsCompat
+[2024 / 2262] ConsoleLogger
+[2035 / 2262] Collections
+[2046 / 2264] NIOEmbedded
+[2047 / 2265] ServiceLifecycle
+[2048 / 2266] NIOEmbedded
+[2049 / 2266] ServiceLifecycle
+[2062 / 2266] AsyncAlgorithms
+[2063 / 2267]
+[2065 / 2268] BasicContainers
+[2072 / 2268] Collections
+[2074 / 2269] AsyncStreaming
+[2076 / 2270]
+[2082 / 2271] CNIOBoringSSLShims
+[2084 / 2272] _NIOFileSystem
+[2090 / 2273] CryptoExtras
+[2092 / 2274] CryptoExtras
+[2099 / 2275] RoutingKit
+[2101 / 2276] NIOTLS
+[2107 / 2277] Collections
+[2109 / 2281]
+[2110 / 2282] NIOSOCKS
+[2111 / 2282]
+[2114 / 2282] NIOSOCKS
+[2125 / 2283] BasicContainers
+[2132 / 2283] NIOCore
+[2134 / 2284] NIOPosix
+[2137 / 2287] NIOEmbedded
+[2139 / 2287] _NIOFileSystemFoundationCompat
+[2148 / 2287]
+[2149 / 2288]
+[2151 / 2289]
+[2158 / 2291] NIOFileSystem
+[2158 / 2294] NIOFileSystem
+[2160 / 2295] NIOFileSystem
+[2161 / 2295]
+[2163 / 2295] NIOTransportServices
+[2177 / 2295]
+[2179 / 2297] HTTPAPIs
+[2180 / 2298] NIOCertificateReloading
+[2183 / 2299] NIOHTTP1
+[2194 / 2300] CryptoExtras
+[2196 / 2302] _CryptoExtras
+[2205 / 2303] _CryptoExtras
+[2214 / 2305]
+[2217 / 2307]
+[2219 / 2309] NIOHPACK
+[2225 / 2310] NIOExtras
+[2226 / 2310] NIOHTTPCompression
+[2228 / 2311] NIOHTTPCompression
+[2239 / 2311]
+[2240 / 2312]
+[2250 / 2313] NIO-product
+[2253 / 2313] NIOHTTP1-product
+[2257 / 2313] NIOHPACK
+[2260 / 2313]
+[2260 / 2313] NIOHTTP2
+[2268 / 2315]
+[2270 / 2316] NIOHTTP2
+[2273 / 2320]
+[2275 / 2320]
+[2282 / 2321]
+[2284 / 2322]
+[2290 / 2322] AsyncHTTPClient
+[2297 / 2323] Vapor
+[2299 / 2324] Vapor
+[2306 / 2325]
+[2307 / 2326]
+[2311 / 2328] Vapor-product
+[2317 / 2328] LiquidVapor
+[2324 / 2329] StackHost-product
+[2326 / 2330] StackHost-product
+[2328 / 2330] StackHost-product
+[2329 / 2330] StackHost-product
+Build complete! (306,06 sec)

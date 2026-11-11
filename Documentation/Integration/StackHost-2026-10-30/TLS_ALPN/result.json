@@ -1,0 +1,60 @@
+{
+  "status": "passed",
+  "binary_sha256": "08e06e9e4a1747a910a4f1875160022982a073280b859692d89ab0614a890359",
+  "certificate_sha256": "acc5ffea77e8a92dafb2a469ff609fdd8b78360d1cd0d63e9c4d2d83748a65ea",
+  "certificate_generation_argv": [
+    "openssl",
+    "req",
+    "-x509",
+    "-newkey",
+    "rsa:2048",
+    "-nodes",
+    "-keyout",
+    "/var/folders/t2/vw4ysz8s5h12hnkbvfr2n5t40000gn/T/stack-tls-p3p39pei/key.pem",
+    "-out",
+    "/var/folders/t2/vw4ysz8s5h12hnkbvfr2n5t40000gn/T/stack-tls-p3p39pei/cert.pem",
+    "-days",
+    "1",
+    "-config",
+    "/var/folders/t2/vw4ysz8s5h12hnkbvfr2n5t40000gn/T/stack-tls-p3p39pei/openssl.cnf"
+  ],
+  "python_ssl": "LibreSSL 2.8.3",
+  "cases": [
+    {
+      "case": "trusted-handshake-health",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "case": "trusted-rendered-html",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "case": "untrusted-certificate-rejected",
+      "error_type": "SSLCertVerificationError",
+      "passed": true
+    },
+    {
+      "case": "wrong-hostname-rejected",
+      "error_type": "SSLCertVerificationError",
+      "passed": true
+    },
+    {
+      "case": "client-close-after-request",
+      "passed": true,
+      "scope": "connection closed immediately; no claim that specific buffered-write fault was reached"
+    },
+    {
+      "case": "healthy-recovery",
+      "status": 200,
+      "passed": true
+    }
+  ],
+  "failure": null,
+  "startup_errors": [
+    "ConnectionRefusedError(61, 'Connection refused')"
+  ],
+  "server_exit": -15,
+  "scope": "macOS localhost HTTP/1.1 TLS only; temporary self-signed credential. Does not establish production PKI, mTLS, exhaustive closed-channel handling, Linux or sanitizer qualification."
+}

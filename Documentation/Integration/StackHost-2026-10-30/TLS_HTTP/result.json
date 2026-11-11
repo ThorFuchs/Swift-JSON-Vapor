@@ -1,0 +1,26 @@
+{
+  "status": "failed",
+  "binary_sha256": "08e06e9e4a1747a910a4f1875160022982a073280b859692d89ab0614a890359",
+  "certificate_sha256": "979e826b2a9257fd9565683680de2000a2c6f13bbc90abe8d72bdae983ce82e1",
+  "certificate_generation_argv": [
+    "openssl",
+    "req",
+    "-x509",
+    "-newkey",
+    "rsa:2048",
+    "-nodes",
+    "-keyout",
+    "/var/folders/t2/vw4ysz8s5h12hnkbvfr2n5t40000gn/T/stack-tls-r_wwe0kl/key.pem",
+    "-out",
+    "/var/folders/t2/vw4ysz8s5h12hnkbvfr2n5t40000gn/T/stack-tls-r_wwe0kl/cert.pem",
+    "-days",
+    "1",
+    "-config",
+    "/var/folders/t2/vw4ysz8s5h12hnkbvfr2n5t40000gn/T/stack-tls-r_wwe0kl/openssl.cnf"
+  ],
+  "python_ssl": "LibreSSL 2.8.3",
+  "cases": [],
+  "failure": "AssertionError('TLS startup timeout')",
+  "server_exit": -15,
+  "scope": "macOS localhost HTTP/1.1 TLS only; temporary self-signed credential. Does not establish production PKI, mTLS, exhaustive closed-channel handling, Linux or sanitizer qualification."
+}

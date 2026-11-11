@@ -1,0 +1,2 @@
+2026-10-30T14:01:02+0100 notice: host=127.0.0.1 port=52404 [Vapor] Server started
+2026-10-30T14:01:02+0100 warning: category=schema-invalid request-id=4A6C4FDC-2A62-4A56-915C-5075ED27D8D2 [StackHost] JSON host failure

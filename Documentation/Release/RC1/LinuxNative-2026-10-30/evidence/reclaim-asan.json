@@ -1,0 +1,26 @@
+{
+  "status": "completed",
+  "time_utc": "2026-10-30T18:48:28.249882+00:00",
+  "reason": "Preserve hashed successful ASan outputs and recover capacity for separate native qualification lanes",
+  "exact_removed_paths": [
+    "/src/.qualification/Codespace-ASan/lanes/linux-x64-asan/scratch/out"
+  ],
+  "removed_file_count": 14185,
+  "removed_hash_map": ".qualification/Codespace-ASan/reclaim-asan-hashes.json",
+  "removed_hash_map_sha256": "a847f6ab8ad8e4c28cec857e57449f5a3785703d572327cdc59f6049691d3983",
+  "completed_receipt": ".qualification/Codespace-ASan/linux-x64-asan-runtime-proof.json",
+  "completed_receipt_sha256": "cea566454877382bc0e9e9b8cb0745c99accbe68643908a34912edd1a842f51e",
+  "preserved_capacity_failure": false,
+  "preserved_compiler_failure_reproducer": null,
+  "source_locks_checkouts_caches_and_other_projects_untouched": true,
+  "before": {
+    "total": 33636024320,
+    "used": 23927611392,
+    "free": 7973658624
+  },
+  "after": {
+    "total": 33636024320,
+    "used": 22414385152,
+    "free": 9486884864
+  }
+}

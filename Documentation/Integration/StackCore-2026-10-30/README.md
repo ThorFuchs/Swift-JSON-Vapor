@@ -1,0 +1,5 @@
+# Content Core tests on the combined graph — 30 October 2026
+
+The frozen Content Core portable suite ran **14 XCTest cases with zero failures** in each of [Debug](combined-core-debug-tests.log) and [Release](combined-core-release-tests.log) on the combined candidate lock, which selects swift-collections 1.6.0. The [case matrix](EXECUTED.json), [lock](Host/Package.resolved), checkout records and explicit [source hashes](SOURCE_HASHES.json) are retained. The host package was extended only with its existing frozen portable test target; the 33 dependency states remained unchanged. Earlier build products were reused within their separate configuration lanes, as disclosed in the source record.
+
+This is a narrow Core suite, not full Content qualification or an accepted rich host. It does not settle persistent-byte/report compatibility, T15, exposure and ownership, Linux, sanitizers or CI. The generic recorder map excludes this ignored qualification package, so the retained source and explicit hashes identify the test input.

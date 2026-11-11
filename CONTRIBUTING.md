@@ -1,6 +1,6 @@
 # Contributing
 
-Contributions should make the opt-in exact JSON, typed Codable or offline schema boundary more useful and easier to verify. RC1 is feature-frozen; defect fixes, documentation and qualification improvements are in scope. Read the [current decisions](Documentation/Release/RC1/DECISIONS.md) and [agent contract](AGENTS.md) before changing code or dependency/tool roles.
+Contributions should make the opt-in exact JSON, typed Codable or offline schema boundary more useful and easier to verify. RC1 is feature-frozen; defect fixes, documentation and qualification improvements are in scope. Follow the [lean process](Docs/ADR/0001-lean-process.md), the [current assessment](Documentation/Release/RC1/ASSESSMENT-2026-11-11.md) and the [agent contract](AGENTS.md) before changing code or dependency/tool roles.
 
 ## Report a reproducible problem
 
@@ -19,19 +19,9 @@ Use a minimal generated fixture and expected behavior. Preserve decimal lexemes 
 
 ## Verify locally
 
-The following checks do not resolve or compile the native graph:
+Run `Scripts/test.sh` with Swift 6.4 and include the command and outcome in your change review. Run `python3 Scripts/check_public_docs.py` for documentation changes. For platform, HTTP or public API changes, also run the relevant native consumer, demo and platform checks described in the [current RC1 assessment](Documentation/Release/RC1/ASSESSMENT-2026-11-11.md). Distinguish failures, unavailable checks and historical results from passing tests.
 
-```sh
-python3 Scripts/check_bootstrap.py
-python3 Scripts/check_public_docs.py
-git diff --check
-```
-
-For native behavior, use the explicit approved profile and distinct Debug/Release lanes in [Getting started](Documentation/GettingStarted.md). The [demo guide](Examples/VaporServer/README.md) binds real TCP results to a discovered executable. The [public consumer](Examples/PublicConsumer/README.md) resolves its own lock outside the root. Run Linux on an actual native supported host; a synthetic profile test is not Linux execution.
-
-Retain failed commands as well as successful ones. Respect the start reserve and active disk floor. Reclaim only identified repository-owned reproducible outputs after preserving receipts/hashes. A capacity or compiler blocker is not a test pass and does not justify unchanged repeats. Sanitizers, ordinary suites, diagnostics, consumer, HTTP and clean CI have distinct evidence.
-
-For documentation, follow [Documentation tooling](Documentation/DocumentationTooling.md). Public examples require actual compile/run evidence, API comments require useful semantics, and a static link pass does not qualify DocC or a hosted site. Performance changes follow the separate [benchmark specification](Documentation/Performance/BENCHMARK_SPEC.md); no timing claim is required for an ordinary contribution.
+Sanitizers and native Linux require their own runs; a macOS test or an unexecuted CI plan does not establish them. Benchmark claims need separate correctness and measurement evidence.
 
 ## Prepare a review
 

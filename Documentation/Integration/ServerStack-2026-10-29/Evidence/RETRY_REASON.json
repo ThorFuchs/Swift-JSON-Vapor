@@ -1,0 +1,8 @@
+{
+  "date": "2026-10-29T20:50:06.504325+00:00",
+  "first_attempt": "adapters-resolve.json",
+  "first_log_sha256": "2d6ee513fce5b0b71091586e379426ed369a2673e6596952007c33965abf26e2",
+  "observed": "Cold fetch/version calculation completed; bounded 300s deadline expired during creation of managed working copies; no consumer lock existed",
+  "changed_prerequisite": "Same lane now holds fetched source repositories and most working copies. One warm completion attempt, same frozen manifests and tools, no pin or lock substitution.",
+  "scope": "Resolution only, not compilation or runtime qualification"
+}

@@ -1,0 +1,87 @@
+Test Suite 'All tests' started at 2026-10-30 14:21:57.467.
+Test Suite 'All tests' passed at 2026-10-30 14:21:57.479.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.012) seconds
+􀟈  Test run started.
+􀄵  Testing Library Version: 2403
+􀄵  Target Platform: arm64e-apple-macos14.0
+􀟈  Suite "Exact JSON and native model paths" started.
+􀟈  Suite "V0.5 exact, model, schema and resource acceptance" started.
+􀟈  Suite "Offline JSON Schema admission" started.
+􀟈  Suite "V0.5 opt-in registration" started.
+􀟈  Suite "Vapor 5 in-memory HTTP integration" started.
+􀟈  Suite "V0.5 in-memory admission and request ownership" started.
+􀟈  Test rejectedOutputDoesNotAppendToExistingBody() started.
+􀟈  Test "V05-30 cancellation before entry and after 512 native encodes" started.
+􀟈  Test "V05-21 offline reference and required vocabulary" started.
+􀟈  Test invalidDoesNotMasqueradeAsOperationalFailure() started.
+􀟈  Test validatesExactDocument() started.
+􀟈  Test "V05-15 Codable integer, binary float and key domains" started.
+􀟈  Test "V05-16 explicit Date and Data strategies" started.
+􀟈  Test independentlyDecodesModelsThroughVaporCoder() started.
+􀟈  Test "V05-20 schema operational throws remain distinct" started.
+􀟈  Test "V05-18 failure atomicity and public Vapor append contract" started.
+􀟈  Test typedModelRoundTrip() started.
+􀟈  Test "V05-10 exact numeric vectors" started.
+􀟈  Test "V05-22 schema convenience uses default parse and admission" started.
+􀟈  Test parsesAndWritesLargeIntegerWithoutDoubleProjection() started.
+􀟈  Test directExactResponseAndTypedCoder() started.
+􀟈  Test "V05-11 scalar key order and Unicode roundtrip" started.
+􀟈  Test composedAndDecomposedKeysRemainDistinct() started.
+􀟈  Test "V05-13 strict document admission" started.
+􀟈  Test "V05-23 actual exact GET and echo/validated POST" started.
+􀟈  Test rejectsDuplicatedDecodedExactKeys() started.
+􀟈  Test "V05-17 userInfo defaults, override and concurrent ownership" started.
+􀟈  Test "V05-22 separate finite stage meters" started.
+􀟈  Test "V05-14 null and absence" started.
+􀟈  Test "V05-25/27 safe client errors and explicit operational failures" started.
+􀟈  Test "V05-28 sixteen successes with independent schema failure" started.
+􀟈  Test "V05-12 escaped decoded duplicate is syntax" started.
+􀟈  Test "V05-17/29 protocol userInfo and unrelated/app registration isolation" started.
+􀟈  Test "V05-30 in-memory cancelled request cannot succeed" started.
+􀟈  Test case passing 1 argument source → "9007199254740993" to "V05-10 exact numeric vectors" started.
+􀟈  Test case passing 1 argument source → "0.1" to "V05-10 exact numeric vectors" started.
+􀟈  Test case passing 1 argument bytes → 3 bytes to "V05-13 strict document admission" started.
+􀟈  Test case passing 1 argument source → "1e400" to "V05-10 exact numeric vectors" started.
+2026-10-30T14:21:57+0100 info: method=GET path=/exact [Vapor] Request
+􀟈  Test case passing 1 argument bytes → 8 bytes to "V05-13 strict document admission" started.
+􀟈  Test case passing 1 argument source → "-0" to "V05-10 exact numeric vectors" started.
+􀟈  Test case passing 1 argument bytes → 5 bytes to "V05-13 strict document admission" started.
+􀟈  Test case passing 1 argument source → "18446744073709551616" to "V05-10 exact numeric vectors" started.
+􀟈  Test case passing 1 argument bytes → 3 bytes to "V05-13 strict document admission" started.
+􀟈  Test case passing 1 argument bytes → 8 bytes to "V05-13 strict document admission" started.
+􁁛  Test rejectedOutputDoesNotAppendToExistingBody() passed after 0.064 seconds.
+􁁛  Test typedModelRoundTrip() passed after 0.064 seconds.
+􁁛  Test "V05-18 failure atomicity and public Vapor append contract" passed after 0.064 seconds.
+􁁛  Test independentlyDecodesModelsThroughVaporCoder() passed after 0.064 seconds.
+􁁛  Test "V05-10 exact numeric vectors" with 5 test cases passed after 0.064 seconds.
+􁁛  Test parsesAndWritesLargeIntegerWithoutDoubleProjection() passed after 0.064 seconds.
+􁁛  Test composedAndDecomposedKeysRemainDistinct() passed after 0.064 seconds.
+􁁛  Test "V05-11 scalar key order and Unicode roundtrip" passed after 0.064 seconds.
+􁁛  Test "V05-15 Codable integer, binary float and key domains" passed after 0.065 seconds.
+􁁛  Test "V05-16 explicit Date and Data strategies" passed after 0.065 seconds.
+􁁛  Test "V05-13 strict document admission" with 5 test cases passed after 0.064 seconds.
+􁁛  Test rejectsDuplicatedDecodedExactKeys() passed after 0.147 seconds.
+􁁛  Test "V05-14 null and absence" passed after 0.147 seconds.
+􁁛  Test "V05-22 separate finite stage meters" passed after 0.148 seconds.
+􁁛  Test "V05-12 escaped decoded duplicate is syntax" passed after 0.147 seconds.
+􁁛  Test directExactResponseAndTypedCoder() passed after 0.148 seconds.
+􁁛  Test "V05-17/29 protocol userInfo and unrelated/app registration isolation" passed after 0.148 seconds.
+􁁛  Suite "Exact JSON and native model paths" passed after 1.729 seconds.
+􁁛  Test "V05-17 userInfo defaults, override and concurrent ownership" passed after 1.727 seconds.
+􁁛  Suite "Vapor 5 in-memory HTTP integration" passed after 1.730 seconds.
+􁁛  Suite "V0.5 opt-in registration" passed after 1.731 seconds.
+􁁛  Test "V05-30 cancellation before entry and after 512 native encodes" passed after 1.730 seconds.
+􁁛  Test "V05-22 schema convenience uses default parse and admission" passed after 3.263 seconds.
+􁁛  Test "V05-21 offline reference and required vocabulary" passed after 3.504 seconds.
+􁁛  Test validatesExactDocument() passed after 6.667 seconds.
+􁁛  Test invalidDoesNotMasqueradeAsOperationalFailure() passed after 6.730 seconds.
+􁁛  Suite "Offline JSON Schema admission" passed after 6.731 seconds.
+􁁛  Test "V05-20 schema operational throws remain distinct" passed after 8.436 seconds.
+􁁛  Suite "V0.5 exact, model, schema and resource acceptance" passed after 8.437 seconds.
+􁁛  Test "V05-23 actual exact GET and echo/validated POST" passed after 9.060 seconds.
+􁁛  Test "V05-25/27 safe client errors and explicit operational failures" passed after 9.121 seconds.
+2026-10-30T14:22:06+0100 warning: category=cancelled [JSONVaporTests] JSON host failure
+􁁛  Test "V05-30 in-memory cancelled request cannot succeed" passed after 9.136 seconds.
+􁁛  Test "V05-28 sixteen successes with independent schema failure" passed after 9.174 seconds.
+􁁛  Suite "V0.5 in-memory admission and request ownership" passed after 9.176 seconds.
+􁁛  Test run with 28 tests in 6 suites passed after 9.176 seconds.

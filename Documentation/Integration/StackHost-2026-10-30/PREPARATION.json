@@ -1,0 +1,10 @@
+{
+  "scope": "Standalone diagnostic host from frozen adapter snapshots and Content candidate; DemoHost copied from recorded JSONVapor commit; additional host routes and service composition are new test code; no lock or compiled product seeded",
+  "demo_source_commit": "5f1c2d65a2b0ade42d2983c2a98ebb3a5dfb17d3",
+  "files": {
+    "Package.swift": "b20d419ca932ca3cff3ca2c31635a161c3fa06114e90248c1b6d6a998f13f046",
+    "Sources/StackHost/DemoHost.swift": "fe342a7309581c6fb17b989384545b160b528b5c7dc16ee3cd3439dd16f38430",
+    "Sources/StackHost/main.swift": "042387149659e0771ff878d74b7d4b529b6808221297a95c5ef4c6ffd5468109"
+  },
+  "source_cache": "StackComposite-2026-10-30/lanes/composite/cache/repositories"
+}
