@@ -6,6 +6,10 @@
 
 [Getting started](Documentation/GettingStarted.md) · [Documentation](Documentation/README.md) · [Repository index](INDEX.md) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md)
 
+## Vapor community contribution
+
+The opt-in codec is being prepared for a reproducible Vapor community contribution, not a replacement of Vapor's default JSON implementation. The [V04 contribution plan](Documentation/Contribution/README.md) tracks compatibility, independent EngineBench evidence, upstream benchmark alignment and release gates. Native results and supported platforms are reported only within their qualified scope.
+
 ## Release and qualification status
 
 **RC1 engineering preview: HOLD. Swift-JSON 1.9.0 compatibility is being qualified; no adapter release is approved.** The planned candidate is `0.1.0-rc.1`; it is not an available installation tag. Native API documentation, executable examples and a local static preview passed their scoped checks; public GitHub Pages deployment remains open. See [documentation evidence](Documentation/Release/RC1/NativeDocumentation-2026-10-29/README.md).
