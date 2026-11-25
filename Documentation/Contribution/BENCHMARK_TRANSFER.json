@@ -1,0 +1,94 @@
+{
+  "schema_version": "swift-json-vapor.benchmark-transfer/1",
+  "status": "PREPARED_NOT_TRANSFERRED",
+  "source_repository": "ThorFuchs/Swift-JSON-Vapor",
+  "source_commit": "bb56fa8a8fddd0ad7bea8dd665f1145bc4c39c7b",
+  "destination_repository": "ThorFuchs/EngineBench",
+  "qualification": "NOT_ESTABLISHED",
+  "historical_pin": "1.5.1 (V3); Tools lock 1.7.0; product lock 1.9.0",
+  "entries": [
+    {
+      "path": "Tools/Benchmarks/Fixtures/IDENTITIES.json",
+      "git_blob_sha1": "8fbec6e792e03ef3bfea26472dc8429cb880ffd2",
+      "disposition": "reuse",
+      "note": "Independent fixture identities; acquire and verify original bytes separately."
+    },
+    {
+      "path": "Tools/Benchmarks/Fixtures/UPSTREAM.json",
+      "git_blob_sha1": "d6297565e5cbc05e091a325e8a3503b68833e4da",
+      "disposition": "reuse",
+      "note": "Provenance and redistribution review."
+    },
+    {
+      "path": "Tools/Benchmarks/MODEL.md",
+      "git_blob_sha1": "a2788c8bf9340c1ae1417e56d460de2cefdc3adf",
+      "disposition": "reuse",
+      "note": "Local typed projection; not historical Vapor model."
+    },
+    {
+      "path": "Tools/Benchmarks/MODEL_COVERAGE.json",
+      "git_blob_sha1": "c7b966b6b1c15fd09ac7e072f4011c5e0e4e278a",
+      "disposition": "revalidate",
+      "note": "Preserve audit; independently recheck on adopted model."
+    },
+    {
+      "path": "Tools/Benchmarks/OPTIONS.json",
+      "git_blob_sha1": "34df987392e4021f657400f8ecff79f2e8efd391",
+      "disposition": "reversion",
+      "note": "Preserve old timing boundary; version new contracts."
+    },
+    {
+      "path": "Tools/Benchmarks/Sources/BenchmarkCore/Models.swift",
+      "git_blob_sha1": "9d9c7a9897762b63be406b905e4e400ad6225c43",
+      "disposition": "reuse",
+      "note": "Common Swift DTOs; keep identical fields across peers."
+    },
+    {
+      "path": "Tools/Benchmarks/Sources/BenchmarkCore/Work.swift",
+      "git_blob_sha1": "d308b95795ec90171d576a524a166467200c658d",
+      "disposition": "adapt",
+      "note": "Peer constructors, synthetic fixture, full output consumption; independent oracle required."
+    },
+    {
+      "path": "Tools/Benchmarks/Sources/JSONVaporBench/Gates.swift",
+      "git_blob_sha1": "4a215774b6edb9d1e493ba62c0fef6ddffd0f0f6",
+      "disposition": "adapt",
+      "note": "Correctness and non-ranking exclusions; avoid self-oracle."
+    },
+    {
+      "path": "Tools/Benchmarks/Sources/JSONVaporBench/Mismatch.swift",
+      "git_blob_sha1": "e9304cc48918d0c312924128e834d39e8047e555",
+      "disposition": "adapt",
+      "note": "Pipeline mismatch witnesses, no parser-only attribution."
+    },
+    {
+      "path": "Tools/Benchmarks/Scripts/evidence.py",
+      "git_blob_sha1": "7cb5f45713cf023ac20b85dd58ebb55dfd4b58fb",
+      "disposition": "review-tests",
+      "note": "Port relevant strict negative validation vectors; no second controller."
+    },
+    {
+      "path": "Tools/Benchmarks/Scripts/test_evidence.py",
+      "git_blob_sha1": "69226e76da21d8aa464b7e0937f09099fcb6ecd6",
+      "disposition": "review-tests",
+      "note": "Preserve test-only data status and adversarial coverage."
+    },
+    {
+      "path": "Tools/Benchmarks/Package.resolved",
+      "git_blob_sha1": "17e6386f966ad3eb9336223d81febbff86850691",
+      "disposition": "historical-only",
+      "note": "Genuine 1.7.0 / 0.6.0 lock; do not adopt as current 1.9.0."
+    },
+    {
+      "path": "Documentation/Qualification/V3/BENCHMARK_REPORT.md",
+      "git_blob_sha1": "ce109fad75dd3b6b3b1d515bbc9dd14b028386ff",
+      "disposition": "historical-only",
+      "note": "1.5.1: 13/15 eligible, zero native timings."
+    }
+  ],
+  "constraints": [
+    "Review rights before redistribution; do not include raw dataset bytes or private receipts in a public contribution.",
+    "EngineBench owns scheduling, native timing, evidence and independent eligibility; preserve historical results read-only.",
+    "No transfer or benchmark execution authorized by manifest alone; no production dependency changes."
+  ]
+}
