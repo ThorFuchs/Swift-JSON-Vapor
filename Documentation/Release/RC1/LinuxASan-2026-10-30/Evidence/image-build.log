@@ -1,119 +1,0 @@
-#0 building with "default" instance using docker driver
-
-#1 [internal] load build definition from Dockerfile
-#1 transferring dockerfile: 226B done
-#1 DONE 0.0s
-
-#2 [internal] load metadata for docker.io/library/swift@sha256:31d14d727f4451f25e29bac9c42563a098c39ac66415e8bad970f48038e38aca
-#2 ...
-
-#3 [auth] library/swift:pull token for registry-1.docker.io
-#3 DONE 0.0s
-
-#2 [internal] load metadata for docker.io/library/swift@sha256:31d14d727f4451f25e29bac9c42563a098c39ac66415e8bad970f48038e38aca
-#2 DONE 0.6s
-
-#4 [internal] load .dockerignore
-#4 transferring context: 2B done
-#4 DONE 0.0s
-
-#5 [1/2] FROM docker.io/library/swift@sha256:31d14d727f4451f25e29bac9c42563a098c39ac66415e8bad970f48038e38aca
-#5 resolve docker.io/library/swift@sha256:31d14d727f4451f25e29bac9c42563a098c39ac66415e8bad970f48038e38aca 0.0s done
-#5 extracting sha256:a60ef8ec184edb5ed91f5983f00261359fb2fe20f603e8d488b9477d32fcad70
-#5 extracting sha256:a60ef8ec184edb5ed91f5983f00261359fb2fe20f603e8d488b9477d32fcad70 0.8s done
-#5 DONE 0.9s
-
-#5 [1/2] FROM docker.io/library/swift@sha256:31d14d727f4451f25e29bac9c42563a098c39ac66415e8bad970f48038e38aca
-#5 extracting sha256:11c5b94f4ddaf33e511c5bc122bcd8f9e86f8dced1ac95eb63a4e0a449c6665d
-#5 extracting sha256:11c5b94f4ddaf33e511c5bc122bcd8f9e86f8dced1ac95eb63a4e0a449c6665d 4.1s done
-#5 DONE 4.9s
-
-#5 [1/2] FROM docker.io/library/swift@sha256:31d14d727f4451f25e29bac9c42563a098c39ac66415e8bad970f48038e38aca
-#5 extracting sha256:36c236631f64edc7f661f07899515eeaf9e0a8c51979795b675193194f41f75f
-#5 extracting sha256:36c236631f64edc7f661f07899515eeaf9e0a8c51979795b675193194f41f75f 74.2s done
-#5 DONE 79.1s
-
-#5 [1/2] FROM docker.io/library/swift@sha256:31d14d727f4451f25e29bac9c42563a098c39ac66415e8bad970f48038e38aca
-#5 extracting sha256:4482ec89724fe77fcb9de41bae1c03e24df104845995a6e34a1e887480060e2a 0.0s done
-#5 DONE 79.1s
-
-#6 [2/2] RUN apt-get update && apt-get install -y --no-install-recommends python3 && rm -rf /var/lib/apt/lists/*
-#6 1.650 Get:1 http://archive.ubuntu.com/ubuntu noble InRelease [256 kB]
-#6 1.729 Get:2 http://security.ubuntu.com/ubuntu noble-security InRelease [126 kB]
-#6 1.767 Get:3 http://archive.ubuntu.com/ubuntu noble-updates InRelease [126 kB]
-#6 1.799 Get:4 http://archive.ubuntu.com/ubuntu noble-backports InRelease [126 kB]
-#6 1.890 Get:5 http://archive.ubuntu.com/ubuntu noble/multiverse amd64 Packages [331 kB]
-#6 1.946 Get:6 http://archive.ubuntu.com/ubuntu noble/universe amd64 Packages [19.3 MB]
-#6 2.116 Get:7 http://archive.ubuntu.com/ubuntu noble/restricted amd64 Packages [117 kB]
-#6 2.121 Get:8 http://archive.ubuntu.com/ubuntu noble/main amd64 Packages [1808 kB]
-#6 2.128 Get:9 http://security.ubuntu.com/ubuntu noble-security/main amd64 Packages [1412 kB]
-#6 2.142 Get:10 http://archive.ubuntu.com/ubuntu noble-updates/restricted amd64 Packages [2240 kB]
-#6 2.159 Get:11 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 Packages [1741 kB]
-#6 2.180 Get:12 http://archive.ubuntu.com/ubuntu noble-updates/universe amd64 Packages [2172 kB]
-#6 2.200 Get:13 http://archive.ubuntu.com/ubuntu noble-updates/multiverse amd64 Packages [61.7 kB]
-#6 2.201 Get:14 http://archive.ubuntu.com/ubuntu noble-backports/multiverse amd64 Packages [669 B]
-#6 2.201 Get:15 http://archive.ubuntu.com/ubuntu noble-backports/universe amd64 Packages [36.0 kB]
-#6 2.201 Get:16 http://archive.ubuntu.com/ubuntu noble-backports/main amd64 Packages [49.0 kB]
-#6 2.495 Get:17 http://security.ubuntu.com/ubuntu noble-security/restricted amd64 Packages [2122 kB]
-#6 2.596 Get:18 http://security.ubuntu.com/ubuntu noble-security/multiverse amd64 Packages [55.6 kB]
-#6 2.596 Get:19 http://security.ubuntu.com/ubuntu noble-security/universe amd64 Packages [1550 kB]
-#6 3.342 Fetched 33.6 MB in 2s (19.0 MB/s)
-#6 3.342 Reading package lists...
-#6 4.199 Reading package lists...
-#6 5.048 Building dependency tree...
-#6 5.230 Reading state information...
-#6 5.413 The following additional packages will be installed:
-#6 5.415   libpython3-stdlib python3-minimal python3.12 python3.12-minimal
-#6 5.416 Suggested packages:
-#6 5.416   python3-doc python3-tk python3-venv python3.12-venv python3.12-doc
-#6 5.416   binfmt-support
-#6 5.457 The following NEW packages will be installed:
-#6 5.458   libpython3-stdlib python3 python3-minimal python3.12 python3.12-minimal
-#6 5.638 0 upgraded, 5 newly installed, 0 to remove and 23 not upgraded.
-#6 5.638 Need to get 3046 kB of archives.
-#6 5.638 After this operation, 9100 kB of additional disk space will be used.
-#6 5.638 Get:1 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 python3.12-minimal amd64 3.12.3-1ubuntu0.17 [2335 kB]
-#6 6.269 Get:2 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 python3-minimal amd64 3.12.3-0ubuntu2.1 [27.4 kB]
-#6 6.269 Get:3 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 python3.12 amd64 3.12.3-1ubuntu0.17 [651 kB]
-#6 6.283 Get:4 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 libpython3-stdlib amd64 3.12.3-0ubuntu2.1 [10.1 kB]
-#6 6.283 Get:5 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 python3 amd64 3.12.3-0ubuntu2.1 [23.0 kB]
-#6 6.613 debconf: delaying package configuration, since apt-utils is not installed
-#6 6.650 Fetched 3046 kB in 1s (3749 kB/s)
-#6 7.922 Selecting previously unselected package python3.12-minimal.
-#6 7.922 (Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 16750 files and directories currently installed.)
-#6 8.020 Preparing to unpack .../python3.12-minimal_3.12.3-1ubuntu0.17_amd64.deb ...
-#6 8.034 Unpacking python3.12-minimal (3.12.3-1ubuntu0.17) ...
-#6 8.106 Setting up python3.12-minimal (3.12.3-1ubuntu0.17) ...
-#6 9.261 Selecting previously unselected package python3-minimal.
-#6 9.261 (Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 16761 files and directories currently installed.)
-#6 9.271 Preparing to unpack .../python3-minimal_3.12.3-0ubuntu2.1_amd64.deb ...
-#6 9.273 Unpacking python3-minimal (3.12.3-0ubuntu2.1) ...
-#6 9.297 Selecting previously unselected package python3.12.
-#6 9.298 Preparing to unpack .../python3.12_3.12.3-1ubuntu0.17_amd64.deb ...
-#6 9.300 Unpacking python3.12 (3.12.3-1ubuntu0.17) ...
-#6 9.323 Selecting previously unselected package libpython3-stdlib:amd64.
-#6 9.324 Preparing to unpack .../libpython3-stdlib_3.12.3-0ubuntu2.1_amd64.deb ...
-#6 9.326 Unpacking libpython3-stdlib:amd64 (3.12.3-0ubuntu2.1) ...
-#6 9.355 Setting up python3-minimal (3.12.3-0ubuntu2.1) ...
-#6 9.490 Selecting previously unselected package python3.
-#6 9.490 (Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 16808 files and directories currently installed.)
-#6 9.501 Preparing to unpack .../python3_3.12.3-0ubuntu2.1_amd64.deb ...
-#6 9.507 Unpacking python3 (3.12.3-0ubuntu2.1) ...
-#6 9.538 Setting up python3.12 (3.12.3-1ubuntu0.17) ...
-#6 10.47 Setting up libpython3-stdlib:amd64 (3.12.3-0ubuntu2.1) ...
-#6 10.48 Setting up python3 (3.12.3-0ubuntu2.1) ...
-#6 10.49 running python rtupdate hooks for python3.12...
-#6 10.49 running python post-rtupdate hooks for python3.12...
-#6 DONE 10.9s
-
-#7 exporting to image
-#7 exporting layers
-#7 exporting layers 0.7s done
-#7 exporting manifest sha256:517ac504fe12d2466014cfba24517d65bda986a2e75d0e0337223374013534ea done
-#7 exporting config sha256:838cd9252cc3fdf60a78e8f1eec2dcf3c173b93baedabefba1826774d8c53342 done
-#7 exporting attestation manifest sha256:fb7c1b0b08b92bb4d7a79a5de64ff0dcd62da232bb9b6cb08602a9eb03d3feb5 0.0s done
-#7 exporting manifest list sha256:7f46ae94ad195cc8ae778dd854dc311cc9130b6e4e82464b685100cc5170944e done
-#7 naming to docker.io/library/jsonvapor-asan:local done
-#7 unpacking to docker.io/library/jsonvapor-asan:local
-#7 unpacking to docker.io/library/jsonvapor-asan:local 0.2s done
-#7 DONE 0.9s

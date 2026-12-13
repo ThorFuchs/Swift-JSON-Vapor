@@ -1,8 +1,0 @@
-{
-  "name": "official-native-linux-template-not-yet-executed",
-  "platform": "linux",
-  "architecture": "aarch64",
-  "package_manager": "/usr/bin/swift",
-  "compiler": "/usr/bin/swiftc",
-  "qualification": "Template only: locate official installed tools and bind actual host/image/child digest before use. Not a native host receipt."
-}

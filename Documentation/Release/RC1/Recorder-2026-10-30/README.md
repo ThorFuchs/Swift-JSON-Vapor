@@ -1,5 +1,0 @@
-# Qualification recorder controls — 30 October 2026
-
-The recorder now includes separately named `@package/` source hashes when a selected package lies beneath an excluded or evidence/artifact directory. The original omission was found while reviewing the isolated host receipts; those older receipts remain unchanged and rely on their separately captured source hashes. The [CLI control](ignored-package-map.json) records the current isolated host and the [source map](EXECUTED.json) verifies all five selected package files. This control executes `/usr/bin/true` and is not a Swift build.
-
-The qualification maintenance tests now use explicit temporary **test-only** profile roles rather than assuming a historical machine-specific Xcode-beta path. All [six controls](maintenance-tests.log) pass, including a regression proving that changing an excluded package's manifest changes its recorded source identity. The initial old-profile run produced two failures and one error; that output was observed interactively, not retained as a separate log. These checks do not qualify a Linux host or enable CI.

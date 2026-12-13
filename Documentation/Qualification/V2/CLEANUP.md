@@ -1,7 +1,0 @@
-# Repository-owned capacity actions
-
-The active build floor stayed 500,000,000 bytes with a 700,000,000-byte start reserve. Two pre-child capacity refusals are recorded separately because no native child or normal command receipt existed. No safety lane was retried.
-
-After the original candidate Debug build and binary identity were preserved, 83 MiB of reproducible V2 candidate outputs were hashed and reclaimed. Later diagnostic compilation was refused as free capacity fell below 700 MB. Three isolated repository-owned V1 lane cache directories (mac-debug, mac-release, mac-demo) were hashed before removal: 2,316 files / 910,153,566 logical bytes. These were per-lane reproducible resolver caches, not shared/global caches, source, native products, evidence or prior archives. Scratch peer checkouts remained. The full deletion paths/hashes and recovery recipe are in LOGS/cleanup-v1-isolated-caches.json. V1 status did not change.
-
-Free disk varies independently of this task. The isolated-cache cleanup’s own before/after free readings were 409,600,000 and 330,547,200 bytes; no reclaimed-capacity gain is claimed from those observations. A later actual guard admitted the diagnostic build. Measurement was still refused at 550–557 MB free with high load. No unrelated project/process was removed or stopped; no shared-cache cleanup, Vapor rebuild or host provisioning was used to force progress.

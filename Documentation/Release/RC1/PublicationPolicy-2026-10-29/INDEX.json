@@ -1,9 +1,0 @@
-{
-  "scope": "Public source comparison, policy and offline navigation only. No native DocC, example, site, browser, CI or deployment execution.",
-  "files": {
-    "SWIFT_JSON_PUBLICATION_REFERENCE.json": "c21cc2428537592b48aa74b31036c56fcc5f8698e13aef24fe84c86c57392061",
-    "PUBLIC_SOURCE_CHECK.json": "73e4c33166f69ccc2bf4ce80365ce5bce1f923b544954710a4d02febac23c7aa",
-    "INITIAL_VERIFICATION_NOTE.json": "5a690f369434858910585a70cfa8f354d0cb4dc936d42901ed68e71cd4626bde",
-    "VERIFICATION.json": "743bc45d70070f85e82fb2088380ce21d3a5fa08763b37ce7f6f8799960a100f"
-  }
-}

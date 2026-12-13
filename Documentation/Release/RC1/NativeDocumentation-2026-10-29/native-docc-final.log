@@ -1,4 +1,0 @@
-{
-  "status": "passed",
-  "scope": "Real native symbol extraction, authored public comment coverage and DocC; site/browser/deployment are separate"
-}

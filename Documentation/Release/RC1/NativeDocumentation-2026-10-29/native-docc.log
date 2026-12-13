@@ -1,6 +1,0 @@
-/Users/thorfuchs/Projects/Swift-JSON-Vapor/Scripts/build_documentation.py:87: FutureWarning: GzipFile was opened for writing, but this will change in future Python releases.  Specify the mode argument for opening it for writing.
-  with gzip.GzipFile(fileobj=raw, filename='', mtime=0) as compressed:
-{
-  "status": "passed",
-  "scope": "Real native symbol extraction, authored public comment coverage and DocC; site/browser/deployment are separate"
-}

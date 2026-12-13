@@ -1,9 +1,0 @@
-Get:1 https://snapshot.ubuntu.com/ubuntu/20261030T175000Z noble InRelease [256 kB]
-Get:2 https://snapshot.ubuntu.com/ubuntu/20261030T175000Z noble-updates InRelease [126 kB]
-Get:3 https://snapshot.ubuntu.com/ubuntu/20261030T175000Z noble-security InRelease [126 kB]
-Get:4 https://snapshot.ubuntu.com/ubuntu/20261030T175000Z noble/main amd64 Packages [1808 kB]
-Get:5 https://snapshot.ubuntu.com/ubuntu/20261030T175000Z noble-updates/main amd64 Packages [1741 kB]
-Get:6 https://snapshot.ubuntu.com/ubuntu/20261030T175000Z noble-security/main amd64 Packages [1412 kB]
-Fetched 5470 kB in 1s (3875 kB/s)
-Reading package lists...
-/work/Scripts/CIInputs/linux-x86_64-ubuntu-20261030/signed-indexes.sha256 .qualification/V1/CI-BOOTSTRAP/signed-indexes.sha256 differ: char 1, line 1

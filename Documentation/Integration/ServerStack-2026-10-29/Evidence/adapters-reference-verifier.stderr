@@ -1,5 +1,0 @@
-warning: unable to access 'Benchmarks/.gitignore': Too many levels of symbolic links
-Traceback (most recent call last):
-  File "/Users/thorfuchs/Projects/Swift-JSON-Vapor/Scripts/verify_graph.py", line 21, in <module>
-    assert by_id[identity]['state']=={'revision':revision,'version':version},identity
-AssertionError: vapor

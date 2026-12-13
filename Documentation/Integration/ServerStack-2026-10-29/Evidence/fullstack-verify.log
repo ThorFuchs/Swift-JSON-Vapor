@@ -1,6 +1,0 @@
-{
-  "status": "failed-baseline",
-  "scope": "Actual composite lock, every clean managed checkout and unchanged frozen package input; no compile/runtime qualification or transitive acceptance",
-  "pin_count": 33,
-  "lock_sha256": "ef6969a81f3ca8d8b77776013695fc2cd7539f60923f27658d8ecbb29d685d14"
-}

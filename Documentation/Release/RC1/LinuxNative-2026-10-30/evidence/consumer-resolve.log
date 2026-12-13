@@ -1,1 +1,0 @@
-error: 'publicconsumer': unknown package 'Swift-JSON-Vapor' in dependencies of target 'PublicConsumer'; valid packages are: 'src' (at '/src'), 'Swift-JSON' (from 'https://github.com/ThorFuchs/Swift-JSON.git'), 'vapor' (from 'https://github.com/vapor/vapor.git')

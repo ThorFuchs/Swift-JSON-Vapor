@@ -1,5 +1,0 @@
-Types: deb
-URIs: https://snapshot.ubuntu.com/ubuntu/20261030T175000Z
-Suites: noble noble-updates noble-security
-Components: main
-Signed-By: /usr/share/keyrings/ubuntu-archive-keyring.gpg

@@ -1,9 +1,0 @@
-{
-  "scope": "Recorded observed orchestration refusal, not native execution",
-  "date": "2026-10-29",
-  "attempted_next_lane": "static-site-final before native-docc-final completed",
-  "exit_status": 2,
-  "observed_message": "qualify.py: error: Another command from this wave is running",
-  "native_child_started": false,
-  "resolution": "Waited for native-docc-final exit 0, then started static-site-final serially"
-}

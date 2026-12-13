@@ -1,8 +1,0 @@
-Traceback (most recent call last):
-  File "/Swift-JSON-Vapor/Scripts/http_witness.py", line 164, in <module>
-    if __name__=='__main__': main()
-                             ^^^^^^
-  File "/Swift-JSON-Vapor/Scripts/http_witness.py", line 89, in main
-    else: raise AssertionError('Demo startup timeout')
-          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-AssertionError: Demo startup timeout

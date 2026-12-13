@@ -2,8 +2,15 @@
 
 ## Unreleased
 
-- Select released Swift-JSON 1.9.0 for the runtime and examples; qualification on the new graph is in progress.
-- Adopt a lean ADR and CI-based development workflow, preserving prior qualification as historical evidence.
+- Depend on Swift-JSON `from: "1.12.1"` and Vapor `from: "5.0.0-beta.6"` instead of exact pins.
+- Make Linux the primary platform; add GitHub-hosted CI for Linux (x86_64, arm64) and macOS.
+- Add tests that run the typed content pipeline with both Vapor's default and the JSONVapor configuration.
+- Remove the RC1 qualification records, benchmark tooling and reproducers from `main`; they remain at tag `archive/pre-lean-2026-12`. See [ADR 0001](Documentation/Decisions/0001-lean-community-baseline.md).
+
+## Earlier unreleased work (until 2026-11-25)
+
+- Select released Swift-JSON 1.9.0 for the runtime and examples.
+- Adopt a lean ADR and CI-based development workflow.
 
 ## Unreleased — RC1 preparation (2026-10-29)
 
@@ -14,7 +21,7 @@
 - Strengthen the HTTP witness oracle with strict JSON kinds, exact decimals, duplicate decoded-key rejection and Unicode scalar checks; retain 37 synthetic regression controls separately from native HTTP evidence.
 - Prepare an explicit candidate/evidence review and public-operation approval workflow. Planned candidate identity remains `0.1.0-rc.1`; no tag or publication is authorized.
 
-Actual native execution and open safety/Linux/CI gates are recorded in the [RC1 handshake](Documentation/Release/RC1/SWIFT_JSON_HANDSHAKE.md). Historical results remain tied to their original graph and tools.
+Historical results remain tied to their original graph and tools (tag `archive/pre-lean-2026-12`).
 
 ## Unreleased — Bootstrap 0.1 (2026-10-16)
 

@@ -11,8 +11,8 @@ let package = Package(
         .library(name: "JSONVapor", targets: ["JSONVapor"]),
     ],
     dependencies: [
-        .package(url: "https://github.com/ThorFuchs/Swift-JSON.git", exact: "1.9.0"),
-        .package(url: "https://github.com/vapor/vapor.git", exact: "5.0.0-beta.4"),
+        .package(url: "https://github.com/ThorFuchs/Swift-JSON.git", from: "1.12.1"),
+        .package(url: "https://github.com/vapor/vapor.git", from: "5.0.0-beta.6"),
     ],
     targets: [
         .target(name: "JSONVapor", dependencies: [

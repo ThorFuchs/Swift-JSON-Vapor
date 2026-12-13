@@ -1,7 +1,0 @@
-{
-  "reason": "Free enough space to write the full verified cleanup hash map",
-  "path": "lanes/root-asan/scratch/out/Products/Debug/libJSONVapor.a",
-  "sha256": "64105a8836bf0d501db078cdaf504de400169008b0af39633db85d9252531069",
-  "source": "completed root-asan-tests.json",
-  "reproducible_build_output": true
-}
