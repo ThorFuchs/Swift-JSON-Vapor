@@ -1,6 +1,0 @@
-
-{
-  "status": "passed",
-  "exit_status": 0,
-  "scope": "All five adapter Swift sources typechecked with warnings-as-errors and strict memory safety; upstream and foreign-language implementations excluded from these flags, using identified ordinary native modules"
-}

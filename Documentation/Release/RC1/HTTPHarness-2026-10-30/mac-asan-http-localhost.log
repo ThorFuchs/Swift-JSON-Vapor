@@ -1,7 +1,0 @@
-{
-  "status": "passed",
-  "http_receipts": 60,
-  "concurrent_successes": 16,
-  "independent_failure": true,
-  "outside_repository": true
-}

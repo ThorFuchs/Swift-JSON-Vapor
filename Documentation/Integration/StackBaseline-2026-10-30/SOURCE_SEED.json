@@ -1,6 +1,0 @@
-{
-  "source": ".qualification/RC1-Docs-Native-2026-10-29/lanes/consumer-debug/cache/repositories",
-  "destination": ".qualification/StackBaseline-2026-10-30/lanes/content/cache/repositories",
-  "scope": "Source repository cache only; no lock or build product copied",
-  "count": 31
-}

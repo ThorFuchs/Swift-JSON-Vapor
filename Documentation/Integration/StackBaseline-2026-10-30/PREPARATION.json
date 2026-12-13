@@ -1,9 +1,0 @@
-{
-  "source_commit": "1f4ce6c8fdc126c3598ee0ab21ac90063027cbe9",
-  "scope": "Isolated committed Content snapshot; exactly one candidate JSON revision change; no lock copied into candidate; no sibling writes",
-  "source_manifest_sha256": "c11ee0941373c5eca90b8c1f3b20caab245bc98046348c4ba1cc36cf540b4509",
-  "candidate_manifest_sha256": "73a74be9648bc257121fb3e5c935115990b11ffdbf57a6fa64cbf192448c6adf",
-  "reference_lock_sha256": "be3f36fcff415a00ff71e6044abf26f7676dfaa5b0a39c0831154848aae10152",
-  "candidate": "/Users/thorfuchs/Projects/Swift-JSON-Vapor/.qualification/StackBaseline-2026-10-30/ContentCandidate",
-  "free_bytes": 5324800000
-}

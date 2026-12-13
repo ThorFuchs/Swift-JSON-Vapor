@@ -1,4 +1,0 @@
-5beb4f4f1f8910b2d93f1fcc4836fe68c0037c7bb96f2b0e3d06aa7a336d4cd7  Swift-JSON-1.7.0-DocC.MANIFEST.sha256
-fd2d8440525b2170d19360a70ffb1c7f0f9ff8cade1eb163267097994f2809d5  Swift-JSON-1.7.0-DocC.tar.gz
-c3926dd2efd5e9abe5519f6571125a9f5c2b5cec7ec98f86b7fd38db62ae2889  Swift-JSON-1.7.0-qualification.json
-6878714a6ea728ebdf00e386ae062064345c634f0d4670eb9ef255fde4db519e  Swift-JSON-1.7.0-source.tar.gz

@@ -1,5 +1,0 @@
-{
-  "status": "failed",
-  "scope": "Local native static-hosting transformation and payload checks; browser and public deployment remain separate",
-  "error": "URL escapes project base: /favicon.ico"
-}

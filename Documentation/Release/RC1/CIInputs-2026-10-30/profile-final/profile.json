@@ -1,7 +1,0 @@
-{
-  "name": "discovered-native-ci-linux",
-  "platform": "linux",
-  "architecture": "x86_64",
-  "package_manager": "/usr/bin/swift",
-  "compiler": "/usr/bin/swiftc"
-}

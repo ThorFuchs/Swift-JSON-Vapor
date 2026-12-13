@@ -1,4 +1,0 @@
-{
-  "status": "passed",
-  "scope": "Local native static-hosting transformation and payload checks; browser and public deployment remain separate"
-}

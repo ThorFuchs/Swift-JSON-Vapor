@@ -1,8 +1,0 @@
-{
-  "scope": "Official Swift 6.4.0 Linux amd64 image child and binary identities observed in native qualification",
-  "image_index": "sha256:31d14d727f4451f25e29bac9c42563a098c39ac66415e8bad970f48038e38aca",
-  "image_child": "sha256:c0f537a11191da89cd12dcde5f3900d2375304c3446dad5773034d4a073d2066",
-  "package_manager_sha256": "4690a97853800af2be38acd4517991dc251017da4f8dbfc35aadadadd225f9a9",
-  "compiler_sha256": "4690a97853800af2be38acd4517991dc251017da4f8dbfc35aadadadd225f9a9",
-  "package_manager_child_sha256": "ac9401e8943346b5d2e66fe30f31094afd548606e948b7bedd08b8d6146b1505"
-}

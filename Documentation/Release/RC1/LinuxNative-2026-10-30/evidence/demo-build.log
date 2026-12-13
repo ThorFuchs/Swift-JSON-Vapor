@@ -1,1 +1,0 @@
-error: 'vaporserver': unknown package 'Swift-JSON-Vapor' in dependencies of target 'VaporJSONExample'; valid packages are: 'src' (at '/src'), 'vapor' (from 'https://github.com/vapor/vapor.git'), 'Swift-JSON' (from 'https://github.com/ThorFuchs/Swift-JSON.git')
