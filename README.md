@@ -4,9 +4,9 @@
 
 `JSONVapor` lets a Vapor application use Swift-JSON for `application/json` request and response bodies. It keeps decimal numbers exact, preserves Unicode key identity, rejects duplicate keys and enforces finite parsing and writing limits. It can also validate request bodies against an offline JSON Schema (Draft 2020-12).
 
-It does not replace Vapor's default coder. You opt in per application, and you can switch back at any time.
+It does not replace Vapor's default coder. You opt in with one line in your configuration, and you can switch back at any time.
 
-> **Status:** `1.0.0`, the Vapor 4 line (`1.x`, branch `vapor4`). For Vapor 5, use [`main`](https://github.com/ThorFuchs/Swift-JSON-Vapor) (`2.x`). CI builds and tests on Linux (x86_64, arm64) and macOS with Swift 6.4, Swift-JSON 1.12.1 or later and Vapor 4.122 or later.
+> **Status:** `1.0.0`, the Vapor 4 line (`1.x`, branch `vapor4`). For Vapor 5, use [`main`](https://github.com/ThorFuchs/Swift-JSON-Vapor) (`2.x`). CI tests on Linux (x86_64, arm64) and builds on macOS with Swift 6.4, Swift-JSON 1.12.1 or later and Vapor 4.122 or later.
 
 ## Requirements
 
