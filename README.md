@@ -112,6 +112,10 @@ curl -X POST -H 'content-type: application/json' \
      --data '{"id":9007199254740993}' localhost:8080/echo
 ```
 
+## Performance
+
+The adapter is about exactness and validation, not speed. [`Benchmarks`](Benchmarks) mirrors Vapor's own content-coder benchmarks, comparing Vapor's default JSON coder with `JSONVaporContentCoder`. On a local Linux run in December 2026, Vapor's default coder was about 8 to 30 times faster and made 2.5 to 12 times fewer allocations. Choose this adapter when exact numbers or schema validation matter more than throughput.
+
 ## Versioning
 
 The package follows [Semantic Versioning](https://semver.org), and its major version tracks the Vapor major:
