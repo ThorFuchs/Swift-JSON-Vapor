@@ -11,7 +11,7 @@ This is a standalone package, so the `JSONVapor` library gains no dependency.
 Both coders must round-trip the fixture before anything is timed.
 
 ```sh
-# Malloc counts (and instructions where the host exposes hardware counters):
+# Malloc counts:
 swift package --package-path Benchmarks --allow-writing-to-package-directory benchmark baseline update counts
 # Wall clock:
 BENCHMARK_MODE=time swift package --package-path Benchmarks --allow-writing-to-package-directory benchmark baseline update time
