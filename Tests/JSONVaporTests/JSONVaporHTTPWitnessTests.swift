@@ -58,8 +58,8 @@ func witnessErrorResponse(_ error: any Error) -> Response {
 
 func witnessParse(_ request: Request, codec: JSONVaporCodec = .init()) async throws -> JSON {
     do { return try await request.parseExactJSON(using:codec) }
-    catch let failure as JSONFailure where failure.category == .syntax { throw WitnessClientFailure.syntax }
-    catch let failure as JSONFailure where failure.category == .resource { throw WitnessClientFailure.inputBudget }
+    catch let error as JSONVaporRequestError where error.failure.category == .syntax { throw WitnessClientFailure.syntax }
+    catch let error as JSONVaporRequestError where error.failure.category == .resource { throw WitnessClientFailure.inputBudget }
 }
 
 func configureWitnessHost(_ app: Application) throws {
@@ -94,9 +94,9 @@ func witnessPost(_ client: any TestClient, path: URI, bytes: Data) async throws 
     }
 }
 
-@Suite("V0.5 in-memory admission and request ownership")
+@Suite("Host error policy over in-memory HTTP")
 struct JSONVaporHTTPWitnessTests {
-    @Test("V05-23 actual exact GET and echo/validated POST")
+    @Test("actual exact GET and echo/validated POST")
     func actualPosts() async throws {
         try await withApp(configure:{ try configureWitnessHost($0) }) { app in
             try await app.testing { client in
@@ -114,7 +114,7 @@ struct JSONVaporHTTPWitnessTests {
         }
     }
 
-    @Test("V05-25/27 safe client errors and explicit operational failures")
+    @Test("safe client errors and explicit operational failures")
     func confidentialFailures() async throws {
         let logs = CapturedHostLogs()
         try await withApp(logger:logs.logger,configure:{ try configureWitnessHost($0) }) { app in
@@ -140,7 +140,7 @@ struct JSONVaporHTTPWitnessTests {
         #expect(safeLogs); #expect(logs.text.contains("schema-operation")); #expect(logs.text.contains("json-operation"))
     }
 
-    @Test("V05-28 sixteen successes with independent schema failure")
+    @Test("sixteen successes with independent schema failure")
     func simultaneousRequests() async throws {
         let logs = CapturedHostLogs()
         try await withApp(logger:logs.logger,configure:{ try configureWitnessHost($0) }) { app in
@@ -166,7 +166,7 @@ struct JSONVaporHTTPWitnessTests {
         let safe = !logs.text.contains("SENTINEL"); #expect(safe)
     }
 
-    @Test("V05-30 in-memory cancelled request cannot succeed")
+    @Test("in-memory cancelled request cannot succeed")
     func cancelledRequest() async throws {
         try await withApp(configure:{ try configureWitnessHost($0) }) { app in
             try await app.testing { client in

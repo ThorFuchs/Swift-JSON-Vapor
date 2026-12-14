@@ -2,17 +2,18 @@
 // SPDX-License-Identifier: Apache-2.0
 import PackageDescription
 
-// Owner-approved RC1 baseline; native compatibility evidence is recorded separately.
-// Keep exact pins unless a new baseline is explicitly approved.
 let package = Package(
     name: "Swift-JSON-Vapor",
-    platforms: [.macOS("27.0")],
+    // Vapor 5 requires macOS 27; Linux is the primary platform.
+    platforms: [.macOS(.v27)],
     products: [
         .library(name: "JSONVapor", targets: ["JSONVapor"]),
     ],
     dependencies: [
         .package(url: "https://github.com/ThorFuchs/Swift-JSON.git", from: "1.12.1"),
-        .package(url: "https://github.com/vapor/vapor.git", from: "5.0.0-beta.6"),
+        // The adapter needs none of Vapor's optional traits. Applications keep
+        // Vapor's default traits through their own Vapor dependency.
+        .package(url: "https://github.com/vapor/vapor.git", from: "5.0.0-beta.6", traits: []),
     ],
     targets: [
         .target(name: "JSONVapor", dependencies: [

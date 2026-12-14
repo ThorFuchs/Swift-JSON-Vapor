@@ -6,7 +6,7 @@
 
 It does not replace Vapor's default coder. You opt in per application, and you can switch back at any time.
 
-> **Status:** pre-release. No version has been tagged yet. The adapter builds and its tests pass on Linux x86_64 with Swift 6.4.2, Swift-JSON 1.12.1 and Vapor 5.0.0-beta.6.
+> **Status:** pre-release, tracking Vapor 5's beta. No version has been tagged yet; the first release will be `2.0.0-beta.1`. For Vapor 4, see the [`vapor4` branch](https://github.com/ThorFuchs/Swift-JSON-Vapor/tree/vapor4) (`1.x`). CI builds and tests on Linux (x86_64, arm64) and macOS with Swift 6.4, Swift-JSON 1.12.1 or later and Vapor 5.0.0-beta.6.
 
 ## Requirements
 
@@ -18,15 +18,24 @@ It does not replace Vapor's default coder. You opt in per application, and you c
 | Swift-JSON | 1.12.1 or later 1.x |
 | Vapor | 5.0.0-beta.6 or later 5.x |
 
-iOS and other Apple device platforms are out of scope: this is a server package.
+iOS, tvOS, watchOS and visionOS are out of scope: this is a server package. The adapter enables none of Vapor's optional package traits; your application's own Vapor dependency decides which ones are on.
 
 ## Installation
 
-Until a version is tagged, depend on a branch or a local checkout:
+Until `2.0.0-beta.1` is tagged, depend on the `main` branch:
 
 ```swift
 .package(url: "https://github.com/ThorFuchs/Swift-JSON-Vapor.git", branch: "main"),
 ```
+
+After the first release:
+
+```swift
+.package(url: "https://github.com/ThorFuchs/Swift-JSON-Vapor.git", from: "2.0.0-beta.1"),   // Vapor 5
+.package(url: "https://github.com/ThorFuchs/Swift-JSON-Vapor.git", from: "1.0.0"),          // Vapor 4
+```
+
+Then add the product to your target:
 
 ```swift
 .product(name: "JSONVapor", package: "Swift-JSON-Vapor"),
@@ -75,13 +84,26 @@ app.post("products") { req async throws in
 
 A failed validation is a different error from a resource limit, a syntax error or cancellation, so your host can answer each with the right status code. Schemas are resolved offline; nothing is fetched from the network.
 
-## Limits and host policy
+## Errors and status codes
 
-Body collection uses Vapor's own limits. Parsing, model conversion, writing and schema evaluation each have their own finite Swift-JSON limits, configured through `JSONVaporCodec`. These are logical limits, not CPU-time or memory guarantees. Your application still owns authentication, status codes and logging; the adapter never logs request bodies.
+A rejected request body reaches the client as a 4xx answer through Vapor's default `ErrorMiddleware`, as it does with Vapor's default coder:
+
+| Problem | Status |
+|---|---|
+| Malformed JSON, duplicate keys, invalid UTF-8, a parser limit | 400 Bad Request (`JSONVaporRequestError`) |
+| Body larger than the parser's `inputBytes` limit | 413 Content Too Large (`JSONVaporRequestError`) |
+| Body does not fit the requested model | 400 Bad Request (`DecodingError`) |
+| Body fails the JSON Schema | 422 Unprocessable Content (`JSONVaporSchemaError.invalid`) |
+
+Error reasons never contain the request body or schema details. Need a different policy? Catch `JSONVaporRequestError` and inspect its `failure`, or install your own error middleware.
+
+## Limits
+
+Body collection uses Vapor's own limits. Parsing, model conversion, writing and schema evaluation each have their own finite Swift-JSON limits, configured through `JSONVaporCodec`. These are logical limits, not CPU-time or memory guarantees. Your application still owns authentication and logging; the adapter never logs request bodies.
 
 ## Example
 
-[`Examples/VaporServer`](Examples/VaporServer) is a small Vapor 5 server with exact, typed and schema-validated routes:
+[`Examples/VaporServer`](Examples/VaporServer) is a small Vapor 5 server with exact, typed and schema-validated routes. Run it from its directory:
 
 ```sh
 cd Examples/VaporServer
@@ -89,6 +111,17 @@ swift run VaporJSONExample          # listens on 127.0.0.1:8080, set JSONVAPOR_P
 curl -X POST -H 'content-type: application/json' \
      --data '{"id":9007199254740993}' localhost:8080/echo
 ```
+
+## Versioning
+
+The package follows [Semantic Versioning](https://semver.org), and its major version tracks the Vapor major:
+
+| Adapter | Vapor | Branch | Platforms |
+|---|---|---|---|
+| 2.x | 5 | `main` | Linux, macOS 27+ |
+| 1.x | 4 | `vapor4` | Linux, macOS 15+ |
+
+While Vapor 5 is in beta, `main` releases `2.0.0-beta.N`, and a new beta may break the API. `2.0.0` follows Vapor 5.0.0's final release. Changes are listed in [CHANGELOG.md](CHANGELOG.md).
 
 ## Development
 
