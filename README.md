@@ -6,7 +6,7 @@
 
 It does not replace Vapor's default coder. You opt in per application, and you can switch back at any time.
 
-> **Status:** pre-release, tracking Vapor 5's beta. No version has been tagged yet; the first release will be `0.1.0`. CI builds and tests on Linux (x86_64, arm64) and macOS with Swift 6.4, Swift-JSON 1.12.1 or later and Vapor 5.0.0-beta.6.
+> **Status:** pre-release, tracking Vapor 5's beta. No version has been tagged yet; the first release will be `2.0.0-beta.1`. For Vapor 4, see the [`vapor4` branch](https://github.com/ThorFuchs/Swift-JSON-Vapor/tree/vapor4) (`1.x`). CI builds and tests on Linux (x86_64, arm64) and macOS with Swift 6.4, Swift-JSON 1.12.1 or later and Vapor 5.0.0-beta.6.
 
 ## Requirements
 
@@ -22,16 +22,17 @@ iOS, tvOS, watchOS and visionOS are out of scope: this is a server package. The 
 
 ## Installation
 
-Until `0.1.0` is tagged, depend on the `main` branch:
+Until `2.0.0-beta.1` is tagged, depend on the `main` branch:
 
 ```swift
 .package(url: "https://github.com/ThorFuchs/Swift-JSON-Vapor.git", branch: "main"),
 ```
 
-After the first release, pin the minor version, because 0.x minor releases may break the API while Vapor 5 is in beta:
+After the first release:
 
 ```swift
-.package(url: "https://github.com/ThorFuchs/Swift-JSON-Vapor.git", .upToNextMinor(from: "0.1.0")),
+.package(url: "https://github.com/ThorFuchs/Swift-JSON-Vapor.git", from: "2.0.0-beta.1"),   // Vapor 5
+.package(url: "https://github.com/ThorFuchs/Swift-JSON-Vapor.git", from: "1.0.0"),          // Vapor 4
 ```
 
 Then add the product to your target:
@@ -113,7 +114,14 @@ curl -X POST -H 'content-type: application/json' \
 
 ## Versioning
 
-The package follows [Semantic Versioning](https://semver.org). While Vapor 5 is in beta, releases are `0.x`: a new minor version may contain breaking changes, a patch version does not. `1.0.0` follows Vapor 5.0.0's final release. Changes are listed in [CHANGELOG.md](CHANGELOG.md).
+The package follows [Semantic Versioning](https://semver.org), and its major version tracks the Vapor major:
+
+| Adapter | Vapor | Branch | Platforms |
+|---|---|---|---|
+| 2.x | 5 | `main` | Linux, macOS 27+ |
+| 1.x | 4 | `vapor4` | Linux, macOS 15+ |
+
+While Vapor 5 is in beta, `main` releases `2.0.0-beta.N`, and a new beta may break the API. `2.0.0` follows Vapor 5.0.0's final release. Changes are listed in [CHANGELOG.md](CHANGELOG.md).
 
 ## Development
 

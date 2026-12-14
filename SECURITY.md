@@ -10,7 +10,10 @@ If the problem is in Swift-JSON's parser, writer or schema engine rather than in
 
 ## Supported versions
 
-Fixes target the latest release. Until Vapor 5.0.0 is final, this package stays at 0.x and only the latest 0.x minor release is supported.
+| Line | Vapor | Branch | Supported |
+|---|---|---|---|
+| 2.x | 5 | `main` | Latest release; while Vapor 5 is in beta, only the latest `2.0.0-beta.N` |
+| 1.x | 4 | `vapor4` | Latest 1.x release |
 
 ## Scope
 

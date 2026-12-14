@@ -22,5 +22,5 @@ A change is done when its tests exist, `swift test` passes and CI is green on Li
 - **Errors:** keep syntax, schema-false, resource limit, cancellation and transport failures distinct. Never log request bodies or schema details.
 - **Concurrency:** Swift 6 language mode, strict concurrency, no `@unchecked Sendable`.
 - **Decisions:** short ADRs in `Documentation/Decisions/`, only for public API, dependency or platform changes.
-- **Versioning:** SemVer tags without `v` prefix; `0.x` while Vapor 5 is in beta, `1.0.0` after Vapor 5.0.0 final.
+- **Versioning:** SemVer tags without `v` prefix; major tracks the Vapor major: `main` = Vapor 5 = `2.x` (`2.0.0-beta.N` while Vapor 5 is beta), `vapor4` = Vapor 4 = `1.x`. Fix on `main` first, then port to `vapor4` (ADR 0003).
 - **Owner approval:** don't push to `main`, tag, publish or open upstream issues/PRs at Vapor without the owner's approval.

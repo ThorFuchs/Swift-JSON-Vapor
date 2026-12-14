@@ -20,6 +20,6 @@ Keep exact number spellings and Unicode key spellings when they matter. Never in
 
 ## Releases
 
-Releases are tagged from `main` by the maintainer, as plain SemVer tags without a `v` prefix (`0.1.0`). Before a tag: CI is green on `main`, the "Unreleased" changelog section gets the version and date, and the README's status line is updated.
+The major version tracks the Vapor major: `main` is Vapor 5 and releases `2.x` (`2.0.0-beta.N` while Vapor 5 is in beta), `vapor4` is Vapor 4 and releases `1.x`. Fixes that apply to both lines land on `main` first and are ported to `vapor4`. The maintainer tags releases from the line's branch, as plain SemVer tags without a `v` prefix. Before a tag: CI is green on `main`, the "Unreleased" changelog section gets the version and date, and the README's status line is updated.
 
 Changes to public API, dependencies or supported platforms need a short ADR in `Documentation/Decisions/`.
