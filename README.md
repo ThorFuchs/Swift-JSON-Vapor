@@ -6,7 +6,7 @@
 
 It does not replace Vapor's default coder. You opt in per application, and you can switch back at any time.
 
-> **Status:** pre-release, tracking Vapor 5's beta. No version has been tagged yet; the first release will be `2.0.0-beta.1`. For Vapor 4, see the [`vapor4` branch](https://github.com/ThorFuchs/Swift-JSON-Vapor/tree/vapor4) (`1.x`). CI builds and tests on Linux (x86_64, arm64) and macOS with Swift 6.4, Swift-JSON 1.12.1 or later and Vapor 5.0.0-beta.6.
+> **Status:** pre-release, tracking Vapor 5's beta. No version has been tagged yet; the first release will be `2.0.0-beta.1`. For Vapor 4, see the [`vapor4` branch](https://github.com/ThorFuchs/Swift-JSON-Vapor/tree/vapor4) (`1.x`). CI tests on Linux (x86_64, arm64) and builds on macOS with Swift 6.4, Swift-JSON 1.12.1 or later and Vapor 5.0.0-beta.6.
 
 ## Requirements
 
