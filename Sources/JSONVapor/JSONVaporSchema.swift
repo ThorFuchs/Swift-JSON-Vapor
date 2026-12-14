@@ -2,6 +2,7 @@
 import Foundation
 import JSON
 import JSONSchema
+import Vapor
 
 /// A compiled, immutable, offline Draft 2020-12 schema plan.
 ///
@@ -51,8 +52,15 @@ public struct JSONVaporSchema: Sendable {
     }
 }
 
-/// Adapter-level semantic rejection after a completed native schema evaluation.
-public enum JSONVaporSchemaError: Error, Sendable, Equatable {
+/// A request value that completed schema evaluation with a false verdict.
+///
+/// Vapor answers it with `422 Unprocessable Entity`. The reason does not
+/// reveal the schema or the value.
+public enum JSONVaporSchemaError: AbortError, Sendable, Equatable {
     /// The evaluator completed and returned false, distinct from a thrown operational failure.
     case invalid
+
+    public var status: HTTPResponseStatus { .unprocessableEntity }
+    public var reason: String { "JSON request body does not match the schema." }
+    public var identifier: String { "json.schema.invalid" }
 }

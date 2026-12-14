@@ -35,4 +35,4 @@ func registerExactEcho(on app: Application) {
 
 The request extension collects through Vapor's body abstraction before parsing with the codec's separate limits. The response serializes the complete value and checks cancellation before constructing its JSON response. Neither operation routes the value through a model or Foundation generic JSON graph.
 
-This minimal registration fragment leaves transport limits and error/status/redaction policy to the host. Use the repository's separate demo when qualifying real HTTP failures and concurrency. A syntax error and an operational resource failure must not be collapsed into the same verdict. See <doc:ResourcesAndCancellation> and <doc:OfflineSchemaAndFailures>.
+If Swift-JSON rejects the body, `parseExactJSON` throws ``JSONVaporRequestError``: Vapor answers `413 Payload Too Large` when the body exceeds the parser's `inputBytes` limit and `400 Bad Request` for syntax errors, duplicate keys and other parser limits. Transport limits stay with Vapor's body collection. See <doc:OfflineSchemaAndFailures> and <doc:ResourcesAndCancellation>.

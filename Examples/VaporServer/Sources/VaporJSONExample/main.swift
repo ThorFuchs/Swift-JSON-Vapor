@@ -7,10 +7,19 @@ import Vapor
 struct VaporJSONExample {
     static func main() async throws {
         let port = Int(ProcessInfo.processInfo.environment["JSONVAPOR_PORT"] ?? "8080") ?? 8080
-        var content = ContentConfiguration.default()
-        content.useJSONVapor()
-        let app = try Application(configuration:.init(address:.hostname("127.0.0.1",port:port)), services:.init(contentConfiguration:content))
-        try configureDemoHost(app)
-        try await app.run()
+
+        // Vapor 4 content coders are global: opt in before serving requests.
+        // Only application/json changes.
+        ContentConfiguration.global.useJSONVapor()
+
+        let schemaSource = try String(contentsOfFile: "Content/product.schema.json", encoding: .utf8)
+        let schema = try JSONVaporSchema(source: schemaSource)
+
+        let app = try await Application.make(.development)
+        app.http.server.configuration.hostname = "127.0.0.1"
+        app.http.server.configuration.port = port
+        routes(app, schema: schema)
+        try await app.execute()
+        try await app.asyncShutdown()
     }
 }

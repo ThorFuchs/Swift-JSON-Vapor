@@ -2,20 +2,18 @@
 
 Configure model conversion explicitly and preserve per-call ownership.
 
-## Opt in before creating the application
+## Opt in before serving requests
 
 ```swift
 import JSONVapor
 import Vapor
 
-func makeConfiguredApplication() throws -> Application {
-    var content = ContentConfiguration.default()
-    content.useJSONVapor(JSONVaporContentCoder())
-    return try Application(services: .init(contentConfiguration: content))
+func configure(_ app: Application) throws {
+    ContentConfiguration.global.useJSONVapor(JSONVaporContentCoder())
 }
 ```
 
-The caller owns the returned application's lifecycle. Registration replaces only the `application/json` encoder/decoder mapping. Other media types, JSON:API registration and independent applications retain their own configuration.
+Vapor 4's content configuration is process-wide. Registration replaces only the `application/json` encoder/decoder mapping. Other media types and JSON:API keep their coders.
 
 ## Declare the model's domain
 
@@ -42,4 +40,4 @@ The codec's default date policy is explicitly ISO-8601 and is not promised byte-
 
 The codec copies coding options per call and merges supplied `userInfo`, with per-call values overriding configured defaults. Facades retain immutable configuration; they do not cache request-specific values. A caller-owned Sendable metadata object is not automatically deep-cloned.
 
-The content coder finishes serialization and checks cancellation before appending to the supplied body and setting its JSON content type. Encoding failure preserves the prior body and headers. Successful encoding appends, matching the pinned Vapor content contract. Use <doc:ExactJSONAndHTTP> when no typed model is wanted.
+The content coder finishes serialization and checks cancellation before appending to the supplied body and setting its JSON content type. Encoding failure preserves the prior body and headers. Successful encoding appends, as Vapor's `ContentEncoder` contract expects. Use <doc:ExactJSONAndHTTP> when no typed model is wanted.
