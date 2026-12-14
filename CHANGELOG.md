@@ -4,6 +4,8 @@ All notable changes to this package are listed here. The package follows [Semant
 
 ## Unreleased
 
+- CI runs the tests on Linux only; macOS builds the package and its tests, as on `main`.
+
 ## 1.0.0 (2026-12-14)
 
 ### Added
