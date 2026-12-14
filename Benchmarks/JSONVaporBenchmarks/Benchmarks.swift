@@ -8,7 +8,8 @@ import Vapor
 // Mirrors Vapor's `content.*` coder benchmarks (Benchmarks/VaporBenchmarks/ContentBenchmarks.swift)
 // at the ContentEncoder/ContentDecoder boundary: Vapor's default JSON coder versus JSONVaporContentCoder.
 // Names: "content.<operation>-<fixture>.<coder>".
-// BENCHMARK_MODE=counts (default): malloc counts (+ instructions where available). time: wall clock.
+// BENCHMARK_MODE=counts (default): malloc counts only, deterministic enough to gate PRs on shared
+// runners (instruction counts vary there). time: wall clock, informative.
 
 struct Item: Codable, Equatable, Sendable {
     let id: Int
@@ -38,9 +39,9 @@ private func configure() {
     switch mode {
     case "counts":
         Benchmark.defaultConfiguration = .init(
-            metrics: [.instructions, .mallocCountTotal], warmupIterations: 3, scalingFactor: .one,
+            metrics: [.mallocCountTotal], warmupIterations: 3, scalingFactor: .one,
             maxDuration: .seconds(2), maxIterations: 500,
-            thresholds: [.instructions: .init(relative: [.p90: 5]), .mallocCountTotal: .init(relative: [.p90: 2])])
+            thresholds: [.mallocCountTotal: .init(relative: [.p90: 2])])
     case "time":
         Benchmark.defaultConfiguration = .init(
             metrics: [.wallClock, .throughput], warmupIterations: 5, scalingFactor: .one,
