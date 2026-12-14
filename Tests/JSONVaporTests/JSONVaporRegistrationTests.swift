@@ -17,9 +17,9 @@ private struct MarkerCoder: ContentEncoder, ContentDecoder {
     }
 }
 
-@Suite("V0.5 opt-in registration")
+@Suite("Opt-in registration")
 struct JSONVaporRegistrationTests {
-    @Test("V05-17/29 protocol userInfo and unrelated/app registration isolation")
+    @Test("protocol userInfo and unrelated/app registration isolation")
     func registrationAndContext() async throws {
         var config = ContentConfiguration.default()
         config.use(encoder:MarkerCoder(marker:"jsonapi"),for:.jsonAPI)

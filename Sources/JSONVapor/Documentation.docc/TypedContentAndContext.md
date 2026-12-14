@@ -42,4 +42,4 @@ The codec's default date policy is explicitly ISO-8601 and is not promised byte-
 
 The codec copies coding options per call and merges supplied `userInfo`, with per-call values overriding configured defaults. Facades retain immutable configuration; they do not cache request-specific values. A caller-owned Sendable metadata object is not automatically deep-cloned.
 
-The content coder finishes serialization and checks cancellation before appending to the supplied body and setting its JSON content type. Encoding failure preserves the prior body and headers. Successful encoding appends, matching the pinned Vapor content contract. Use <doc:ExactJSONAndHTTP> when no typed model is wanted.
+The content coder finishes serialization and checks cancellation before appending to the supplied body and setting its JSON content type. Encoding failure preserves the prior body and headers. Successful encoding appends, as Vapor's `ContentEncoder` contract expects. Use <doc:ExactJSONAndHTTP> when no typed model is wanted.

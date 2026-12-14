@@ -131,7 +131,7 @@ private func exerciseContributionContent(useSwiftJSON: Bool) async throws {
     #expect(calls.decoded.withLock { $0 } == 3)
 }
 
-@Suite("V04 public Vapor content comparison")
+@Suite("Typed content with default and JSONVapor coders")
 struct ContributionContentTests {
     @Test func foundationContent() async throws {
         try await exerciseContributionContent(useSwiftJSON: false)

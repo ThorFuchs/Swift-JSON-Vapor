@@ -1,26 +1,19 @@
 # Resources and cancellation
 
-Keep finite operation policy, transport admission and successful publication distinct.
+Know which component limits each stage of a request.
 
-| Stage | Owner and boundary |
+| Stage | Limited by |
 |---|---|
-| Body collection | Vapor and the application's transport/body policy |
-| Exact parsing | Codec parser options and the native strict whole-document parser |
-| Model conversion | The requested type and published coding limits/strategies |
-| Writing | Writer options and complete buffer serialization |
-| Schema preparation | Separate source parsing, document admission and compilation |
-| Schema evaluation | Per-evaluation public schema options and invocation state |
+| Body collection | Vapor's body and transport limits |
+| Exact parsing | The codec's `JSONParsingOptions` |
+| Model conversion | The requested type and `JSONCodingOptions` |
+| Writing | The codec's `JSONWritingOptions` |
+| Schema compilation and evaluation | `JSONSchemaOptions`, with a separate meter per operation |
 
-These stages do not form one cumulative CPU, resident-memory or wall-time budget. Defaults are finite, but they do not replace authentication, rate limiting, bounded queues, transport timeouts or host monitoring. Logical operation accounting is not RSS.
+These limits are finite by default, but they are logical limits, not one combined CPU, memory or wall-time budget. They do not replace authentication, rate limiting, transport timeouts or monitoring.
 
-## Cancellation and publication
+## Cancellation
 
-The exact request extension checks cancellation around body collection. The exact response checks before and after serialization. The content coder finishes serialization and checks cancellation before changing the supplied body/headers. Underlying Swift-JSON operations implement their own progress checks; the adapter does not add a universal deadline.
+`parseExactJSON` checks for cancellation before and after collecting the body. ``JSONVaporResponse`` checks before and after serialization. The content coder finishes serialization and checks cancellation before it changes the response body and headers. Swift-JSON's operations check for cancellation as they progress; the adapter does not add its own deadline.
 
-Native in-memory and actual HTTP witnesses are distinct. In the pinned HTTP/1.1 demo, both before-entry and after-owned-work cancellation produced Vapor's empty 500/connection-close fallback. No successful JSON was published, and an independent health request recovered. A truncated body produced terminal closure with no response bytes. These observations do not establish HTTP/2/3 behavior or guarantee cancellation of all work on every client disconnect.
-
-## Error classification and confidentiality
-
-A completed schema false verdict, invalid syntax, client input budget, output/evaluation budget, model representability error, cancellation and transport failure remain separate categories. The host chooses bounded public responses and fixed/redacted logs. Operational failure must not masquerade as a completed schema rejection.
-
-The reference server is an engineering qualification host with generated failure routes. It is not a production deployment template and makes no blanket denial-of-service or security claim. Sanitizer runtime, native Linux, clean automation and hosted documentation results require their own executed evidence; ordinary Mac tests do not supply them.
+A cancelled request never produces a successful JSON response. Vapor answers it with its own fallback, which depends on the transport.

@@ -6,9 +6,9 @@ Integrate exact JSON values, explicit native Codable conversion and reusable off
 
 Choose the exact path when decimal mathematics and decoded Unicode scalar member identity matter. Choose the typed content coder when the requested Swift model intentionally narrows that domain. Registration is opt-in and configured before application construction; the library does not replace Vapor's defaults automatically.
 
-This source catalog belongs to an unapproved RC1 engineering preview. The new dependency baseline is Swift-JSON 1.9.0 with Vapor 5.0.0-beta.4 and macOS 27. Qualification is bound to actual source/tool/command receipts; catalog presence alone proves neither native compilation, public-example execution nor hosted-site acceptance. Historical results for 1.7.0 do not qualify this new graph.
+JSONVapor supports Vapor 5 (currently in beta) with Swift-JSON 1.12.1 or later, on Linux and on macOS 27 or later.
 
-The host owns transport admission, status codes, authentication and confidential logging. Parsing, writing, coding and schema operations have separate finite limits; the adapter makes no combined CPU/RSS/time guarantee.
+A request body that Swift-JSON rejects reaches the client as a 4xx response, as with Vapor's default coder: see ``JSONVaporRequestError`` and ``JSONVaporSchemaError``. The host still owns authentication, logging and transport limits. Parsing, writing, coding and schema evaluation each have their own finite limits; they are not a combined CPU, memory or time guarantee.
 
 ## Topics
 
@@ -27,8 +27,9 @@ The host owns transport admission, status codes, authentication and confidential
 
 - ``JSONVaporSchema``
 - ``JSONVaporSchemaError``
+- ``JSONVaporRequestError``
 - <doc:OfflineSchemaAndFailures>
 
-### Resource ownership and terminality
+### Limits and cancellation
 
 - <doc:ResourcesAndCancellation>

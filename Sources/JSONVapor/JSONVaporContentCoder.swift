@@ -46,14 +46,15 @@ public struct JSONVaporContentCoder: ContentEncoder, ContentDecoder, Sendable {
     ///   - headers: Vapor-supplied headers; these do not select coding strategies.
     ///   - userInfo: Per-call metadata overriding configured defaults.
     /// - Returns: The requested model under the codec's explicit strategies.
-    /// - Throws: Native parsing/conversion, callback, resource or cancellation failures.
+    /// - Throws: ``JSONVaporRequestError`` when Swift-JSON rejects the body, `DecodingError`
+    ///   when it does not fit `Model` (both answer 4xx), or `CancellationError`.
     public func decode<Model: Decodable>(
         _ decodable: Model.Type,
         from body: Data,
         headers: HTTPFields,
         userInfo: [CodingUserInfoKey: any Sendable]
     ) throws -> Model {
-        try codec.decode(decodable, from: body, userInfo: userInfo)
+        try JSONVaporRequestError.wrapping { try codec.decode(decodable, from: body, userInfo: userInfo) }
     }
 }
 

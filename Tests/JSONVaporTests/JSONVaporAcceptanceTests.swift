@@ -46,9 +46,9 @@ struct CancelAfterOwnedWork: Encodable, Sendable {
     }
 }
 
-@Suite("V0.5 exact, model, schema and resource acceptance")
+@Suite("Exact, model, schema and resource behavior")
 struct JSONVaporAcceptanceTests {
-    @Test("V05-10 exact numeric vectors", arguments: ["9007199254740993", "0.1", "1e400", "-0", "18446744073709551616"])
+    @Test("exact numeric vectors", arguments: ["9007199254740993", "0.1", "1e400", "-0", "18446744073709551616"])
     func exactNumbers(_ source: String) throws {
         let codec = JSONVaporCodec()
         let value = try codec.parse(Data(source.utf8))
@@ -57,7 +57,7 @@ struct JSONVaporAcceptanceTests {
         if source == "-0" { #expect(value == (try codec.parse(Data("0".utf8)))) }
     }
 
-    @Test("V05-11 scalar key order and Unicode roundtrip")
+    @Test("scalar key order and Unicode roundtrip")
     func unicodeKeys() throws {
         let codec = JSONVaporCodec()
         let value = try codec.parse(Data("{\"é\":1,\"e\u{301}\":2,\"astral\":\"🧪\"}".utf8))
@@ -69,26 +69,26 @@ struct JSONVaporAcceptanceTests {
         #expect(Array(members[1].key.string.utf8) == [0x65, 0xcc, 0x81])
     }
 
-    @Test("V05-12 escaped decoded duplicate is syntax")
+    @Test("escaped decoded duplicate is syntax")
     func decodedDuplicate() throws {
         try expectFailure(.syntax, code: .duplicateKey) {
             _ = try JSONVaporCodec().parse(Data(#"{"a":1,"\u0061":2}"#.utf8))
         }
     }
 
-    @Test("V05-13 strict document admission", arguments: [Data([0x22,0xff,0x22]), Data(#""\uD800""#.utf8), Data("{} {}".utf8), Data("NaN".utf8), Data("Infinity".utf8)])
+    @Test("strict document admission", arguments: [Data([0x22,0xff,0x22]), Data(#""\uD800""#.utf8), Data("{} {}".utf8), Data("NaN".utf8), Data("Infinity".utf8)])
     func strictAdmission(_ bytes: Data) throws {
         try expectFailure(.syntax) { _ = try JSONVaporCodec().parse(bytes) }
     }
 
-    @Test("V05-14 null and absence")
+    @Test("null and absence")
     func nullPresence() throws {
         let object = try #require(JSONVaporCodec().parse(Data(#"{"present":null}"#.utf8)).objectValue)
         #expect(object["present"] == .null)
         #expect(object["missing"] == nil)
     }
 
-    @Test("V05-15 Codable integer, binary float and key domains")
+    @Test("Codable integer, binary float and key domains")
     func modelDomain() throws {
         let codec = JSONVaporCodec()
         #expect(try codec.decode(Int.self, from: Data(String(Int.max).utf8)) == Int.max)
@@ -101,7 +101,7 @@ struct JSONVaporAcceptanceTests {
         #expect(throws: DecodingError.self) { _ = try codec.decode([String:Int].self, from: Data("{\"é\":1,\"e\u{301}\":2}".utf8)) }
     }
 
-    @Test("V05-16 explicit Date and Data strategies")
+    @Test("explicit Date and Data strategies")
     func datesAndData() throws {
         struct Model: Codable, Equatable { let date: Date; let bytes: Data }
         let value = Model(date: Date(timeIntervalSince1970: 0), bytes: Data([0,255]))
@@ -112,7 +112,7 @@ struct JSONVaporAcceptanceTests {
         #expect(try JSONVaporCodec().parse(JSONVaporCodec().encode(value)).objectValue?["bytes"]?.stringValue == "AP8=")
     }
 
-    @Test("V05-17 userInfo defaults, override and concurrent ownership")
+    @Test("userInfo defaults, override and concurrent ownership")
     func userInfoIsolation() async throws {
         let codec = JSONVaporCodec(coding: .init(userInfo: [ContextProbe.key:"default"]))
         #expect(try codec.decode(ContextProbe.self, from: Data("null".utf8)).value == "default")
@@ -131,7 +131,7 @@ struct JSONVaporAcceptanceTests {
         #expect(try codec.parse(codec.encode(ContextProbe())).stringValue == "default")
     }
 
-    @Test("V05-18 failure atomicity and public Vapor append contract")
+    @Test("failure atomicity and public Vapor append contract")
     func encodingAtomicity() throws {
         let coder = JSONVaporContentCoder()
         var body = Data("sentinel:".utf8)
@@ -145,7 +145,7 @@ struct JSONVaporAcceptanceTests {
         #expect(body == peerBody); #expect(body == Data("sentinel:42".utf8)); #expect(headers == peerHeaders)
     }
 
-    @Test("V05-20 schema operational throws remain distinct")
+    @Test("schema operational throws remain distinct")
     func schemaOperational() throws {
         let recursive = try JSONVaporSchema(source: ##"{"$ref":"#"}"##)
         #expect(throws: JSONSchemaEvaluationFailure(.nonproductiveReference)) { try recursive.requireValid(.null) }
@@ -156,7 +156,7 @@ struct JSONVaporAcceptanceTests {
         try expectFailure(.configuration) { _ = try JSONVaporSchema(source:"true", options:.init(limits:limits)) }
     }
 
-    @Test("V05-21 offline reference and required vocabulary")
+    @Test("offline reference and required vocabulary")
     func offlineSchema() throws {
         do {
             _ = try JSONVaporSchema(source: #"{"$ref":"https://example.invalid/never-fetch"}"#)
@@ -168,7 +168,7 @@ struct JSONVaporAcceptanceTests {
         } catch let failure as JSONSchemaCompilationFailure { #expect(failure.category == .vocabulary) }
     }
 
-    @Test("V05-22 separate finite stage meters")
+    @Test("separate finite stage meters")
     func stageBudgets() throws {
         var limits = JSONLimits.balanced; limits[.inputBytes] = 1
         try expectFailure(.resource) { _ = try JSONVaporCodec(parsing:.init(limits:limits)).parse(Data("{}".utf8)) }
@@ -182,7 +182,7 @@ struct JSONVaporAcceptanceTests {
         try expectFailure(.resource) { _ = try JSONVaporCodec(writing:.init(limits:limits)).serialize(.boolean(true)) }
     }
 
-    @Test("V05-22 schema convenience uses default parse and admission")
+    @Test("schema convenience uses default parse and admission")
     func schemaSourceDefaults() throws {
         let deep = #"{"annotation":"# + String(repeating:"[",count:130) + "true" + String(repeating:"]",count:130) + "}"
         try expectFailure(.resource) { _ = try JSONVaporSchema(source:deep, options:.init(limits:.offline)) }
@@ -192,7 +192,7 @@ struct JSONVaporAcceptanceTests {
         _ = try JSONVaporSchema(document:admitted, options:.init(limits:.offline))
     }
 
-    @Test("V05-30 cancellation before entry and after 512 native encodes")
+    @Test("cancellation before entry and after 512 native encodes")
     func cancellationTerminality() async throws {
         let codec = JSONVaporCodec()
         await Task {

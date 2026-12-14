@@ -4,7 +4,7 @@ import PackageDescription
 
 let package = Package(
     name: "JSONVaporExample",
-    platforms: [.macOS("27.0")],
+    platforms: [.macOS(.v27)],
     dependencies: [
         .package(path: "../.."),
         .package(url: "https://github.com/vapor/vapor.git", from: "5.0.0-beta.6"),

@@ -18,4 +18,8 @@ Keep exact number spellings and Unicode key spellings when they matter. Never in
 3. Run `swift build` and `swift test`. CI runs the same on Linux and macOS.
 4. Update `CHANGELOG.md` under "Unreleased".
 
+## Releases
+
+Releases are tagged from `main` by the maintainer, as plain SemVer tags without a `v` prefix (`0.1.0`). Before a tag: CI is green on `main`, the "Unreleased" changelog section gets the version and date, and the README's status line is updated.
+
 Changes to public API, dependencies or supported platforms need a short ADR in `Documentation/Decisions/`.
