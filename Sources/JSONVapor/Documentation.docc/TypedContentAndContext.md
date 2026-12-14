@@ -2,20 +2,18 @@
 
 Configure model conversion explicitly and preserve per-call ownership.
 
-## Opt in before creating the application
+## Opt in before serving requests
 
 ```swift
 import JSONVapor
 import Vapor
 
-func makeConfiguredApplication() throws -> Application {
-    var content = ContentConfiguration.default()
-    content.useJSONVapor(JSONVaporContentCoder())
-    return try Application(services: .init(contentConfiguration: content))
+func configure(_ app: Application) throws {
+    ContentConfiguration.global.useJSONVapor(JSONVaporContentCoder())
 }
 ```
 
-The caller owns the returned application's lifecycle. Registration replaces only the `application/json` encoder/decoder mapping. Other media types, JSON:API registration and independent applications retain their own configuration.
+Vapor 4's content configuration is process-wide. Registration replaces only the `application/json` encoder/decoder mapping. Other media types and JSON:API keep their coders.
 
 ## Declare the model's domain
 

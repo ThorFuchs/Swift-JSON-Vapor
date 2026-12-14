@@ -29,10 +29,10 @@ Both adapter errors conform to Vapor's `AbortError`, so the default `ErrorMiddle
 
 | Error | Status |
 |---|---|
-| ``JSONVaporRequestError`` for the parser's `inputBytes` limit | 413 Content Too Large |
+| ``JSONVaporRequestError`` for the parser's `inputBytes` limit | 413 Payload Too Large |
 | ``JSONVaporRequestError`` for syntax, duplicate keys, invalid UTF-8 and other parser limits | 400 Bad Request |
 | `DecodingError` when the body does not fit the requested model | 400 Bad Request (Vapor's own mapping) |
-| ``JSONVaporSchemaError/invalid`` | 422 Unprocessable Content |
+| ``JSONVaporSchemaError/invalid`` | 422 Unprocessable Entity |
 | Schema compilation or evaluation failures, response writing failures | 500 Internal Server Error |
 
 Reasons name only a failure code, never request bytes or schema details. A host that needs a different policy can catch ``JSONVaporRequestError`` and inspect its ``JSONVaporRequestError/failure``, or install its own `ErrorMiddleware`.

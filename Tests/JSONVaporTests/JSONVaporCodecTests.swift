@@ -1,6 +1,5 @@
 // SPDX-License-Identifier: Apache-2.0
 import Foundation
-import HTTPTypes
 import JSON
 import Testing
 import Vapor
@@ -48,7 +47,7 @@ struct JSONVaporCodecTests {
     @Test func rejectedOutputDoesNotAppendToExistingBody() throws {
         let coder = JSONVaporContentCoder()
         var body = Data("untouched".utf8)
-        var headers = HTTPFields()
+        var headers = HTTPHeaders()
         // Nonfinite values are not valid JSON numbers.
         #expect(throws: (any Error).self) {
             try coder.encode(Double.infinity, to: &body, headers: &headers, userInfo: [:])
@@ -58,7 +57,7 @@ struct JSONVaporCodecTests {
 
     @Test func independentlyDecodesModelsThroughVaporCoder() throws {
         let coder = JSONVaporContentCoder()
-        var headers = HTTPFields()
+        var headers = HTTPHeaders()
         var bytes = Data()
         try coder.encode(User(name: "Grace", visits: 3), to: &bytes, headers: &headers, userInfo: [:])
         #expect(try coder.decode(User.self, from: bytes, headers: headers, userInfo: [:]) == User(name: "Grace", visits: 3))

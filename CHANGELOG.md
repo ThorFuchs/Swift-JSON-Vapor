@@ -1,24 +1,12 @@
 # Changelog
 
-All notable changes to this package are listed here. The package follows [Semantic Versioning](https://semver.org); the major version tracks the Vapor major: `2.x` for Vapor 5 (this branch, `main`), `1.x` for Vapor 4 (branch `vapor4`). While Vapor 5 is in beta, `main` releases are `2.0.0-beta.N`, and a new beta may break the API.
+All notable changes to this package are listed here. The package follows [Semantic Versioning](https://semver.org); the major version tracks the Vapor major: `1.x` for Vapor 4 (this branch, `vapor4`), `2.x` for Vapor 5 (branch `main`). While Vapor 5 is in beta, `main` releases are `2.0.0-beta.N`, and a new beta may break the API.
 
-## Unreleased (planned as 2.0.0-beta.1)
+## Unreleased (planned as 1.0.0)
 
 ### Added
 
-- `JSONVapor` library: Swift-JSON as Vapor 5's opt-in `application/json` content coder (`ContentConfiguration.useJSONVapor()`), exact JSON request and response helpers (`Request.parseExactJSON`, `JSONVaporResponse`) and offline JSON Schema validation (`JSONVaporSchema`).
-- `JSONVaporRequestError`: rejected request bodies answer `400 Bad Request`, or `413 Content Too Large` for the parser's `inputBytes` limit, instead of `500`. See [ADR 0002](Documentation/Decisions/0002-http-status-for-rejected-bodies.md).
-- `JSONVaporSchemaError` conforms to `AbortError` and answers `422 Unprocessable Content`.
-
-### Changed
-
-- `parseExactJSON` and the content decoder throw `JSONVaporRequestError` (with the original `JSONFailure` in `failure`) instead of a bare `JSONFailure`.
-- The adapter enables none of Vapor's optional package traits.
-- Depend on Swift-JSON `from: "1.12.1"` and Vapor `from: "5.0.0-beta.6"` instead of exact pins. `Package.resolved` is no longer committed.
-- Linux (x86_64, arm64) is the primary platform; macOS 27 or later is supported. CI runs on GitHub-hosted runners.
-- The example server is a small application using Vapor's default error handling.
-- Release lines: `2.x` for Vapor 5 on `main`, `1.x` for Vapor 4 on `vapor4` ([ADR 0003](Documentation/Decisions/0003-release-lines-per-vapor-major.md)).
-
-### Removed
-
-- RC1 qualification records, benchmark tooling and reproducers. They remain at the tag `archive/pre-lean-2026-12`; see [ADR 0001](Documentation/Decisions/0001-lean-community-baseline.md).
+- `JSONVapor` for Vapor 4, with the same API as the Vapor 5 line: Swift-JSON as the opt-in `application/json` content coder (`ContentConfiguration.global.useJSONVapor()`), exact JSON request and response helpers (`Request.parseExactJSON`, `JSONVaporResponse`) and offline JSON Schema validation (`JSONVaporSchema`).
+- Rejected request bodies answer `400 Bad Request`, or `413 Payload Too Large` for the parser's `inputBytes` limit, through `JSONVaporRequestError`; schema rejections answer `422 Unprocessable Entity` ([ADR 0002](Documentation/Decisions/0002-http-status-for-rejected-bodies.md)).
+- Depends on Swift-JSON `from: "1.12.1"` and Vapor `from: "4.122.0"`. Linux (x86_64, arm64) and macOS 15 or later.
+- Release lines: `1.x` for Vapor 4 on `vapor4`, `2.x` for Vapor 5 on `main` ([ADR 0003](Documentation/Decisions/0003-release-lines-per-vapor-major.md)).

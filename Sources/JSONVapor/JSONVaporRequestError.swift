@@ -1,5 +1,4 @@
 // SPDX-License-Identifier: Apache-2.0
-import HTTPTypes
 import JSON
 import Vapor
 
@@ -9,7 +8,7 @@ import Vapor
 /// this error instead of a bare `JSONFailure`, so Vapor's `ErrorMiddleware` answers
 /// a client mistake with a 4xx status, as it does for Vapor's default coder:
 ///
-/// - `413 Content Too Large` when the body exceeds the parser's `inputBytes` limit,
+/// - `413 Payload Too Large` when the body exceeds the parser's `inputBytes` limit,
 /// - `500 Internal Server Error` when the configured limits themselves are invalid,
 /// - `400 Bad Request` for every other rejection (syntax, invalid UTF-8,
 ///   duplicate keys, other parser limits, unrepresentable numbers).
@@ -25,12 +24,12 @@ public struct JSONVaporRequestError: AbortError, Equatable, Sendable {
         self.failure = failure
     }
 
-    public var status: HTTPResponse.Status {
+    public var status: HTTPResponseStatus {
         switch failure.category {
         case .configuration:
             return .internalServerError
         case .resource where failure.resource?.metric == .inputBytes:
-            return .contentTooLarge
+            return .payloadTooLarge
         default:
             return .badRequest
         }

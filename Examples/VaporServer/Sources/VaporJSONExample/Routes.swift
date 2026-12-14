@@ -21,7 +21,7 @@ func routes(_ app: Application, schema: JSONVaporSchema) {
 
     // Typed content through Vapor's normal `req.content` API.
     app.post("products") { req async throws -> Product in
-        try await req.content.decode(Product.self)
+        try req.content.decode(Product.self)
     }
 
     // Exact value checked against an offline JSON Schema, compiled once at startup.

@@ -1,6 +1,5 @@
 // SPDX-License-Identifier: Apache-2.0
 import Foundation
-import HTTPTypes
 import JSON
 import JSONSchema
 import JSONVapor
@@ -135,7 +134,7 @@ struct JSONVaporAcceptanceTests {
     func encodingAtomicity() throws {
         let coder = JSONVaporContentCoder()
         var body = Data("sentinel:".utf8)
-        var headers: HTTPFields = [.contentType:"text/plain", .authorization:"sentinel-header"]
+        var headers: HTTPHeaders = ["Content-Type":"text/plain", "Authorization":"sentinel-header"]
         let initialHeaders = headers
         #expect(throws: (any Error).self) { try coder.encode(Double.infinity, to: &body, headers: &headers, userInfo: [:]) }
         #expect(body == Data("sentinel:".utf8)); #expect(headers == initialHeaders)
@@ -201,7 +200,7 @@ struct JSONVaporAcceptanceTests {
         }.value
         let progress = WorkProgress()
         let result = try await Task {
-            var body = Data("sentinel".utf8); var headers: HTTPFields = [.contentType:"text/plain"]
+            var body = Data("sentinel".utf8); var headers: HTTPHeaders = ["Content-Type":"text/plain"]
             let initial = headers
             do {
                 try JSONVaporContentCoder().encode(CancelAfterOwnedWork(progress:progress), to:&body, headers:&headers, userInfo:[:])

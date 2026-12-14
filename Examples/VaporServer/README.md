@@ -1,6 +1,6 @@
 # JSONVapor example server
 
-A small Vapor 5 server that uses `JSONVapor` for `application/json`. It depends on the adapter in this repository by path. Run it from this directory, because it loads [`Content/product.schema.json`](Content/product.schema.json) at startup.
+A small Vapor 4 server that uses `JSONVapor` for `application/json`. It depends on the adapter in this repository by path. Run it from this directory, because it loads [`Content/product.schema.json`](Content/product.schema.json) at startup.
 
 ```sh
 swift run VaporJSONExample            # 127.0.0.1:8080; set JSONVAPOR_PORT to change the port

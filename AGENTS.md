@@ -1,6 +1,6 @@
 # Working in Swift-JSON-Vapor
 
-`JSONVapor` is a small opt-in adapter: Swift-JSON as Vapor 5's `application/json` content coder, exact JSON request/response helpers and offline JSON Schema validation. It is meant as a contribution to the Swift on Server community, not as a replacement for Vapor's default coder.
+`JSONVapor` is a small opt-in adapter: This is the Vapor 4 line (branch `vapor4`, `1.x`): Swift-JSON as Vapor 4's `application/json` content coder, exact JSON request/response helpers and offline JSON Schema validation. It is meant as a contribution to the Swift on Server community, not as a replacement for Vapor's default coder.
 
 ## Build and test
 
@@ -15,8 +15,8 @@ A change is done when its tests exist, `swift test` passes and CI is green on Li
 
 - **Package boundary:** one library product, `JSONVapor`; direct dependencies are Swift-JSON and Vapor only. A new dependency needs an ADR.
 - **Versions:** depend on version ranges (`from:`), not exact pins, so consumers can resolve together with their other packages.
-- **Platforms:** Linux first, macOS as supported by Vapor 5 (macOS 27). No iOS, tvOS, watchOS or visionOS.
-- **Vapor traits:** the adapter enables none of Vapor's optional traits (`traits: []`); applications choose their own.
+- **Platforms:** Linux first, macOS 15 (Swift-JSON's minimum). No iOS, tvOS, watchOS or visionOS.
+- **Global content:** Vapor 4's `ContentConfiguration.global` is process-wide; HTTP tests that change it live in one `.serialized` suite.
 - **HTTP errors:** request-side rejections are `AbortError`s with 4xx status (ADR 0002); reasons never contain request bytes.
 - **Exactness:** the exact path never goes through `Double`, `Any` or Foundation JSON. Typed `Codable` conversion must fail instead of silently narrowing.
 - **Errors:** keep syntax, schema-false, resource limit, cancellation and transport failures distinct. Never log request bodies or schema details.
