@@ -1,0 +1,81 @@
+name: Benchmarks
+# Vapor's content-coder benchmarks, mirrored: Vapor's default JSON coder versus
+# JSONVaporContentCoder (Benchmarks/, ordo-one/benchmark). Linux only.
+# Pull requests: malloc counts of the PR versus its base; a regression fails this
+# (non-required) check. Main and manual runs add an informative wall-clock run.
+on:
+  pull_request:
+    paths: ['Sources/**', 'Package.swift', 'Benchmarks/**', '.github/workflows/benchmarks.yml']
+  push:
+    branches: [main]
+    paths: ['Sources/**', 'Package.swift', 'Benchmarks/**', '.github/workflows/benchmarks.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: benchmarks-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  benchmarks:
+    name: Benchmarks / Linux x86_64
+    runs-on: ubuntu-24.04
+    container: swift:6.4-noble
+    timeout-minutes: 60
+    env:
+      BASELINES: Benchmarks/.benchmarkBaselines/JSONVaporBenchmarks
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Trust the container workspace
+        run: git config --global --add safe.directory "$GITHUB_WORKSPACE"
+      - name: Malloc counts for this revision
+        run: |
+          swift package --package-path Benchmarks --allow-writing-to-package-directory \
+            benchmark baseline update current --no-progress --quiet
+          {
+            echo '## Vapor default JSON coder vs. JSONVaporContentCoder: allocations'
+            swift package --package-path Benchmarks benchmark baseline read current --format markdown --no-progress
+          } >> "$GITHUB_STEP_SUMMARY"
+      - name: Malloc counts for the pull request base
+        if: github.event_name == 'pull_request'
+        id: base
+        run: |
+          git worktree add /tmp/base "${{ github.event.pull_request.base.sha }}"
+          if [ ! -f /tmp/base/Benchmarks/Package.swift ]; then
+            echo "The base revision has no benchmarks yet; nothing to compare."
+            exit 0
+          fi
+          swift package --package-path /tmp/base/Benchmarks --allow-writing-to-package-directory \
+            benchmark baseline update base --no-progress --quiet
+          cp -R "/tmp/base/$BASELINES/base" "$BASELINES/base"
+          echo "compare=1" >> "$GITHUB_OUTPUT"
+      - name: Check for allocation regressions against the base
+        if: steps.base.outputs.compare == '1'
+        run: |
+          echo '## Allocation changes versus the base revision' >> "$GITHUB_STEP_SUMMARY"
+          swift package --package-path Benchmarks benchmark baseline check base current \
+            --format markdown --no-progress >> "$GITHUB_STEP_SUMMARY"
+      - name: Wall clock (informative)
+        if: github.event_name != 'pull_request'
+        env:
+          BENCHMARK_MODE: time
+        run: |
+          swift package --package-path Benchmarks --allow-writing-to-package-directory \
+            benchmark baseline update time --no-progress --quiet
+          {
+            echo '## Wall clock (shared runner, informative)'
+            swift package --package-path Benchmarks benchmark baseline read time --format markdown --no-progress
+          } >> "$GITHUB_STEP_SUMMARY"
+      - name: Preserve baselines
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: benchmark-baselines
+          if-no-files-found: warn
+          retention-days: 30
+          path: ${{ env.BASELINES }}
