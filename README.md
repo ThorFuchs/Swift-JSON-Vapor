@@ -6,7 +6,7 @@
 
 It does not replace Vapor's default coder. You opt in per application, and you can switch back at any time.
 
-> **Status:** pre-release of the Vapor 4 line (`1.x`, branch `vapor4`). No version has been tagged yet; the first release will be `1.0.0`. For Vapor 5, use [`main`](https://github.com/ThorFuchs/Swift-JSON-Vapor) (`2.x`). CI builds and tests on Linux (x86_64, arm64) and macOS with Swift 6.4, Swift-JSON 1.12.1 or later and Vapor 4.122 or later.
+> **Status:** `1.0.0`, the Vapor 4 line (`1.x`, branch `vapor4`). For Vapor 5, use [`main`](https://github.com/ThorFuchs/Swift-JSON-Vapor) (`2.x`). CI builds and tests on Linux (x86_64, arm64) and macOS with Swift 6.4, Swift-JSON 1.12.1 or later and Vapor 4.122 or later.
 
 ## Requirements
 
@@ -21,14 +21,6 @@ It does not replace Vapor's default coder. You opt in per application, and you c
 iOS, tvOS, watchOS and visionOS are out of scope: this is a server package.
 
 ## Installation
-
-Until `1.0.0` is tagged, depend on the `vapor4` branch:
-
-```swift
-.package(url: "https://github.com/ThorFuchs/Swift-JSON-Vapor.git", branch: "vapor4"),
-```
-
-After the first release:
 
 ```swift
 .package(url: "https://github.com/ThorFuchs/Swift-JSON-Vapor.git", from: "2.0.0-beta.1"),   // Vapor 5

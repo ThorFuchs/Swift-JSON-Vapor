@@ -2,7 +2,9 @@
 
 All notable changes to this package are listed here. The package follows [Semantic Versioning](https://semver.org); the major version tracks the Vapor major: `1.x` for Vapor 4 (this branch, `vapor4`), `2.x` for Vapor 5 (branch `main`). While Vapor 5 is in beta, `main` releases are `2.0.0-beta.N`, and a new beta may break the API.
 
-## Unreleased (planned as 1.0.0)
+## Unreleased
+
+## 1.0.0 (2026-12-14)
 
 ### Added
 
