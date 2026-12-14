@@ -42,6 +42,8 @@ jobs:
 
   macos:
     name: macOS
+    # The xcode-27 image has few runners. The adapter has no platform-specific code,
+    # so the tests run on Linux above; macOS only proves the package and its tests build.
     runs-on: xcode-27
     timeout-minutes: 45
     steps:
@@ -49,5 +51,5 @@ jobs:
         with:
           persist-credentials: false
       - run: swift --version
-      - name: Build and test
-        run: swift test
+      - name: Build library and tests
+        run: swift build --build-tests
