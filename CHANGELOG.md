@@ -4,6 +4,15 @@ All notable changes to this package are listed here. The package follows [Semant
 
 ## Unreleased
 
+## 2.0.0-beta.2 (2026-12-20)
+
+### Changed
+
+- Depend on Swift-JSON `from: "2.0.0-beta.1"` (was 1.12.1). The adapter's own API is unchanged; Swift-JSON types it exposes follow the [Swift-JSON 2.0 migration guide](https://github.com/ThorFuchs/Swift-JSON/blob/main/Documentation/Migration/2.0.md).
+- Cancellation arrives as `JSONFailure.cancelled` (Swift-JSON 2.0) instead of `CancellationError`. `parseExactJSON` and the content decoder pass it through instead of wrapping it in `JSONVaporRequestError`, so a cancelled task never answers 4xx.
+- Numbers are written in plain decimal notation (`19.99`, `100`), as Swift-JSON 2.0 does.
+- CI: benchmarks gate on malloc counts only; an improvement no longer fails the job.
+
 ## 2.0.0-beta.1 (2026-12-14)
 
 ### Added

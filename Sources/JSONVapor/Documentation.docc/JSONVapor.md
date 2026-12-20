@@ -6,7 +6,7 @@ Integrate exact JSON values, explicit native Codable conversion and reusable off
 
 Choose the exact path when decimal mathematics and decoded Unicode scalar member identity matter. Choose the typed content coder when the requested Swift model intentionally narrows that domain. Registration is opt-in and configured before application construction; the library does not replace Vapor's defaults automatically.
 
-JSONVapor supports Vapor 5 (currently in beta) with Swift-JSON 1.12.1 or later, on Linux and on macOS 27 or later.
+JSONVapor supports Vapor 5 (currently in beta) with Swift-JSON 2.0.0-beta.1 or later 2.x, on Linux and on macOS 27 or later.
 
 A request body that Swift-JSON rejects reaches the client as a 4xx response, as with Vapor's default coder: see ``JSONVaporRequestError`` and ``JSONVaporSchemaError``. The host still owns authentication, logging and transport limits. Parsing, writing, coding and schema evaluation each have their own finite limits; they are not a combined CPU, memory or time guarantee.
 

@@ -197,7 +197,9 @@ struct JSONVaporAcceptanceTests {
         let codec = JSONVaporCodec()
         await Task {
             withUnsafeCurrentTask { $0?.cancel() }
-            #expect(throws: CancellationError.self) { _ = try codec.parse(Data("42".utf8)) }
+            // Swift-JSON 2.0 reports cancellation as JSONFailure.cancelled.
+            let failure = #expect(throws: JSONFailure.self) { _ = try codec.parse(Data("42".utf8)) }
+            #expect(failure?.isCancellation == true)
         }.value
         let progress = WorkProgress()
         let result = try await Task {
@@ -206,7 +208,7 @@ struct JSONVaporAcceptanceTests {
             do {
                 try JSONVaporContentCoder().encode(CancelAfterOwnedWork(progress:progress), to:&body, headers:&headers, userInfo:[:])
                 Issue.record("Cancelled encode published success")
-            } catch is CancellationError { }
+            } catch let failure as JSONFailure where failure.isCancellation { }
             return (body == Data("sentinel".utf8), headers == initial)
         }.value
         #expect(progress.completed.withLock { $0 } == 512)

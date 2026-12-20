@@ -42,6 +42,7 @@ func witnessErrorResponse(_ error: any Error) -> Response {
     case WitnessClientFailure.inputBudget: (status,category) = (.contentTooLarge,"input-budget")
     case JSONVaporSchemaError.invalid: (status,category) = (.unprocessableContent,"schema-invalid")
     case is JSONSchemaCompilationFailure, is JSONSchemaEvaluationFailure: (status,category) = (.internalServerError,"schema-operation")
+    case let failure as JSONFailure where failure.isCancellation: (status,category) = (.serviceUnavailable,"cancelled")
     case is JSONFailure: (status,category) = (.internalServerError,"json-operation")
     case is EncodingError, is DecodingError: (status,category) = (.internalServerError,"model-operation")
     case is CancellationError: (status,category) = (.serviceUnavailable,"cancelled")
