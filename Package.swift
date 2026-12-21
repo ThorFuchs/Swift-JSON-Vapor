@@ -10,7 +10,7 @@ let package = Package(
         .library(name: "JSONVapor", targets: ["JSONVapor"]),
     ],
     dependencies: [
-        .package(url: "https://github.com/ThorFuchs/Swift-JSON.git", from: "2.0.0-beta.1"),
+        .package(url: "https://github.com/ThorFuchs/Swift-JSON.git", from: "2.0.0"),
         // The adapter needs none of Vapor's optional traits. Applications keep
         // Vapor's default traits through their own Vapor dependency.
         .package(url: "https://github.com/vapor/vapor.git", from: "5.0.0-beta.6", traits: []),

@@ -4,6 +4,12 @@ All notable changes to this package are listed here. The package follows [Semant
 
 ## Unreleased
 
+## 2.0.0-beta.3 (2026-12-21)
+
+### Changed
+
+- Depend on the final Swift-JSON 2.0.0 (`from: "2.0.0"`, was `from: "2.0.0-beta.1"`). No API change. Vapor stays `from: "5.0.0-beta.6"`; tested with 5.0.0-beta.7.
+
 ## 2.0.0-beta.2 (2026-12-20)
 
 ### Changed
