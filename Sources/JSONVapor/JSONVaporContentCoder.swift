@@ -54,7 +54,7 @@ public struct JSONVaporContentCoder: ContentEncoder, ContentDecoder, Sendable {
     ///   - userInfo: Per-call metadata overriding configured defaults.
     /// - Returns: The requested model under the codec's explicit strategies.
     /// - Throws: ``JSONVaporRequestError`` when Swift-JSON rejects the body, `DecodingError`
-    ///   when it does not fit `D` (both answer 4xx), or `CancellationError`.
+    ///   when it does not fit `D` (both answer 4xx), or `JSONFailure.cancelled`.
     public func decode<D: Decodable>(
         _ decodable: D.Type,
         from body: ByteBuffer,

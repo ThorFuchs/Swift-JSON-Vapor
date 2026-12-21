@@ -8,7 +8,7 @@ let package = Package(
     dependencies: [
         .package(path: "../.."),
         .package(url: "https://github.com/vapor/vapor.git", from: "4.122.0"),
-        .package(url: "https://github.com/ThorFuchs/Swift-JSON.git", from: "1.12.1"),
+        .package(url: "https://github.com/ThorFuchs/Swift-JSON.git", from: "2.0.0"),
     ],
     targets: [
         .executableTarget(name: "VaporJSONExample", dependencies: [
