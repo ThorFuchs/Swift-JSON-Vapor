@@ -4,6 +4,12 @@ All notable changes to this package are listed here. The package follows [Semant
 
 ## Unreleased
 
+## 1.1.0 (2026-12-21)
+
+### Changed
+
+- Depends on Swift-JSON `from: "2.0.0"` (was `from: "1.12.1"`). The adapter API is unchanged; code that uses Swift-JSON directly follows the [Swift-JSON 2.0 migration guide](https://github.com/ThorFuchs/Swift-JSON/blob/main/Documentation/Migration/2.0.md). Applications that must stay on Swift-JSON 1.x keep JSON-Vapor 1.0.0.
+- Cancellation: Swift-JSON 2.0 reports it as `JSONFailure` with code `.cancelled`. The adapter passes it through unchanged instead of wrapping it in `JSONVaporRequestError`, so a cancelled request never answers 4xx (same as `main`, 2.0.0-beta.2).
 - CI runs the tests on Linux only; macOS builds the package and its tests, as on `main`.
 
 ## 1.0.0 (2026-12-14)

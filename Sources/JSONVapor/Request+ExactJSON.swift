@@ -11,7 +11,7 @@ public extension Request {
     /// - Parameter codec: Exact parser policy applied after body collection.
     /// - Returns: One complete exact value admitted by both transport and parser limits.
     /// - Throws: ``JSONVaporRequestError`` when Swift-JSON rejects the body (an `AbortError`
-    ///   with a 4xx status), Vapor's body errors, or `CancellationError`.
+    ///   with a 4xx status), Vapor's body errors, or `JSONFailure.cancelled`.
     func parseExactJSON(using codec: JSONVaporCodec = .init()) async throws -> JSON {
         try Task.checkCancellation()
         let buffer = try await body.collect(max: application.routes.defaultMaxBodySize.value).get()
