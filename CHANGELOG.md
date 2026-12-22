@@ -4,6 +4,10 @@ All notable changes to this package are listed here. The package follows [Semant
 
 ## Unreleased
 
+- Documentation website with a quick start, checked examples and guides, in the design of the Swift JSON site. It documents the latest release and moves to a new one by itself.
+- The reference covers Vapor 5 and Vapor 4 side by side.
+- Issue forms, support, release and conduct documents.
+
 ## 2.0.0-beta.3 (2026-12-21)
 
 ### Changed

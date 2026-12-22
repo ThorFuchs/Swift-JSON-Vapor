@@ -1,0 +1,220 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: Apache-2.0
+     Rendered by Scripts/build_site.py; see Documentation/Site/README.md. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Swift JSON Vapor: exact JSON for Vapor 5 and Vapor 4</title>
+<meta name="description" content="Exact, strict JSON for Vapor 5 and Vapor 4: numbers keep every digit, repeated keys are refused, bodies are checked against offline JSON Schemas, and bad input gets 400, 413 or 422.">
+<meta name="color-scheme" content="light dark">
+<meta property="og:title" content="Swift JSON Vapor">
+<meta property="og:description" content="Exact, strict JSON requests and responses for Vapor 5 and Vapor 4.">
+<meta property="og:image" content="{{url}}assets/identity/light.png">
+<link rel="canonical" href="{{url}}">
+<link rel="icon" href="{{base}}/assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="{{base}}/assets/site.css">
+<script src="{{base}}/assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+{{header}}
+{{banner}}
+
+<main id="main">
+<section class="hero" aria-labelledby="hero-title">
+  <div class="wrap hero-grid">
+    <div class="hero-text">
+      <p class="eyebrow">Vapor 5 and Vapor 4 · Swift 6.4 · Linux and macOS</p>
+      <h1 id="hero-title">Exact JSON for your Vapor application.</h1>
+      <p class="lead">Swift JSON Vapor takes over <code>application/json</code> when you opt in. Numbers keep every digit, repeated keys are refused, and a request can be checked against a JSON Schema before you use it.</p>
+      <p class="actions">
+        <a class="button primary" href="#get-started">Get started</a>
+        <a class="button" href="#reference">Guides and reference</a>
+      </p>
+      <dl class="release-facts" aria-label="Release">{{facts}}</dl>
+    </div>
+    <figure class="hero-art">
+      <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="{{base}}/assets/identity/dark.svg">
+        <img src="{{base}}/assets/identity/light.svg" width="1600" height="540" alt="The Swift JSON Vapor wordmark beside a request that is answered with 200, 400 or 422">
+      </picture>
+    </figure>
+  </div>
+</section>
+
+<section id="get-started" class="band" aria-labelledby="get-started-title">
+  <div class="wrap">
+    <h2 id="get-started-title">Get started</h2>
+    <p class="section-lead">A server that returns an ID that does not fit in a <code>Double</code>. It was compiled, started and asked with {{version_text:main}} when this page was built.</p>
+    <ol class="steps">
+      <li>
+        <h3>Add the package</h3>
+        <p>In the <code>dependencies</code> of your <code>Package.swift</code>, for Vapor 4:</p>
+        <div class="code"><button class="copy" type="button" data-copy="package-line-4" aria-label="Copy the package dependency for vapor 4">Copy</button><pre id="package-line-4" tabindex="0" role="region" aria-label="Package dependency for Vapor 4"><code>{{package:vapor4}}</code></pre></div>
+        <p>For Vapor 5, which is in beta:</p>
+        <div class="code"><button class="copy" type="button" data-copy="package-line-5" aria-label="Copy the package dependency for vapor 5">Copy</button><pre id="package-line-5" tabindex="0" role="region" aria-label="Package dependency for Vapor 5"><code>{{package:main}}</code></pre></div>
+        <p>Then give your target the <code>JSONVapor</code> product:</p>
+        <div class="code"><button class="copy" type="button" data-copy="product-line" aria-label="Copy the product dependency">Copy</button><pre id="product-line" tabindex="0" role="region" aria-label="Product dependency"><code>.product(name: "JSONVapor", package: "Swift-JSON-Vapor")</code></pre></div>
+      </li>
+      <li>
+        <h3>Write two routes</h3>
+        <p>The entry point of a Vapor 5 application:</p>
+        {{code:QuickStart.swift}}
+        <p>In Vapor 4 the coders belong to the whole process. Opt in with one line before the application serves requests, and keep the routes; only <code>try await req.content.decode</code> becomes <code>try req.content.decode</code>:</p>
+        <div class="code"><button class="copy" type="button" data-copy="vapor4-line" aria-label="Copy the vapor 4 configuration">Copy</button><pre id="vapor4-line" tabindex="0" role="region" aria-label="Vapor 4 configuration"><code>ContentConfiguration.global.useJSONVapor()</code></pre></div>
+        <p class="note">Complete servers: <a href="{{tree:main:Examples/VaporServer}}">Vapor 5</a> and <a href="{{tree:vapor4:Examples/VaporServer}}">Vapor 4</a>.</p>
+      </li>
+      <li>
+        <h3>Ask it</h3>
+        {{request:first}}
+      </li>
+    </ol>
+    <p class="note">The value is exact, and its spelling is normalized: <code>0.10</code> is written as <code>0.1</code>. Read more in <a href="{{route:vapor5/documentation/jsonvapor/exactjsonandhttp/}}">Exact JSON and HTTP</a>.</p>
+  </div>
+</section>
+
+<section id="capabilities" class="band alt" aria-labelledby="capabilities-title">
+  <div class="wrap">
+    <h2 id="capabilities-title">What the adapter does</h2>
+
+    <article class="feature" aria-labelledby="f-exact">
+      <div class="feature-text">
+        <p class="eyebrow">Exact bodies</p>
+        <h3 id="f-exact">Requests and responses without rounding</h3>
+        <p><code>parseExactJSON</code> gives a route the JSON value itself. It never passes through <code>Double</code>, <code>Codable</code> or Foundation, so what you read is what the client sent.</p>
+        <ul class="checks">
+          <li>Integers and decimals of any size keep every digit.</li>
+          <li>Keys are compared by their Unicode scalars, so look-alikes stay apart.</li>
+          <li>A repeated key is an error, not a silent choice.</li>
+        </ul>
+        <p class="links"><a href="{{route:vapor5/documentation/jsonvapor/exactjsonandhttp/}}">Exact JSON and HTTP</a></p>
+      </div>
+      <div class="panel scroll" tabindex="0" role="region" aria-label="How bodies are kept">
+        <table class="facts-table">
+          <thead><tr><th scope="col">In the request</th><th scope="col">Observed answer</th></tr></thead>
+          <tbody>
+            <tr><td><code>9007199254740993</code></td><td>{{observed:exact:9007199254740993}}</td></tr>
+            <tr><td><code>0.10000000000000000001</code></td><td>{{observed:exact:0.10000000000000000001}}</td></tr>
+            <tr><td>two <code>"amount"</code> keys</td><td>{{observed:duplicate:400 Bad Request}}</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </article>
+
+    <article class="feature" aria-labelledby="f-typed">
+      <div class="feature-text">
+        <p class="eyebrow">Typed models</p>
+        <h3 id="f-typed">Your Codable models, decoded strictly</h3>
+        <p><code>req.content</code> and returned <code>Content</code> models work as before. Only the coder for <code>application/json</code> changes; other media types keep the defaults of Vapor.</p>
+        <ul class="checks">
+          <li>A number that does not fit the property is an error, not a changed value.</li>
+          <li>A <code>Double</code> still gets the nearest <code>Double</code>. Use an exact body where that matters.</li>
+        </ul>
+        <p class="links"><a href="{{route:vapor5/documentation/jsonvapor/typedcontentandcontext/}}">Typed content and context</a></p>
+      </div>
+      <div>{{snippet:Routes.swift:app.post("products")}}</div>
+    </article>
+
+    <article class="feature" aria-labelledby="f-schema">
+      <div class="feature-text">
+        <p class="eyebrow">JSON Schema</p>
+        <h3 id="f-schema">Check a body before you use it</h3>
+        <p>Compile a Draft 2020-12 schema once at startup and check each body against it. References are resolved offline; nothing is fetched.</p>
+        <ul class="checks">
+          <li>A body that does not match gets 422.</li>
+          <li>A schema that cannot be evaluated is a server error, never the client's fault.</li>
+        </ul>
+        <p class="links"><a href="{{route:vapor5/documentation/jsonvapor/offlineschemaandfailures/}}">Offline schemas and failures</a></p>
+      </div>
+      <div>{{snippet:Routes.swift:app.post("products", "validated")}}</div>
+    </article>
+
+    <article class="feature" aria-labelledby="f-errors">
+      <div class="feature-text">
+        <p class="eyebrow">Errors and limits</p>
+        <h3 id="f-errors">A bad request is a 4xx, and says little</h3>
+        <p>Whatever is wrong with a body, the client gets a 400, 413 or 422 from the default <code>ErrorMiddleware</code>. You do not write that mapping yourself.</p>
+        <ul class="checks">
+          <li>Answers name the problem, never the content of the body or the schema.</li>
+          <li>Parsing, coding, writing and validation each have finite limits.</li>
+        </ul>
+        <p class="links"><a href="{{route:vapor5/documentation/jsonvapor/offlineschemaandfailures/}}">Offline schemas and failures</a></p>
+      </div>
+      <div class="panel scroll" tabindex="0" role="region" aria-label="Status codes">
+        <table class="facts-table">
+          <thead><tr><th scope="col">Problem</th><th scope="col">Status</th></tr></thead>
+          <tbody>
+            <tr><td>Malformed JSON, a repeated key, a parser limit</td><td>400</td></tr>
+            <tr><td>The body does not fit the model</td><td>400</td></tr>
+            <tr><td>The body is over the size limit</td><td>413</td></tr>
+            <tr><td>The body does not match the schema</td><td>422</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section id="gallery" class="band" aria-labelledby="gallery-title">
+  <div class="wrap">
+    <h2 id="gallery-title">Gallery</h2>
+    <p class="section-lead">One small server and nine requests. The site build starts it with {{version_text:main}} on Vapor 5 and {{version_text:vapor4}} on Vapor 4, sends every request to both, and stops if an answer changes or the two differ. Other headers of the answers are left out here.</p>
+    <ul class="jump" aria-label="Gallery examples">
+      <li><a href="#exact">Exact bodies</a></li>
+      <li><a href="#typed">Typed models</a></li>
+      <li><a href="#rejected">Rejected bodies</a></li>
+      <li><a href="#validated">Schema validation</a></li>
+    </ul>
+
+    <article class="example" id="exact" aria-labelledby="exact-title">
+      <h3 id="exact-title">Return a body unchanged in value</h3>
+      <p>The second body has two different keys that look alike: one <code>é</code> is a single scalar, the other is an <code>e</code> with a combining accent. Both survive.</p>
+      <div class="pair"><div>{{snippet:Routes.swift:app.post("echo")}}</div><div>{{request:exact}}{{request:keys}}</div></div>
+      <p class="links"><a href="{{route:vapor5/documentation/jsonvapor/exactjsonandhttp/}}">Exact JSON and HTTP</a></p>
+    </article>
+
+    <article class="example" id="typed" aria-labelledby="typed-title">
+      <h3 id="typed-title">Decode a product</h3>
+      <p>The model decides what fits. A price of <code>1e400</code> is valid JSON, but no <code>Double</code> can hold it.</p>
+      <div class="pair"><div>{{snippet:Routes.swift:struct Product}}{{request:typed}}</div><div>{{request:overflow}}{{request:missing}}</div></div>
+      <p class="links"><a href="{{route:vapor5/documentation/jsonvapor/typedcontentandcontext/}}">Typed content and context</a></p>
+    </article>
+
+    <article class="example" id="rejected" aria-labelledby="rejected-title">
+      <h3 id="rejected-title">Refuse a broken body</h3>
+      <p>Both requests stop before your route sees a value.</p>
+      <div class="pair"><div>{{request:duplicate}}</div><div>{{request:malformed}}</div></div>
+      <p class="links"><a href="{{route:vapor5/documentation/jsonvapor/offlineschemaandfailures/}}">Offline schemas and failures</a></p>
+    </article>
+
+    <article class="example" id="validated" aria-labelledby="validated-title">
+      <h3 id="validated-title">Validate against a schema</h3>
+      <p>The schema asks for a name that is not empty and a price of zero or more.</p>
+      <div class="pair"><div>{{file:product.schema.json}}</div><div>{{request:valid}}{{request:invalid}}</div></div>
+      <p class="links"><a href="{{route:vapor5/documentation/jsonvapor/offlineschemaandfailures/}}">Offline schemas and failures</a> · <a href="{{tree:main:Examples/VaporServer}}">The complete example server</a></p>
+    </article>
+  </div>
+</section>
+
+<section id="reference" class="band alt" aria-labelledby="reference-title">
+  <div class="wrap">
+    <h2 id="reference-title">Guides and API reference</h2>
+    <p class="section-lead">The same library for two Vapor versions. Choose the one your application uses.</p>
+    {{reference}}
+    <p class="note">On any reference page, press <kbd>/</kbd> to search its symbols and guides.</p>
+  </div>
+</section>
+
+<section id="family" class="band" aria-labelledby="family-title">
+  <div class="wrap">
+    <h2 id="family-title">The Swift JSON family</h2>
+    <p class="section-lead">The adapter is thin: parsing, writing and schemas come from Swift JSON. The Hummingbird adapter has the same design, names and status codes.</p>
+    {{family}}
+  </div>
+</section>
+</main>
+
+{{footer}}
+</body>
+</html>
