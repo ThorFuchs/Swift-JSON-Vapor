@@ -276,7 +276,9 @@ class Examples:
             if probe.connect_ex(('127.0.0.1', 8080)) == 0:
                 raise SiteError('Port 8080 is in use; the example servers need it')
         with tempfile.TemporaryFile() as log:
-            server = subprocess.Popen([pathlib.Path(binaries) / product], cwd=package, stdout=log, stderr=log)
+            # Containers set HOSTNAME, and Vapor 5 prefers it to the address in the program.
+            clean = {key: value for key, value in os.environ.items() if key not in ('HOSTNAME', 'PORT', 'BIND')}
+            server = subprocess.Popen([pathlib.Path(binaries) / product], cwd=package, env=clean, stdout=log, stderr=log)
             try:
                 for request in requests:
                     status, kind, body = self.send(server, request)

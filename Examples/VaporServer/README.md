@@ -6,6 +6,8 @@ A small Vapor 5 server that uses `JSONVapor` for `application/json`. It depends 
 swift run VaporJSONExample            # 127.0.0.1:8080; set JSONVAPOR_PORT to change the port
 ```
 
+Vapor 5 also reads `HOSTNAME` from the environment and prefers it to the address in the program. Containers set that variable, so there the server listens on the container's address.
+
 | Route | What it shows |
 |---|---|
 | `GET /health` | Liveness |
