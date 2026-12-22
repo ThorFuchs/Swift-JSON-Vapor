@@ -6,6 +6,8 @@
 
 It does not replace Vapor's default coder. You opt in with one line in your configuration, and you can switch back at any time.
 
+[Website](https://thorfuchs.github.io/Swift-JSON-Vapor/) · [API reference for Vapor 4](https://thorfuchs.github.io/Swift-JSON-Vapor/vapor4/documentation/jsonvapor/) · [Example server](Examples/VaporServer) · [Changelog](CHANGELOG.md)
+
 > **Status:** `1.1.0`, the Vapor 4 line (`1.x`, branch `vapor4`). For Vapor 5, use [`main`](https://github.com/ThorFuchs/Swift-JSON-Vapor) (`2.x`). CI tests on Linux (x86_64, arm64) and builds on macOS with Swift 6.4, Swift-JSON 2.0.0 or later 2.x and Vapor 4.122 or later.
 
 ## Requirements
@@ -23,7 +25,7 @@ iOS, tvOS, watchOS and visionOS are out of scope: this is a server package.
 ## Installation
 
 ```swift
-.package(url: "https://github.com/ThorFuchs/Swift-JSON-Vapor.git", from: "2.0.0-beta.1"),   // Vapor 5
+.package(url: "https://github.com/ThorFuchs/Swift-JSON-Vapor.git", from: "2.0.0-beta.3"),   // Vapor 5
 .package(url: "https://github.com/ThorFuchs/Swift-JSON-Vapor.git", from: "1.1.0"),          // Vapor 4
 ```
 
@@ -113,6 +115,17 @@ The package follows [Semantic Versioning](https://semver.org), and its major ver
 | 1.x | 4 | `vapor4` | Linux, macOS 15+ |
 
 While Vapor 5 is in beta, `main` releases `2.0.0-beta.N`, and a new beta may break the API. `2.0.0` follows Vapor 5.0.0's final release. Changes are listed in [CHANGELOG.md](CHANGELOG.md).
+
+## The Swift JSON family
+
+| Package | What it does | Links |
+|---|---|---|
+| **Swift JSON** | The engine: exact values, strict parsing, JSON Schema, JSON Patch, JSONPath, streaming and a command-line tool | [Site](https://thorfuchs.github.io/Swift-JSON/) · [Source](https://github.com/ThorFuchs/Swift-JSON) |
+| **Swift JSON Macros** | `@JSONCodable` models without containers, and JSON and JSONPath literals checked while compiling | [Site](https://thorfuchs.github.io/Swift-JSON-Macros/) · [Source](https://github.com/ThorFuchs/Swift-JSON-Macros) |
+| **Swift JSON Vapor** | Exact JSON requests, responses and schema validation for Vapor 5 and Vapor 4 | [Site](https://thorfuchs.github.io/Swift-JSON-Vapor/) · [Source](https://github.com/ThorFuchs/Swift-JSON-Vapor) |
+| **Swift JSON Hummingbird** | Exact JSON requests, responses and schema validation for Hummingbird 2 | [Site](https://thorfuchs.github.io/Swift-JSON-Hummingbird/) · [Source](https://github.com/ThorFuchs/Swift-JSON-Hummingbird) |
+
+[Vapor](https://github.com/vapor/vapor) is a separate project; this package is not affiliated with it.
 
 ## Development
 
