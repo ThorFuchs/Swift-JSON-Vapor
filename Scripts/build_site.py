@@ -286,6 +286,11 @@ class Examples:
                     elif (status[:3], kind, body) != (request.get('status', '')[:3], request.get('type'), request.get('response')):
                         raise SiteError(f'{product} of {line.version} answers {request["id"]} with {status} {kind}\n{body}\n'
                                         f'instead of {request.get("status")} {request.get("type")}\n{request.get("response")}')
+            except (SiteError, OSError, http.client.HTTPException) as error:
+                state = 'is still running' if server.poll() is None else f'ended with status {server.returncode}'
+                log.seek(0)
+                output = log.read().decode(errors='replace')[-20000:]
+                raise SiteError(f'{error or type(error).__name__}\n{product} of {line.version} {state}. Its output:\n{output}') from None
             finally:
                 server.terminate()
                 try:
@@ -295,7 +300,8 @@ class Examples:
                     server.wait()
 
     def send(self, server, request):
-        deadline = time.monotonic() + 30
+        # A crashed server can spend half a minute on its backtrace before it ends.
+        deadline = time.monotonic() + 90
         while True:
             connection = http.client.HTTPConnection('127.0.0.1', 8080, timeout=10)
             try:
