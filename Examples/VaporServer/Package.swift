@@ -16,6 +16,11 @@ let package = Package(
             .product(name: "JSON", package: "Swift-JSON"),
             .product(name: "Vapor", package: "vapor"),
         ]),
+        // The program under "Get started" on the documentation website.
+        .executableTarget(name: "QuickStart", dependencies: [
+            .product(name: "JSONVapor", package: "Swift-JSON-Vapor"),
+            .product(name: "Vapor", package: "vapor"),
+        ]),
     ],
     swiftLanguageModes: [.v6]
 )

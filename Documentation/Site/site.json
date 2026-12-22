@@ -1,0 +1,82 @@
+{
+  "name": "Swift JSON Vapor",
+  "repository": "Swift-JSON-Vapor",
+  "notice": "Not affiliated with the Vapor project.",
+  "nav": [
+    [
+      "#get-started",
+      "Get started"
+    ],
+    [
+      "#capabilities",
+      "Capabilities"
+    ],
+    [
+      "#gallery",
+      "Gallery"
+    ],
+    [
+      "#reference",
+      "Guides and reference"
+    ],
+    [
+      "#family",
+      "Family"
+    ]
+  ],
+  "lines": [
+    {
+      "id": "main",
+      "title": "Vapor 5",
+      "major": 2,
+      "example": "Examples/VaporServer",
+      "catalogs": [
+        {
+          "module": "JSONVapor",
+          "path": "vapor5",
+          "extends": [
+            "Vapor"
+          ],
+          "text": "For Vapor 5. The content coder, exact request and response bodies, schema validation, and the errors behind the status codes."
+        }
+      ]
+    },
+    {
+      "id": "vapor4",
+      "title": "Vapor 4",
+      "major": 1,
+      "branch": "vapor4",
+      "example": "Examples/VaporServer",
+      "catalogs": [
+        {
+          "module": "JSONVapor",
+          "path": "vapor4",
+          "extends": [
+            "Vapor"
+          ],
+          "text": "For Vapor 4. The same names and status codes; the coder is registered for the whole process."
+        }
+      ]
+    }
+  ],
+  "gallery": "Examples/Gallery",
+  "server": "VaporJSONExample",
+  "quickstart": "QuickStart",
+  "files": {
+    "QuickStart.swift": "Examples/VaporServer/Sources/QuickStart/QuickStart.swift",
+    "Routes.swift": "Examples/VaporServer/Sources/VaporJSONExample/Routes.swift",
+    "product.schema.json": "Examples/VaporServer/Content/product.schema.json"
+  },
+  "keep": [
+    "vapor5/documentation/jsonvapor",
+    "vapor5/documentation/jsonvapor/exactjsonandhttp",
+    "vapor5/documentation/jsonvapor/typedcontentandcontext",
+    "vapor5/documentation/jsonvapor/offlineschemaandfailures",
+    "vapor5/documentation/jsonvapor/resourcesandcancellation",
+    "vapor4/documentation/jsonvapor",
+    "vapor4/documentation/jsonvapor/exactjsonandhttp",
+    "vapor4/documentation/jsonvapor/typedcontentandcontext",
+    "vapor4/documentation/jsonvapor/offlineschemaandfailures",
+    "vapor4/documentation/jsonvapor/resourcesandcancellation"
+  ]
+}
