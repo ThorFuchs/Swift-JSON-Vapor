@@ -71,9 +71,9 @@ private struct ObservedCoder: ContentEncoder, ContentDecoder {
 private let schema = try! JSONVaporSchema(source: #"{"type":"object","properties":{"count":{"type":"integer"}},"required":["count"],"additionalProperties":false,"description":"SCHEMA-SENTINEL"}"#)
 private let recursiveSchema = try! JSONVaporSchema(source: ##"{"$ref":"#","description":"SCHEMA-SENTINEL"}"##)
 
-private func withJSONVaporApp(
+func withJSONVaporApp(
     content: ContentConfiguration? = nil,
-    logs: CapturedLogs? = nil,
+    logger: Logger? = nil,
     _ test: (Application) async throws -> Void
 ) async throws {
     let previous = ContentConfiguration.global
@@ -83,7 +83,7 @@ private func withJSONVaporApp(
     defer { ContentConfiguration.global = previous }
 
     let app = try await Application.make(.testing)
-    if let logs { app.logger = Logger(label: "JSONVaporTests") { _ in CaptureHandler(sink: logs) } }
+    if let logger { app.logger = logger }
     do {
         routes(app)
         try await test(app)
@@ -180,7 +180,7 @@ struct JSONVaporHTTPTests {
 
     @Test func statusCodesAndConfidentiality() async throws {
         let logs = CapturedLogs()
-        try await withJSONVaporApp(logs: logs) { app throws in
+        try await withJSONVaporApp(logger: Logger(label: "JSONVaporTests") { _ in CaptureHandler(sink: logs) }) { app throws in
             let cases: [(String, String, HTTPResponseStatus)] = [
                 ("echo", #"{"secret":"BODY-SENTINEL"} trailing"#, .badRequest),
                 ("validated", #"{"count":"BODY-SENTINEL"}"#, .unprocessableEntity),
