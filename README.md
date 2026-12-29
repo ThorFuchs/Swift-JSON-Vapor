@@ -132,7 +132,7 @@ iOS, tvOS, watchOS and visionOS are out of scope: this is a server package. The 
 
 ## Performance
 
-The adapter is about exactness and validation, not speed. [`Benchmarks`](Benchmarks) mirrors Vapor's own content-coder benchmarks, comparing Vapor's default JSON coder with `JSONVaporContentCoder`. On a local Linux run in December 2026, Vapor's default coder was about 8 to 30 times faster and made 2.5 to 12 times fewer allocations. Choose this adapter when exact numbers or schema validation matter more than throughput.
+The adapter is about exactness and validation, not speed. [`Benchmarks`](Benchmarks) mirrors Vapor's own content-coder benchmarks, comparing Vapor's default JSON coder with `JSONVaporContentCoder`. In the CI run for `2.0.0-beta.3` on 2026-12-21 (Linux x86_64, Swift 6.4, Swift-JSON 2.0.0, Vapor 5.0.0-beta.7), Vapor's default coder was about 1.4 to 2.4 times faster (median wall clock on a shared runner) and made 1.6 to 3.9 times fewer allocations. Choose this adapter when exact numbers or schema validation matter more than throughput.
 
 ## Versioning
 
