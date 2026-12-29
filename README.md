@@ -70,6 +70,8 @@ app.post("echo") { req async throws in
 }
 ```
 
+`JSON` is also Vapor content, so `req.content.decode(JSON.self)` and returning a `JSON` value from a route work and stay exact.
+
 ### JSON Schema validation
 
 Compile the schema once at startup, then validate each request:
@@ -84,7 +86,29 @@ app.post("products") { req async throws in
 }
 ```
 
+Or check a whole group of routes before they run:
+
+```swift
+let products = app.grouped(JSONVaporSchemaMiddleware(schema))
+products.post("products") { req in try await req.content.decode(Product.self) }
+```
+
 A failed validation is a different error from a resource limit, a syntax error or cancellation, so your host can answer each with the right status code. Schemas are resolved offline; nothing is fetched from the network.
+
+### Streaming
+
+Read NDJSON (or RFC 7464 text sequences) record by record, and stream any async sequence back:
+
+```swift
+app.post("events") { req async throws in
+    for try await event in req.jsonRecords(as: Event.self) { try await store(event) }
+    return HTTPResponse.Status.ok
+}
+
+app.get("events") { _ in JSONVaporStreamResponse(allEvents()) }
+```
+
+Vapor's body limit applies to each record, and a slow route slows the client down instead of filling memory.
 
 ### Errors and status codes
 
@@ -95,6 +119,7 @@ A rejected request body reaches the client as a 4xx answer through Vapor's defau
 | Malformed JSON, duplicate keys, invalid UTF-8, a parser limit | 400 Bad Request (`JSONVaporRequestError`) |
 | Body larger than the parser's `inputBytes` limit | 413 Content Too Large (`JSONVaporRequestError`) |
 | Body does not fit the requested model | 400 Bad Request (`DecodingError`) |
+| Body without a JSON content type behind the schema middleware | 415 Unsupported Media Type |
 | Body fails the JSON Schema | 422 Unprocessable Content (`JSONVaporSchemaError.invalid`) |
 
 Error reasons never contain the request body or schema details. Need a different policy? Catch `JSONVaporRequestError` and inspect its `failure`, or install your own error middleware.
@@ -125,7 +150,7 @@ curl -X POST -H 'content-type: application/json' \
 | Swift | 6.4, Swift 6 language mode |
 | Linux | Primary platform (x86_64, arm64), tested in CI |
 | macOS | 27 or later (Vapor 5's own minimum); 15 or later for Vapor 4. Built in CI |
-| Swift-JSON | 2.0.0 or later 2.x |
+| Swift-JSON | 2.1.0 or later 2.x |
 | Vapor | 5.0.0-beta.6 or later 5.x; 4.122 or later 4.x on `vapor4` |
 
 iOS, tvOS, watchOS and visionOS are out of scope: this is a server package. The adapter enables none of Vapor's optional package traits; your application's own Vapor dependency decides which ones are on.

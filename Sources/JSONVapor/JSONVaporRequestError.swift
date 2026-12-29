@@ -14,7 +14,8 @@ import Vapor
 /// - `400 Bad Request` for every other rejection (syntax, invalid UTF-8,
 ///   duplicate keys, other parser limits, unrepresentable numbers).
 ///
-/// The reason names only the failure code, never the request body.
+/// The reason names only the failure code and, for streamed records, the record
+/// number, never the request body.
 /// Inspect ``failure`` when your host needs its own error policy.
 public struct JSONVaporRequestError: AbortError, Equatable, Sendable {
     /// The Swift-JSON failure that rejected the request body.
@@ -42,10 +43,15 @@ public struct JSONVaporRequestError: AbortError, Equatable, Sendable {
             return "Invalid JSON limits configuration."
         case .resource:
             let metric = failure.resource.map { " (\($0.metric.rawValue))" } ?? ""
-            return "JSON request body exceeds a limit\(metric)."
+            return "JSON request body exceeds a limit\(metric)\(record)."
         default:
-            return "Invalid JSON request body (\(failure.code.rawValue))."
+            return "Invalid JSON request body (\(failure.code.rawValue))\(record)."
         }
+    }
+
+    /// The one-based record number for streamed bodies; empty for a single document.
+    private var record: String {
+        failure.location?.record.map { " in record \($0)" } ?? ""
     }
 
     public var identifier: String {
