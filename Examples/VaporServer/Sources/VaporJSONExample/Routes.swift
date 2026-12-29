@@ -30,4 +30,23 @@ func routes(_ app: Application, schema: JSONVaporSchema) {
         try schema.requireValid(value)
         return JSONVaporResponse(value)
     }
+
+    // The same check for a whole group: the route runs only for valid bodies.
+    app.grouped(JSONVaporSchemaMiddleware(schema)).post("products", "checked") { req async throws -> JSON in
+        try await req.content.decode(JSON.self)
+    }
+
+    // NDJSON in, NDJSON out: one product per line, read as the client sends them.
+    app.post("products", "import") { req async throws -> JSON in
+        var names: [JSON] = []
+        for try await product in req.jsonRecords(as: Product.self) { names.append(.string(product.name)) }
+        return ["imported": .array(names)]
+    }
+    app.get("products", "export") { _ in
+        JSONVaporStreamResponse(AsyncStream<Product> { products in
+            products.yield(Product(name: "Reference Book", price: 12.5, tags: nil))
+            products.yield(Product(name: "Notebook", price: 3, tags: ["paper"]))
+            products.finish()
+        })
+    }
 }
