@@ -28,8 +28,8 @@ You opt in per application, and you can switch back at any time.
 
 ```swift
 // Package.swift
-.package(url: "https://github.com/ThorFuchs/Swift-JSON-Vapor.git", from: "1.1.0"),          // Vapor 4
-.package(url: "https://github.com/ThorFuchs/Swift-JSON-Vapor.git", from: "2.0.0-beta.3"),   // Vapor 5
+.package(url: "https://github.com/ThorFuchs/Swift-JSON-Vapor.git", from: "1.2.0"),          // Vapor 4
+.package(url: "https://github.com/ThorFuchs/Swift-JSON-Vapor.git", from: "2.0.0-beta.4"),   // Vapor 5
 
 // target dependencies
 .product(name: "JSONVapor", package: "Swift-JSON-Vapor"),
