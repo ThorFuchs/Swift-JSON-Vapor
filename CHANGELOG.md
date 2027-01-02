@@ -4,6 +4,8 @@ All notable changes to this package are listed here. The package follows [Semant
 
 ## Unreleased
 
+## 1.2.0 (2027-01-02)
+
 ### Added
 
 - `JSON` is Vapor `Content`: return it from routes and read it with `req.content.decode(JSON.self)`. `application/json` stays exact, with or without `useJSONVapor()`.
