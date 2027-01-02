@@ -8,7 +8,7 @@ It does not replace Vapor's default coder. You opt in with one line in your conf
 
 [Website](https://thorfuchs.github.io/Swift-JSON-Vapor/) · [API reference for Vapor 4](https://thorfuchs.github.io/Swift-JSON-Vapor/vapor4/documentation/jsonvapor/) · [Example server](Examples/VaporServer) · [Changelog](CHANGELOG.md)
 
-> **Status:** `1.1.0`, the Vapor 4 line (`1.x`, branch `vapor4`). For Vapor 5, use [`main`](https://github.com/ThorFuchs/Swift-JSON-Vapor) (`2.x`). CI tests on Linux (x86_64, arm64) and builds on macOS with Swift 6.4, Swift-JSON 2.0.0 or later 2.x and Vapor 4.122 or later.
+> **Status:** `1.1.0`, the Vapor 4 line (`1.x`, branch `vapor4`). For Vapor 5, use [`main`](https://github.com/ThorFuchs/Swift-JSON-Vapor) (`2.x`). CI tests on Linux (x86_64, arm64) and builds on macOS with Swift 6.4, Swift-JSON 2.1.0 or later 2.x and Vapor 4.122 or later.
 
 ## Requirements
 
@@ -17,7 +17,7 @@ It does not replace Vapor's default coder. You opt in with one line in your conf
 | Swift | 6.4, Swift 6 language mode |
 | Linux | Primary platform (x86_64, arm64) |
 | macOS | 15 or later (Swift-JSON's minimum) |
-| Swift-JSON | 2.0.0 or later 2.x |
+| Swift-JSON | 2.1.0 or later 2.x |
 | Vapor | 4.122 or later 4.x |
 
 iOS, tvOS, watchOS and visionOS are out of scope: this is a server package.
@@ -61,6 +61,8 @@ app.post("echo") { req async throws in
 }
 ```
 
+`JSON` is also Vapor content, so `req.content.decode(JSON.self)` and returning a `JSON` value from a route work and stay exact.
+
 ## Validate against a JSON Schema
 
 Compile the schema once at startup, then validate each request:
@@ -75,7 +77,29 @@ app.post("products") { req async throws in
 }
 ```
 
+Or check a whole group of routes before they run:
+
+```swift
+let products = app.grouped(JSONVaporSchemaMiddleware(schema))
+products.post("products") { req async throws in try req.content.decode(Product.self) }
+```
+
 A failed validation is a different error from a resource limit, a syntax error or cancellation, so your host can answer each with the right status code. Schemas are resolved offline; nothing is fetched from the network.
+
+## Stream records
+
+Read NDJSON (or RFC 7464 text sequences) record by record, and stream any async sequence back:
+
+```swift
+app.on(.POST, "events", body: .stream) { req async throws in
+    for try await event in req.jsonRecords(as: Event.self) { try await store(event) }
+    return HTTPStatus.ok
+}
+
+app.get("events") { _ async in JSONVaporStreamResponse(allEvents()) }
+```
+
+Each record is limited to the application's body limit or to `maxRecordSize`, and a slow route slows the client down instead of filling memory.
 
 ## Errors and status codes
 
@@ -86,6 +110,7 @@ A rejected request body reaches the client as a 4xx answer through Vapor's defau
 | Malformed JSON, duplicate keys, invalid UTF-8, a parser limit | 400 Bad Request (`JSONVaporRequestError`) |
 | Body larger than the parser's `inputBytes` limit | 413 Payload Too Large (`JSONVaporRequestError`) |
 | Body does not fit the requested model | 400 Bad Request (`DecodingError`) |
+| Body without a JSON content type behind the schema middleware | 415 Unsupported Media Type |
 | Body fails the JSON Schema | 422 Unprocessable Entity (`JSONVaporSchemaError.invalid`) |
 
 Error reasons never contain the request body or schema details. Need a different policy? Catch `JSONVaporRequestError` and inspect its `failure`, or install your own error middleware.

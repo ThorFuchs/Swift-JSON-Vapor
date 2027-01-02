@@ -4,6 +4,20 @@ All notable changes to this package are listed here. The package follows [Semant
 
 ## Unreleased
 
+### Added
+
+- `JSON` is Vapor `Content`: return it from routes and read it with `req.content.decode(JSON.self)`. `application/json` stays exact, with or without `useJSONVapor()`.
+- `JSONVaporSchemaMiddleware` checks the request bodies of a route group against a schema before the route runs.
+- `Request.jsonRecords` reads NDJSON and RFC 7464 text sequences record by record, as models or exact values. `JSONVaporStreamResponse` streams any async sequence in the same formats.
+- `JSONVaporRequestError` names the record number for streamed bodies.
+
+See [ADR 0004](Documentation/Decisions/0004-json-content-validation-and-streaming.md).
+
+### Changed
+
+- Depends on Swift-JSON `from: "2.1.0"` (was 2.0.0).
+- An application with its own `extension JSON: Content` has to remove it.
+
 ## 1.1.0 (2026-12-21)
 
 ### Changed
